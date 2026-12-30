@@ -171,3 +171,4 @@ svg.chart a:hover .dot,svg.chart a:focus-visible .dot{stroke:var(--ink);stroke-w
  #rsiBox th{white-space:normal}#rsiBox td.name,#rsiBox th:first-child{min-width:7em;width:auto}
  input,select{font-size:16px;min-height:44px}button,.chips a{min-height:40px}.chips a{line-height:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.scroll.wraps{margin-bottom:20px}.scroll.wraps td{white-space:normal}.scroll.wraps td:first-child{min-width:0}

@@ -234,7 +234,7 @@ def backtest(data, tdex, cost=0.0025):
         t = f[list(rows)].dropna()
         fee = cost * 2 * len(set(p) - held) / PICK
         q = df["total"].astype(float).dropna().index.intersection(t.index)
-        res.append({"d": buy, "names": p, "pick": f[p].mean() - fee, "fee": fee, "all": t.mean(), "tdex": f["TDEX"],
+        res.append({"d": buy, "names": p, "pick": f[p].mean() - fee, "fee": fee, "all": t.mean(), "tdex": f["TDEX"], "ok": list(eligible(df).index),
                     "ic": float(df.loc[q, "total"].astype(float).rank().corr(t[q].rank())), "failed": t[[s for s in t.index if rows[s]["hard"]]].mean(), "turn": len(set(p) - held) / PICK})
         each[buy] = t
         held = set(p)
@@ -278,6 +278,11 @@ def fetch_tdex():
         if not (out and out[-1]["amount"] == float(v) and (pd.Timestamp(d) - pd.Timestamp(out[-1]["date"])).days < 30):
             out.append({"date": d, "amount": float(v)})
     return {"priceWeekly": weekly_bars(h), "dividends": out}
+
+MERGED = {"BANPU"}      # บริษัทใหม่จากการควบกับ BPP เมื่อ ส.ค. 2026 ราคาก่อนหน้านั้นที่ Yahoo ให้ไม่ตรงกับ BANPU เดิม จึงไม่ใช้ในการทดสอบย้อนหลัง
+
+def testable(data):
+    return {s: v for s, v in data.items() if s not in MERGED}
 
 def load():
     return {c["symbol"]: (c, read("public", "data", "fin", c["symbol"] + ".json")) for c in read("data", "set100.json")}
@@ -390,7 +395,7 @@ def save(out, path=OUT):
 if __name__ == "__main__":
     data = load()
     if "--test" in sys.argv:
-        r, each = backtest(data, fetch_tdex())
+        r, each = backtest(testable(data), fetch_tdex())
         test = summary(r, each)
         print(json.dumps({k: v for k, v in test.items() if k != "list"}, ensure_ascii=False, indent=1), "turnover", round(r["turn"].mean(), 2), "IC", round(r["ic"].mean(), 3))
         save(test, TEST)

@@ -13,7 +13,7 @@ Francis, Olsson และ Oswald (Journal of Accounting Research 2000) พบว
 import datetime as dt, math, os, sys
 import numpy as np
 import pandas as pd
-from weekly_picks import BANKS, ROOT, audit, baht_rate, bars, dividends, get, load, read, save, table, ttm, usdthb
+from weekly_picks import BANKS, ROOT, audit, baht_rate, bars, dividends, get, load, read, save, table, testable, ttm, usdthb
 
 OUT = os.path.join(ROOT, "public", "data", "fair.json")
 RF, ERP, RATE_DATE = 0.0202, 0.0630, "2026-12-30"     # tradingeconomics.com 30 ธ.ค. 2026, Damodaran ม.ค. 2026 (Thailand Baa1)
@@ -28,6 +28,14 @@ def value(b, e, pay, r=R):
     b1 = b * (1 + roe * (1 - pay))
     b2 = b1 * (1 + roe * (1 - pay))
     return b + (roe - r) * (b / (1 + r) + b1 / (1 + r) ** 2 + b2 / ((1 + r) ** 2 * r))
+
+def growth(b, e, pay, cap=0.15):
+    """กำไรที่โตได้ด้วยเงินของบริษัทเอง คือกำไรต่อทุนคูณส่วนที่ไม่ได้จ่ายเป็นปันผล ไม่ให้ติดลบและไม่เกิน cap ต่อปี"""
+    return min(cap, max(0.0, e / b * (1 - pay))) if b > 0 else 0.0
+
+def graham(b, e, pay, y):
+    """สูตรของ Benjamin Graham ฉบับปี 1974 V = EPS x (8.5 + 2g) x 4.4 / Y โดย Y คือดอกเบี้ยหุ้นกู้ AAA และ g เป็นร้อยละต่อปี"""
+    return e * (8.5 + 200 * growth(b, e, pay)) * 4.4 / (100 * y) if e > 0 and b > 0 else None
 
 def need(b, e, pay, price):
     """กำไรต่อหุ้นที่ทำให้สูตรได้เท่าราคาวันนี้พอดี ใช้บอกว่ากำไรลดได้อีกเท่าไรก่อนที่ราคานี้จะไม่ถูกแล้ว"""
@@ -66,18 +74,18 @@ def inputs(a, q, shares, rate, dps, pb_book=None):
     swing = min(years) <= 0 or max(years) > 3 * min(years) or min(three) <= 0 or max(three) > 2 * min(three)
     return {"b": b, "e": e, "pay": min(1.0, max(0.0, dps / e)) if e > 0 else 0.0, "swing": bool(swing), "eps": three, "years": years}
 
-def appraise(data, today):
+def appraise(data, today, r=R, worth=value, rates=None):
     fx, rows = usdthb(), {}
     for s, (c, x) in data.items():
         qu, a, q = x["quote"], table(x["annual"]), table(x["quarterly"])
         price = (x.get("technical") or {}).get("close") or qu["price"]
         dps = dividends(x, today)
         shares = qu["marketCap"] / qu["price"] if qu.get("marketCap") and qu.get("price") else None
-        i = inputs(a, q, shares, baht_rate(x, a, fx), dps, qu["price"] / qu["pb"] if qu.get("pb") and qu["pb"] > 0 else None)
-        v = i and value(i["b"], i["e"], i["pay"])
+        i = inputs(a, q, shares, rates[s] if rates else baht_rate(x, a, fx), dps, qu["price"] / qu["pb"] if qu.get("pb") and qu["pb"] > 0 else None)
+        v = i and worth(i["b"], i["e"], i["pay"], r)
         rows[s] = {"price": price, "dps": dps, "i": i, "v": v if v and v > 0 else None}
         if rows[s]["v"]:
-            rows[s] |= {"lo": value(i["b"], i["e"], i["pay"], R + SPAN), "hi": value(i["b"], i["e"], i["pay"], R - SPAN), "gap": v / price - 1}
+            rows[s] |= {"lo": worth(i["b"], i["e"], i["pay"], r + SPAN), "hi": worth(i["b"], i["e"], i["pay"], r - SPAN), "gap": v / price - 1}
     return rows
 
 def cash_cover(a, q, bank):
@@ -122,7 +130,7 @@ def robust(cands, draws=5000):
     top = (m @ w.T).argmax(axis=0)
     return {c["symbol"]: round(float((top == j).mean()), 3) for j, c in enumerate(cands)}
 
-def history_test(data):
+def history_test(data, worth=value, rate=lambda d: R):
     """ทุกสิ้นเดือน จัดอันดับส่วนลดจากสูตรด้วยงบปีที่ออกแล้วในวันนั้น แล้วดูผลตอบแทนรวมปันผลหลังจากนั้น"""
     fx = usdthb()
     P = pd.DataFrame({s: bars(x) for s, (_, x) in data.items()})
@@ -142,7 +150,7 @@ def history_test(data):
                 if a.shape[1] < 2 or p0 != p0 or p1 != p1:
                     continue
                 i = inputs(a, pd.DataFrame(), get(a, "Ordinary Shares Number"), baht_rate(x, A[s], fx), dividends(x, d))
-                v = i and value(i["b"], i["e"], i["pay"])
+                v = i and worth(i["b"], i["e"], i["pay"], rate(d))
                 if v and v > 0:
                     z[s] = (v / p0, (p1 + sum(y["amount"] for y in x["dividends"] if d < pd.Timestamp(y["date"]) <= end)) / p0 - 1)
             z = pd.DataFrame(z, index=["vp", "ret"]).T
@@ -187,7 +195,7 @@ def main():
                 "next": [{k: z[k] for k in ("symbol", "score", "part", "price", "fair", "gap", "yield", "steadyYield", "payout", "set50", "swing")} for z in c[:8]]}
     out = {"asOf": as_of, "rate": {"rf": RF, "erp": ERP, "r": R, "date": RATE_DATE}, "median": float(ratio.median()), "miss": float((ratio - 1).abs().median()), "cheap": int((ratio > 1).sum()), "count": len(ok),
            "rows": {s: {"v": round(r["v"], 2), "lo": round(r["lo"], 2), "hi": round(r["hi"], 2), "gap": r["gap"], "b": r["i"]["b"], "e": r["i"]["e"], "pay": r["i"]["pay"], "swing": r["i"]["swing"]} if r["v"] else {"v": None} for s, r in rows.items()},
-           "dividend": pick, "test": history_test(data) if "--test" in sys.argv else old.get("test")}
+           "dividend": pick, "test": history_test(testable(data)) if "--test" in sys.argv else old.get("test")}
     save(clean(out), OUT)
     print(as_of, "ประเมินได้", len(ok), "ถูกกว่าสูตร", out["cheap"], "ค่ากลาง", round(out["median"], 2), "หุ้นปันผล", pick and pick["symbol"], "ทดสอบ", out["test"])
 
