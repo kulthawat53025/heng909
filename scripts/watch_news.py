@@ -427,6 +427,10 @@ def daily_mail(stories, moves, factors, sens, cfg, now):
     if low:
         extra.append((f"RSI ต่ำสุด 10 ตัว (ราคาปิด {max(r['rsiDate'] for r in low)})",
                       [f"{r['symbol']} RSI {r['rsi']:.1f} ราคา {r['rsiClose']:,.2f}" for r in low] + ["RSI ต่ำหมายถึงราคาลงมาแรง ไม่ได้แปลว่าหุ้นถูกหรือจะเด้งกลับ"]))
+    picks = read(os.path.join(ROOT, "public", "data", "picks.json"), {})
+    local = now.astimezone(BKK).date()
+    if picks.get("picks") and local.weekday() == 0 and picks["week"] == str(local):      # วันจันทร์ ส่งรายชื่อของสัปดาห์
+        extra.append(("หุ้นน่าสนใจประจำสัปดาห์", [f"{p['symbol']} ราคา {p['entry']:,.2f} " + " และ".join(p["why"][:2]) for p in picks["picks"]] + [f"คัดด้วยกฎอัตโนมัติ ดูเหตุผลและความเสี่ยงที่ {SITE}#picks"]))
     if not blocks:
         extra.insert(0, ("ข่าวใน 24 ชั่วโมง", ["ยังไม่มีเรื่องที่หลายแหล่งรายงานตรงกันและบอกทิศทางชัด"]))
     return render(f"สรุปเช้า SET100 {now.astimezone(BKK):%d/%m/%Y}", blocks, extra)

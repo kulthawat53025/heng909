@@ -249,6 +249,10 @@ def fetch(sym, old=None):
                  "beta": num(info.get("beta")), "high52": num(info.get("fiftyTwoWeekHigh")), "low52": num(info.get("fiftyTwoWeekLow")),
                  "sharesOutstanding": num(info.get("sharesOutstanding")), "employees": info.get("fullTimeEmployees"),
                  "website": info.get("website"), "summaryEn": info.get("longBusinessSummary")}
+    # Yahoo ระบุบางบริษัท เช่น PTTEP ว่างบเป็นดอลลาร์ แต่ให้ตัวเลขเป็นบาท ดูจาก P/BV ว่าหน่วยไหนตรงกับมูลค่าตลาด
+    eq = next((r["values"][0] for r in bal["rows"] if r["key"] == "Stockholders Equity" and r["values"]), None)
+    if quote.get("financialCurrency") == "USD" and eq and eq > 0 and (quote.get("pb") or 0) > 0 and quote.get("marketCap") and 0.2 < eq * quote["pb"] / quote["marketCap"] < 5:
+        quote["financialCurrency"] = "THB"
     quote["dividend12m"] = round(last12, 4)
     quote["dividendYield"] = ratio(last12, quote["price"]) if quote["price"] else None
     return {

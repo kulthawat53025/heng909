@@ -39,6 +39,12 @@ jobs:
         continue-on-error: true   # แหล่งราคาปัจจัยล่ม ราคาหุ้นยังต้องอัปเดตได้
         run: python scripts/factor_history.py
 
+      - name: Weekly picks
+        continue-on-error: true
+        run: |
+          python scripts/cross_scan.py
+          python scripts/weekly_picks.py
+
       - name: Commit if changed
         run: |
           git config user.name "set100-bot"

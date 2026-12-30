@@ -403,8 +403,24 @@ function newsStudyHTML(d, ns) {
     <div class="scroll"><table><thead><tr><th>ข่าวที่เกิดขึ้น</th><th>วันที่มีข่าว</th><th>5 วันก่อนข่าว</th><th>วันข่าว</th><th>5 วันหลังข่าว</th></tr></thead><tbody>${ns.rows.filter(name).map(r => `<tr><td class="name">${name(r)}</td><td>${r.days}</td>${cell(r.before)}${cell(r.day)}${cell(r.after)}</tr>`).join('')}</tbody></table></div>
     <p class="note">ตัวเลขบวกแปลว่าหุ้นไปทางที่คาด โดยหักการขยับของตลาดรวมแล้ว บรรทัดเล็กคือจำนวนวันที่ไปถูกทาง พาดหัวมาจาก Google News ซึ่งเป็นเพียงบางส่วนของข่าวทั้งหมด ข้อมูล ${esc(thDate(ns.from))} ถึง ${esc(thDate(ns.to))} วันข่าวมักอยู่ติดกันเป็นช่วง จำนวนเหตุการณ์ที่เป็นอิสระจริงจึงน้อยกว่าที่เห็น และเมื่อทดสอบ ${ns.rows.length} แบบพร้อมกัน บางแบบอาจดูเด่นได้โดยบังเอิญ</p></div>`;
 }
+function scanHTML(d, sc) {
+  if (!sc) return '';
+  const nm = id => d.factors.find(x => x.id === id), fresh = sc.same.found.filter(x => !x.paired && nm(x.factor));
+  const n = sc.news, g = n && n.grid.find(x => x.filter === 0.05 && x.days === 5);
+  const odd = n ? [...new Set(n.grid.flatMap(x => x.confirmed).filter(c => nm(c.factor)).map(c => `${esc(c.dir === 'up' ? nm(c.factor).up_th : nm(c.factor).down_th)}กับ ${esc(c.symbol)}`))].join(', ') : '';
+  const row = x => `<tr><td class="name"><a href="${factorHref(nm(x.factor), x.r > 0)}">${esc(nm(x.factor).name_th)}</a> กับ <a href="#${esc(x.symbol)}">${esc(x.symbol)}</a></td><td class="${sgn(x.r)}">${x.r > 0 ? 'ไปทางเดียวกัน' : 'สวนทางกัน'} ${nf(x.r, 2)}</td><td>${x.hit} จาก ${x.big} ${PER[x.freq]}</td></tr>`;
+  return `<div class="sec" id="scan"><h2>สแกนทุกปัจจัยกับหุ้นทุกตัว ไม่จำกัดหมวด</h2>
+    <p>เราจับคู่ราคาปัจจัย ${sc.factors} ตัวกับหุ้นทั้ง 100 ตัว รวม ${nf(sc.same.tests, 0)} คู่ หลังหักส่วนที่ขยับตามตลาดและคัดผลบังเอิญออก เหลือ ${sc.same.found.length} คู่ที่ขยับด้วยกันจริงในช่วงเวลาเดียวกัน ในนั้นมี ${fresh.length} คู่ที่ไม่ได้อยู่ในการจับคู่เดิมของเรา</p>
+    <div class="scroll"><table><thead><tr><th>คู่ใหม่ที่พบ</th><th>ความสัมพันธ์</th><th>ช่วงที่ปัจจัยขยับแรงและหุ้นไปตามนี้</th></tr></thead><tbody>${fresh.map(row).join('')}</tbody></table></div>
+    <h3>แล้วใช้ทำนายล่วงหน้าได้ไหม</h3>
+    <p>${sc.next.found.length ? `พบ ${sc.next.found.length} คู่ที่ปัจจัยขยับแล้วหุ้นขยับตามในงวดถัดไป` : `ยังไม่ได้ เราดูว่าปัจจัยขยับงวดนี้แล้วหุ้นงวดหน้าเป็นอย่างไร ${nf(sc.next.tests, 0)} คู่ โดยตัดงวดที่หุ้นวิ่งไปก่อนแล้วออก ไม่มีคู่ไหนผ่านเกณฑ์เลย`}</p>
+    ${g ? `<h3>หลังมีข่าว หุ้นตัวไหนขยับต่อ</h3>
+    <p>เราเก็บพาดหัวข่าวไทย ${nf(n.headlines, 0)} หัวข้อ ได้ข่าวที่บอกทิศทางชัด ${n.events} ระลอก จาก ${n.factors} ปัจจัยที่มีข่าวมากพอ แล้ววัดหุ้นทุกตัวหลังวันข่าว โดยไม่นับครั้งที่หุ้นขยับไปเกิน 5% ใน 5 วันก่อนข่าว ผลที่ดูแรงมี ${g.strong} คู่ ขณะที่สุ่มวันข่าวมั่ว ๆ ก็ได้เฉลี่ย ${nf(g.random, 0)} คู่ ${g.strong > g.random95 ? 'มากกว่าที่ความบังเอิญอธิบายได้' : 'จึงยังไม่ต่างจากความบังเอิญ'}</p>
+    <div class="scroll"><table><thead><tr><th>ตัดครั้งที่หุ้นวิ่งก่อนข่าวเกิน</th><th>ดูผลหลังข่าว</th><th>คู่ที่ผลดูแรง</th><th>สุ่มวันได้เฉลี่ย</th><th>พบในช่วงแรก</th><th>ปีล่าสุดยังไปทางเดิม</th><th>ปีล่าสุดยืนยันชัด</th></tr></thead><tbody>${n.grid.map(x => `<tr><td>${x.filter ? nf(x.filter * 100, 0) + '%' : 'ไม่ตัดออก'}</td><td>${x.days} วัน</td><td>${x.strong}</td><td>${nf(x.random, 1)}</td><td>${x.found}</td><td>${x.same}</td><td>${x.confirmed.length}</td></tr>`).join('')}</tbody></table></div>${odd ? `<p class="small muted">คู่ที่ยืนยันได้คือ ${odd} ซึ่งจำนวนน้อยขนาดนี้เกิดจากความบังเอิญได้เมื่อทดสอบหลายพันคู่ จึงไม่ควรใช้ตัดสินใจ</p>` : ''}` : ''}
+    <p class="note">ความสัมพันธ์มีค่าจาก -1 ถึง 1 ยิ่งห่างจากศูนย์ยิ่งขยับด้วยกันมาก การขยับด้วยกันไม่ได้แปลว่าปัจจัยเป็นสาเหตุ คู่ข้ามหมวดหลายคู่น่าจะมาจากการที่เงินย้ายเข้าออกกลุ่มพลังงานพร้อมกัน เพราะกลุ่มนี้มีน้ำหนักมากในตลาด${n ? ` ข่าวช่วง ${esc(thDate(n.from))} ถึง ${esc(thDate(n.to))} หาผลจากข่าวก่อน ${esc(thDate(n.split))} แล้วตรวจซ้ำกับข่าวหลังจากนั้น` : ''}</p></div>`;
+}
 async function factorPage(h) {
-  const [d, hist, ns] = await Promise.all([getJSON('data/factors.json'), getJSON('data/factor_history.json').catch(() => ({series: {}, study: {}})), getJSON('data/news_study.json').catch(() => null)]);
+  const [d, hist, ns, sc] = await Promise.all([getJSON('data/factors.json'), getJSON('data/factor_history.json').catch(() => ({series: {}, study: {}})), getJSON('data/news_study.json').catch(() => null), getJSON('data/scan.json').catch(() => null)]);
   const down = h.endsWith('-down'), id = h === 'factors' ? null : h.slice(7, down ? -5 : undefined);
   let f = d.factors.find(x => x.id === id), up = !down;
   if (id && !f) return notFound();
@@ -423,6 +439,7 @@ async function factorPage(h) {
       <div id="fbox"></div></div>
     ${studyHTML(d, hist)}
     ${newsStudyHTML(d, ns)}
+    ${scanHTML(d, sc)}
     <div class="sec"><h2>ที่มาของการจับคู่</h2>
       <p>แต่ละบริษัทจับคู่กับปัจจัย 3 ถึง 6 ตัว โดยอ่านจากโครงสร้างรายได้และบทวิเคราะห์ในหน้าบริษัท ทุกคู่มีข้อความอ้างอิงให้ตรวจได้ในหน้านั้น คู่ที่ข้อมูลไม่ได้บอกชัดจะเขียนกำกับว่าไม่แน่ใจ</p>
       <p>เหตุผลทุกข้อเขียนจากมุมที่ปัจจัยขึ้น เมื่อเลือกทิศทางลง หน้านี้เพียงกลับฝั่งให้ ในชีวิตจริงผลขาขึ้นกับขาลงอาจไม่เท่ากัน และราคาหุ้นยังขึ้นกับเรื่องอื่นอีกมาก ข้อมูลนี้จึงไม่ใช่คำแนะนำการลงทุน</p></div>
@@ -497,6 +514,41 @@ async function newsPage() {
   sel.addEventListener('change', () => { max = 30; draw(); }); draw();
   document.title = 'ข่าวล่าสุดที่กระทบหุ้น · SET100';
 }
+// ---------- หุ้นประจำสัปดาห์
+const SIDE = {quality: 'คุณภาพ', value: 'ความถูก', earnings: 'กำไรโต', momentum: 'แรงส่งราคา'};
+async function picksPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const d = await getJSON('data/picks.json'), nm = s => LIST.find(c => c.symbol === s) || {};
+  const sp1 = v => isNum(v) ? `<span class="${sgn(v)}">${v > 0 ? '+' : ''}${pct(v)}</span>` : '–';
+  const link = s => `<a href="#${esc(s)}">${esc(s)}</a>`;
+  const card = p => `<li><p class="eff"><a href="#${esc(p.symbol)}"><b>${esc(p.symbol)}</b></a> <span class="muted">${esc(nm(p.symbol).name_th || '')}</span> ${p.new ? '<span class="str">เข้าใหม่</span>' : ''}</p>
+      <p class="small muted">${esc(nm(p.symbol).sector_th || '')} ราคาตอนเลือก ${x2(p.entry)} บาท ล่าสุด ${x2(d.now[p.symbol])} บาท ${sp1(d.now[p.symbol] / p.entry - 1)}</p>
+      <dl class="sides"><div><dt>คะแนนรวม</dt><dd><b>${nf(p.score, 0)}</b></dd></div>${Object.entries(SIDE).map(([k, t]) => `<div><dt>${t}</dt><dd>${nf(p.sides[k], 0)}<i style="--v:${p.sides[k]}%"></i></dd></div>`).join('')}</dl>
+      <p><b class="up">ทำไมถึงเลือก</b> ${p.why.map(esc).join(' และ')}</p>
+      ${p.flags.length ? `<p><b class="down">สิ่งที่พบในงบ</b> ${p.flags.map(esc).join(' และ')}</p>` : '<p><b>สิ่งที่พบในงบ</b> ไม่พบสัญญาณเตือนจากรายการที่ตรวจ</p>'}
+      ${p.risk ? `<p><b class="down">ต้องระวัง</b> ${esc(p.risk)}</p>` : ''}</li>`;
+  const list = a => `<ul class="watch">${a.map(x => `<li><p class="eff"><b>${link(x.symbol)}</b> <span class="muted">${esc(nm(x.symbol).sector_th || '')}</span></p><p>${x.flags.map(esc).join(' และ')}</p></li>`).join('')}</ul>`;
+  const t = d.test, yr = t ? Object.entries(t.years) : [];
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › หุ้นประจำสัปดาห์</p>
+    <h1>หุ้นน่าสนใจประจำสัปดาห์</h1>
+    <p>รายชื่อสำหรับสัปดาห์ที่เริ่ม ${esc(thDate(d.week))} เลือกจากราคาปิดวันที่ ${esc(thDate(d.asOf))} เราตรวจงบการเงินของทั้ง ${d.counts.all} บริษัทก่อนแบบผู้สอบบัญชี เหลือ ${d.counts.passed} บริษัทที่ผ่าน แล้วให้คะแนนคุณภาพ ความถูก กำไรที่โต และแรงส่งของราคา เลือก ${d.picks.length} ตัวแรกโดยไม่เกินสองตัวต่อหมวด</p>
+    <div class="figs"><div><b>${sp1(d.result.ret)}</b><span>ผลตอบแทนเฉลี่ยตั้งแต่เลือก</span></div><div><b>${sp1(d.result.market)}</b><span>ตลาดในช่วงเดียวกัน (TDEX)</span></div></div>
+    <div class="sec"><h2>รายชื่อ ${d.picks.length} ตัว</h2><ul class="watch picks">${d.picks.map(card).join('')}</ul></div>
+    ${t ? `<div class="sec"><h2>วิธีเลือกแบบนี้เคยได้ผลไหม</h2>
+      <p>ทดสอบย้อนหลัง ${t.weeks} สัปดาห์ รายชื่อที่เลือกได้ ${sp1(t.pick)} ตลาดได้ ${sp1(t.tdex)} แต่ชนะตลาดเพียง ${nf(t.win * 100, 0)}% ของสัปดาห์ ความต่างนี้${Math.abs(t.t) < 2 ? 'ยังแยกจากความบังเอิญไม่ได้ จึงควรใช้เป็นรายชื่อไปศึกษาต่อ ไม่ใช่สัญญาณซื้อ' : 'ถือว่าเห็นผลชัดทางสถิติ'}</p>
+      <div class="scroll"><table><thead><tr><th>ปี</th><th>รายชื่อที่เลือก</th><th>ตลาด (TDEX)</th><th>เฉลี่ยทั้ง SET100</th><th>หุ้นที่ติดสัญญาณร้ายแรง</th></tr></thead><tbody>${yr.map(([y, g]) => `<tr><td>${+y + 543}</td>${['pick', 'tdex', 'all', 'failed'].map(k => `<td>${sp1(g[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="note">ช่วง ${esc(thDate(t.from))} ถึง ${esc(thDate(t.to))} หักค่าซื้อขาย 0.25% ต่อครั้ง ไม่รวมปันผล ใช้เฉพาะงบปีที่ออกแล้วในวันนั้น เพราะไม่มีงบไตรมาสย้อนหลัง และใช้รายชื่อ SET100 ปัจจุบัน ผลจึงอาจดูดีกว่าความจริง หุ้นที่ติดสัญญาณร้ายแรงขึ้นแรงกว่าในช่วงนี้ แปลว่าการตรวจงบช่วยเลี่ยงความเสี่ยง ไม่ได้ช่วยให้กำไรมากขึ้นเสมอไป</p></div>` : ''}
+    ${d.history.length ? `<div class="sec"><h2>ผลของสัปดาห์ก่อน ๆ</h2><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>รายชื่อ</th><th>ผลตอบแทน</th><th>ตลาด</th></tr></thead><tbody>${d.history.map(x => `<tr><td>${esc(thDate(x.week))}</td><td class="name">${x.picks.map(p => link(p.symbol)).join(', ')}</td><td>${sp1(x.ret)}</td><td>${sp1(x.market)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <div class="sec"><h2>หุ้นที่ไม่เข้ารอบ</h2><div class="cols">
+      <div><h3>กำไรอาจอยู่จุดสูงสุดของรอบ ${d.peak.length} ตัว</h3><p class="small muted">ดูถูกเพราะกำไรปีนี้สูงผิดปกติ ถ้ากำไรกลับสู่ระดับเดิม หุ้นอาจไม่ถูกอย่างที่เห็น</p>${list(d.peak)}</div>
+      <div><h3>ติดสัญญาณร้ายแรงในงบ ${d.hard.length} ตัว</h3><p class="small muted">เช่น ขาดทุน เงินสดจากการดำเนินงานติดลบ หรือกำไรไม่พอจ่ายดอกเบี้ย</p>${list(d.hard)}</div></div></div>
+    <div class="sec"><h2>ตรวจอะไรบ้าง</h2>
+      <p>ดูว่ากำไรกลายเป็นเงินสดจริงไหม พึ่งรายการพิเศษหรือไม่ หนี้และดอกเบี้ยหนักแค่ไหน สินค้าคงเหลือโตเร็วกว่ายอดขายหรือเปล่า มีการเพิ่มทุนบ่อยไหม และจ่ายปันผลเกินเงินสดที่หาได้หรือไม่ ธนาคารและการเงินดูที่ทุนและกำไรแทน เพราะงบต่างจากธุรกิจทั่วไป ส่วนราคาต่อกำไรคิดจากตัวที่ต่ำกว่าระหว่างกำไรสี่ไตรมาสล่าสุดกับค่าเฉลี่ยหลายปี กันหุ้นที่ดูถูกเพราะกำไรพุ่งชั่วคราว</p>
+      <p>เราเห็นเฉพาะตัวเลขในงบจาก Yahoo Finance ไม่ได้อ่านหมายเหตุประกอบงบ ความเห็นของผู้สอบบัญชี หรือรายการระหว่างบริษัทที่เกี่ยวข้องกัน ซึ่งต้องเปิดอ่านเองก่อนตัดสินใจ</p>
+      <p class="note">รายชื่อนี้คัดด้วยกฎเดียวกันทุกสัปดาห์ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div></div>`;
+  document.title = 'หุ้นน่าสนใจประจำสัปดาห์ · SET100';
+}
 function notFound() { app.innerHTML = `<div class="wrap"><h1>ไม่พบหน้านี้</h1><p><a href="#">กลับหน้าแรก</a></p></div>`; }
 
 // ---------- router
@@ -508,6 +560,7 @@ async function route() {
     if (!h) home();
     else if (h === 'rsi') rsiPage();
     else if (h === 'news') await newsPage();
+    else if (h === 'picks') await picksPage();
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);
     else await company(h.toUpperCase());

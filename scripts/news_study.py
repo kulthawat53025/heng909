@@ -39,9 +39,31 @@ def collect(factors, today):
             out.setdefault(fid, []).extend(got)
     return out
 
-def prices(symbols):
+def prices(symbols, period="2y"):
     import yfinance as yf
-    return yf.download([s + ".BK" for s in symbols] + ["TDEX.BK"], period="2y", auto_adjust=True, progress=False)["Close"].rename(columns=lambda c: c.replace(".BK", ""))
+    return yf.download([s + ".BK" for s in symbols] + ["TDEX.BK"], period=period, auto_adjust=True, progress=False)["Close"].rename(columns=lambda c: c.replace(".BK", ""))
+
+def count_days(f, items, days):
+    """จำนวนพาดหัวต่อวันทำการแยกทิศทาง คืน ({ลำดับวัน: {up, down}}, จำนวนพาดหัวไม่ซ้ำ)"""
+    seen, count = set(), {}
+    for it in items:
+        k = w.key(it)
+        if k in seen:
+            continue
+        seen.add(k)
+        d = next((x["dir"] for x in w.match(it["title"], [f])), None)
+        if not d:
+            continue
+        t = it["time"].astimezone(w.BKK)
+        day = pd.Timestamp(t.date()) + pd.Timedelta(days=int((t.hour, t.minute) >= (16, 30)))
+        i = days.searchsorted(day)
+        if i < len(days) and (days[i] - day).days <= 5:
+            count.setdefault(int(i), {"up": 0, "down": 0})[d] += 1
+    return count, len(seen)
+
+def news_days(count, way, least=MIN_NEWS):
+    other = "down" if way == "up" else "up"
+    return sorted(i for i, c in count.items() if c[way] >= least and c[way] >= 2 * c[other] and i >= 5)
 
 def tstat(x):
     return float(x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))) if len(x) > 2 and x.std(ddof=1) > 0 else 0.0
@@ -71,23 +93,10 @@ def main(argv):
     w.STUDY = {}                       # วัดการจับคู่ตั้งต้น ไม่ใช้ผลทดสอบราคามาคัดคู่ก่อน ไม่งั้นผลจะดูดีเกินจริง
     total, rows, pool = 0, [], []
     for f in factors:
-        seen, count = set(), {}
-        for it in heads.get(f["id"], []):
-            k = w.key(it)
-            if k in seen:
-                continue
-            seen.add(k); total += 1
-            d = next((x["dir"] for x in w.match(it["title"], [f])), None)
-            if not d:
-                continue
-            t = it["time"].astimezone(w.BKK)
-            day = pd.Timestamp(t.date()) + pd.Timedelta(days=int((t.hour, t.minute) >= (16, 30)))
-            i = days.searchsorted(day)
-            if i < len(days) and (days[i] - day).days <= 5:
-                count.setdefault(int(i), {"up": 0, "down": 0})[d] += 1
+        count, uniq = count_days(f, heads.get(f["id"], []), days)
+        total += uniq
         for way in ("up", "down"):
-            other = "down" if way == "up" else "up"
-            hit = sorted(i for i, c in count.items() if c[way] >= MIN_NEWS and c[way] >= 2 * c[other] and i >= 5 and i < len(days))
+            hit = news_days(count, way)
             good, bad = w.impact(f["id"], way, factors, sens, "medium")
             good, bad = ([s for s in a if s in ab] for a in (good, bad))
             if len(hit) < MIN_DAYS or not good + bad:

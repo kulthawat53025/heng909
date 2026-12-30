@@ -145,6 +145,10 @@ h3.side{font-size:20px;margin-top:16px}
 .moves a{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .moves a:hover{background:var(--panel)}.moves a span:first-child{flex:1 0 100%;color:var(--soft);font-size:14px}
 
+.picks li{max-width:88ch}
+.sides{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0}.sides div{min-width:84px}.sides dt{font-size:13px;color:var(--soft)}.sides dd{margin:0;font-variant-numeric:tabular-nums}
+.sides i{display:block;height:4px;margin-top:4px;border-radius:2px;background:linear-gradient(var(--slate),var(--slate)) 0/var(--v) 100% no-repeat var(--line)}
+
 /* กราฟ */
 svg.chart{width:100%;display:block;overflow:visible}
 svg.chart text{fill:var(--mute);font-size:12px;font-family:inherit}
