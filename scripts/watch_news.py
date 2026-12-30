@@ -56,8 +56,8 @@ def google(query, lang):
     loc = "hl=th&gl=TH&ceid=TH:th" if lang == "th" else "hl=en-US&gl=US&ceid=US:en"
     return f"https://news.google.com/rss/search?q={urllib.parse.quote(query + f' when:{WINDOW_H}h')}&{loc}"
 
-def feeds(factors, cfg):
-    """(ชื่อแหล่ง หรือ None ถ้าให้อ่านจากตัวข่าว, url, ภาษา)"""
+def feeds(factors, cfg, now):
+    """(ชื่อแหล่ง หรือ None ถ้าให้อ่านจากตัวข่าว, url, ภาษา) Google News สลับถามครึ่งหนึ่งต่อชั่วโมง เพราะถ้าถามถี่จะถูกปฏิเสธ"""
     out = [(n, u, l) for n, u, l in cfg["feeds"]]
     either = lambda ks: " OR ".join(f'"{k}"' if " " not in k else f"({k})" for k in ks)
     for f in factors:
@@ -66,7 +66,8 @@ def feeds(factors, cfg):
     for lang, ns in names.items():
         for i in range(0, len(ns), 12):
             out.append((None, google(" OR ".join(f'"{n}"' for n in ns[i:i + 12]), lang), lang))
-    return out
+    direct = len(cfg["feeds"])
+    return out[:direct] + out[direct:][now.hour % 2::2]
 
 def parse(raw, source, lang):
     items = []
@@ -81,6 +82,8 @@ def parse(raw, source, lang):
             continue
         if when.tzinfo is None:
             when = when.replace(tzinfo=dt.timezone.utc)
+        if "bangkokpost.com/" in url and source:       # ฟีดนี้เขียนเวลาไทยแต่ระบุว่าเป็น GMT
+            when -= dt.timedelta(hours=7)
         if title and len(title) <= TITLE_MAX and re.match(r"https?://", url) and not SOCIAL.search(src):
             items.append({"title": re.sub(r"\s+", " ", title), "url": url, "source": src or "ไม่ทราบแหล่ง", "lang": lang, "time": when})
     return items
@@ -92,7 +95,7 @@ WRONG_WAY = {f"{r['factor']}:{r['dir']}" for r in read(os.path.join(ROOT, "publi
 
 def fetch_all(factors, cfg, now):
     out, bad, streak = [], 0, 0
-    todo = feeds(factors, cfg)
+    todo = feeds(factors, cfg, now)
     for source, url, lang in todo:
         if streak >= 5 and source is None:          # Google News จำกัดเรา หยุดยิงในรอบนี้
             bad += 1
@@ -109,8 +112,8 @@ def fetch_all(factors, cfg, now):
                     time.sleep(wait)
                 else:
                     bad, streak = bad + 1, streak + (source is None)
-                    print(f"  ดึงไม่ได้ {urllib.parse.urlparse(url).netloc}: {type(e).__name__}")
-        time.sleep(0.4)
+                    print(f"  ดึงไม่ได้ {urllib.parse.urlparse(url).netloc}: {type(e).__name__} {getattr(e, 'code', '')}")
+        time.sleep(0.6)
     lo = now - dt.timedelta(hours=WINDOW_H)
     fresh = [x for x in out if lo <= x["time"] <= now + dt.timedelta(minutes=10)]
     print(f"แหล่งข่าว {len(todo) - bad}/{len(todo)}  ข่าวทั้งหมด {len(out)}  ใน {WINDOW_H} ชั่วโมง {len(fresh)}")

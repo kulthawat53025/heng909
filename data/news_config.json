@@ -1,10 +1,30 @@
 {
  "feeds": [
   ["ประชาชาติธุรกิจ", "https://www.prachachat.net/finance/feed", "th"],
-  ["ประชาชาติธุรกิจ", "https://www.prachachat.net/feed", "th"],
   ["ข่าวหุ้นธุรกิจ", "https://www.kaohoon.com/feed", "th"],
   ["อินโฟเควสท์", "https://www.infoquest.co.th/feed", "th"],
-  ["Bangkok Post", "https://www.bangkokpost.com/rss/data/business.xml", "en"]
+  ["THE STANDARD", "https://thestandard.co/feed/", "th"],
+  ["มติชน", "https://www.matichon.co.th/feed", "th"],
+  ["มติชน", "https://www.matichon.co.th/economy/feed", "th"],
+  ["ข่าวสด", "https://www.khaosod.co.th/feed", "th"],
+  ["ข่าวสด", "https://www.khaosod.co.th/economics/feed", "th"],
+  ["ไทยรัฐ", "https://www.thairath.co.th/rss/money", "th"],
+  ["ไทยรัฐ", "https://www.thairath.co.th/rss/news", "th"],
+  ["Workpoint Today", "https://workpointtoday.com/feed/", "th"],
+  ["Brand Inside", "https://brandinside.asia/feed/", "th"],
+  ["ไทยพับลิก้า", "https://thaipublica.org/feed/", "th"],
+  ["Bangkok Post", "https://www.bangkokpost.com/rss/data/business.xml", "en"],
+  ["Bangkok Post", "https://www.bangkokpost.com/rss/data/thailand.xml", "en"],
+  ["Bangkok Post", "https://www.bangkokpost.com/rss/data/world.xml", "en"],
+  ["OilPrice.com", "https://oilprice.com/rss/main", "en"],
+  ["Rigzone", "https://www.rigzone.com/news/rss/rigzone_latest.aspx", "en"],
+  ["CNBC", "https://www.cnbc.com/id/100727362/device/rss/rss.html", "en"],
+  ["CNBC", "https://www.cnbc.com/id/19854910/device/rss/rss.html", "en"],
+  ["BBC", "https://feeds.bbci.co.uk/news/business/rss.xml", "en"],
+  ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "en"],
+  ["MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories", "en"],
+  ["SCMP", "https://www.scmp.com/rss/92/feed", "en"],
+  ["Hellenic Shipping News", "https://www.hellenicshippingnews.com/feed/", "en"]
  ],
  "alert": {
   "min_sources": 3,
