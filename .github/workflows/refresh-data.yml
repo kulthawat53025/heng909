@@ -4,7 +4,7 @@ name: Refresh SET100 data
 # ถ้ามีอะไรเปลี่ยน จะ commit ไฟล์ใน public/data แล้ว Cloudflare Pages จะ deploy ใหม่เอง
 on:
   schedule:
-    - cron: "23 11 * * 1-5"   # 18:23 น. เวลาไทย จันทร์ถึงศุกร์
+    - cron: "41 11 * * 1-5"   # 18:41 น. เวลาไทย จันทร์ถึงศุกร์
   workflow_dispatch: {}
 
 permissions:
@@ -52,6 +52,10 @@ jobs:
       - name: Fair value
         continue-on-error: true
         run: python scripts/fair_value.py
+
+      - name: Dividend basket
+        continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้จดย้อนให้เอง
+        run: python scripts/dividend_basket.py
 
       - name: Commit if changed
         run: |

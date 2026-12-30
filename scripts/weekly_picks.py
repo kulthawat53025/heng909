@@ -342,10 +342,21 @@ def hold_week(now):
 def last_market():
     return read("public", "data", "factor_history.json")["series"]["stock_market"]["points"][-1][1]
 
-def track(entry, price_of, divs, market):
+def market_paid(since, to):
+    """ปันผลของ TDEX ที่ขึ้น XD ระหว่างถือ ตลาดต้องนับปันผลเหมือนหุ้นที่เลือก"""
+    global _paid
+    try:
+        _paid = _paid if _paid is not None else fetch_tdex()["dividends"]
+    except Exception as e:
+        print("ดึงปันผล TDEX ไม่สำเร็จ รอบนี้ยังไม่นับปันผลของตลาด", e)
+        return 0.0
+    return sum(d["amount"] for d in _paid if since < d["date"] <= to)
+_paid = None
+
+def track(entry, price_of, divs, market, paid):
     """ผลตอบแทนตั้งแต่วันเลือก รวมปันผลที่ขึ้น XD ระหว่างถือ เทียบกับ TDEX"""
     got = [price_of[p["symbol"]] / p["entry"] - 1 + divs(p["symbol"], entry["asOf"]) / p["entry"] for p in entry["picks"] if p["symbol"] in price_of]
-    return {"ret": round(float(np.mean(got)), 4) if got else None, "market": round(market / entry["marketEntry"] - 1, 4)}
+    return {"ret": round(float(np.mean(got)), 4) if got else None, "market": round((market + paid) / entry["marketEntry"] - 1, 4)}
 
 def write(data, force, now=None):
     df, why = frame(data)
@@ -365,7 +376,7 @@ def write(data, force, now=None):
     else:
         if old and old["week"] != week:
             history = [{k: old[k] for k in ("week", "asOf", "marketEntry")} | {"picks": [{"symbol": p["symbol"], "entry": p["entry"]} for p in old["picks"]],
-                       "to": as_of, **track(old, price_of, divs, market)}] + history
+                       "to": as_of, **track(old, price_of, divs, market, market_paid(old["asOf"], as_of))}] + history
         before = {p["symbol"] for p in old["picks"]} if old else set()
         cur = {"week": week, "asOf": as_of, "marketEntry": market, "picks": []}
         for s in choose(df):
@@ -379,7 +390,7 @@ def write(data, force, now=None):
     peak = [s for s in order.index if df.at[s, "hard"] == 0 and any("จุดสูงสุด" in t for _, t in why[s])]
     hard = [s for s in order.index if df.at[s, "hard"] > 0]
     out = {**cur, "updatedAt": f"{now:%Y-%m-%dT%H:%MZ}", "priceDate": as_of, "now": {p["symbol"]: price_of.get(p["symbol"]) for p in cur["picks"]},
-           "result": track(cur, price_of, divs, market), "counts": {"all": len(df), "passed": int(len(eligible(df))), "hard": len(hard)},
+           "result": track(cur, price_of, divs, market, market_paid(cur["asOf"], as_of)), "counts": {"all": len(df), "passed": int(len(eligible(df))), "hard": len(hard)},
            "peak": rest(peak, lambda h, t: "จุดสูงสุด" in t), "hard": rest(hard, lambda h, t: True), "history": history[:HISTORY]}
     save(out)
     print(week, [p["symbol"] for p in cur["picks"]], out["result"], out["counts"])

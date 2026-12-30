@@ -623,6 +623,7 @@ async function dividendPage(h) {
       <div class="pair"><div class="key"><span class="small">ราคา ณ ${esc(thDate(FAIR.asOf))}</span><b>${x2(D.price)} บาท</b></div><div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(D.fair)} บาท</b><span class="small">ช่วง ${x2(D.lo)} ถึง ${x2(D.hi)}</span></div></div>
       <p>ได้ ${nf(D.score, 0)} คะแนนจาก 100 สูงที่สุดใน ${D.count} ตัวที่ผ่านเกณฑ์ เงิน 100,000 บาทจะได้ปันผลราว ${nf(1e5 * D.yield, 0)} บาทต่อปี หรือ ${nf(9e4 * D.yield, 0)} บาทหลังหักภาษี 10% ถ้าบริษัทจ่ายเท่ากับ 12 เดือนที่ผ่านมา</p>
       <p><a href="#${esc(D.symbol)}">เปิดหน้าบริษัท</a></p>
+      <p>ถ้าไม่อยากพึ่งหุ้นตัวเดียว ดู<a href="#basket">พอร์ตหุ้นปันผล 20 ตัว</a> ซึ่งทดสอบย้อนไปถึงปี 2551</p>
     </div><div><h3>คะแนนแต่ละข้อ</h3>
       <div class="rows">${Object.entries(PART).map(([k, [t, m]]) => `<div class="row"><span>${t}</span><div class="track"><div class="fill" style="width:${(100 * D.part[k] / m).toFixed(0)}%"></div></div><span class="v">${nf(D.part[k], 0)} จาก ${m}</span></div>`).join('')}</div>
       <p class="note">ลองสุ่มน้ำหนักของสี่ข้อนี้ 5,000 แบบ ${esc(D.symbol)} ยังได้ที่หนึ่ง ${nf(D.robust * 100, 0)}% ของทั้งหมด</p></div></div>
@@ -688,6 +689,46 @@ async function dividendPage(h) {
   document.title = 'หุ้นปันผล · SET100';
   return h.startsWith('dividend-') ? h : null;
 }
+const SECT = {'Energy': 'พลังงาน', 'Financials': 'การเงิน', 'Real Estate': 'อสังหาริมทรัพย์', 'Materials': 'วัสดุ', 'Industrials': 'อุตสาหกรรมและขนส่ง', 'Consumer Discretionary': 'สินค้าและบริการ', 'Consumer Staples': 'อาหารและของใช้', 'Health Care': 'สุขภาพ', 'Information Technology': 'เทคโนโลยี', 'Communication Services': 'สื่อและสื่อสาร', 'Utilities': 'สาธารณูปโภค'};
+async function basketPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const [B, T] = await Promise.all([getJSON('data/basket.json'), getJSON('data/basket_test.json').catch(() => null)]);
+  const known = s => LIST.find(c => c.symbol === s), link = s => known(s) ? `<a href="#${esc(s)}">${esc(s)}</a>` : `<b>${esc(s)}</b>`;
+  const sp1 = v => isNum(v) ? `<span class="${sgn(v)}">${v > 0 ? '+' : ''}${pct(v)}</span>` : '–', bt = v => `<span class="${sgn(v)}">${v > 0 ? '+' : ''}${nf(v, 0)}</span>`;
+  const R = B.rounds[B.rounds.length - 1], N = B.next, end = B.curve[B.curve.length - 1], ym = d => `${+d.slice(5, 7) === 1 ? 'มกราคม' : 'กรกฎาคม'} ${+d.slice(0, 4) + 543}`;
+  const who = p => `<td class="name">${link(p.symbol)}<br><span class="small muted">${esc(known(p.symbol) ? known(p.symbol).name_th || p.name : p.name)}</span></td><td>${esc((known(p.symbol) || {}).sector_th || SECT[p.sector] || '–')}</td>`;
+  const picks = (l, now) => `<div class="scroll"><table><thead><tr><th>หุ้น</th><th>หมวด</th><th>อันดับ</th><th>${now ? 'ราคาที่ซื้อ' : 'ราคาล่าสุด'}</th><th>ปันผลที่ยั่งยืนต่อหุ้น</th><th>คิดเป็นต่อราคา</th>${now ? '<th>ผลรวมปันผลถึงวันนี้</th>' : ''}</tr></thead><tbody>${l.map(p => `<tr>${who(p)}<td>${p.rank}</td><td>${x2(now ? p.open : p.price)}</td><td>${x2(p.steady)}</td><td>${pct(p.yield)}</td>${now ? `<td>${sp1(now[p.symbol])}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  const C = T && T.check.steady, F = T && T.full, S = T && T.stress, yrs = F ? Object.entries(F.years) : [], tail = yrs.filter(([y]) => +y >= 2017), lost = yrs.filter(([, v]) => v[0] < v[1]);
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › พอร์ตปันผล</p>
+    <h1>พอร์ตหุ้นปันผล ${B.size} ตัว</h1>
+    <p>ถือหุ้นที่จ่ายปันผลสูงและสม่ำเสมอ ${B.size} ตัว เงินเท่ากันทุกตัว ทบทวนรายชื่อทุกต้นมกราคมและกรกฎาคม กติกาถูกล็อกเมื่อ ${esc(thDate(B.locked))} และจะไม่แก้ย้อนหลัง หน้านี้จดผลจริงหลังจากวันนั้นเทียบกับตลาด ไม่ว่าจะชนะหรือแพ้</p>
+    ${R ? `<div class="figs"><div><b>${sp1(end[1] / 1e5 - 1)}</b><span>พอร์ตนี้ตั้งแต่ ${esc(thDate(B.rounds[0].date))}</span></div><div><b>${sp1(end[2] / 1e5 - 1)}</b><span>ตลาด (TDEX) ในช่วงเดียวกัน</span></div><div><b>${nf(end[1], 0)} บาท</b><span>จากเงินเริ่มต้น 100,000 บาท ณ ${esc(thDate(end[0]))}</span></div></div>
+      ${B.curve.length > 1 ? `<p class="legend"><span><i style="background:var(--gold)"></i>พอร์ตนี้</span><span><i style="background:var(--slate)"></i>ตลาด (TDEX)</span></p><svg class="chart" id="chLive" role="img" aria-label="มูลค่าพอร์ตจริงเทียบกับตลาด"></svg>` : ''}
+      <p class="note">ช่วงสั้น ๆ ยังบอกอะไรไม่ได้ พอร์ตนี้อาจแพ้ตลาดติดกันหลายปีแม้วิธีจะดีจริง</p>
+      <div class="sec"><h2>หุ้นที่ถืออยู่</h2><p>ซื้อที่ราคาเปิดวันที่ ${esc(thDate(R.date))} เลือกจากข้อมูลถึง ${esc(thDate(R.decided))}${R.late ? ' รอบนี้เลือกหลังตลาดเปิดแล้ว จึงไม่ควรนับเป็นหลักฐาน' : ''}</p>${picks(R.picks, R.now || {})}</div>` : ''}
+    ${N ? `<div class="sec"><h2>${R ? 'รายชื่อรอบถัดไป' : 'รายชื่อรอบแรก'}</h2><p>จะซื้อที่ราคาเปิดของวันทำการแรกในเดือน${esc(ym(N.for))} รายชื่อนี้ใช้ข้อมูลถึง ${esc(thDate(N.asOf))} มีหุ้นผ่านเกณฑ์ ${N.passed} ตัว และอาจเปลี่ยนได้จนถึงวันก่อนตลาดเปิด${R ? '' : ' ผลจริงจะเริ่มนับจากวันนั้น'}</p>${picks(N.picks)}</div>` : ''}
+    ${T ? `<div class="sec" id="basket-test"><h2>ย้อนหลังเป็นอย่างไร</h2>
+      <p>เราทดสอบกับหุ้นไทย ${nf(T.stocks, 0)} ตัวที่ Yahoo ยังมีข้อมูล ไม่ได้ใช้แค่หุ้นที่อยู่ใน SET100 วันนี้ ทุกครั้งที่เลือกใช้เฉพาะราคาและปันผลที่รู้แล้วในวันนั้น เงิน 100,000 บาทเมื่อต้นปี 2551 จะเป็น ${nf(1e5 * F.grow, 0)} บาท ถ้าอยู่ในตลาดจะเป็น ${nf(1e5 * F.growTdex, 0)} บาท</p>
+      <div class="figs"><div><b>${sp1(C.ret)}</b><span>ต่อปี ช่วงปี 2560 ถึง 2569</span></div><div><b>${sp1(C.tdex)}</b><span>ตลาด (TDEX) ต่อปี ช่วงเดียวกัน</span></div><div><b>${tail.filter(([, v]) => v[0] > v[1]).length} จาก ${tail.length} ปี</b><span>ที่ชนะตลาดในช่วงนั้น</span></div><div><b>${sp1(C.drop)}</b><span>ขาดทุนหนักที่สุดจากจุดสูงสุด ตลาด ${sp1(C.dropTdex)}</span></div></div>
+      <p class="legend"><span><i style="background:var(--gold)"></i>หุ้นปันผล ${B.size} ตัว</span><span><i style="background:var(--slate)"></i>ตลาด (TDEX)</span></p>
+      <svg class="chart" id="chPast" role="img" aria-label="มูลค่าเงิน 100,000 บาทตั้งแต่ปี 2551 เทียบกับตลาด"></svg>
+      <p>จาก ${yrs.length} ปี พอร์ตนี้แพ้ตลาด ${lost.length} ปี คือ ${lost.map(([y, v]) => `${+y + 543} (${sp1(v[0])} ตลาด ${sp1(v[1])})`).join(' ')} ปี 2551 เงินหายไปเกือบครึ่งพร้อมกับตลาด</p>
+      <details><summary>ดูผลทีละปี</summary><div class="scroll"><table><thead><tr><th>ปี</th><th>พอร์ตนี้</th><th>ตลาด (TDEX)</th></tr></thead><tbody>${[...yrs].reverse().map(([y, v]) => `<tr><td>${+y + 543}</td><td>${sp1(v[0])}</td><td>${sp1(v[1])}</td></tr>`).join('')}</tbody></table></div></details></div>
+    <div class="sec"><h2>เชื่อผลนี้ได้แค่ไหน</h2>
+      <p>เชื่อได้ปานกลาง ไม่ใช่สูง ก่อนทดสอบเราเขียนกติกาไว้สี่แบบ แล้วใช้ปี 2551 ถึง 2559 เลือกแบบที่ดีที่สุด ซึ่งได้หุ้นปันผลที่ราคาแกว่งน้อย ช่วงนั้นได้ปีละ ${sp1(T.design.calm.ret)} เทียบกับตลาด ${sp1(T.design.calm.tdex)} แต่พอตรวจกับปี 2560 ถึง 2569 กลับได้ ${sp1(T.check.calm.ret)} แทบเท่าตลาดที่ ${sp1(T.check.calm.tdex)} แบบที่ใช้ในหน้านี้ชนะตลาดทั้งสองช่วง แต่เรารู้หลังเห็นผลแล้ว จึงต้องรอผลจริงมายืนยัน</p>
+      <div class="scroll wraps"><table><thead><tr><th>ลองเปลี่ยนเงื่อนไข ปี 2560 ถึง 2569</th><th>ต่อปี</th></tr></thead><tbody>${[['ถือ 10 ตัว', S.n10], ['ถือ 30 ตัว', S.n30], ['ทบทวนคนละเดือน ผลต่ำสุดจากห้าแบบ', ['m2', 'm3', 'm4', 'm5', 'm6'].map(k => S[k]).sort((a, b) => a.ret - b.ret)[0]], ['ค่าซื้อขายเป็นสองเท่า', S.fee], ['หักปีละ 1% เผื่อหุ้นที่ข้อมูลหายไป', S.cut], ['ค่าซื้อขายสองเท่าและหักปีละ 1%', S.all]].map(([n, v]) => `<tr><td class="name">${n}</td><td>${sp1(v.ret)}</td></tr>`).join('')}<tr><td class="name">ตลาด (TDEX)</td><td>${sp1(C.tdex)}</td></tr></tbody></table></div>
+      <p>ทุกแบบยังชนะตลาดในช่วงนั้น และกองทุนหุ้นปันผลจริง 1DIV ก็ได้ปีละ ${sp1(T.fund.ret)} เทียบกับ TDEX ${sp1(T.fund.tdex)} ตั้งแต่ปี 2556 แต่ส่วนต่างรายเดือนแกว่งมาก จึงยังแยกจากความบังเอิญไม่ได้</p>
+      <p class="note">ผลทุกตัวหักค่าซื้อขาย 0.25% ต่อข้างและภาษีปันผล 10% หุ้นหลายตัวที่ออกจากตลาดไปแล้ว เช่น INTUCH และ ESSO ไม่มีข้อมูลใน Yahoo ผลจริงในอดีตจึงอาจแย่กว่านี้ ก่อนปี 2556 Yahoo ไม่มีบันทึกปันผลของ TDEX เราจึงเติมให้ตลาดปีละ 4%</p></div>` : ''}
+    <div class="sec"><h2>กติกาที่ล็อกไว้</h2>
+      <p>เริ่มจากหุ้นไทยที่มีราคาอย่างน้อยสามปี เอา 100 ตัวที่มีการซื้อขายมากที่สุดในหนึ่งปีก่อนหน้า ตัดตัวที่ไม่ได้จ่ายปันผลครบทุกปีในห้าปีล่าสุด แล้วเรียงตามปันผลที่ยั่งยืนเทียบกับราคา ปันผลที่ยั่งยืนคือค่าที่ต่ำกว่าระหว่างปันผล 12 เดือนล่าสุดกับค่ากลางสามปี เพื่อไม่ให้ปันผลพิเศษก้อนเดียวดันอันดับ</p>
+      <p>หุ้นที่ถืออยู่จะอยู่ต่อถ้ายังติด 30 อันดับแรก เพื่อไม่ให้ซื้อขายบ่อยเกินไป ทุกรอบปรับเงินกลับมาเท่ากัน ปันผลที่ได้ซื้อหุ้นตัวเดิมเพิ่ม กติกานี้ไม่ได้ตรวจงบการเงิน จึงอาจมีหุ้นที่ปันผลสูงเพราะราคาตกจากปัญหาของบริษัท การถือ ${B.size} ตัวช่วยลดผลจากตัวที่พลาด</p>
+      ${B.rounds.length > 1 ? `<h3>รอบที่ผ่านมา</h3><div class="scroll"><table><thead><tr><th>เริ่ม</th><th>จบ</th><th>พอร์ตนี้</th><th>ตลาด</th><th>หุ้นที่ออก</th></tr></thead><tbody>${B.rounds.slice(0, -1).map((r, i) => { const a = i ? B.rounds[i - 1].end : {value: 1e5, tdex: 1e5}; return `<tr><td>${esc(thDate(r.date))}</td><td>${esc(thDate(r.end.date))}</td><td>${sp1(r.end.value / a.value - 1)}</td><td>${sp1(r.end.tdex / a.tdex - 1)}</td><td class="name">${B.rounds[i + 1].out.map(link).join(' ') || '–'}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
+      <p class="note">รายชื่อนี้คัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div></div>`;
+  if (R && B.curve.length > 1) multiLine($('#chLive'), B.curve.map(c => c[0]), [{name: 'ตลาด', values: B.curve.map(c => c[2]), color: 'var(--slate)'}, {name: 'พอร์ตนี้', values: B.curve.map(c => c[1]), color: 'var(--gold)', w: 3}], 'บาท');
+  if (F) multiLine($('#chPast'), F.curve.map(c => c[0] + '-28'), [{name: 'ตลาด', values: F.curve.map(c => c[2] * 1e5), color: 'var(--slate)'}, {name: 'พอร์ตนี้', values: F.curve.map(c => c[1] * 1e5), color: 'var(--gold)', w: 3}], 'บาท');
+  document.title = 'พอร์ตหุ้นปันผล · SET100';
+}
 function notFound() { app.innerHTML = `<div class="wrap"><h1>ไม่พบหน้านี้</h1><p><a href="#">กลับหน้าแรก</a></p></div>`; }
 
 // ---------- router
@@ -700,6 +741,7 @@ async function route() {
     else if (h === 'rsi') rsiPage();
     else if (h === 'news') await newsPage();
     else if (h === 'picks') await picksPage();
+    else if (h === 'basket') await basketPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);

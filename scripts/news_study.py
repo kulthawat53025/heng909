@@ -41,7 +41,12 @@ def collect(factors, today):
 
 def prices(symbols, period="2y"):
     import yfinance as yf
-    return yf.download([s + ".BK" for s in symbols] + ["TDEX.BK"], period=period, auto_adjust=True, progress=False)["Close"].rename(columns=lambda c: c.replace(".BK", ""))
+    from dividend_basket import dedupe
+    px = yf.download([s + ".BK" for s in symbols] + ["TDEX.BK"], period=period, auto_adjust=True, progress=False)["Close"].rename(columns=lambda c: c.replace(".BK", ""))
+    h = yf.Ticker("TDEX.BK").history(period=period, auto_adjust=False)      # Yahoo บันทึกปันผลของ TDEX ซ้ำบางปี ราคาที่ปรับแล้วจึงเพี้ยนในวันนั้น
+    h.index = h.index.tz_localize(None)
+    px["TDEX"] = ((h["Close"] + dedupe(h["Dividends"])) / h["Close"].shift()).fillna(1).cumprod().reindex(px.index)
+    return px
 
 def count_days(f, items, days):
     """จำนวนพาดหัวต่อวันทำการแยกทิศทาง คืน ({ลำดับวัน: {up, down}}, จำนวนพาดหัวไม่ซ้ำ)"""

@@ -20,6 +20,8 @@ public/
   data/picks.json          หุ้นประจำสัปดาห์ ผลที่ผ่านมา และผลตรวจงบ (สร้างโดยสคริปต์)
   data/tests.json          ผลของ more_tests.py รันเองเมื่อแก้กฎหรือสูตร
   data/dividend_test.json ผลของ dividend_test.py ซื้อหุ้นปันผลทุกเดือน พร้อมเหตุผลของแต่ละครั้ง
+  data/basket.json         พอร์ตหุ้นปันผล 20 ตัว ผลจริงเทียบกับ TDEX (สร้างโดยสคริปต์ จดเพิ่มทุกวัน ห้ามแก้)
+  data/basket_test.json    ผลย้อนหลังของพอร์ตนี้ตั้งแต่ปี 2551
   data/backtest.json       ผลเดินหน้ารายสัปดาห์ของวิธีเลือกหุ้น (สร้างโดยสคริปต์ รันเองเมื่อแก้กฎ)
   data/fair.json           ราคาที่ควรเป็นของทุกตัว และหุ้นปันผลที่เลือก (สร้างโดยสคริปต์ อัปเดตอัตโนมัติ)
   data/scan.json           ผลสแกนทุกปัจจัยกับหุ้นทุกตัว (สร้างโดยสคริปต์)
@@ -30,6 +32,7 @@ data/sensitivity.json      การจับคู่บริษัทกั�
 data/news_config.json      แหล่ง RSS ชื่อเรียกของบริษัท และเกณฑ์ส่งอีเมล (แก้ด้วยมือ)
 data/archive/                สำเนาถาวรของงบ ราคา ปันผล ราคาปัจจัย และพาดหัวข่าวเก่า (เพิ่มได้อย่างเดียว ห้ามลบ)
 data/index_history.json      รายชื่อ SET50 และ SET100 ของแต่ละครึ่งปี
+data/thai_stocks.json        หุ้นไทยที่พอร์ตปันผลเลือกได้ เติมหุ้นใหม่ปีละครั้ง (รายชื่อจาก FinanceDatabase ของ JerBouma สัญญาอนุญาต MIT)
 data/news_seen.json        ข่าวและเรื่องที่แจ้งไปแล้ว กันแจ้งซ้ำ (สร้างโดยสคริปต์)
 scripts/build_factors.py   ตรวจสองไฟล์ข้างบนแล้วสร้าง public/data/factors.json
 scripts/fetch_financials.py  ดึงข้อมูลจาก Yahoo Finance
@@ -39,12 +42,13 @@ scripts/weekly_picks.py    ตรวจงบ ให้คะแนน และ
 scripts/fair_value.py      คำนวณราคาที่ควรเป็น และเลือกหุ้นปันผลหนึ่งตัว
 scripts/more_tests.py      ทดสอบย้อนหลังแบบอื่น รันด้วยมือ (ซื้อตัวเดียว ตั้งขาย 1% และสูตรของ Graham)
 scripts/dividend_test.py   ทดสอบซื้อหุ้นปันผลทุกเดือน รันด้วยมือ ใส่ --news เพื่อดึงพาดหัวข่าวเก่าที่ยังไม่มี
+scripts/dividend_basket.py พอร์ตหุ้นปันผล 20 ตัว กติกาล็อกแล้ว ใส่ --test เพื่อทดสอบย้อนหลัง
 scripts/then.py            ข้อมูลเท่าที่รู้ในวันนั้น การทดสอบย้อนหลังทุกแบบอ่านผ่านไฟล์นี้
 scripts/archive.py         เก็บสำเนาถาวรของข้อมูลใหม่ทุกวัน
 scripts/cross_scan.py      สแกนทุกปัจจัยกับหุ้นทุกตัวข้ามหมวด
 scripts/news_study.py      ทดสอบข่าวย้อนหลัง 1 ปีกับราคาหุ้นจริง
-.github/workflows/refresh-data.yml  รันสคริปต์ทุกวันทำการ 18:23 น. แล้ว commit ถ้ามีข้อมูลใหม่
-.github/workflows/watch-news.yml    เฝ้าข่าวทุกชั่วโมง 07:03 ถึง 22:03 น.
+.github/workflows/refresh-data.yml  รันสคริปต์ทุกวันทำการ 18:41 น. แล้ว commit ถ้ามีข้อมูลใหม่
+.github/workflows/watch-news.yml    เฝ้าข่าวทุกชั่วโมง 07:17 ถึง 22:17 น.
 ```
 
 ## ขึ้น GitHub และ Cloudflare Pages
