@@ -13,7 +13,8 @@
   "name_en": "Bangkok Bank Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "KBANK",
@@ -21,7 +22,8 @@
   "name_en": "Kasikornbank Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "KKP",
@@ -29,7 +31,8 @@
   "name_en": "Kiatnakin Phatra Bank Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "KTB",
@@ -37,7 +40,8 @@
   "name_en": "Krung Thai Bank Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "SCB",
@@ -45,7 +49,8 @@
   "name_en": "SCB X Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "TCAP",
@@ -53,7 +58,8 @@
   "name_en": "Thanachart Capital Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "TISCO",
@@ -61,7 +67,8 @@
   "name_en": "TISCO Financial Group Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "TTB",
@@ -69,7 +76,8 @@
   "name_en": "TMBThanachart Bank Public Company Limited",
   "sector": "Banking",
   "sector_th": "ธนาคาร",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "BJC",
@@ -77,7 +85,8 @@
   "name_en": "Berli Jucker Public Company Limited",
   "sector": "Commerce",
   "sector_th": "พาณิชย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "COM7",
@@ -85,7 +94,8 @@
   "name_en": "Com7 Public Company Limited",
   "sector": "Commerce",
   "sector_th": "พาณิชย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "CPALL",
@@ -93,7 +103,8 @@
   "name_en": "CP ALL Public Company Limited",
   "sector": "Commerce",
   "sector_th": "พาณิชย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "CRC",
@@ -101,7 +112,8 @@
   "name_en": "Central Retail Corporation Public Company Limited",
   "sector": "Commerce",
   "sector_th": "พาณิชย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "DOHOME",
@@ -125,7 +137,8 @@
   "name_en": "Home Product Center Public Company Limited",
   "sector": "Commerce",
   "sector_th": "พาณิชย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "MEGA",
@@ -149,7 +162,8 @@
   "name_en": "The Siam Cement Public Company Limited",
   "sector": "Construction Materials",
   "sector_th": "วัสดุก่อสร้าง",
-  "industry": "Property & Construction"
+  "industry": "Property & Construction",
+  "set50": true
  },
  {
   "symbol": "TASCO",
@@ -197,7 +211,8 @@
   "name_en": "Cal-Comp Electronics (Thailand) Public Company Limited",
   "sector": "Electronic Components",
   "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
-  "industry": "Technology"
+  "industry": "Technology",
+  "set50": true
  },
  {
   "symbol": "DELTA",
@@ -205,7 +220,8 @@
   "name_en": "Delta Electronics (Thailand) Public Company Limited",
   "sector": "Electronic Components",
   "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
-  "industry": "Technology"
+  "industry": "Technology",
+  "set50": true
  },
  {
   "symbol": "HANA",
@@ -221,7 +237,8 @@
   "name_en": "KCE Electronics Public Company Limited",
   "sector": "Electronic Components",
   "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
-  "industry": "Technology"
+  "industry": "Technology",
+  "set50": true
  },
  {
   "symbol": "BANPU",
@@ -229,7 +246,8 @@
   "name_en": "Banpu Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "BCP",
@@ -237,7 +255,8 @@
   "name_en": "Bangchak Corporation Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "BCPG",
@@ -269,7 +288,8 @@
   "name_en": "Electricity Generating Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "GPSC",
@@ -277,7 +297,8 @@
   "name_en": "Global Power Synergy Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "GULF",
@@ -285,7 +306,8 @@
   "name_en": "Gulf Development Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "GUNKUL",
@@ -301,7 +323,8 @@
   "name_en": "IRPC Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "OR",
@@ -309,7 +332,8 @@
   "name_en": "PTT Oil and Retail Business Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "PTG",
@@ -325,7 +349,8 @@
   "name_en": "PTT Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "PTTEP",
@@ -333,7 +358,8 @@
   "name_en": "PTT Exploration and Production Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "RATCH",
@@ -341,7 +367,8 @@
   "name_en": "RATCH Group Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "SPRC",
@@ -349,7 +376,8 @@
   "name_en": "Star Petroleum Refining Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "TOP",
@@ -357,7 +385,8 @@
   "name_en": "Thai Oil Public Company Limited",
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
-  "industry": "Resources"
+  "industry": "Resources",
+  "set50": true
  },
  {
   "symbol": "TTW",
@@ -413,7 +442,8 @@
   "name_en": "Krungthai Card Public Company Limited",
   "sector": "Finance & Securities",
   "sector_th": "เงินทุนและหลักทรัพย์",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "MTC",
@@ -421,7 +451,8 @@
   "name_en": "Muangthai Capital Public Company Limited",
   "sector": "Finance & Securities",
   "sector_th": "เงินทุนและหลักทรัพย์",
-  "industry": "Financials"
+  "industry": "Financials",
+  "set50": true
  },
  {
   "symbol": "SAWAD",
@@ -453,7 +484,8 @@
   "name_en": "Carabao Group Public Company Limited",
   "sector": "Food & Beverage",
   "sector_th": "อาหารและเครื่องดื่ม",
-  "industry": "Agro & Food Industry"
+  "industry": "Agro & Food Industry",
+  "set50": true
  },
  {
   "symbol": "CPF",
@@ -461,7 +493,8 @@
   "name_en": "Charoen Pokphand Foods Public Company Limited",
   "sector": "Food & Beverage",
   "sector_th": "อาหารและเครื่องดื่ม",
-  "industry": "Agro & Food Industry"
+  "industry": "Agro & Food Industry",
+  "set50": true
  },
  {
   "symbol": "ICHI",
@@ -493,7 +526,8 @@
   "name_en": "Thaifoods Group Public Company Limited",
   "sector": "Food & Beverage",
   "sector_th": "อาหารและเครื่องดื่ม",
-  "industry": "Agro & Food Industry"
+  "industry": "Agro & Food Industry",
+  "set50": true
  },
  {
   "symbol": "TU",
@@ -501,7 +535,8 @@
   "name_en": "Thai Union Group Public Company Limited",
   "sector": "Food & Beverage",
   "sector_th": "อาหารและเครื่องดื่ม",
-  "industry": "Agro & Food Industry"
+  "industry": "Agro & Food Industry",
+  "set50": true
  },
  {
   "symbol": "BCH",
@@ -517,7 +552,8 @@
   "name_en": "Bangkok Dusit Medical Services Public Company Limited",
   "sector": "Health Care Services",
   "sector_th": "การแพทย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "BH",
@@ -525,7 +561,8 @@
   "name_en": "Bumrungrad Hospital Public Company Limited",
   "sector": "Health Care Services",
   "sector_th": "การแพทย์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "CHG",
@@ -549,7 +586,8 @@
   "name_en": "Advanced Info Service Public Company Limited",
   "sector": "Information & Communication Technology",
   "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
-  "industry": "Technology"
+  "industry": "Technology",
+  "set50": true
  },
  {
   "symbol": "GST",
@@ -573,7 +611,8 @@
   "name_en": "True Corporation Public Company Limited",
   "sector": "Information & Communication Technology",
   "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
-  "industry": "Technology"
+  "industry": "Technology",
+  "set50": true
  },
  {
   "symbol": "BLA",
@@ -605,7 +644,8 @@
   "name_en": "SCG Packaging Public Company Limited",
   "sector": "Packaging",
   "sector_th": "บรรจุภัณฑ์",
-  "industry": "Industrials"
+  "industry": "Industrials",
+  "set50": true
  },
  {
   "symbol": "STGT",
@@ -621,7 +661,8 @@
   "name_en": "Indorama Ventures Public Company Limited",
   "sector": "Petrochemicals & Chemicals",
   "sector_th": "ปิโตรเคมีและเคมีภัณฑ์",
-  "industry": "Industrials"
+  "industry": "Industrials",
+  "set50": true
  },
  {
   "symbol": "PTTGC",
@@ -629,7 +670,8 @@
   "name_en": "PTT Global Chemical Public Company Limited",
   "sector": "Petrochemicals & Chemicals",
   "sector_th": "ปิโตรเคมีและเคมีภัณฑ์",
-  "industry": "Industrials"
+  "industry": "Industrials",
+  "set50": true
  },
  {
   "symbol": "AMATA",
@@ -653,7 +695,8 @@
   "name_en": "Asset World Corp Public Company Limited",
   "sector": "Property Development",
   "sector_th": "พัฒนาอสังหาริมทรัพย์",
-  "industry": "Property & Construction"
+  "industry": "Property & Construction",
+  "set50": true
  },
  {
   "symbol": "CPN",
@@ -661,7 +704,8 @@
   "name_en": "Central Pattana Public Company Limited",
   "sector": "Property Development",
   "sector_th": "พัฒนาอสังหาริมทรัพย์",
-  "industry": "Property & Construction"
+  "industry": "Property & Construction",
+  "set50": true
  },
  {
   "symbol": "LH",
@@ -701,7 +745,8 @@
   "name_en": "WHA Corporation Public Company Limited",
   "sector": "Property Development",
   "sector_th": "พัฒนาอสังหาริมทรัพย์",
-  "industry": "Property & Construction"
+  "industry": "Property & Construction",
+  "set50": true
  },
  {
   "symbol": "CENTEL",
@@ -709,7 +754,8 @@
   "name_en": "Central Plaza Hotel Public Company Limited",
   "sector": "Tourism & Leisure",
   "sector_th": "การท่องเที่ยวและสันทนาการ",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "ERW",
@@ -725,7 +771,8 @@
   "name_en": "Minor International Public Company Limited",
   "sector": "Tourism & Leisure",
   "sector_th": "การท่องเที่ยวและสันทนาการ",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "AAV",
@@ -741,7 +788,8 @@
   "name_en": "Airports of Thailand Public Company Limited",
   "sector": "Transportation & Logistics",
   "sector_th": "ขนส่งและโลจิสติกส์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "BA",
@@ -757,7 +805,8 @@
   "name_en": "Bangkok Expressway and Metro Public Company Limited",
   "sector": "Transportation & Logistics",
   "sector_th": "ขนส่งและโลจิสติกส์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  },
  {
   "symbol": "BTS",
@@ -797,6 +846,7 @@
   "name_en": "Thai Airways International Public Company Limited",
   "sector": "Transportation & Logistics",
   "sector_th": "ขนส่งและโลจิสติกส์",
-  "industry": "Services"
+  "industry": "Services",
+  "set50": true
  }
 ]

@@ -3,7 +3,7 @@
 
 ใช้:  python scripts/weekly_picks.py            คิดคะแนน และเปลี่ยนรายชื่อเมื่อขึ้นสัปดาห์ใหม่
       python scripts/weekly_picks.py --force    เลือกใหม่ทันทีแม้ยังอยู่ในสัปดาห์เดิม
-      python scripts/weekly_picks.py --test     ทดสอบย้อนหลังว่าคะแนนแบบนี้เคยชนะตลาดไหม ไม่เขียนไฟล์รายชื่อ
+      python scripts/weekly_picks.py --test     เดินหน้าทีละสัปดาห์ตั้งแต่ปี 2024 ว่าถ้าทำตามรายชื่อจะได้เท่าไร เขียน public/data/backtest.json
 
 ขั้นแรก ตรวจสัญญาณเตือนในงบ หุ้นที่ติดเรื่องร้ายแรง เรื่องเล็กตั้งแต่สองข้อ หรือกำไรที่อาจอยู่จุดสูงสุดของรอบ ไม่เข้ารอบ
 ขั้นที่สอง ให้คะแนนสี่ด้านเท่ากัน คือ คุณภาพ ราคา แนวโน้มกำไร และแรงส่งของราคา เทียบกันเองใน SET100
@@ -15,6 +15,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "data", "picks.json")
+TEST = os.path.join(ROOT, "public", "data", "backtest.json")
 BANKS = {"Banking", "Finance & Securities", "Insurance"}
 PICK, PER_SECTOR, MAX_FLAGS, HISTORY = 8, 2, 1, 104
 MIN_CAP_B = 10
@@ -166,8 +167,9 @@ def score(df):
     out["total"] = out.mean(axis=1, skipna=False)
     return out
 
-def bars(x):
-    s = pd.Series({pd.Timestamp(p[0]): float(p[1]) for p in x["priceWeekly"]}).sort_index()
+def bars(x, k=1):
+    """ราคารายสัปดาห์ k=1 คือราคาปิด k=2 คือราคาเปิด"""
+    s = pd.Series({pd.Timestamp(p[0]): float(p[k]) for p in x["priceWeekly"]}).sort_index()
     return s[~s.index.duplicated(keep="last")]
 
 def dividends(x, end):
@@ -194,18 +196,24 @@ def choose(df):
             break
     return out
 
-def backtest(data, cost=0.0025):
-    """ทุกสัปดาห์ใช้เฉพาะงบปีที่ออกแล้ว (นับ 4 เดือนหลังสิ้นปี) กับราคาถึงวันนั้น เลือก 8 ตัว ถือหนึ่งสัปดาห์ เทียบกับ TDEX และค่าเฉลี่ยทั้ง 100 ตัว
-    ไม่มีงบไตรมาสย้อนหลัง จึงใช้แค่งบปี และรายชื่อ SET100 เป็นชุดปัจจุบัน ผลจึงดูดีกว่าความจริงได้"""
+def backtest(data, tdex, cost=0.0025):
+    """เดินหน้าทีละสัปดาห์ ใช้ราคาปิดของสัปดาห์ก่อนกับงบปีที่ออกแล้ว (นับ 4 เดือนหลังสิ้นปี) เลือก 8 ตัว ซื้อที่ราคาเปิดต้นสัปดาห์ถัดไป แล้วเปลี่ยนชุดที่ราคาเปิดของสัปดาห์ต่อไป
+    รวมปันผลที่ขึ้น XD ระหว่างถือ หักค่าซื้อขายตามจำนวนหุ้นที่เปลี่ยนจริง เทียบกับ TDEX และการถือทุกตัวเท่ากัน
+    ไม่มีงบไตรมาสย้อนหลัง จึงใช้แค่งบปี และรายชื่อ SET100 เป็นชุดปัจจุบัน ผลจึงดูดีกว่าความจริงได้
+    คืน (ตารางผลรายสัปดาห์, ผลตอบแทนรายหุ้นของทุกตัวที่มีสิทธิ์ถูกเลือกในสัปดาห์นั้น)"""
     fx = usdthb()
-    P = pd.DataFrame({s: bars(x) for s, (_, x) in data.items()})
-    P.index = P.index - pd.to_timedelta(P.index.weekday, unit="D")
-    m = pd.Series({pd.Timestamp(d): v for d, v in read("public", "data", "factor_history.json")["series"]["stock_market"]["points"]})
-    m.index = m.index - pd.to_timedelta(m.index.weekday, unit="D")
+    both = {s: x for s, (_, x) in data.items()} | {"TDEX": tdex}
+    P, O = (pd.DataFrame({s: bars(x, k) for s, x in both.items()}) for k in (1, 2))
+    monday = lambda i: i - pd.to_timedelta(i.weekday, unit="D")
+    P.index, O.index = monday(P.index), monday(O.index)
     A = {s: (table(x["annual"]), c["sector"], x) for s, (c, x) in data.items()}
-    R, days, res, held = P.pct_change(fill_method=None), P.index[P.index >= "2024-05-06"], [], set()
+    xd = {s: [(pd.Timestamp(d["date"]), d["amount"]) for d in x["dividends"]] for s, x in both.items()}
+    days, res, each, held = P.index[P.index >= "2024-05-06"], [], {}, set()
     none = pd.DataFrame()
-    for d, nxt in zip(days[:-1], days[1:]):
+    for i, d in enumerate(days[:-1]):
+        buy, sell = days[i + 1], days[i + 2] if i + 2 < len(days) else None
+        end = O.loc[sell] if sell is not None else P.loc[buy]
+        got = lambda s: sum(v for t, v in xd[s] if buy <= t and (sell is None or t < sell))
         rows = {}
         for s, (a, sector, x) in A.items():
             a = a[[c for c in a.columns if pd.Timestamp(c) + pd.Timedelta(days=120) <= d]] if not a.empty else a
@@ -222,13 +230,54 @@ def backtest(data, cost=0.0025):
         df = pd.DataFrame(rows).T
         df = df.join(score(df))
         p = choose(df)
-        f = R.loc[nxt]
+        f = pd.Series({s: (end[s] + got(s)) / O.at[buy, s] - 1 for s in [*rows, "TDEX"]})
         t = f[list(rows)].dropna()
+        fee = cost * 2 * len(set(p) - held) / PICK
         q = df["total"].astype(float).dropna().index.intersection(t.index)
-        res.append({"d": nxt, "pick": f[p].mean() - cost * 2 * len(set(p) - held) / PICK, "all": t.mean(), "tdex": m.get(nxt, np.nan) / m.get(d, np.nan) - 1,
-                    "ic": float(df.loc[q, "total"].astype(float).rank().corr(t[q].rank())), "failed": f[[s for s in rows if rows[s]["hard"]]].mean(), "turn": len(set(p) - held) / PICK})
+        res.append({"d": buy, "names": p, "pick": f[p].mean() - fee, "fee": fee, "all": t.mean(), "tdex": f["TDEX"],
+                    "ic": float(df.loc[q, "total"].astype(float).rank().corr(t[q].rank())), "failed": t[[s for s in t.index if rows[s]["hard"]]].mean(), "turn": len(set(p) - held) / PICK})
+        each[buy] = t
         held = set(p)
-    return pd.DataFrame(res).set_index("d")
+    return pd.DataFrame(res).set_index("d"), pd.DataFrame(each).T
+
+def summary(r, each, draws=5000):
+    """สรุปผลเดินหน้า และเทียบกับการสุ่มหยิบ 8 ตัวจากหุ้นชุดเดียวกันทุกสัปดาห์โดยเสียค่าซื้อขายเท่ากัน"""
+    t = lambda x: round(float(x.mean() / x.std() * math.sqrt(len(x))), 2)
+    total = lambda x: float((1 + x).prod() - 1)
+    rng, luck = np.random.default_rng(1), np.ones(draws)
+    for (_, e), fee in zip(each.iterrows(), r["fee"]):
+        v = e.dropna().values
+        luck *= 1 + v[rng.random((draws, len(v))).argpartition(PICK, axis=1)[:, :PICK]].mean(axis=1) - fee
+    names = sorted({s for p in r["names"] for s in p})
+    part = pd.Series({s: sum(each.at[d, s] / PICK for d, p in r["names"].items() if s in p) for s in names}).sort_values(ascending=False)
+    curve = (1 + r[["pick", "tdex", "all"]]).cumprod()
+    return {"from": str(r.index[0].date()), "to": str(r.index[-1].date()), "weeks": len(r), **{k: round(total(r[k]), 4) for k in ("pick", "all", "tdex", "failed")},
+            "perYear": {k: round((1 + total(r[k])) ** (52 / len(r)) - 1, 4) for k in ("pick", "all", "tdex")},
+            "drop": {k: round(float((curve[k] / curve[k].cummax().clip(lower=1) - 1).min()), 4) for k in curve},
+            "t": t(r["pick"] - r["tdex"]), "tAll": t(r["pick"] - r["all"]), "win": round(float((r["pick"] > r["tdex"]).mean()), 3), "up": round(float((r["pick"] > 0).mean()), 3),
+            "luck": {"beat": round(float((luck - 1 < total(r["pick"])).mean()), 3), "mid": round(float(np.median(luck)) - 1, 4)},
+            "best": [{"symbol": s, "add": round(float(v), 4), "weeks": sum(s in p for p in r["names"])} for s, v in part.head(5).items()],
+            "worst": [{"symbol": s, "add": round(float(v), 4), "weeks": sum(s in p for p in r["names"])} for s, v in part.tail(3)[::-1].items()],
+            "years": {str(y): {k: round(total(g[k]), 4) for k in ("pick", "all", "tdex", "failed")} for y, g in r.groupby(r.index.year)},
+            "list": [[str(d.date()), round(float(x["pick"]), 5), round(float(x["tdex"]), 5), round(float(x["all"]), 5), x["names"]] for d, x in r.iterrows()]}
+
+def fetch_tdex():
+    """กองทุน TDEX แทนตลาด ราคาเปิดและปิดรายสัปดาห์กับปันผล Yahoo บางครั้งส่งปันผลก้อนเดียวกันมาสองวัน จึงตัดตัวซ้ำ"""
+    import yfinance as yf
+    from fetch_financials import retry, weekly_bars
+    def pull():
+        h = yf.Ticker("TDEX.BK").history(period="4y", interval="1wk", auto_adjust=False)
+        dv = yf.Ticker("TDEX.BK").dividends
+        if h is None or h.empty:
+            raise RuntimeError("ไม่มีราคา TDEX")
+        return h, dv
+    h, dv = retry(pull)
+    out = []
+    for d, v in dv.items():
+        d = str(pd.Timestamp(d).date())
+        if not (out and out[-1]["amount"] == float(v) and (pd.Timestamp(d) - pd.Timestamp(out[-1]["date"])).days < 30):
+            out.append({"date": d, "amount": float(v)})
+    return {"priceWeekly": weekly_bars(h), "dividends": out}
 
 def load():
     return {c["symbol"]: (c, read("public", "data", "fin", c["symbol"] + ".json")) for c in read("data", "set100.json")}
@@ -330,26 +379,20 @@ def write(data, force, now=None):
     out = {**cur, "updatedAt": f"{now:%Y-%m-%dT%H:%MZ}", "priceDate": as_of, "now": {p["symbol"]: price_of.get(p["symbol"]) for p in cur["picks"]},
            "result": track(cur, price_of, divs, market), "counts": {"all": len(df), "passed": int(len(eligible(df))), "hard": len(hard)},
            "peak": rest(peak, lambda h, t: "จุดสูงสุด" in t), "hard": rest(hard, lambda h, t: True), "history": history[:HISTORY]}
-    if old and old.get("test"):
-        out["test"] = old["test"]
     save(out)
     print(week, [p["symbol"] for p in cur["picks"]], out["result"], out["counts"])
 
-def save(out):
-    with open(OUT + ".tmp", "w", encoding="utf-8") as f:
+def save(out, path=OUT):
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-    os.replace(OUT + ".tmp", OUT)
+    os.replace(path + ".tmp", path)
 
 if __name__ == "__main__":
     data = load()
     if "--test" in sys.argv:
-        r = backtest(data).dropna()
-        t = lambda x: round(float(x.mean() / x.std() * math.sqrt(len(x))), 2)
-        total = lambda x: round(float((1 + x).prod() - 1), 4)
-        test = {"from": str(r.index[0].date()), "to": str(r.index[-1].date()), "weeks": len(r), **{k: total(r[k]) for k in ("pick", "all", "tdex", "failed")},
-                "t": t(r["pick"] - r["tdex"]), "win": round(float((r["pick"] > r["tdex"]).mean()), 3), "years": {str(y): {k: total(g[k]) for k in ("pick", "all", "tdex", "failed")} for y, g in r.groupby(r.index.year)}}
-        print(json.dumps(test, indent=1), "turnover", round(r["turn"].mean(), 2), "IC", round(r["ic"].mean(), 3), t(r["ic"]))
-        if os.path.exists(OUT):
-            save({**read("public", "data", "picks.json"), "test": test})
+        r, each = backtest(data, fetch_tdex())
+        test = summary(r, each)
+        print(json.dumps({k: v for k, v in test.items() if k != "list"}, ensure_ascii=False, indent=1), "turnover", round(r["turn"].mean(), 2), "IC", round(r["ic"].mean(), 3))
+        save(test, TEST)
     else:
         write(data, "--force" in sys.argv)

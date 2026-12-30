@@ -16,7 +16,10 @@ const median = a => { const b = a.filter(isNum).sort((x, y) => x - y); if (!b.le
 const CONF = {high: 'ตัวเลขรายได้แยกธุรกิจมาจากเอกสารของบริษัทเอง', medium: 'ตัวเลขรายได้แยกธุรกิจมาจากข่าวการเงินหรือผู้รวบรวมข้อมูล ยังไม่ได้เทียบกับ One Report ฉบับเต็ม', low: 'ข้อมูลรายได้แยกธุรกิจยังไม่ครบ ใช้ประกอบการอ่านเท่านั้น'};
 const FREQ = {annual: 'ปีละครั้ง', semiannual: 'ปีละสองครั้ง (ระหว่างกาลและประจำปี)', quarterly: 'รายไตรมาส', none: 'ไม่ได้จ่ายในช่วงหลัง', irregular: 'ไม่สม่ำเสมอ'};
 
-let LIST = [], SUM = {}, META = {};
+let LIST = [], SUM = {}, META = {}, FAIR = {rows: {}};
+// ส่วนต่างระหว่างราคาที่ควรเป็นกับราคาวันนี้ บวกแปลว่าวันนี้ถูกกว่า
+const gapHTML = g => isNum(g) ? `<span class="${sgn(g)}">${g > 0 ? '+' : ''}${pct(g, 0)}</span>` : '';
+const fairCell = s => { const f = FAIR.rows[s]; return f && isNum(f.v) ? `${x2(f.v)}<br><span class="small">${gapHTML(f.gap)}${f.swing ? ' <span class="muted">กำไรผันผวน</span>' : ''}</span>` : '<span class="muted">คำนวณไม่ได้</span>'; };
 const cache = {};
 const getJSON = async u => { if (cache[u]) return cache[u]; const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return cache[u] = await r.json(); };
 
@@ -61,6 +64,24 @@ function lineChart(svg, pts, unit = 'บาท') {
     const lp = pts[pts.length - 1]; g += `<circle cx="${x(pts.length - 1)}" cy="${y(lp[1])}" r="4" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><line class="cross" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
     svg.onpointermove = e => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - b.left - L) / (W - L) * (pts.length - 1)))), c = svg.querySelector('.cross'); c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); c.setAttribute('visibility', 'visible'); showTip(thDate(pts[i][0]) + '  ' + x2(pts[i][1]) + ' ' + unit, b.left + x(i), b.top + y(pts[i][1])); };
+    svg.onpointerleave = () => { svg.querySelector('.cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
+}
+// หลายเส้นบนแกนเดียว days คือวันที่ series คือ [{name, values, color, w}]
+function multiLine(svg, days, series, unit) {
+  const draw = () => {
+    const W = svg.clientWidth || 600, H = 260, L = 60, B = 26, T = 10, n = days.length;
+    const vs = series.flatMap(s => s.values), raw = (Math.max(...vs) - Math.min(...vs)) / 4 || 1, p10 = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(m => m * p10 >= raw) * p10;
+    const mn = Math.floor(Math.min(...vs) / step) * step, mx = Math.ceil(Math.max(...vs) / step) * step;
+    const x = i => L + (W - L - 6) * i / (n - 1), y = v => T + (H - T - B) * (mx - v) / ((mx - mn) || 1);
+    let g = '', lastX = -99, last = '';
+    for (let v = mn; v <= mx + step / 2; v += step) g += `<line class="ax" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(nf(v, 0))}</text>`;
+    days.forEach((d, i) => { const yr = d.slice(0, 4); if (yr !== last && (i === 0 || d.slice(5, 7) === '01') && x(i) - lastX > 40) { last = yr; lastX = x(i); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? 'middle' : 'start'}">${+yr + 543}</text>`; } });
+    g += series.map(s => `<polyline fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" points="${s.values.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}"/>`).join('');
+    g += `<line class="cross" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
+    svg.onpointermove = e => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - b.left - L) / (W - L - 6) * (n - 1)))), c = svg.querySelector('.cross'); c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); c.setAttribute('visibility', 'visible'); showTip(thDate(days[i]) + '\n' + series.map(s => s.name + ' ' + nf(s.values[i], 0) + ' ' + unit).join('\n'), b.left + x(i), b.top + 20); };
     svg.onpointerleave = () => { svg.querySelector('.cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
   };
   const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
@@ -117,11 +138,12 @@ function sectorGroups() {
 }
 function companyTable(items, sortKey) {
   const it = [...items].sort((a, b) => (b[sortKey] ?? -1e18) - (a[sortKey] ?? -1e18));
-  return `<div class="scroll"><table><thead><tr><th>หุ้น</th><th>ราคา</th><th>มูลค่าตลาด (ลบ.)</th><th>P/E</th><th>P/BV</th><th>ปันผล 12 เดือน</th><th>รายได้ปีล่าสุด (ลบ.)</th><th>รายได้โต</th><th>กำไรสุทธิ (ลบ.)</th><th>กำไรโต</th><th>อัตรากำไรสุทธิ</th><th>ROE</th></tr></thead><tbody>${it.map(c => `<tr><td class="name"><a href="#${esc(c.symbol)}">${esc(c.symbol)}</a><br><span class="small muted">${esc(c.name_th || c.name_en || '')}</span></td><td>${x2(c.price)}</td><td>${mil(c.marketCap)}</td><td>${x2(c.pe)}</td><td>${x2(c.pb)}</td><td>${pct(c.dividendYield)}</td><td>${mil(c.revenue)}${c.fcur && c.fcur !== 'THB' ? ' <span class="small muted">' + esc(c.fcur) + '</span>' : ''}</td><td class="${sgn(c.revenueGrowth)}">${pct(c.revenueGrowth)}</td><td>${mil(c.netIncome)}${c.fcur && c.fcur !== 'THB' ? ' <span class="small muted">' + esc(c.fcur) + '</span>' : ''}</td><td class="${sgn(c.profitGrowth)}">${pct(c.profitGrowth)}</td><td>${pct(c.netMargin)}</td><td>${pct(c.roe)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="scroll"><table><thead><tr><th>หุ้น</th><th>ราคา</th><th>ราคาที่ควรเป็น</th><th>มูลค่าตลาด (ลบ.)</th><th>P/E</th><th>P/BV</th><th>ปันผล 12 เดือน</th><th>รายได้ปีล่าสุด (ลบ.)</th><th>รายได้โต</th><th>กำไรสุทธิ (ลบ.)</th><th>กำไรโต</th><th>อัตรากำไรสุทธิ</th><th>ROE</th></tr></thead><tbody>${it.map(c => `<tr><td class="name"><a href="#${esc(c.symbol)}">${esc(c.symbol)}</a><br><span class="small muted">${esc(c.name_th || c.name_en || '')}</span></td><td>${x2(c.price)}</td><td>${fairCell(c.symbol)}</td><td>${mil(c.marketCap)}</td><td>${x2(c.pe)}</td><td>${x2(c.pb)}</td><td>${pct(c.dividendYield)}</td><td>${mil(c.revenue)}${c.fcur && c.fcur !== 'THB' ? ' <span class="small muted">' + esc(c.fcur) + '</span>' : ''}</td><td class="${sgn(c.revenueGrowth)}">${pct(c.revenueGrowth)}</td><td>${mil(c.netIncome)}${c.fcur && c.fcur !== 'THB' ? ' <span class="small muted">' + esc(c.fcur) + '</span>' : ''}</td><td class="${sgn(c.profitGrowth)}">${pct(c.profitGrowth)}</td><td>${pct(c.netMargin)}</td><td>${pct(c.roe)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function home() {
   const groups = sectorGroups();
   const rows = LIST.map(c => ({...c, ...(SUM[c.symbol] || {})}));
+  groups.forEach(g => g.items.forEach(c => { c.gap = (FAIR.rows[c.symbol] || {}).gap; }));
   const total = rows.reduce((a, c) => a + (c.marketCap || 0), 0);
   const payers = rows.filter(c => (c.dividendYield || 0) > 0).length;
   const topYield = [...rows].filter(c => isNum(c.dividendYield)).sort((a, b) => b.dividendYield - a.dividendYield).slice(0, 10);
@@ -150,8 +172,8 @@ function home() {
   </div>
   <div class="sec"><h2>รายชื่อตามหมวด</h2>
     <div class="chips">${groups.map(g => `<a href="#${slug(g.name)}">${esc(g.th)} ${g.items.length}</a>`).join('')}</div>
-    <p class="field"><label for="sort" class="small muted">เรียงตาม</label><select id="sort"><option value="marketCap">มูลค่าตลาด</option><option value="dividendYield">อัตราปันผล</option><option value="roe">ROE</option><option value="netMargin">อัตรากำไรสุทธิ</option><option value="revenueGrowth">รายได้โต</option><option value="profitGrowth">กำไรโต</option></select></p>
-    <div id="secs"></div>
+    <p class="field"><label for="sort" class="small muted">เรียงตาม</label><select id="sort"><option value="marketCap">มูลค่าตลาด</option><option value="gap">ถูกกว่าราคาที่ควรเป็น</option><option value="dividendYield">อัตราปันผล</option><option value="roe">ROE</option><option value="netMargin">อัตรากำไรสุทธิ</option><option value="revenueGrowth">รายได้โต</option><option value="profitGrowth">กำไรโต</option></select></p>
+    <p class="small muted">ราคาที่ควรเป็นคำนวณจากมูลค่าทางบัญชีและกำไร ตัวเลขสีเขียวแปลว่าวันนี้ถูกกว่าที่สูตรบอก เป็นค่าประมาณ ไม่ใช่ราคาเป้าหมาย <a href="#dividend-how">ดูวิธีคิดและผลทดสอบ</a></p><div id="secs"></div>
   </div></div>`;
   const sel = $('#sort');
   try { sel.value = localStorage.getItem('sort') || 'marketCap'; } catch (e) {}
@@ -219,16 +241,25 @@ function rsiPage() {
   const draw = () => {
     clearObs();
     const ok = c => !sel.value || c.sector === sel.value;
-    const row = c => `<tr><td class="name"><a href="#${esc(c.symbol)}">${esc(c.symbol)}</a><br><span class="small muted">${esc(c.name_th || c.name_en || '')}</span><span class="small muted narrow">${esc(c.sector_th)}</span></td><td class="l">${esc(c.sector_th)}</td><td>${x2(c.rsiClose)}</td><td class="${rsiCls(c.rsi)}">${isNum(c.rsi) ? `<b>${nf(c.rsi, 1)}</b>` : 'รอข้อมูล'}${isNum(c.rsi) && c.rsiDate !== latest ? `<br><span class="small muted">ณ ${esc(thDate(c.rsiDate))}</span>` : ''}</td><td class="${rsiCls(c.rsiPrev)}">${nf(c.rsiPrev, 1)}</td><td>${pct(c.fromHigh52)}</td></tr>`;
+    const row = c => `<tr><td class="name"><a href="#${esc(c.symbol)}">${esc(c.symbol)}</a><br><span class="small muted">${esc(c.name_th || c.name_en || '')}</span><span class="small muted narrow">${esc(c.sector_th)}</span></td><td class="l">${esc(c.sector_th)}</td><td>${x2(c.rsiClose)}</td><td>${fairCell(c.symbol)}</td><td class="${rsiCls(c.rsi)}">${isNum(c.rsi) ? `<b>${nf(c.rsi, 1)}</b>` : 'รอข้อมูล'}${isNum(c.rsi) && c.rsiDate !== latest ? `<br><span class="small muted">ณ ${esc(thDate(c.rsiDate))}</span>` : ''}</td><td class="${rsiCls(c.rsiPrev)}">${nf(c.rsiPrev, 1)}</td><td>${pct(c.fromHigh52)}</td></tr>`;
     const a = has.filter(ok), b = none.filter(ok);
     rsiStrip($('#rsiCh'), has, ok);
-    $('#rsiBox').innerHTML = `<div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">หมวด</th><th>ราคาปิด</th><th>RSI วันนี้</th><th>RSI 5 วันก่อน</th><th>เทียบจุดสูงสุด 52 สัปดาห์</th></tr></thead><tbody>${a.map(row).join('')}${b.map(row).join('')}</tbody></table></div>${b.length ? `<p class="note">${b.map(c => esc(c.symbol)).join(', ')} ยังมีราคารายวันต่อเนื่องไม่ถึง 15 วัน เช่น เพิ่งเข้าหรือเพิ่งกลับมาซื้อขาย จึงยังไม่จัดอันดับ</p>` : ''}`;
+    $('#rsiBox').innerHTML = `<div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">หมวด</th><th>ราคาปิด</th><th>ราคาที่ควรเป็น</th><th>RSI วันนี้</th><th>RSI 5 วันก่อน</th><th>เทียบจุดสูงสุด 52 สัปดาห์</th></tr></thead><tbody>${a.map(row).join('')}${b.map(row).join('')}</tbody></table></div>${b.length ? `<p class="note">${b.map(c => esc(c.symbol)).join(', ')} ยังมีราคารายวันต่อเนื่องไม่ถึง 15 วัน เช่น เพิ่งเข้าหรือเพิ่งกลับมาซื้อขาย จึงยังไม่จัดอันดับ</p>` : ''}`;
   };
   sel.addEventListener('change', draw); draw();
   document.title = 'จัดอันดับ RSI · SET100';
 }
 
 // ---------- company
+const fairKey = s => { const f = FAIR.rows[s]; return f && isNum(f.v) ? `<div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(f.v)} บาท</b><span class="small">${f.gap > 0 ? 'สูงกว่า' : 'ต่ำกว่า'}ราคาปิดล่าสุด ${pct(Math.abs(f.gap), 0)}</span></div>` : ''; };
+function fairHTML(s) {
+  const f = FAIR.rows[s], r = FAIR.rate; if (!f || !r) return '';
+  return `<div class="sec" id="s-fair"><h2>ราคาที่ควรเป็น</h2>${isNum(f.v) ? `
+    <p>สูตรให้ ${x2(f.v)} บาท ถ้าผู้ถือหุ้นควรได้ผลตอบแทน ${pct(r.r)} ต่อปี ช่วงที่เป็นไปได้คือ ${x2(f.lo)} ถึง ${x2(f.hi)} บาท เมื่อขยับผลตอบแทนที่ควรได้ขึ้นลงหนึ่งจุด</p>
+    <div class="figs"><div><b>${x2(f.b)}</b><span>มูลค่าทางบัญชีต่อหุ้น (บาท)</span></div><div><b>${x2(f.e)}</b><span>กำไรต่อหุ้นที่ใช้ (บาท)</span></div><div><b>${pct(f.e / f.b)}</b><span>กำไรต่อทุน</span></div><div><b>${pct(f.pay, 0)}</b><span>สัดส่วนกำไรที่จ่ายปันผล</span></div></div>
+    <p>${f.e / f.b > r.r ? 'บริษัททำกำไรต่อทุนได้มากกว่าที่ผู้ถือหุ้นควรได้ ราคาที่ควรเป็นจึงสูงกว่ามูลค่าทางบัญชี' : 'บริษัททำกำไรต่อทุนได้น้อยกว่าที่ผู้ถือหุ้นควรได้ ราคาที่ควรเป็นจึงต่ำกว่ามูลค่าทางบัญชี'}${f.swing ? ' <b class="down">กำไรของบริษัทนี้ผันผวนมาก ตัวเลขนี้จึงเชื่อได้น้อยกว่าตัวอื่น</b>' : ''}</p>` : '<p>คำนวณไม่ได้ เพราะกำไรที่ใช้ติดลบหรือมีน้อยเกินไป สูตรนี้ใช้กับบริษัทที่มีกำไรเท่านั้น</p>'}
+    <p class="note">สูตรนี้มองกำไรที่ทำได้แล้ว จึงมักให้ค่าต่ำกับหุ้นที่ตลาดคาดว่าจะโตเร็ว <a href="#dividend-how">ดูวิธีคิดและผลทดสอบ</a></p></div>`;
+}
 const rangeHTML = q => { if (![q.low52, q.high52, q.price].every(isNum) || q.high52 <= q.low52) return ''; const p = Math.max(0, Math.min(1, (q.price - q.low52) / (q.high52 - q.low52))); return `<div class="range"><div class="ends"><span>ต่ำสุด 52 สัปดาห์</span><span>สูงสุด 52 สัปดาห์</span></div><div class="rail"><span class="pin" style="left:${(p * 100).toFixed(1)}%"></span></div><div class="ends"><b>${x2(q.low52)}</b><b>${x2(q.high52)}</b></div></div>`; };
 const pickRow = (t, k, i) => { const r = (t.rows || []).find(r => r.key === k); return r ? r.values[i] : null; };
 function stmtTable(t, quarterly, unit) {
@@ -267,7 +298,7 @@ async function company(sym) {
   <div class="hero"><div>
     <h1>${esc(sym)}<span class="full">${esc(c.name_th || c.name_en || '')}</span></h1>
     <p class="muted">${esc(c.name_en || '')} · ${esc(c.sector)}</p>
-    <div class="key"><span class="small">ราคาล่าสุด</span><b>${x2(q.price)} บาท</b></div>
+    <div class="pair"><div class="key"><span class="small">ราคาล่าสุด</span><b>${x2(q.price)} บาท</b></div>${fairKey(sym)}</div>
     ${rangeHTML(q)}
     <div class="figs">
       <div><b>${mil(q.marketCap)}</b><span>มูลค่าตลาด (ล้านบาท)</span></div>
@@ -280,7 +311,7 @@ async function company(sym) {
     <h3>รายได้มาจากไหน</h3>
     ${seg ? segTable(seg) : `<p class="muted">ยังหาตัวเลขรายได้แยกธุรกิจที่เชื่อถือได้ไม่เจอ${r && r.gaps ? ' ' + esc(r.gaps) : ''}</p>`}
   </div></div>
-  <div class="chips jump"><a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
+  <div class="chips jump"><a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-fair">ราคาที่ควรเป็น</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
 
   <div class="sec" id="s-rev"><h2>โครงสร้างรายได้</h2>
     ${r ? `<p>${esc(r.revenue_drivers_th || '')}</p>` : ''}
@@ -294,6 +325,8 @@ async function company(sym) {
     ${watchHTML(sym, fac)}
     <p class="note">ผลที่เขียนไว้เป็นแนวโน้มเมื่อปัจจัยอื่นไม่เปลี่ยน ถ้าปัจจัยลง ผลมักกลับด้าน กดชื่อปัจจัยเพื่อดูหุ้นอื่นที่ได้รับผลเดียวกัน</p>
   </div>
+
+  ${fairHTML(sym)}
 
   <div class="sec" id="s-div"><h2>ปันผล</h2>
     <div class="cols"><div>
@@ -518,28 +551,34 @@ async function newsPage() {
 const SIDE = {quality: 'คุณภาพ', value: 'ความถูก', earnings: 'กำไรโต', momentum: 'แรงส่งราคา'};
 async function picksPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
-  const d = await getJSON('data/picks.json'), nm = s => LIST.find(c => c.symbol === s) || {};
+  const [d, t] = await Promise.all([getJSON('data/picks.json'), getJSON('data/backtest.json').catch(() => null)]), nm = s => LIST.find(c => c.symbol === s) || {};
   const sp1 = v => isNum(v) ? `<span class="${sgn(v)}">${v > 0 ? '+' : ''}${pct(v)}</span>` : '–';
   const link = s => `<a href="#${esc(s)}">${esc(s)}</a>`;
   const card = p => `<li><p class="eff"><a href="#${esc(p.symbol)}"><b>${esc(p.symbol)}</b></a> <span class="muted">${esc(nm(p.symbol).name_th || '')}</span> ${p.new ? '<span class="str">เข้าใหม่</span>' : ''}</p>
-      <p class="small muted">${esc(nm(p.symbol).sector_th || '')} ราคาตอนเลือก ${x2(p.entry)} บาท ล่าสุด ${x2(d.now[p.symbol])} บาท ${sp1(d.now[p.symbol] / p.entry - 1)}</p>
+      <p class="small muted">${esc(nm(p.symbol).sector_th || '')} ราคาตอนเลือก ${x2(p.entry)} บาท ล่าสุด ${x2(d.now[p.symbol])} บาท ${sp1(d.now[p.symbol] / p.entry - 1)}${isNum((FAIR.rows[p.symbol] || {}).v) ? ` ราคาที่ควรเป็น ${x2(FAIR.rows[p.symbol].v)} บาท ${gapHTML(FAIR.rows[p.symbol].gap)}${FAIR.rows[p.symbol].swing ? ' กำไรผันผวน' : ''}` : ''}</p>
       <dl class="sides"><div><dt>คะแนนรวม</dt><dd><b>${nf(p.score, 0)}</b></dd></div>${Object.entries(SIDE).map(([k, t]) => `<div><dt>${t}</dt><dd>${nf(p.sides[k], 0)}<i style="--v:${p.sides[k]}%"></i></dd></div>`).join('')}</dl>
       <p><b class="up">ทำไมถึงเลือก</b> ${p.why.map(esc).join(' และ')}</p>
       ${p.flags.length ? `<p><b class="down">สิ่งที่พบในงบ</b> ${p.flags.map(esc).join(' และ')}</p>` : '<p><b>สิ่งที่พบในงบ</b> ไม่พบสัญญาณเตือนจากรายการที่ตรวจ</p>'}
       ${p.risk ? `<p><b class="down">ต้องระวัง</b> ${esc(p.risk)}</p>` : ''}</li>`;
   const list = a => `<ul class="watch">${a.map(x => `<li><p class="eff"><b>${link(x.symbol)}</b> <span class="muted">${esc(nm(x.symbol).sector_th || '')}</span></p><p>${x.flags.map(esc).join(' และ')}</p></li>`).join('')}</ul>`;
-  const t = d.test, yr = t ? Object.entries(t.years) : [];
+  const yr = t ? Object.entries(t.years) : [];
   app.innerHTML = `<div class="wrap">
     <p class="crumb"><a href="#">SET100</a> › หุ้นประจำสัปดาห์</p>
     <h1>หุ้นน่าสนใจประจำสัปดาห์</h1>
     <p>รายชื่อสำหรับสัปดาห์ที่เริ่ม ${esc(thDate(d.week))} เลือกจากราคาปิดวันที่ ${esc(thDate(d.asOf))} เราตรวจงบการเงินของทั้ง ${d.counts.all} บริษัทก่อนแบบผู้สอบบัญชี เหลือ ${d.counts.passed} บริษัทที่ผ่าน แล้วให้คะแนนคุณภาพ ความถูก กำไรที่โต และแรงส่งของราคา เลือก ${d.picks.length} ตัวแรกโดยไม่เกินสองตัวต่อหมวด</p>
     <div class="figs"><div><b>${sp1(d.result.ret)}</b><span>ผลตอบแทนเฉลี่ยตั้งแต่เลือก</span></div><div><b>${sp1(d.result.market)}</b><span>ตลาดในช่วงเดียวกัน (TDEX)</span></div></div>
     <div class="sec"><h2>รายชื่อ ${d.picks.length} ตัว</h2><ul class="watch picks">${d.picks.map(card).join('')}</ul></div>
-    ${t ? `<div class="sec"><h2>วิธีเลือกแบบนี้เคยได้ผลไหม</h2>
-      <p>ทดสอบย้อนหลัง ${t.weeks} สัปดาห์ รายชื่อที่เลือกได้ ${sp1(t.pick)} ตลาดได้ ${sp1(t.tdex)} แต่ชนะตลาดเพียง ${nf(t.win * 100, 0)}% ของสัปดาห์ ความต่างนี้${Math.abs(t.t) < 2 ? 'ยังแยกจากความบังเอิญไม่ได้ จึงควรใช้เป็นรายชื่อไปศึกษาต่อ ไม่ใช่สัญญาณซื้อ' : 'ถือว่าเห็นผลชัดทางสถิติ'}</p>
-      <div class="scroll"><table><thead><tr><th>ปี</th><th>รายชื่อที่เลือก</th><th>ตลาด (TDEX)</th><th>เฉลี่ยทั้ง SET100</th><th>หุ้นที่ติดสัญญาณร้ายแรง</th></tr></thead><tbody>${yr.map(([y, g]) => `<tr><td>${+y + 543}</td>${['pick', 'tdex', 'all', 'failed'].map(k => `<td>${sp1(g[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="note">ช่วง ${esc(thDate(t.from))} ถึง ${esc(thDate(t.to))} หักค่าซื้อขาย 0.25% ต่อครั้ง ไม่รวมปันผล ใช้เฉพาะงบปีที่ออกแล้วในวันนั้น เพราะไม่มีงบไตรมาสย้อนหลัง และใช้รายชื่อ SET100 ปัจจุบัน ผลจึงอาจดูดีกว่าความจริง หุ้นที่ติดสัญญาณร้ายแรงขึ้นแรงกว่าในช่วงนี้ แปลว่าการตรวจงบช่วยเลี่ยงความเสี่ยง ไม่ได้ช่วยให้กำไรมากขึ้นเสมอไป</p></div>` : ''}
-    ${d.history.length ? `<div class="sec"><h2>ผลของสัปดาห์ก่อน ๆ</h2><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>รายชื่อ</th><th>ผลตอบแทน</th><th>ตลาด</th></tr></thead><tbody>${d.history.map(x => `<tr><td>${esc(thDate(x.week))}</td><td class="name">${x.picks.map(p => link(p.symbol)).join(', ')}</td><td>${sp1(x.ret)}</td><td>${sp1(x.market)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    ${t ? `<div class="sec" id="backtest"><h2>ถ้าทำตามวิธีนี้ทุกสัปดาห์ จะได้เท่าไร</h2>
+      <p>เงิน 100,000 บาทเมื่อ ${esc(thDate(t.from))} จะกลายเป็น ${nf(1e5 * (1 + t.pick), 0)} บาทใน ${t.weeks} สัปดาห์ ทุกสัปดาห์เราเลือกจากข้อมูลที่มีถึงสัปดาห์ก่อนหน้าเท่านั้น ซื้อที่ราคาเปิดต้นสัปดาห์ แล้วเลือกใหม่ในสัปดาห์ถัดไป ทำซ้ำไปเรื่อย ๆ</p>
+      <div class="figs"><div><b>${sp1(t.pick)}</b><span>รายชื่อที่เลือก (ราว ${pct(t.perYear.pick, 0)} ต่อปี)</span></div><div><b>${sp1(t.tdex)}</b><span>ตลาด (TDEX)</span></div><div><b>${sp1(t.all)}</b><span>ถือทั้ง SET100 เท่ากันทุกตัว</span></div><div><b>${sp1(t.drop.pick)}</b><span>ช่วงที่ขาดทุนหนักที่สุดจากจุดสูงสุด</span></div></div>
+      <p class="legend"><span><i style="background:var(--gold)"></i>รายชื่อที่เลือก</span><span><i style="background:var(--slate)"></i>ตลาด (TDEX)</span><span><i style="background:var(--bar)"></i>ทั้ง SET100 เท่ากัน</span></p>
+      <svg class="chart" id="chTest" role="img" aria-label="มูลค่าเงิน 100,000 บาทเมื่อทำตามรายชื่อ เทียบกับตลาด"></svg>
+      <div class="scroll"><table><thead><tr><th>ปี</th><th>รายชื่อที่เลือก</th><th>ตลาด (TDEX)</th><th>เฉลี่ยทั้ง SET100</th></tr></thead><tbody>${yr.map(([y, g]) => `<tr><td>${+y + 543}</td>${['pick', 'tdex', 'all'].map(k => `<td>${sp1(g[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <h3>เชื่อผลนี้ได้แค่ไหน</h3>
+      <p>รายชื่อชนะตลาด ${nf(t.win * 100, 0)}% ของสัปดาห์ และแพ้ตลาด ${yr.filter(([, g]) => g.pick < g.tdex).length} จาก ${yr.length} ปี ${Math.abs(t.t) < 2 ? 'ความต่างจากตลาดจึงยังแยกจากความบังเอิญไม่ได้' : 'ความต่างจากตลาดเห็นชัดทางสถิติ'} เมื่อเทียบกับการสุ่มหยิบ 8 ตัวจากหุ้นชุดเดียวกัน 5,000 แบบ วิธีนี้ดีกว่า ${nf(t.luck.beat * 100, 0)}% ของการสุ่ม หุ้นที่ช่วยมากที่สุดคือ ${t.best.slice(0, 2).map(x => link(x.symbol)).join(' และ ')} ส่วนที่ฉุดมากที่สุดคือ ${link(t.worst[0].symbol)}</p>
+      <details><summary>ดูรายชื่อและผลทีละสัปดาห์ ${t.weeks} สัปดาห์</summary><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>รายชื่อ</th><th>ผลตอบแทน</th><th>ตลาด</th></tr></thead><tbody>${[...t.list].reverse().map(x => `<tr><td>${esc(thDate(x[0]))}</td><td class="name">${x[4].map(link).join(', ')}</td><td>${sp1(x[1])}</td><td>${sp1(x[2])}</td></tr>`).join('')}</tbody></table></div></details>
+      <p class="note">รวมปันผล หักค่าซื้อขาย 0.25% ต่อครั้ง ไม่มีงบไตรมาสย้อนหลัง จึงใช้เฉพาะงบปีที่ออกแล้วในวันนั้น รายชื่อในอดีตจึงต่างจากที่กฎปัจจุบันจะเลือกได้ และใช้รายชื่อ SET100 ชุดปัจจุบัน ซึ่งคือหุ้นที่อยู่รอดมาถึงวันนี้ ผลจึงอาจดูดีกว่าความจริง ช่องทั้ง SET100 มีข้อได้เปรียบเดียวกัน จึงเป็นตัวเทียบที่ยุติธรรมกว่าตลาด สัปดาห์สุดท้ายคิดถึงราคาปิดล่าสุด</p></div>` : ''}
+    ${d.history.length ? `<div class="sec"><h2>ผลจริงของสัปดาห์ก่อน ๆ</h2><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>รายชื่อ</th><th>ผลตอบแทน</th><th>ตลาด</th></tr></thead><tbody>${d.history.map(x => `<tr><td>${esc(thDate(x.week))}</td><td class="name">${x.picks.map(p => link(p.symbol)).join(', ')}</td><td>${sp1(x.ret)}</td><td>${sp1(x.market)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
     <div class="sec"><h2>หุ้นที่ไม่เข้ารอบ</h2><div class="cols">
       <div><h3>กำไรอาจอยู่จุดสูงสุดของรอบ ${d.peak.length} ตัว</h3><p class="small muted">ดูถูกเพราะกำไรปีนี้สูงผิดปกติ ถ้ากำไรกลับสู่ระดับเดิม หุ้นอาจไม่ถูกอย่างที่เห็น</p>${list(d.peak)}</div>
       <div><h3>ติดสัญญาณร้ายแรงในงบ ${d.hard.length} ตัว</h3><p class="small muted">เช่น ขาดทุน เงินสดจากการดำเนินงานติดลบ หรือกำไรไม่พอจ่ายดอกเบี้ย</p>${list(d.hard)}</div></div></div>
@@ -547,7 +586,50 @@ async function picksPage() {
       <p>ดูว่ากำไรกลายเป็นเงินสดจริงไหม พึ่งรายการพิเศษหรือไม่ หนี้และดอกเบี้ยหนักแค่ไหน สินค้าคงเหลือโตเร็วกว่ายอดขายหรือเปล่า มีการเพิ่มทุนบ่อยไหม และจ่ายปันผลเกินเงินสดที่หาได้หรือไม่ ธนาคารและการเงินดูที่ทุนและกำไรแทน เพราะงบต่างจากธุรกิจทั่วไป ส่วนราคาต่อกำไรคิดจากตัวที่ต่ำกว่าระหว่างกำไรสี่ไตรมาสล่าสุดกับค่าเฉลี่ยหลายปี กันหุ้นที่ดูถูกเพราะกำไรพุ่งชั่วคราว</p>
       <p>เราเห็นเฉพาะตัวเลขในงบจาก Yahoo Finance ไม่ได้อ่านหมายเหตุประกอบงบ ความเห็นของผู้สอบบัญชี หรือรายการระหว่างบริษัทที่เกี่ยวข้องกัน ซึ่งต้องเปิดอ่านเองก่อนตัดสินใจ</p>
       <p class="note">รายชื่อนี้คัดด้วยกฎเดียวกันทุกสัปดาห์ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div></div>`;
+  if (t) { const run = k => { let v = 1e5; return [v, ...t.list.map(x => v *= 1 + x[k])]; }, end = t.list.map(x => x[0]); multiLine($('#chTest'), [...end, d.priceDate], [{name: 'ทั้ง SET100', values: run(3), color: 'var(--bar)'}, {name: 'ตลาด', values: run(2), color: 'var(--slate)'}, {name: 'รายชื่อที่เลือก', values: run(1), color: 'var(--gold)', w: 3}], 'บาท'); }
   document.title = 'หุ้นน่าสนใจประจำสัปดาห์ · SET100';
+}
+// ---------- หุ้นปันผลหนึ่งตัว และวิธีคิดราคาที่ควรเป็น
+async function dividendPage(h) {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const D = FAIR.dividend, R = FAIR.rate, T = FAIR.test;
+  if (!R) throw new Error('data/fair.json');
+  const nm = s => LIST.find(c => c.symbol === s) || {}, link = s => `<a href="#${esc(s)}">${esc(s)}</a>`;
+  const res = D ? await getJSON(`data/research/${D.symbol}.json`).catch(() => null) : null;
+  const PART = {gap: ['ถูกกว่าราคาที่ควรเป็น', 30], yield: ['ปันผลที่ยั่งยืน', 30], safe: ['ความมั่นคงของปันผล', 30], set50: ['อยู่ใน SET50', 10]};
+  const yrs = D ? Object.keys(D.years) : [], cv = D && D.cover, other = D && D.next.find(z => z.symbol !== D.symbol && nm(z.symbol).sector !== nm(D.symbol).sector && z.set50 && !z.swing && z.steadyYield >= 0.03);
+  const risk = res && (res.analysis_th || '').match(/ความเสี่ยงคือ.*/);
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › หุ้นปันผล</p>
+    ${D ? `<div class="hero"><div>
+      <h1>หุ้นปันผลที่เลือก ${esc(D.symbol)}<span class="full">${esc(nm(D.symbol).name_th || '')}</span></h1>
+      <div class="pair"><div class="key"><span class="small">ราคา ณ ${esc(thDate(FAIR.asOf))}</span><b>${x2(D.price)} บาท</b></div><div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(D.fair)} บาท</b><span class="small">ช่วง ${x2(D.lo)} ถึง ${x2(D.hi)}</span></div></div>
+      <p>ได้ ${nf(D.score, 0)} คะแนนจาก 100 สูงที่สุดใน ${D.count} ตัวที่ผ่านเกณฑ์ เงิน 100,000 บาทจะได้ปันผลราว ${nf(1e5 * D.yield, 0)} บาทต่อปี หรือ ${nf(9e4 * D.yield, 0)} บาทหลังหักภาษี 10% ถ้าบริษัทจ่ายเท่ากับ 12 เดือนที่ผ่านมา</p>
+      <p><a href="#${esc(D.symbol)}">เปิดหน้าบริษัท</a></p>
+    </div><div><h3>คะแนนแต่ละข้อ</h3>
+      <div class="rows">${Object.entries(PART).map(([k, [t, m]]) => `<div class="row"><span>${t}</span><div class="track"><div class="fill" style="width:${(100 * D.part[k] / m).toFixed(0)}%"></div></div><span class="v">${nf(D.part[k], 0)} จาก ${m}</span></div>`).join('')}</div>
+      <p class="note">ลองสุ่มน้ำหนักของสี่ข้อนี้ 5,000 แบบ ${esc(D.symbol)} ยังได้ที่หนึ่ง ${nf(D.robust * 100, 0)}% ของทั้งหมด</p></div></div>
+    <div class="sec"><h2>ทำไมถึงเลือกตัวนี้</h2><div class="cols"><div>
+      <h3>ราคายังต่ำกว่าที่ควรเป็น</h3><p>ราคาวันนี้ต่ำกว่าสูตร ${pct(1 - D.price / D.fair, 0)} กำไรต่อหุ้นลดจาก ${x2(D.eps)} เหลือ ${x2(D.need)} บาท หรือลดลง ${pct(1 - D.need / D.eps, 0)} สูตรถึงจะได้เท่ากับราคาวันนี้ และถ้าคิดแบบระวังมากว่ากำไรส่วนเกินหมดไปหลังปีที่ 7 สูตรยังให้ ${x2(D.short)} บาท</p>
+      <h3>ปันผลมาจากกำไรจริง</h3><p>ปันผล 12 เดือนล่าสุด ${x2(D.dps)} บาท คิดเป็น ${pct(D.yield)} ของราคา ใช้กำไรไป ${pct(D.payout, 0)}${cv && isNum(cv.ttm) ? ` เงินสดอิสระสี่ไตรมาสล่าสุดเป็น ${nf(cv.ttm, 1)} เท่าของปันผลที่จ่าย${isNum(cv.year) && cv.year < 1 ? ` แต่ทั้งปี ${+cv.fy + 543} ได้เพียง ${nf(cv.year, 1)} เท่า เพราะลงทุนมาก` : ''}` : ''}</p>
+      <p>${D.flags.length ? '<b class="down">สิ่งที่พบในงบ</b> ' + D.flags.map(esc).join(' และ ') : 'การตรวจงบไม่พบสัญญาณเตือนจากรายการที่ตรวจ'}</p>
+    </div><div><h3>ปันผลต่อหุ้นห้าปีล่าสุด (บาท)</h3><svg class="chart" id="chD5"></svg><p class="note">${D.cuts ? `มี ${D.cuts} ปีที่ลดปันผลลงเกิน 5% จากปีก่อน` : 'ไม่มีปีไหนลดปันผลเกิน 5% จากปีก่อน'} นับตามวันที่ขึ้น XD</p></div></div></div>
+    <div class="sec"><h2>อะไรทำให้คำตอบนี้ผิดได้</h2>
+      ${risk ? `<p>${esc(risk[0])}</p>` : ''}
+      <p>ราคาที่ควรเป็นมาจากกำไรในอดีต ถ้ากำไรลดลงถาวร ราคาที่ควรเป็นจะลดตาม และปันผลอาจถูกลดได้ทุกปี การถือหุ้นตัวเดียวเสี่ยงกว่าการกระจายหลายตัว${other ? ` ถ้าไม่อยากพึ่งธุรกิจกลุ่มเดียวกับ ${esc(D.symbol)} ตัวที่ได้คะแนนรองลงมาใน SET50 จากหมวดอื่นคือ ${link(other.symbol)}` : ''}</p></div>
+    <div class="sec"><h2>เทียบกับตัวอื่นที่ผ่านเกณฑ์</h2><div class="scroll"><table><thead><tr><th>หุ้น</th><th>คะแนน</th><th>ราคา</th><th>ราคาที่ควรเป็น</th><th>ปันผล 12 เดือน</th><th>ปันผลที่ใช้ให้คะแนน</th><th>จ่ายจากกำไร</th><th>SET50</th></tr></thead><tbody>${D.next.map(z => `<tr><td class="name">${link(z.symbol)}<br><span class="small muted">${esc(nm(z.symbol).sector_th || '')}</span></td><td><b>${nf(z.score, 0)}</b></td><td>${x2(z.price)}</td><td>${x2(z.fair)}<br><span class="small">${gapHTML(z.gap)}${z.swing ? ' <span class="muted">กำไรผันผวน</span>' : ''}</span></td><td>${pct(z.yield)}</td><td>${pct(z.steadyYield)}</td><td>${pct(z.payout, 0)}</td><td>${z.set50 ? 'อยู่' : 'ไม่อยู่'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">ต้องผ่านก่อนถึงจะได้คะแนน คือราคาต่ำกว่าที่ควรเป็น งบไม่มีสัญญาณร้ายแรง จ่ายปันผลครบห้าปีติดต่อกัน และจ่ายไม่เกินกำไร ปันผลที่ใช้ให้คะแนนคือค่าที่ต่ำกว่าระหว่าง 12 เดือนล่าสุดกับค่ากลางสามปี เพื่อตัดปันผลพิเศษออก ตัวที่เลือกจะเปลี่ยนเมื่อหลุดจากสามอันดับแรกหรือไม่ผ่านเกณฑ์ ไม่เปลี่ยนตามคะแนนที่ขยับเล็กน้อยรายวัน</p></div>
+    ${D.past.length ? `<div class="sec"><h2>ตัวที่เคยเลือก</h2><div class="scroll"><table><thead><tr><th>หุ้น</th><th>เริ่ม</th><th>ราคาเริ่ม</th><th>สิ้นสุด</th><th>ราคาสิ้นสุด</th></tr></thead><tbody>${D.past.map(z => `<tr><td>${link(z.symbol)}</td><td>${esc(thDate(z.since))}</td><td>${x2(z.entry)}</td><td>${esc(thDate(z.to))}</td><td>${x2(z.exit)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}` : '<h1>หุ้นปันผล</h1><p>วันนี้ไม่มีหุ้นที่ผ่านเกณฑ์ทุกข้อ</p>'}
+    <div class="sec" id="dividend-how"><h2>ราคาที่ควรเป็นคิดอย่างไร</h2>
+      <p>เริ่มจากมูลค่าทางบัญชีต่อหุ้น แล้วบวกกำไรส่วนที่เกินผลตอบแทนที่ผู้ถือหุ้นควรได้ ถ้าบริษัททำกำไรต่อทุนได้มากกว่านั้น หุ้นควรมีราคาสูงกว่าบัญชี ถ้าทำได้น้อยกว่าก็ควรต่ำกว่า สูตรนี้เรียกว่า residual income แบบสามช่วงของ Frankel และ Lee งานวิจัยของ Francis, Olsson และ Oswald ที่เทียบสามวิธีกับหุ้นสหรัฐพบว่าวิธีนี้ใกล้ราคาตลาดกว่าการคิดลดปันผลและกระแสเงินสดอิสระ</p>
+      <p>ผลตอบแทนที่ควรได้คือ ${pct(R.r)} ต่อปี มาจากพันธบัตรรัฐบาลไทย 10 ปี ${pct(R.rf, 2)} บวกค่าความเสี่ยงของหุ้นไทย ${pct(R.erp, 2)} ใช้อัตราเดียวกันทุกบริษัท กำไรที่ใช้คือค่ากลางระหว่างสี่ไตรมาสล่าสุด ปีล่าสุด และค่าเฉลี่ยหลายปี เพื่อไม่ให้ปีที่กำไรพุ่งหรือทรุดชั่วคราวบิดผล</p>
+      <h3>สูตรนี้ใช้ได้จริงแค่ไหน</h3>
+      <p>คำนวณได้ ${FAIR.count} จาก ${LIST.length} ตัว มี ${FAIR.cheap} ตัวที่ราคาวันนี้ต่ำกว่าสูตร โดยทั่วไปสูตรต่างจากราคาตลาดราว ${pct(FAIR.miss, 0)} จึงเป็นค่าประมาณกว้าง ๆ ${T ? `เราย้อนดูทุกสี่สัปดาห์ตั้งแต่กลางปี 2567 หุ้นหนึ่งในห้าที่ถูกที่สุดตามสูตรให้ผลตอบแทนเฉลี่ย ${pct(T['26'].cheap)} ในครึ่งปีถัดมา กลุ่มที่แพงที่สุดได้ ${pct(T['26'].rich)} และกลุ่มถูกชนะ ${nf(T['26'].win * 100, 0)}% ของช่วงที่ทดสอบ` : ''}</p>
+      ${T ? `<p class="note">ผลทดสอบเป็นสัญญาณที่ดีแต่ยังไม่ใช่ข้อพิสูจน์ เพราะช่วงเวลาซ้อนกัน นับเป็นช่วงที่แยกกันจริงได้เพียงราว ${nf(T['26'].separate, 0)} ช่วง และใช้รายชื่อ SET100 ชุดปัจจุบัน` : '<p class="note">'} สูตรไม่เห็นการเติบโตในอนาคต ทรัพย์สินที่ไม่อยู่ในบัญชี หรือเรื่องที่เพิ่งเกิด หุ้นที่ตลาดคาดหวังสูงจึงมักดูแพงเสมอ ที่มาของอัตราคือ <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html" target="_blank" rel="noopener">Damodaran</a> และ <a href="https://tradingeconomics.com/thailand/government-bond-yield" target="_blank" rel="noopener">Trading Economics</a> ณ ${esc(thDate(R.date))} ส่วนผลวิจัยอ่านได้ที่ <a href="https://rpc.cfainstitute.org/research/cfa-digest/2001/02/comparing-the-accuracy-and-explainability-of-dividend-free-cash-flow-and-abnormal-earnings-eq" target="_blank" rel="noopener">CFA Institute</a></p>
+      <p class="note">ข้อมูลนี้คัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div></div>`;
+  if (D) barChart($('#chD5'), yrs.map(y => String(+y + 543)), [{name: 'ปันผล', values: yrs.map(y => D.years[y]), color: 'var(--bar)'}], 1);
+  document.title = 'หุ้นปันผล · SET100';
+  return h === 'dividend-how' ? h : null;
 }
 function notFound() { app.innerHTML = `<div class="wrap"><h1>ไม่พบหน้านี้</h1><p><a href="#">กลับหน้าแรก</a></p></div>`; }
 
@@ -556,11 +638,12 @@ async function route() {
   clearObs(); hideTip(); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
-    document.querySelectorAll('header.top nav a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('header.top nav a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('dividend') ? '#dividend' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'rsi') rsiPage();
     else if (h === 'news') await newsPage();
     else if (h === 'picks') await picksPage();
+    else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);
     else await company(h.toUpperCase());
@@ -570,8 +653,8 @@ async function route() {
 }
 async function boot() {
   try {
-    const [list, sum] = await Promise.all([getJSON('data/set100.json'), getJSON('data/summary.json').catch(() => ({rows: [], meta: {}}))]);
-    LIST = list; META = sum.meta || {};
+    const [list, sum, fair] = await Promise.all([getJSON('data/set100.json'), getJSON('data/summary.json').catch(() => ({rows: [], meta: {}})), getJSON('data/fair.json').catch(() => null)]);
+    LIST = list; if (fair) FAIR = fair; META = sum.meta || {};
     (sum.rows || []).forEach(r => SUM[r.symbol] = r);
   } catch (e) { app.innerHTML = `<div class="wrap"><h1>โหลดรายชื่อหุ้นไม่สำเร็จ</h1><p class="muted">${esc(e.message)}</p></div>`; return; }
   $('#symlist').innerHTML = LIST.map(c => `<option value="${esc(c.symbol)}">${esc(c.name_th || c.name_en || '')}</option>`).join('');

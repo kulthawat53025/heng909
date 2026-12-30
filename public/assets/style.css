@@ -60,6 +60,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:tra
 .key{margin:24px 0}
 .key b{display:block;font-size:clamp(36px,4.4vw,52px);line-height:1.25}
 .key .small{color:var(--soft)}
+.pair{display:flex;flex-wrap:wrap;gap:0 48px}.pair .key b{font-size:clamp(28px,3.4vw,40px)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px 24px;margin:24px 0;padding-top:16px;border-top:1px solid var(--line)}
 .figs div b{display:block;font-size:22px;line-height:1.4}
 .figs div span{display:block;font-size:14px;line-height:1.5;color:var(--mute)}
@@ -157,7 +158,7 @@ svg.chart .ax{stroke:var(--line)}
 svg.chart .dot{fill:var(--bar)}svg.chart .dot.lo{fill:var(--lo-mark)}svg.chart .dot.hi{fill:var(--hi-mark)}
 svg.chart .off{opacity:.2}
 svg.chart a:hover .dot,svg.chart a:focus-visible .dot{stroke:var(--ink);stroke-width:2}
-.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.5;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.5;padding:4px 12px;border-radius:8px;white-space:pre}
 .tip[hidden]{display:none}
 
 @media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.band{padding-block:24px}}

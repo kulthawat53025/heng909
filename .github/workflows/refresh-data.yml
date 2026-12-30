@@ -45,6 +45,10 @@ jobs:
           python scripts/cross_scan.py
           python scripts/weekly_picks.py
 
+      - name: Fair value
+        continue-on-error: true
+        run: python scripts/fair_value.py
+
       - name: Commit if changed
         run: |
           git config user.name "set100-bot"
