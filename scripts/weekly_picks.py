@@ -199,9 +199,9 @@ def choose(df):
 def backtest(data, tdex, cost=0.0025):
     """เดินหน้าทีละสัปดาห์ ใช้ราคาปิดของสัปดาห์ก่อนกับงบปีที่ออกแล้ว (นับ 4 เดือนหลังสิ้นปี) เลือก 8 ตัว ซื้อที่ราคาเปิดต้นสัปดาห์ถัดไป แล้วเปลี่ยนชุดที่ราคาเปิดของสัปดาห์ต่อไป
     รวมปันผลที่ขึ้น XD ระหว่างถือ หักค่าซื้อขายตามจำนวนหุ้นที่เปลี่ยนจริง เทียบกับ TDEX และการถือทุกตัวเท่ากัน
-    ไม่มีงบไตรมาสย้อนหลัง จึงใช้แค่งบปี และรายชื่อ SET100 เป็นชุดปัจจุบัน ผลจึงดูดีกว่าความจริงได้
+    data มาจาก then.load() ใช้รายชื่อ SET100 และค่าเงินของสัปดาห์นั้น ไม่มีงบไตรมาสย้อนหลังพอ จึงใช้แค่งบปี
     คืน (ตารางผลรายสัปดาห์, ผลตอบแทนรายหุ้นของทุกตัวที่มีสิทธิ์ถูกเลือกในสัปดาห์นั้น)"""
-    fx = usdthb()
+    import then
     both = {s: x for s, (_, x) in data.items()} | {"TDEX": tdex}
     P, O = (pd.DataFrame({s: bars(x, k) for s, x in both.items()}) for k in (1, 2))
     monday = lambda i: i - pd.to_timedelta(i.weekday, unit="D")
@@ -214,17 +214,19 @@ def backtest(data, tdex, cost=0.0025):
         buy, sell = days[i + 1], days[i + 2] if i + 2 < len(days) else None
         end = O.loc[sell] if sell is not None else P.loc[buy]
         got = lambda s: sum(v for t, v in xd[s] if buy <= t and (sell is None or t < sell))
-        rows = {}
+        rows, inside = {}, then.members(buy)
         for s, (a, sector, x) in A.items():
+            if s not in inside:
+                continue
             a = a[[c for c in a.columns if pd.Timestamp(c) + pd.Timedelta(days=120) <= d]] if not a.empty else a
             px = P[s].loc[:d].dropna()
             sh = get(a, "Ordinary Shares Number") if a.shape[1] >= 2 else None
-            if not sh or len(px) < 53 or px.index[-1] != d:
+            if not sh or len(px) < 53 or px.index[-1] != d or "Net Income" not in a.index:
                 continue
             bank, cap = sector in BANKS, sh * px.iloc[-1]
             fl = audit(a, none, bank, sector)
             g = a.loc["Net Income"].dropna()
-            r = metrics(a, none, px, cap, baht_rate(x, A[s][0], fx), dividends(x, d), bank)
+            r = metrics(a, none, px, cap, then.rate(x, buy), dividends(x, d), bank)
             r["growth"] = (g.iloc[-1] - g.iloc[-2]) / abs(g.iloc[-2]) if len(g) > 1 and g.iloc[-2] else None
             rows[s] = {**r, "sector": sector, "cap": cap, "peak": any("จุดสูงสุด" in t for _, t in fl), "flags": len(fl), "hard": sum(h for h, _ in fl)}
         df = pd.DataFrame(rows).T
@@ -390,7 +392,8 @@ def save(out, path=OUT):
 if __name__ == "__main__":
     data = load()
     if "--test" in sys.argv:
-        r, each = backtest(data, fetch_tdex())
+        import then
+        r, each = backtest(then.load(), fetch_tdex())
         test = summary(r, each)
         print(json.dumps({k: v for k, v in test.items() if k != "list"}, ensure_ascii=False, indent=1), "turnover", round(r["turn"].mean(), 2), "IC", round(r["ic"].mean(), 3))
         save(test, TEST)

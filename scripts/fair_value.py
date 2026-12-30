@@ -130,9 +130,9 @@ def robust(cands, draws=5000):
     top = (m @ w.T).argmax(axis=0)
     return {c["symbol"]: round(float((top == j).mean()), 3) for j, c in enumerate(cands)}
 
-def history_test(data, worth=value, rate=lambda d: R):
-    """ทุกสิ้นเดือน จัดอันดับส่วนลดจากสูตรด้วยงบปีที่ออกแล้วในวันนั้น แล้วดูผลตอบแทนรวมปันผลหลังจากนั้น"""
-    fx = usdthb()
+def history_test(data, worth, rate):
+    """ทุกสิ้นเดือน จัดอันดับส่วนลดจากสูตรด้วยงบปี ดอกเบี้ย ค่าเงิน และรายชื่อ SET100 ที่รู้ในวันนั้น แล้วดูผลตอบแทนรวมปันผลหลังจากนั้น"""
+    import then
     P = pd.DataFrame({s: bars(x) for s, (_, x) in data.items()})
     days = P.index[P.index >= "2024-05-06"][::4]
     A = {s: table(x["annual"]) for s, (_, x) in data.items()}
@@ -143,13 +143,15 @@ def history_test(data, worth=value, rate=lambda d: R):
             k = P.index.get_loc(d) + h
             if k >= len(P):
                 break
-            end, z = P.index[k], {}
+            end, z, inside = P.index[k], {}, then.members(d)
             for s, (_, x) in data.items():
+                if s not in inside:
+                    continue
                 a = A[s][[c for c in A[s].columns if pd.Timestamp(c) + pd.Timedelta(days=120) <= d]] if not A[s].empty else A[s]
                 p0, p1 = P.at[d, s], P.at[end, s]
                 if a.shape[1] < 2 or p0 != p0 or p1 != p1:
                     continue
-                i = inputs(a, pd.DataFrame(), get(a, "Ordinary Shares Number"), baht_rate(x, A[s], fx), dividends(x, d))
+                i = inputs(a, pd.DataFrame(), get(a, "Ordinary Shares Number"), then.rate(x, d), dividends(x, d))
                 v = i and worth(i["b"], i["e"], i["pay"], rate(d))
                 if v and v > 0:
                     z[s] = (v / p0, (p1 + sum(y["amount"] for y in x["dividends"] if d < pd.Timestamp(y["date"]) <= end)) / p0 - 1)
@@ -169,6 +171,7 @@ def clean(v, n=4):
     return round(float(v), n) if isinstance(v, (float, np.floating)) and math.isfinite(v) else None if isinstance(v, (float, np.floating)) else v
 
 def main():
+    import then
     data = load()
     today = pd.Timestamp(dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date())
     set50 = {c["symbol"] for c, _ in data.values() if c.get("set50")}
@@ -195,7 +198,7 @@ def main():
                 "next": [{k: z[k] for k in ("symbol", "score", "part", "price", "fair", "gap", "yield", "steadyYield", "payout", "set50", "swing")} for z in c[:8]]}
     out = {"asOf": as_of, "rate": {"rf": RF, "erp": ERP, "r": R, "date": RATE_DATE}, "median": float(ratio.median()), "miss": float((ratio - 1).abs().median()), "cheap": int((ratio > 1).sum()), "count": len(ok),
            "rows": {s: {"v": round(r["v"], 2), "lo": round(r["lo"], 2), "hi": round(r["hi"], 2), "gap": r["gap"], "b": r["i"]["b"], "e": r["i"]["e"], "pay": r["i"]["pay"], "swing": r["i"]["swing"]} if r["v"] else {"v": None} for s, r in rows.items()},
-           "dividend": pick, "test": history_test(data) if "--test" in sys.argv else old.get("test")}
+           "dividend": pick, "test": history_test(then.load(), value, then.need) if "--test" in sys.argv else old.get("test")}
     save(clean(out), OUT)
     print(as_of, "ประเมินได้", len(ok), "ถูกกว่าสูตร", out["cheap"], "ค่ากลาง", round(out["median"], 2), "หุ้นปันผล", pick and pick["symbol"], "ทดสอบ", out["test"])
 
