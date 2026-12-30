@@ -8,13 +8,17 @@
 
 ```
 public/
-  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi เป็นเส้นทาง)
+  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #factors เป็นเส้นทาง)
   assets/app.js, style.css
   data/set100.json         รายชื่อ 100 บริษัทและหมวด
   data/summary.json        ตารางสรุปหน้าแรก (สร้างโดยสคริปต์)
   data/fin/<SYMBOL>.json   ราคา งบการเงิน ปันผล RSI (สร้างโดยสคริปต์ อัปเดตอัตโนมัติ)
   data/research/<SYMBOL>.json  รายได้แยกธุรกิจ นโยบายปันผล บทวิเคราะห์ (เขียนจากการค้นคว้า แก้ด้วยมือ)
+  data/factors.json        ปัจจัยและการจับคู่ที่หน้าเว็บอ่าน (สร้างโดยสคริปต์ ห้ามแก้ตรงนี้)
 data/set100.json           รายชื่อต้นฉบับที่สคริปต์อ่าน
+data/factors.json          รายการปัจจัยกลาง (แก้ด้วยมือ)
+data/sensitivity.json      การจับคู่บริษัทกับปัจจัย (แก้ด้วยมือ)
+scripts/build_factors.py   ตรวจสองไฟล์ข้างบนแล้วสร้าง public/data/factors.json
 scripts/fetch_financials.py  ดึงข้อมูลจาก Yahoo Finance
 .github/workflows/refresh-data.yml  รันสคริปต์ทุกวันทำการ 18:23 น. แล้ว commit ถ้ามีข้อมูลใหม่
 ```
@@ -25,6 +29,7 @@ scripts/fetch_financials.py  ดึงข้อมูลจาก Yahoo Finance
 2. ใน repo ไปที่ Settings > Actions > General ตั้ง Workflow permissions เป็น Read and write permissions (ให้บอท commit ข้อมูลได้)
 3. ใน Cloudflare Dashboard ไปที่ Workers & Pages > Create > Pages > Connect to Git เลือก repo นี้
 4. ตั้งค่า Framework preset: None, Build command: เว้นว่าง, Build output directory: `public`
+   ไฟล์ `wrangler.toml` กำหนดโฟลเดอร์นี้ไว้ให้แล้ว ถ้าโปรเจกต์ Pages ใช้ชื่ออื่นให้แก้ `name` ในไฟล์ให้ตรง ถ้าหน้าแรกขึ้น 404 แปลว่า Cloudflare ยังไม่ได้ใช้โฟลเดอร์ `public`
 5. กด Save and Deploy จะได้เว็บที่ `<ชื่อโปรเจกต์>.pages.dev`
 6. ทดสอบการอัปเดต: ที่แท็บ Actions ของ GitHub เลือก Refresh SET100 data แล้วกด Run workflow ถ้ามีข้อมูลใหม่ บอทจะ commit และ Cloudflare จะ deploy ใหม่เองภายในไม่กี่นาที
 
@@ -51,6 +56,16 @@ cd public && python -m http.server 8000     # เปิด http://localhost:8000
 หน้า `#rsi` เรียงหุ้นจาก RSI 14 วันต่ำไปสูง สคริปต์ `fetch_financials.py` ดึงราคาปิดรายวันย้อนหลัง 2 ปีแล้วคำนวณแบบ Wilder ผลอยู่ใน `technical` ของไฟล์ `public/data/fin/<SYMBOL>.json` และในช่อง `rsi`, `rsiPrev`, `rsiDate`, `rsiClose`, `fromHigh52` ของ `summary.json`
 
 ถ้ารันก่อน 16:45 น. ราคาของวันนั้นจะยังไม่ถูกนับ เพราะยังไม่ใช่ราคาปิด หุ้นที่ราคาขาดช่วงเกิน 20 วัน เช่น พักซื้อขายหรือควบรวมกิจการ จะเริ่มนับใหม่และยังไม่ติดอันดับจนกว่าจะมีราคาต่อเนื่องครบ 15 วันทำการ
+
+## ปัจจัยที่กระทบหุ้น
+
+หน้า `#factors` ให้เลือกปัจจัยและทิศทาง แล้วแยกหุ้นที่มักได้และเสียประโยชน์ ลิงก์ตรงใช้ `#factor-brent` สำหรับขาขึ้น และ `#factor-brent-down` สำหรับขาลง หน้าบริษัทมีส่วนปัจจัยที่ต้องจับตาจากข้อมูลชุดเดียวกัน
+
+ใน `data/factors.json` แต่ละปัจจัยมี `id` ชื่อไทยและอังกฤษ คำเรียกตอนขึ้นและลง (`up_th`, `down_th`) `ticker` ของ Yahoo Finance ถ้ามี เกณฑ์แจ้งเตือนรายวันเป็นเปอร์เซ็นต์ (`alert_pct`) คำค้นข่าว และ `leads_to` คือปัจจัยอื่นที่มักขยับตามเมื่อปัจจัยนี้ขึ้น
+
+ใน `data/sensitivity.json` แต่ละบริษัทมี 3 ถึง 6 ปัจจัย `direction` คือผลต่อหุ้นเมื่อปัจจัยขึ้น (`positive` หรือ `negative`) `strength` คือความแรง `certain` เป็น `false` เมื่อข้อมูลไม่ได้บอกชัด และ `source.quote` ต้องเป็นข้อความที่มีอยู่จริงในไฟล์ research ของบริษัทนั้น
+
+แก้แล้วรัน `python scripts/build_factors.py` สคริปต์จะบอกจุดที่ผิดและไม่เขียนทับไฟล์เดิมถ้าตรวจไม่ผ่าน ถ้าแก้ไฟล์ research จนข้อความอ้างอิงหายไป ต้องแก้ `source.quote` ให้ตรงด้วย
 
 ## ข้อควรรู้
 

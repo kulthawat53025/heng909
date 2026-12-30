@@ -28,6 +28,10 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
 
+      - name: Build factors
+        continue-on-error: true   # ถ้าแก้ไฟล์ปัจจัยผิด ราคาหุ้นยังต้องอัปเดตได้
+        run: python scripts/build_factors.py
+
       - name: Fetch data
         run: python scripts/fetch_financials.py
 

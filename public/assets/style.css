@@ -113,6 +113,28 @@ details{margin-top:16px}summary{cursor:pointer;font-size:15px}
 footer{border-top:1px solid var(--line);margin-top:24px}
 .loading{padding:40px 0;color:var(--mute)}
 
+/* ปัจจัย */
+.watch{list-style:none;margin:0;padding:0}
+.watch li{padding:16px 0;border-bottom:1px solid var(--line)}
+.watch li:last-child{border-bottom:0}
+.watch h3{margin:0 0 4px;font-size:17px}
+.watch p{margin:0 0 4px}
+.watch a{text-decoration:none}.watch a:hover{text-decoration:underline}
+.watch .small a{text-decoration:underline}
+.watch .str{float:right;font-size:14px;color:var(--soft)}
+.unsure{font-size:14px;font-weight:400;color:var(--soft);background:var(--panel);border-radius:6px;padding:2px 8px;white-space:nowrap}
+#s-fac .watch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 64px}
+#s-fac .watch li{border-bottom:0;border-top:1px solid var(--line)}
+.fpick{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px 32px;margin-top:32px}
+.fpick h2{font-size:16px;line-height:40px;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{text-align:left;padding:6px 12px;line-height:1.5}
+.opts button span{color:var(--mute);font-size:14px;margin-inline-start:4px}
+.opts button[aria-pressed=true] span{color:inherit}
+h3.side{font-size:20px;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:860px){.fpick{grid-template-columns:minmax(0,1fr);gap:0}.fpick h2{margin-top:12px}}
+
 /* กราฟ */
 svg.chart{width:100%;display:block;overflow:visible}
 svg.chart text{fill:var(--mute);font-size:12px;font-family:inherit}

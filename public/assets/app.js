@@ -225,7 +225,7 @@ async function company(sym) {
   const c = LIST.find(x => x.symbol === sym);
   if (!c) return notFound();
   app.innerHTML = `<div class="wrap"><p class="loading">กำลังโหลด ${esc(sym)}</p></div>`;
-  const [fin, r] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null)]);
+  const [fin, r, fac] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null)]);
   const q = fin ? fin.quote : {};
   const A = fin ? fin.annual : {income: {}, balance: {}, cashflow: {}};
   const Q = fin ? fin.quarterly : {income: {}, balance: {}, cashflow: {}};
@@ -255,7 +255,7 @@ async function company(sym) {
     <h3>รายได้มาจากไหน</h3>
     ${seg ? segTable(seg) : `<p class="muted">ยังหาตัวเลขรายได้แยกธุรกิจที่เชื่อถือได้ไม่เจอ${r && r.gaps ? ' ' + esc(r.gaps) : ''}</p>`}
   </div></div>
-  <div class="chips jump"><a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
+  <div class="chips jump"><a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
 
   <div class="sec" id="s-rev"><h2>โครงสร้างรายได้</h2>
     ${r ? `<p>${esc(r.revenue_drivers_th || '')}</p>` : ''}
@@ -263,6 +263,11 @@ async function company(sym) {
       ${r && r.segments_extra ? `<div><h3>อีกมุมหนึ่งของรายได้</h3>${segTable(r.segments_extra)}</div>` : ''}
       ${r && r.geography ? `<div><h3>รายได้ตามประเทศหรือภูมิภาค</h3>${segTable(r.geography)}</div>` : ''}
     </div>
+  </div>
+
+  <div class="sec" id="s-fac"><h2>ปัจจัยที่ต้องจับตา</h2>
+    ${watchHTML(sym, fac)}
+    <p class="note">ผลที่เขียนไว้เป็นแนวโน้มเมื่อปัจจัยอื่นไม่เปลี่ยน ถ้าปัจจัยลง ผลมักกลับด้าน กดชื่อปัจจัยเพื่อดูหุ้นอื่นที่ได้รับผลเดียวกัน</p>
   </div>
 
   <div class="sec" id="s-div"><h2>ปันผล</h2>
@@ -317,20 +322,80 @@ async function company(sym) {
   const fs = () => { $('#fsBox').innerHTML = stmtTable((qtr ? Q : A)[st], qtr, UNIT); [['fi', 'income'], ['fb', 'balance'], ['fc', 'cashflow']].forEach(([id, k]) => $('#' + id).setAttribute('aria-pressed', st === k)); $('#fq').setAttribute('aria-pressed', qtr); $('#fq').textContent = qtr ? 'ดูรายปี' : 'ดูรายไตรมาส'; };
   $('#fi').addEventListener('click', () => { st = 'income'; fs(); }); $('#fb').addEventListener('click', () => { st = 'balance'; fs(); }); $('#fc').addEventListener('click', () => { st = 'cashflow'; fs(); }); $('#fq').addEventListener('click', () => { qtr = !qtr; fs(); }); fs();
 }
+// ---------- ปัจจัย
+const STR = {high: ['ผลแรง', 3], medium: ['ผลปานกลาง', 2], low: ['ผลน้อย', 1]};
+const FIELD = {revenue_drivers_th: ['โครงสร้างรายได้', 's-rev'], analysis_th: ['อ่านธุรกิจนี้อย่างไร', 's-an'], recent_th: ['ความเคลื่อนไหวปี 2569', 's-an'], business_th: ['ลักษณะธุรกิจ', 's-rev']};
+const byStrength = (a, b) => STR[b.strength][1] - STR[a.strength][1];
+// ทิศทางในไฟล์บอกผลเมื่อปัจจัยขึ้น เมื่อปัจจัยลงให้กลับด้าน
+const gains = (p, up) => (p.direction === 'positive') === up;
+const factorHref = (f, up) => '#factor-' + f.id + (up ? '' : '-down');
+function watchHTML(sym, d) {
+  const ps = d && d.sensitivity[sym]; if (!ps) return '<p class="muted">โหลดข้อมูลปัจจัยไม่สำเร็จ</p>';
+  const row = p => { const f = d.factors.find(x => x.id === p.factor), good = gains(p, true), [name, id] = FIELD[p.source.field];
+    return `<li><h3><a href="${factorHref(f, true)}">${esc(f.name_th)}</a></h3>
+      <p class="eff">ถ้า${esc(f.up_th)} ${esc(sym)} มัก<b class="${good ? 'up' : 'down'}">${good ? 'ได้ประโยชน์' : 'เสียประโยชน์'}</b> <span class="muted">${STR[p.strength][0]}</span>${p.certain ? '' : ' <span class="unsure">ไม่แน่ใจ</span>'}</p>
+      <p>${esc(p.reason_th)}</p>
+      <p class="small muted">อ้างอิงข้อความ “${esc(p.source.quote)}” ในส่วน <a href="#${esc(sym)}" data-go="${id}">${name}</a></p></li>`; };
+  return `<ul class="watch">${[...ps].sort((a, b) => b.certain - a.certain || byStrength(a, b)).map(row).join('')}</ul>`;
+}
+async function factorPage(h) {
+  const d = await getJSON('data/factors.json');
+  const down = h.endsWith('-down'), id = h === 'factors' ? null : h.slice(7, down ? -5 : undefined);
+  let f = d.factors.find(x => x.id === id), up = !down;
+  if (id && !f) return notFound();
+  const cats = [...new Set(d.factors.map(x => x.category))];
+  const hits = fid => LIST.flatMap(c => (d.sensitivity[c.symbol] || []).filter(p => p.factor === fid).map(p => ({...c, ...(SUM[c.symbol] || {}), ...p})));
+  const count = Object.fromEntries(d.factors.map(x => { const a = hits(x.id); return [x.id, [a.filter(p => gains(p, true)).length, a.filter(p => !gains(p, true)).length]]; }));
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › มุมมองปัจจัย</p>
+    <h1>ปัจจัยไหนกระทบหุ้นตัวไหน</h1>
+    <p>มี ${d.factors.length} ปัจจัยให้เลือก ตั้งแต่ค่าเงินและดอกเบี้ยไปจนถึงนักท่องเที่ยวและชิป AI กดปัจจัยที่สนใจแล้วเลือกทิศทาง หน้านี้จะแยกให้ว่าหุ้นไหนใน SET100 มักได้ประโยชน์ และหุ้นไหนมักเสียประโยชน์</p>
+    <div class="fpick">${cats.map(k => `<h2>${esc(k)}</h2><div class="opts">${d.factors.filter(x => x.category === k).map(x => `<button data-f="${esc(x.id)}">${esc(x.name_th)} <span>${count[x.id][0] + count[x.id][1]}</span></button>`).join('')}</div>`).join('')}</div>
+    <p class="note">ตัวเลขท้ายชื่อคือจำนวนหุ้นที่จับคู่กับปัจจัยนั้น</p>
+    <div class="sec" id="fsec"><h2 id="fname"></h2>
+      <div class="tabs" role="group" aria-label="ทิศทางของปัจจัย"><button id="fup"></button><button id="fdn"></button></div>
+      <div id="fbox"></div></div>
+    <div class="sec"><h2>ที่มาของการจับคู่</h2>
+      <p>แต่ละบริษัทจับคู่กับปัจจัย 3 ถึง 6 ตัว โดยอ่านจากโครงสร้างรายได้และบทวิเคราะห์ในหน้าบริษัท ทุกคู่มีข้อความอ้างอิงให้ตรวจได้ในหน้านั้น คู่ที่ข้อมูลไม่ได้บอกชัดจะเขียนกำกับว่าไม่แน่ใจ</p>
+      <p>เหตุผลทุกข้อเขียนจากมุมที่ปัจจัยขึ้น เมื่อเลือกทิศทางลง หน้านี้เพียงกลับฝั่งให้ ในชีวิตจริงผลขาขึ้นกับขาลงอาจไม่เท่ากัน และราคาหุ้นยังขึ้นกับเรื่องอื่นอีกมาก ข้อมูลนี้จึงไม่ใช่คำแนะนำการลงทุน</p></div>
+  </div>`;
+  const draw = () => {
+    const all = hits(f.id).sort((a, b) => byStrength(a, b) || (b.marketCap || 0) - (a.marketCap || 0));
+    const li = p => `<li><p class="eff"><a href="#${esc(p.symbol)}"><b>${esc(p.symbol)}</b></a> <span class="muted">${esc(p.sector_th)}</span> <span class="str">${STR[p.strength][0]}</span></p><p>${esc(p.reason_th)}</p></li>`;
+    const side = (good, title) => { const a = all.filter(p => gains(p, up) === good), s = a.filter(p => p.certain), u = a.filter(p => !p.certain);
+      return `<div><h3 class="side ${good ? 'up' : 'down'}">${title} ${a.length} ตัว</h3>${a.length ? '' : '<p class="muted">ยังไม่มีหุ้นที่จับคู่ไว้ในฝั่งนี้</p>'}${s.length ? `<ul class="watch">${s.map(li).join('')}</ul>` : ''}${u.length ? `<h3><span class="unsure">ไม่แน่ใจ</span> อีก ${u.length} ตัว</h3><ul class="watch">${u.map(li).join('')}</ul>` : ''}</div>`; };
+    const chain = up ? f.leads_to.map(x => { const t = d.factors.find(y => y.id === x.factor); return `<a href="${factorHref(t, x.direction === 'up')}">${esc(x.direction === 'up' ? t.up_th : t.down_th)}</a>`; }) : [];
+    $('#fsec').hidden = false; $('#fname').textContent = f.name_th;
+    app.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f.id));
+    [['#fup', f.up_th, up], ['#fdn', f.down_th, !up]].forEach(([q, t, on]) => { $(q).textContent = t; $(q).setAttribute('aria-pressed', on); });
+    $('#fbox').innerHTML = `${chain.length ? `<p>เรื่องนี้อาจพาให้เกิดผลต่อเนื่อง ดูต่อได้ที่ ${chain.join(', ')}</p>` : ''}<div class="cols">${side(true, 'มักได้ประโยชน์')}${side(false, 'มักเสียประโยชน์')}</div>`;
+    history.replaceState(null, '', factorHref(f, up));
+    document.title = 'ถ้า' + (up ? f.up_th : f.down_th) + ' หุ้นไหนได้หุ้นไหนเสีย · SET100';
+  };
+  const show = () => $('#fsec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  app.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { f = d.factors.find(x => x.id === b.dataset.f); up = true; draw(); show(); }));
+  $('#fup').addEventListener('click', () => { up = true; draw(); });
+  $('#fdn').addEventListener('click', () => { up = false; draw(); });
+  if (f) { draw(); return 'fsec'; }
+  $('#fsec').hidden = true;
+  document.title = 'มุมมองปัจจัย · SET100';
+}
 function notFound() { app.innerHTML = `<div class="wrap"><h1>ไม่พบหน้านี้</h1><p><a href="#">กลับหน้าแรก</a></p></div>`; }
 
 // ---------- router
 async function route() {
-  clearObs(); hideTip();
+  clearObs(); hideTip(); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
-    document.querySelectorAll('header.top nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('header.top nav a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'rsi') rsiPage();
+    else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);
     else await company(h.toUpperCase());
   } catch (e) { app.innerHTML = `<div class="wrap"><h1>โหลดข้อมูลไม่สำเร็จ</h1><p class="muted">${esc(e.message)}</p></div>`; }
   window.scrollTo(0, 0);
+  if (to) document.getElementById(to)?.scrollIntoView();
 }
 async function boot() {
   try {
