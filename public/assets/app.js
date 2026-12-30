@@ -593,7 +593,7 @@ async function picksPage() {
       <h3>ทำไมตั้งขาย 1% แล้วแย่ลง</h3>
       <p>แบบซื้อตัวเดียวขายได้ตามเป้า ${nf(e.score['1goal'].hit * 100, 0)}% ของสัปดาห์ แต่ทุกครั้งที่ขายได้กำไรถูกจำกัดไว้ราว 1% และค่าซื้อกับค่าขายกินไปอีก 0.5% ส่วนสัปดาห์ที่ราคาลงยังขาดทุนเต็มจำนวน กำไรเล็ก ๆ หลายครั้งจึงไม่พอชดเชย</p>
       <h3>ซื้อหนึ่งหรือสองตัวดีไหม</h3>
-      <p>ตัวเดียวได้ผลแพ้ตลาด และเคยขาดทุนถึง ${pct(-e.score[1].drop, 0)} จากจุดสูงสุด สองตัวได้มากกว่าในช่วงนี้ แต่กำไรมาจากปี 2569 เกือบทั้งหมด (${sp1(e.score[2].years['2026'])}) ปี 2567 ได้ ${sp1(e.score[2].years['2024'])} และผลพึ่งหุ้นไม่กี่ตัว ${link(Object.keys(e.score.often)[0])} เป็นอันดับหนึ่งถึง ${Object.values(e.score.often)[0]} จาก ${e.weeks} สัปดาห์ จึงยังไม่ใช่หลักฐานว่าซื้อสองตัวดีกว่าแปดตัว${L && L.score[2].ret < L.score[8].ret ? ` และเมื่อทดสอบ${since(L.picks.from)} สองตัวได้ ${sp1(L.score[2].ret)} น้อยกว่าแปดตัวที่ได้ ${sp1(L.score[8].ret)}` : ''}</p>
+      <p>ในช่วงนี้ตัวเดียวได้ ${sp1(e.score[1].ret)} และสองตัวได้ ${sp1(e.score[2].ret)} แต่กำไรมาจากปี 2569 เกือบทั้งหมด ปีนั้นตัวเดียวได้ ${sp1(e.score[1].years['2026'])} ขณะที่ปี 2567 ได้ ${sp1(e.score[1].years['2024'])} และผลพึ่งหุ้นไม่กี่ตัว ${link(Object.keys(e.score.often)[0])} เป็นอันดับหนึ่งถึง ${Object.values(e.score.often)[0]} จาก ${e.weeks} สัปดาห์${L ? ` เมื่อทดสอบ${since(L.picks.from)} ตัวเดียวได้ ${sp1(L.score[1].ret)} สองตัวได้ ${sp1(L.score[2].ret)} และแปดตัวได้ ${sp1(L.score[8].ret)} จึงยังไม่ใช่หลักฐานว่าซื้อน้อยตัวดีกว่า` : ' จึงยังไม่ใช่หลักฐานว่าซื้อน้อยตัวดีกว่า'}</p>
       <p class="note">คิดว่าขายได้ทันทีที่ราคาสูงสุดของสัปดาห์แตะราคาที่ตั้งไว้ ซึ่งเป็นกรณีที่ดีที่สุด ราคาที่ตั้งปัดขึ้นตามช่องราคาของตลาด ถ้าขายไปแล้วไม่นับปันผลของสัปดาห์นั้น</p></div>` : ''}
     ${d.history.length ? `<div class="sec"><h2>ผลจริงของสัปดาห์ก่อน ๆ</h2><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>รายชื่อ</th><th>ผลตอบแทน</th><th>ตลาด</th></tr></thead><tbody>${d.history.map(x => `<tr><td>${esc(thDate(x.week))}</td><td class="name">${x.picks.map(p => link(p.symbol)).join(', ')}</td><td>${sp1(x.ret)}</td><td>${sp1(x.market)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
     <div class="sec"><h2>หุ้นที่ไม่เข้ารอบ</h2><div class="cols">
@@ -606,6 +606,53 @@ async function picksPage() {
   if (t) { const run = k => { let v = 1e5; return [v, ...t.list.map(x => v *= 1 + x[k])]; }, end = t.list.map(x => x[0]); multiLine($('#chTest'), [...end, d.priceDate], [{name: 'ทั้ง SET100', values: run(3), color: 'var(--bar)'}, {name: 'ตลาด', values: run(2), color: 'var(--slate)'}, {name: 'รายชื่อที่เลือก', values: run(1), color: 'var(--gold)', w: 3}], 'บาท'); }
   document.title = 'หุ้นน่าสนใจประจำสัปดาห์ · SET100';
 }
+// ---------- แผนซื้อต้นเดือน
+async function planPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const [P, N, S, L] = await Promise.all([getJSON('data/plan.json'), getJSON('data/plan_notes.json').catch(() => ({})), getJSON('data/dividend_test.json').catch(() => null), getJSON('data/long_tests.json').catch(() => null)]);
+  const nm = s => LIST.find(c => c.symbol === s) || {}, link = s => `<a href="#${esc(s)}">${esc(s)}</a>`, sp1 = v => isNum(v) ? `<span class="${sgn(v)}">${v > 0 ? '+' : ''}${pct(v)}</span>` : '–';
+  const keys = Object.keys(P.months), full = k => new Date(k + '-01T00:00:00').toLocaleDateString('th-TH', {month: 'long', year: 'numeric'}).replace('พ.ศ. ', ''), long = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const FIN = ['Banking', 'Finance & Securities', 'Insurance'], late = d => (new Date(FAIR.asOf) - new Date(d)) / 864e5 > 10, first = keys.find(k => !late(P.months[k].day)) || keys[keys.length - 1];
+  const s = S && S.plans, l = L && L.monthly.plans, ROW = [['fit', 'ซื้อทุกตัวที่ผ่านเกณฑ์เท่ากัน (แผนนี้)'], ['five', 'ไม่เกินห้าตัวต่างหมวด'], ['month', 'ตัวคะแนนสูงสุดตัวเดียว'], ['tdex', 'ตลาด (TDEX)']];
+  const draw = key => {
+    const m = P.months[key], n = m.picks.length, fin = m.picks.filter(p => FIN.includes(p.sector)), note = N[key], open = FAIR.asOf < m.day, tight = m.picks.filter(p => p.gap < 0.1);
+    const avg = m.picks.reduce((a, p) => a + p.yield, 0) / n;
+    app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › แผนซื้อต้นเดือน</p>
+    <h1>แผนซื้อเดือน${esc(full(key))}</h1>
+    <p>ซื้อหุ้นปันผลที่ราคายังต่ำกว่าที่ควรเป็นทั้ง ${n} ตัว ใส่เงินเท่ากันทุกตัว ใน${m.sure ? esc(long(m.day)) + ' ซึ่งเป็นวันทำการแรกของเดือน' : 'วันทำการแรกของเดือน'} แล้วถือยาว รายชื่อคิดจากราคาปิด ${esc(thDate(m.asOf))}</p>
+    ${keys.length > 1 ? `<p><label for="planMonth">ดูเดือน</label> <select id="planMonth">${keys.map(k => `<option value="${k}"${k === key ? ' selected' : ''}>${esc(full(k))}</option>`).join('')}</select></p>` : ''}
+    ${s && l ? `<div class="figs"><div><b>${sp1(l.fit.gain)}</b><span>ถ้าทำแบบนี้ทุกเดือน${since(L.monthly.from)}</span></div><div><b>${sp1(l.tdex.gain)}</b><span>ถ้าซื้อตลาด (TDEX) แทน</span></div><div><b>${sp1(l.fit.drop)}</b><span>ช่วงที่ขาดทุนหนักที่สุดจากจุดสูงสุด</span></div></div>` : ''}
+    <div class="sec"><h2>ซื้ออะไร ตัวละเท่าไร</h2>
+      <p class="field"><label for="budget">เงินที่จะซื้อเดือนนี้ (บาท)</label> <input id="budget" type="number" inputmode="numeric" min="0" step="1000" value="${localBudget()}"></p>
+      <div id="orders"></div>
+      <p class="note">จำนวนหุ้นคิดจากราคาปิดล่าสุดและปัดลง ราคาวันซื้อจริงจะต่างไป หุ้นที่ไม่ครบ 100 หุ้นต้องซื้อในกระดานหุ้นเศษ ซึ่งมีคนซื้อขายน้อยและอาจได้ไม่ครบในวันเดียว บางโบรกเกอร์คิดค่าธรรมเนียมขั้นต่ำต่อวัน ควรถามก่อน เพราะการทดสอบคิดค่าซื้อไว้ 0.25%</p></div>
+    <div class="sec"><h2>กติกาตอนซื้อ</h2><div class="cols">
+      <div><h3>ตั้งราคาอย่างไร</h3><p>ตั้งซื้อใกล้ราคาตลาด แต่ไม่เกินราคาที่ควรเป็นในตาราง ถ้าราคาเปิดสูงกว่านั้นให้ข้ามตัวนั้น แล้วเอาเงินไปเฉลี่ยให้ตัวที่เหลือ${tight.length ? ` ตัวที่ใกล้เพดานที่สุดคือ ${tight.map(p => link(p.symbol)).join(' ')}` : ''}</p></div>
+      <div><h3>หลังซื้อแล้วทำอะไร</h3><p>ถือต่อ เอาปันผลที่ได้ไปรวมกับเงินซื้อเดือนถัดไป ต้นเดือนหน้าดูรายชื่อใหม่ในหน้านี้ ตัวที่หลุดจากรายชื่อไม่ต้องขาย แค่ไม่ซื้อเพิ่ม เพราะนี่คือวิธีที่เราทดสอบ</p></div></div></div>
+    <div class="sec"><h2>เรื่องที่ควรรู้ก่อนซื้อ</h2>
+      <p>${fin.length} จาก ${n} ตัวเป็นธนาคาร การเงิน และประกัน หรือ ${pct(fin.length / n, 0)} ของเงิน${note && note.share ? ` ${esc(note.share)}` : ''} ถ้าหนี้เสียของประเทศเพิ่มขึ้น หุ้นกลุ่มนี้มักลงพร้อมกัน</p>
+      ${note ? `<ul class="watch">${note.news.map(x => `<li><p class="eff"><b>${link(x.symbol)}</b> <span class="muted">${esc(nm(x.symbol).sector_th || '')}</span></p><p>${esc(x.text)} <a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></p></li>`).join('')}</ul><p class="note">อ่านข่าวถึง ${esc(thDate(note.checked))} เรายังเก็บตัวเหล่านี้ไว้ในแผน เพราะวิธีที่ทดสอบซื้อทุกตัวที่ผ่านเกณฑ์โดยไม่ตัดออกตามข่าว</p>` : ''}</div>
+    ${s && l ? `<div class="sec"><h2>ทำไมเลือกวิธีนี้</h2>
+      <p>ในบรรดาวิธีซื้อหุ้นปันผลที่เราทดสอบ วิธีนี้ให้ผลใกล้กันที่สุดเมื่อเปลี่ยนช่วงเวลา และตอนที่แย่ที่สุดก็ลงน้อยกว่าวิธีอื่นในตาราง การซื้อน้อยตัวเคยได้กำไรมากในบางช่วง แต่ผลเปลี่ยนมากเมื่อเลื่อนช่วงทดสอบ${s.graham && l.graham ? ` ส่วน<a href="#dividend-graham">สูตรของ Graham</a> ที่ซื้อเดือนละตัวได้ ${sp1(s.graham.gain)} กับ ${sp1(l.graham.gain)} แต่เงินเกินครึ่งอยู่ในหุ้นสองตัวคือ TISCO กับ PTTEP จึงบอกไม่ได้ว่าเก่งเพราะวิธีหรือเพราะหุ้นสองตัวนั้น` : ''}</p>
+      <div class="scroll wraps"><table><thead><tr><th>ซื้อทุกต้นเดือน</th><th>${since(S.from)}</th><th>ขาดทุนหนักที่สุด</th><th>${since(L.monthly.from)}</th><th>ขาดทุนหนักที่สุด</th></tr></thead><tbody>${ROW.map(([k, t]) => `<tr><td class="name">${k === 'fit' ? `<b>${t}</b>` : t}</td><td>${sp1(s[k].gain)}</td><td>${sp1(s[k].drop)}</td><td>${sp1(l[k].gain)}</td><td>${sp1(l[k].drop)}</td></tr>`).join('')}</tbody></table></div>
+      <h3>เชื่อได้แค่ไหน</h3>
+      <p>ผลที่มากกว่าตลาดยังพิสูจน์ทางสถิติไม่ได้ ช่วงทดสอบยาวเพียงสี่ปีครึ่งและไม่มีวิกฤตใหญ่แบบปี 2551 หรือ 2563 ถ้าเกิดขึ้นอีก พอร์ตอาจลงเกิน 35% ได้ การทดสอบใช้งบประจำปีเท่านั้น เพราะงบไตรมาสเก่าหาไม่ได้ ส่วนรายชื่อเดือนนี้ใช้งบไตรมาสล่าสุดด้วย จึงไม่ใช่กติกาชุดเดียวกันทั้งหมด</p>
+      <p><a href="#dividend-test">ดูผลทดสอบทุกวิธี</a> และ<a href="#dividend-how">วิธีคิดราคาที่ควรเป็น</a></p></div>` : ''}
+    <p class="note">${open ? 'รายชื่อปรับตามราคาและงบล่าสุดได้จนถึงวันก่อนซื้อ หลังจากนั้นจะล็อกและไม่แก้ย้อนหลัง ' : 'รายชื่อของเดือนนี้ล็อกแล้วและจะไม่แก้ย้อนหลัง '}ตัวเลขทั้งหมดคัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div>`;
+    const box = $('#budget'), orders = () => {
+      const each = Math.max(0, +box.value || 0) / n, q = m.picks.map(p => Math.floor(each / p.price)), used = m.picks.reduce((a, p, i) => a + q[i] * p.price, 0);
+      $('#orders').innerHTML = `<p>ตัวละ ${nf(each, 0)} บาท ใช้จริงราว ${nf(used, 0)} บาท ปันผลเฉลี่ยของทั้งชุด ${pct(avg)} ต่อปีถ้าบริษัทจ่ายเท่ากับ 12 เดือนที่ผ่านมา${q.some(x => !x) ? ' <b class="down">เงินน้อยเกินไปสำหรับบางตัว</b>' : ''}</p>
+      <div class="scroll"><table><thead><tr><th>หุ้น</th><th>ราคาล่าสุด</th><th>ซื้อไม่เกิน</th><th>จำนวนหุ้น</th><th>ใช้เงิน</th><th>ปันผล 12 เดือน</th></tr></thead><tbody>${m.picks.map((p, i) => `<tr><td class="name">${link(p.symbol)}<br><span class="small muted">${esc(nm(p.symbol).sector_th || '')}${p.swing ? ' กำไรผันผวน' : ''}</span></td><td>${x2(p.price)}</td><td><b>${x2(p.fair)}</b><br><span class="small">${gapHTML(p.gap)}</span></td><td><b>${nf(q[i], 0)}</b></td><td>${nf(q[i] * p.price, 0)}</td><td>${pct(p.yield)}</td></tr>`).join('')}</tbody></table></div>`;
+    };
+    box.addEventListener('input', () => { try { localStorage.setItem('budget', box.value); } catch (e) {} orders(); });
+    orders();
+    const sel = $('#planMonth'); if (sel) sel.addEventListener('change', () => draw(sel.value));
+    document.title = `แผนซื้อเดือน${full(key)} · SET100`;
+  };
+  draw(first);
+}
+const localBudget = () => { try { return Math.max(0, +localStorage.getItem('budget')) || 10000; } catch (e) { return 10000; } };
 // ---------- หุ้นปันผลหนึ่งตัว และวิธีคิดราคาที่ควรเป็น
 async function dividendPage(h) {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
@@ -631,6 +678,7 @@ async function dividendPage(h) {
       <div class="pair"><div class="key"><span class="small">ราคา ณ ${esc(thDate(FAIR.asOf))}</span><b>${x2(D.price)} บาท</b></div><div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(D.fair)} บาท</b><span class="small">ช่วง ${x2(D.lo)} ถึง ${x2(D.hi)}</span></div></div>
       <p>ได้ ${nf(D.score, 0)} คะแนนจาก 100 สูงที่สุดใน ${D.count} ตัวที่ผ่านเกณฑ์ เงิน 100,000 บาทจะได้ปันผลราว ${nf(1e5 * D.yield, 0)} บาทต่อปี หรือ ${nf(9e4 * D.yield, 0)} บาทหลังหักภาษี 10% ถ้าบริษัทจ่ายเท่ากับ 12 เดือนที่ผ่านมา</p>
       <p><a href="#${esc(D.symbol)}">เปิดหน้าบริษัท</a></p>
+      <p>ถ้าจะซื้อเดือนนี้ ดู<a href="#plan">แผนซื้อต้นเดือน</a> ซึ่งซื้อทุกตัวที่ผ่านเกณฑ์แทนที่จะซื้อตัวเดียว</p>
       <p>ถ้าไม่อยากพึ่งหุ้นตัวเดียว ดู<a href="#basket">พอร์ตหุ้นปันผล 20 ตัว</a> ซึ่งทดสอบย้อนไปถึงปี 2551</p>
     </div><div><h3>คะแนนแต่ละข้อ</h3>
       <div class="rows">${Object.entries(PART).map(([k, [t, m]]) => `<div class="row"><span>${t}</span><div class="track"><div class="fill" style="width:${(100 * D.part[k] / m).toFixed(0)}%"></div></div><span class="v">${nf(D.part[k], 0)} จาก ${m}</span></div>`).join('')}</div>
@@ -683,7 +731,7 @@ async function dividendPage(h) {
       ${S ? `<p>สูตรของ Graham ได้ผลดีกว่าในข้อหุ้นปันผล แต่ถ้าไม่คูณด้วย 4.4 / Y การเลือกทุกเดือนจะได้ ${sp1(SP.flat.gain)} ใกล้เคียงกับสูตรเดิม ผลที่ดีกว่าจึงมาจากการเลือกค่า Y มากกว่าตัวสูตร</p>` : ''}
       <p class="note">ทั้งสองสูตรเลือกหุ้นตัวเดียวกันเป็นอันดับหนึ่งเกือบตลอดในการซื้อสัปดาห์ละตัว คือ ${link(Object.keys(E.ri.often)[0])} ${Object.values(E.ri.often)[0]} จาก ${E.weeks} สัปดาห์ ผลของแถวนั้นจึงเป็นเรื่องของหุ้นตัวเดียว ไม่ใช่ของสูตร Graham เองเตือนว่าอัตราเติบโตที่คาดไว้เชื่อถือได้น้อย ดอกเบี้ยหุ้นกู้มาจากสรุปรายไตรมาสของ ThaiBMA ซึ่งเผยแพร่เฉพาะอายุ 5 ปี</p>` : ''}
       ${E && V ? `<h3 id="dividend-long">ซื้อตัวที่ถูกที่สุดทุกสัปดาห์ เชื่อได้แค่ไหน</h3>
-      <p><b class="down">ผลของการซื้อ 2 ตัวพึ่งไม่ได้</b> ตารางข้างบนบอกว่าได้ ${sp1(V.before[2].ret)} ใน ${E.weeks} สัปดาห์ แต่เมื่อเติมงบปี 2562 ถึง 2564 จาก ก.ล.ต. ให้หุ้นที่มีข้อมูล ช่วงเวลาเดียวกันเหลือ ${sp1(V.late[2].ret)} เพราะอันดับสองของหลายสัปดาห์เปลี่ยนตัว ${link('EA')} เข้ามาแทนในบางช่วงและขาดทุนรวม ${pct(-V.held.EA, 0)} ระหว่างที่ถือ ส่วนการซื้อ 8 ตัวเปลี่ยนจาก ${sp1(V.before[8].ret)} เป็น ${sp1(V.late[8].ret)} เท่านั้น</p>
+      <p><b class="down">ผลของการซื้อ 2 ตัวพึ่งไม่ได้</b> ตารางข้างบนบอกว่าได้ ${sp1(V.before[2].ret)} ใน ${E.weeks} สัปดาห์ แต่เมื่อเติมงบปี 2562 ถึง 2564 จาก ก.ล.ต. ให้หุ้นที่มีข้อมูล ช่วงเวลาเดียวกันเหลือ ${sp1(V.late[2].ret)} เพราะอันดับสองของหลายสัปดาห์เปลี่ยนตัว ${link('EA')} เข้ามาแทนในบางช่วงและขาดทุนรวม ${pct(-V.held.EA, 0)} ระหว่างที่ถือ ส่วนการซื้อ 8 ตัวเปลี่ยนจาก ${sp1(V.before[8].ret)} เป็น ${sp1(V.late[8].ret)} ซึ่งยังชนะตลาดทั้งสองแบบ</p>
       <p>งบที่เติมเข้ามาทำให้เริ่มทดสอบได้ตั้งแต่ ${esc(thDate(V.all.from))} รวม ${V.all.weeks} สัปดาห์ โดยไม่เปลี่ยนกติกา</p>
       <div class="scroll"><table><thead><tr><th>ซื้อตัวที่ถูกที่สุดสัปดาห์ละ</th><th>ผลรวม ${V.all.weeks} สัปดาห์</th><th>ขาดทุนหนักที่สุดจากจุดสูงสุด</th>${Object.keys(V.all.tdex.years).map(y => `<th>${+y + 543}</th>`).join('')}</tr></thead><tbody>${[['2 ตัว', V.all[2]], ['8 ตัว', V.all[8]], ['ตลาด (TDEX)', V.all.tdex]].map(([n, z]) => `<tr><td class="name">${n}</td><td><b>${sp1(z.ret)}</b></td><td>${sp1(z.drop)}</td>${Object.values(z.years).map(v => `<td>${sp1(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <p style="margin-top:20px">${Object.keys(V.all.tdex.years).every(y => V.all[8].years[y] > V.all.tdex.years[y]) ? `8 ตัวชนะตลาดทุกปี` : '8 ตัวไม่ได้ชนะตลาดทุกปี'} ${Math.abs(V.all[8].t) < 2 ? 'แต่ความต่างยังแยกจากความบังเอิญไม่ได้' : 'และความต่างเห็นชัดทางสถิติ'} ถ้าจะใช้วิธีนี้ การกระจายหลายตัวจึงมีหลักฐานรองรับมากกว่าการซื้อสองตัว</p>
@@ -757,6 +805,7 @@ async function route() {
     else if (h === 'news') await newsPage();
     else if (h === 'picks') await picksPage();
     else if (h === 'basket') await basketPage();
+    else if (h === 'plan') await planPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);

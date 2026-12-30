@@ -60,7 +60,7 @@ def update(old, x, c, unit, today):
     new = json.loads(json.dumps(old)) if old else {"symbol": x["symbol"], "since": today, "seen": {}, "priceWeekly": [], "dividends": [], "revised": []}
     before = size(new)
     new |= {k: c[k] for k in ("name_th", "sector") if c.get(k)}
-    new["unit"] = unit
+    new.setdefault("unit", unit)                      # หน่วยของงบที่เก็บไว้แล้วไม่เปลี่ยนตามรอบที่ Yahoo ส่งงบผิดบริษัทมา
     merge_statements(new, x, today, new["revised"])
     k = merge_prices(new, x, today)
     if any(a < b for a, b in zip(size(new), before)):

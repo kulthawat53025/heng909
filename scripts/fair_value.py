@@ -15,7 +15,9 @@ import numpy as np
 import pandas as pd
 from weekly_picks import BANKS, ROOT, audit, baht_rate, bars, dividends, get, load, read, save, table, ttm, usdthb
 
-OUT = os.path.join(ROOT, "public", "data", "fair.json")
+OUT, PLAN = (os.path.join(ROOT, "public", "data", f) for f in ("fair.json", "plan.json"))
+# วันหยุดของตลาดปี 2570 จาก media.set.or.th/set/Documents/2026/Sep/SET_Calendar_2027.pdf ต้องเติมของปีถัดไปเมื่อประกาศ
+CLOSED = {"2027-" + d for d in ("01-01", "02-22", "04-06", "04-13", "04-14", "04-15", "05-03", "05-04", "05-20", "06-03", "07-19", "07-28", "08-12", "10-13", "10-25", "12-06", "12-10", "12-31")}
 RF, ERP, RATE_DATE = 0.0202, 0.0630, "2026-12-30"     # tradingeconomics.com 30 ธ.ค. 2026, Damodaran ม.ค. 2026 (Thailand Baa1)
 R, SPAN = RF + ERP, 0.01                              # ช่วงราคาคิดจากผลตอบแทนที่ควรได้บวกลบ 1 จุด
 KEEP_TOP = 3                                          # หุ้นปันผลที่เลือกไว้จะไม่เปลี่ยนตราบใดที่ยังอยู่ในสามอันดับแรก
@@ -171,6 +173,20 @@ def clean(v, n=4):
         return [clean(x, n) for x in v]
     return round(float(v), n) if isinstance(v, (float, np.floating)) and math.isfinite(v) else None if isinstance(v, (float, np.floating)) else v
 
+def monthly_plan(as_of, cands, data):
+    """แผนซื้อต้นเดือนหน้า คือหุ้นปันผลที่ผ่านเกณฑ์ทุกตัว เงินเท่ากัน เขียนทับทุกวันจนถึงวันสุดท้ายของเดือนนี้ พอราคาเข้าเดือนใหม่แล้วแผนของเดือนนั้นไม่ถูกแก้อีก"""
+    try:
+        months = read("public", "data", "plan.json")["months"]
+    except FileNotFoundError:
+        months = {}
+    first = (pd.Timestamp(as_of) + pd.offsets.MonthBegin(1)).normalize()
+    day = first
+    while day.weekday() > 4 or str(day.date()) in CLOSED:
+        day += pd.Timedelta(days=1)
+    months[f"{first:%Y-%m}"] = {"asOf": as_of, "day": str(day.date()), "sure": str(first.year) in {d[:4] for d in CLOSED},
+                                "picks": [{**{k: z[k] for k in ("symbol", "score", "price", "fair", "gap", "yield", "steadyYield", "payout", "swing", "flags")}, "sector": data[z["symbol"]][0]["sector"]} for z in cands]}
+    return {"months": dict(sorted(months.items()))}
+
 def main():
     import then
     data = load()
@@ -201,6 +217,7 @@ def main():
            "rows": {s: {"v": round(r["v"], 2), "lo": round(r["lo"], 2), "hi": round(r["hi"], 2), "gap": r["gap"], "b": r["i"]["b"], "e": r["i"]["e"], "pay": r["i"]["pay"], "swing": r["i"]["swing"]} if r["v"] else {"v": None} for s, r in rows.items()},
            "dividend": pick, "test": history_test(then.load(), value, then.need) if "--test" in sys.argv else old.get("test")}
     save(clean(out), OUT)
+    save(clean(monthly_plan(as_of, c, data)), PLAN)
     print(as_of, "ประเมินได้", len(ok), "ถูกกว่าสูตร", out["cheap"], "ค่ากลาง", round(out["median"], 2), "หุ้นปันผล", pick and pick["symbol"], "ทดสอบ", out["test"])
 
 if __name__ == "__main__":

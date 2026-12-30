@@ -32,6 +32,8 @@ def table(st):
             for d, v in zip(part["periods"], r["values"]):
                 if v is not None:
                     out.setdefault(r["key"], {})[d] = float(v)
+    if "Net Income" not in out and "Net Income Common Stockholders" in out:      # Yahoo ไม่มีบรรทัดกำไรสุทธิของบางบริษัท เช่น GFPT
+        out["Net Income"] = dict(out["Net Income Common Stockholders"])
     return pd.DataFrame(out).T.sort_index(axis=1) if out else pd.DataFrame()
 
 def get(t, k, i=-1):
@@ -68,6 +70,12 @@ def baht_rate(x, a, fx):
     if eq and eq > 0 and pb and pb > 0:
         return min((1.0, fx), key=lambda r: abs(math.log(eq * r * pb / cap)))
     return fx
+
+def revenue(a):
+    """รายได้รวม ถ้า Yahoo ไม่มีหรือให้ค่าที่ไม่ถึงครึ่งของรายได้จากการดำเนินงาน เช่น BTG ใช้รายได้จากการดำเนินงานแทน"""
+    none = pd.Series(np.nan, index=a.columns)
+    t, o = (a.loc[k] if k in a.index else none for k in ("Total Revenue", "Operating Revenue"))
+    return t.where(~(t.isna() | (t < 0.5 * o)), o).dropna()
 
 def audit(a, q, bank, sector=""):
     """สัญญาณเตือนในงบ คืน [(ร้ายแรงไหม, ข้อความ)]"""
@@ -120,7 +128,7 @@ def audit(a, q, bank, sector=""):
     cr = ratio(get(a, "Current Assets"), get(a, "Current Liabilities"))
     if cr is not None and cr < 0.7:
         add(False, f"สินทรัพย์หมุนเวียนมีแค่ {cr:.2f} เท่าของหนี้ระยะสั้น")
-    rev = a.loc["Total Revenue"].dropna() if "Total Revenue" in a.index else pd.Series(dtype=float)
+    rev = revenue(a)
     inv = a.loc["Inventory"].dropna() if "Inventory" in a.index else pd.Series(dtype=float)
     if len(rev) >= 2 and len(inv) >= 2 and inv.iloc[-2] > 0 and inv.iloc[-1] / (get(a, "Total Assets") or 1e30) > 0.05:
         gi, gr = inv.iloc[-1] / inv.iloc[-2] - 1, rev.iloc[-1] / rev.iloc[-2] - 1
@@ -268,9 +276,9 @@ def summary(r, each, draws=5000):
 def fetch_tdex(period="4y"):
     """กองทุน TDEX แทนตลาด ราคาเปิดและปิดรายสัปดาห์กับปันผล Yahoo บางครั้งส่งปันผลก้อนเดียวกันมาสองวัน จึงตัดตัวซ้ำ"""
     import yfinance as yf
-    from fetch_financials import retry, weekly_bars
+    from fetch_financials import daily, retry, weekly_bars
     def pull():
-        h = yf.Ticker("TDEX.BK").history(period=period, interval="1wk", auto_adjust=False)
+        h = daily(yf.Ticker("TDEX.BK"), period)
         dv = yf.Ticker("TDEX.BK").dividends
         if h is None or h.empty:
             raise RuntimeError("ไม่มีราคา TDEX")

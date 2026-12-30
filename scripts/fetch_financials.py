@@ -168,7 +168,7 @@ def rsi_block(bars, now=None):
 def fetch_rsi(sym):
     """ราคารายวัน 2 ปี (ยาวพอให้ค่าเฉลี่ยของ Wilder นิ่ง) -> RSI"""
     def get():
-        h = yf.Ticker(sym + ".BK").history(period="2y", interval="1d", auto_adjust=False)
+        h = daily(yf.Ticker(sym + ".BK"), "2y")
         if h is None or h.empty:
             raise RuntimeError("ไม่มีราคารายวัน")
         return h
@@ -176,23 +176,39 @@ def fetch_rsi(sym):
     return rsi_block([(pd.Timestamp(d).date(), num(r.get("High")), num(r.get("Close")), num(r.get("Volume")))
                       for d, r in h.iterrows()])
 
+def daily(t, period):
+    """ราคารายวัน ช่วงดึก Yahoo ส่งราคาปิดของวันล่าสุดมาว่างในชุดยาว จึงเติมจากแท่งรายสัปดาห์ซึ่งมีครบ"""
+    h = t.history(period=period, interval="1d", auto_adjust=False)
+    if h is not None and len(h) and num(h["Close"].iloc[-1]) is None and num(h["Volume"].iloc[-1]):
+        w = t.history(period="1mo", interval="1wk", auto_adjust=False)["Close"].dropna()
+        if len(w) and 0 <= (h.index[-1].date() - w.index[-1].date()).days < 7:
+            h.loc[h.index[-1], "Close"] = w.iloc[-1]
+    return h
+
 def weekly_bars(h):
-    """แท่งรายสัปดาห์ [วันจันทร์, ปิด, เปิด, สูง, ต่ำ, ปริมาณ] ถ้า Yahoo ส่งวันล่าสุดแยกมาเป็นอีกแท่งให้รวมเข้าสัปดาห์เดียวกัน"""
-    out = []
+    """แท่งรายสัปดาห์จากราคารายวัน [วันจันทร์, ปิด, เปิด, สูง, ต่ำ, ปริมาณ]
+    ไม่ใช้แท่งรายสัปดาห์ของ Yahoo เพราะสัปดาห์ที่วันจันทร์ตลาดปิด Yahoo เอาราคาปิดของสัปดาห์ก่อนมาเป็นราคาเปิด ซึ่งซื้อจริงไม่ได้"""
+    weeks = {}
     for d, r in (h.iterrows() if h is not None else ()):
         o, hi, lo, c = (num(r.get(k)) for k in ("Open", "High", "Low", "Close"))
         if c is None:
             continue
-        o, hi, lo = o or c, max(x for x in (o, hi, c) if x), min(x for x in (o, lo, c) if x)
+        o = o or c
         day = pd.Timestamp(d).date()
-        mon = str(day - dt.timedelta(days=day.weekday()))
-        v = int(num(r.get("Volume")) or 0)
-        if out and out[-1][0] == mon:
-            p = out[-1]
-            out[-1] = [mon, round(c, 3), p[2], round(max(p[3], hi), 3), round(min(p[4], lo), 3), max(p[5], v)]
-        else:
-            out.append([mon, round(c, 3), round(o, 3), round(hi, 3), round(lo, 3), v])
+        weeks.setdefault(str(day - dt.timedelta(days=day.weekday())), []).append((c, o, max(x for x in (o, hi, c) if x), min(x for x in (o, lo, c) if x), int(num(r.get("Volume")) or 0)))
+    out = []
+    for mon, l in weeks.items():
+        l = [x for x in l if x[4]] or l                 # วันที่ไม่มีการซื้อขาย Yahoo ใส่ราคาเดิมซ้ำมา
+        out.append([mon, round(l[-1][0], 3), round(l[0][1], 3), round(max(x[2] for x in l), 3), round(min(x[3] for x in l), 3), sum(x[4] for x in l)])
     return out
+
+def other_company(new, old):
+    """บางครั้ง Yahoo ส่งงบของอีกบริษัทมาแทน เช่น BANPU ได้งบของ BPP ดูจากกำไรและสินทรัพย์ของงวดเดียวกันที่ต่างไปเกินครึ่งแทบทุกงวด"""
+    off = []
+    for part, key in (("income", "Net Income"), ("balance", "Total Assets")):
+        a, b = ({p: v for r in x["annual"][part]["rows"] if r["key"] == key for p, v in zip(x["annual"][part]["periods"], r["values"]) if v} for x in (new, old))
+        off += [abs(a[p] - b[p]) > 0.5 * max(abs(a[p]), abs(b[p])) for p in a.keys() & b.keys()]
+    return len(off) >= 4 and sum(off) >= 0.75 * len(off)
 
 def relisted(d, c, old=None):
     """หุ้นที่เพิ่งจดทะเบียนใหม่หลังควบรวม Yahoo ต่อราคาและปันผลของหุ้นอีกตัวไว้ข้างหน้า ตัดทุกอย่างก่อนวันซื้อขายวันแรก (since ใน data/set100.json)
@@ -218,7 +234,7 @@ def relisted(d, c, old=None):
 
 def fetch_weekly(sym):
     def get():
-        bars = weekly_bars(yf.Ticker(sym + ".BK").history(period="10y", interval="1wk", auto_adjust=False))
+        bars = weekly_bars(daily(yf.Ticker(sym + ".BK"), "10y"))
         if not bars:
             raise RuntimeError("ไม่มีราคารายสัปดาห์")
         return bars[-520:]
@@ -229,7 +245,7 @@ def fetch(sym, old=None):
     old = old or {}
     t = yf.Ticker(sym + ".BK")
     def get():
-        return (t.info or {}, t.history(period="10y", interval="1wk", auto_adjust=False),
+        return (t.info or {}, daily(t, "10y"),
                 t.income_stmt, t.quarterly_income_stmt, t.balance_sheet, t.quarterly_balance_sheet,
                 t.cashflow, t.quarterly_cashflow, t.dividends)
     info, hist, inc_a, inc_q, bal_a, bal_q, cf_a, cf_q, dv = retry(get)
@@ -322,6 +338,10 @@ def main():
                 new, stale = fetch(s, old)
                 if not new["annual"]["income"]["periods"] and not new["priceWeekly"]:
                     raise RuntimeError("empty")
+                if old and other_company(new, old):
+                    stale.append("งบ เพราะ Yahoo ส่งงบของบริษัทอื่นมา")
+                    new |= {k: old[k] for k in ("annual", "quarterly", "ratios")}
+                    new["quote"] |= {k: old["quote"].get(k) for k in ("financialCurrency", "pb")}
                 if old and old.get("technical"):
                     new["technical"] = old["technical"]
                 d, in_row = relisted(new, c, old), 0
