@@ -15,7 +15,7 @@ from weekly_picks import ROOT, backtest, fetch_tdex, read, save, table
 API, OUT = "https://api.sec.or.th/v1/one-report/", os.path.join(ROOT, "public", "data", "value_test.json")
 START, SPLIT, YEARS = "2022-05-02", pd.Timestamp("2024-05-13"), 4
 # หุ้นที่เข้า SET100 ในแต่ละรอบตามประกาศของตลาดหลักทรัพย์ ถอยรายชื่อครึ่งแรกปี 2566 กลับไปได้ แต่ไม่รู้ตัวที่ออกไป จึงขาดหุ้นที่หลุดระหว่างปี 2565
-JOINED = {"2023-01-01": "AAV BYD DELTA JAS NEX SABUY THG", "2022-07-01": "FORTH ONEE PSL TIPH"}
+JOINED = {"2023-01-01": {"set100": "AAV BYD DELTA JAS NEX SABUY THG", "set50": "CENTEL COM7 DELTA RATCH"}, "2022-07-01": {"set100": "FORTH ONEE PSL TIPH", "set50": "BLA JMT JMART"}}
 
 def fetch(path, keep):
     if not os.path.exists(keep):
@@ -73,12 +73,17 @@ def extend(data, keep):
             done.append(s)
     return sorted(set(done))
 
-def main(keep):
+def prepare(keep):
+    """ข้อมูลของทุกตัวพร้อมงบเก่าและรายชื่อดัชนีของปี 2565 คืน (data, รายชื่อที่เติมงบได้)"""
     os.makedirs(keep, exist_ok=True)
-    data, tdex = then.load(), fetch_tdex("10y")
+    data = then.load()
     for new, prev in (("2023-01-01", "2022-07-01"), ("2022-07-01", "2022-01-01")):
-        then._rounds[prev] = {"set50": [], "set100": [s for s in then._rounds[new]["set100"] if s not in JOINED[new].split()]}
-    got = extend(data, keep)
+        then._rounds[prev] = {k: [s for s in then._rounds[new][k] if s not in v.split()] for k, v in JOINED[new].items()}
+    return data, extend(data, keep)
+
+def main(keep):
+    data, got = prepare(keep)
+    tdex = fetch_tdex("10y")
     r, each = backtest(data, tdex, COST, START, YEARS)
     O, H = prices(data, tdex, 2), prices(data, tdex, 3)
     names, _ = cheapest(data, r, fv.value, then.need, YEARS)

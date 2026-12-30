@@ -7,7 +7,7 @@
 ทุกครั้งที่ซื้อใช้เฉพาะงบ ราคา ปันผล ดอกเบี้ย ค่าเงิน รายชื่อ SET50 และ SET100 ราคาปัจจัย และข่าว ที่มีแล้วก่อนตลาดเปิดเช้าวันนั้น (ดู then.py)
 ข้อมูลเดียวที่มาจากวันนี้คือความเห็นว่าปัจจัยไหนดีหรือร้ายกับหุ้นตัวไหน (data/sensitivity.json) และรายการคำด้านล่าง
 """
-import concurrent.futures, datetime as dt, json, os, re, sys, time, urllib.parse, urllib.request
+import concurrent.futures, datetime as dt, json, multiprocessing, os, re, sys, time, urllib.parse, urllib.request
 import numpy as np
 import pandas as pd
 import fair_value as fv, then, watch_news as w
@@ -130,7 +130,7 @@ class Saver:
 
     def run(self, plan, weekly=False, book=False):
         """plan คือรายชื่อหุ้นของแต่ละสัปดาห์ weekly แบ่งเงินเดือนละก้อนเป็นรายสัปดาห์"""
-        n, cash, paid, div, flow, rows, idle = np.zeros(len(self.col)), 0.0, 0.0, 0.0, [], [], 0
+        n, cash, paid, div, flow, rows, idle, worth, unit = np.zeros(len(self.col)), 0.0, 0.0, 0.0, [], [], 0, 0.0, [1.0]
         for i, names in enumerate(plan):
             add = MONTHLY / self.size[i] if weekly else MONTHLY if i in self.first else 0
             j = [k for s in names if self.O[i, k := self.col[s]] == self.O[i, k]]
@@ -143,7 +143,8 @@ class Saver:
             on = n > 0
             got = float(n[on] @ self.D[i, on]) * (1 - TAX)
             cash, div = cash + got, div + got
-            worth = cash + float(n[on] @ self.P[i, on])
+            before, worth = worth + add, cash + float(n[on] @ self.P[i, on])
+            unit.append(unit[-1] * worth / before if before else unit[-1])
             if book:
                 rows.append((paid, worth, div, cash))
         r = {"paid": paid, "value": worth, "gain": worth / paid - 1, "dividends": div, "idle": idle}
@@ -151,6 +152,8 @@ class Saver:
             back = {v: k for k, v in self.col.items()}
             r |= {"irr": xirr(flow + [(self.end, worth)]), "held": dict(sorted(((back[k], float(n[k] * self.P[-1, k])) for k in np.flatnonzero(n)), key=lambda z: -z[1])), "cash": cash}
             ends = [*[k - 1 for k in self.first[1:]], len(self.weeks) - 1]
+            u = np.array(unit)                        # มูลค่าต่อหน่วยรายสัปดาห์ ไม่นับเงินที่ใส่เพิ่ม
+            r["drop"] = float((u / np.maximum.accumulate(u) - 1).min())
             r["months"] = [[round(v) for v in rows[e]] for e in ends]
         return r
 
@@ -162,18 +165,28 @@ def spread(sv, picks, every):
         out.append(picks[m - m % every])
     return out
 
-def main():
-    data, tdex = then.load(), fetch_tdex()
+def five(l, sector):
+    """ห้าตัวแรกตามคะแนน หมวดละหนึ่งตัว ปันผลปกติเกิน 3%"""
+    out, seen = [], set()
+    for z in l:
+        if z["steadyYield"] > 0.03 and sector[z["symbol"]] not in seen and len(out) < 5:
+            out.append(z["symbol"])
+            seen.add(sector[z["symbol"]])
+    return out
+
+def compute(data, tdex, start, deep_news):
+    global _data
+    _data, fork = data, multiprocessing.get_context("fork")      # ให้ตัวช่วยคำนวณใช้ข้อมูลชุดเดียวกัน
     sens, facts, cfg = read("data", "sensitivity.json"), read("data", "factors.json"), read("data", "news_config.json")
     names = {f["id"]: f["name_th"] for f in facts}
     end = pd.Timestamp(max(x["technical"]["date"] for _, x in load().values() if x.get("technical")))
-    sv = Saver(data, tdex, START, end)
+    sv = Saver(data, tdex, start, end)
     days = [sv.weeks[i] for i in sv.first]
-    with concurrent.futures.ProcessPoolExecutor() as pool:
+    with concurrent.futures.ProcessPoolExecutor(mp_context=fork) as pool:
         W = list(pool.map(rank_job, [(d, "ri") for d in sv.weeks], chunksize=8))
         G, flat = ([[z["symbol"] for z in l] for l in pool.map(rank_job, [(d, kind) for d in days], chunksize=4)] for kind in ("graham", "flat"))      # flat คือให้ 4.4 / Y เท่ากับหนึ่ง
     R = [W[i] for i in sv.first]
-    if "--news" in sys.argv:
+    if deep_news:
         fetch_news([(z["symbol"], d) for d, l in zip(days, R) for z in l[:DEEP]], cfg)
     news = read("data", "archive", "headlines.json")
     top = [[z["symbol"] for z in l] for l in R]
@@ -187,13 +200,14 @@ def main():
     g1 = one([l[0] if l else None for l in G])
     plans = {"support": spread(sv, one(chosen), 1), "month": spread(sv, first, 1), "quarter": spread(sv, first, 3), "half": spread(sv, first, 6), "year": spread(sv, first, 12), "keep": spread(sv, one(keep), 1),
              "top3": spread(sv, [l[:3] for l in top], 1), "graham": spread(sv, g1, 1), "grahamYear": spread(sv, g1, 12), "flat": spread(sv, one([l[0] if l else None for l in flat]), 1), "all": spread(sv, [sorted(s for s in then.members(d) if s in data) for d in days], 1), "tdex": [["TDEX"]] * len(sv.weeks)}
+    plans |= {"fit": spread(sv, top, 1), "five": spread(sv, [five(l, {s: c["sector"] for s, (c, _) in data.items()}) for l in R], 1)}
     res = {k: sv.run(p, book=True) for k, p in plans.items()}
     res["week"] = sv.run(one([l[0]["symbol"] if l else None for l in W]), weekly=True, book=True)
     for k in ("support", "month", "quarter", "half", "year", "keep", "graham", "grahamYear"):
         res[k]["buy"] = [(plans[k][i] or [None])[0] for i in sv.first]
     res["week"]["buy"] = [list(dict.fromkeys(W[i][0]["symbol"] for i in range(a, b) if W[i])) for a, b in zip(sv.first, [*sv.first[1:], len(sv.weeks)])]
     anyone = [[s for s in sorted(then.members(d)) if s in data and sv.O[i, sv.col[s]] == sv.O[i, sv.col[s]]] for i, d in zip(sv.first, days)]
-    with concurrent.futures.ProcessPoolExecutor() as pool:      # สุ่มจากทั้ง SET100 และสุ่มเฉพาะตัวที่ผ่านเกณฑ์หุ้นปันผลในเดือนนั้น อย่างละพันแบบ
+    with concurrent.futures.ProcessPoolExecutor(mp_context=fork) as pool:      # สุ่มจากทั้ง SET100 และสุ่มเฉพาะตัวที่ผ่านเกณฑ์หุ้นปันผลในเดือนนั้น อย่างละพันแบบ
         got = list(pool.map(luck_job, [(sv, p, k, 250) for p in (anyone, top) for k in range(4)]))
     luck, fit = np.concatenate(got[:4]), np.concatenate(got[4:])
     buys = []
@@ -208,10 +222,14 @@ def main():
         buys.append(b)
     out = {"from": str(days[0].date()), "to": str(end.date()), "months": [str(d.date())[:7] for d in days], "monthly": MONTHLY, "plans": res,
            "luck": {"mid": float(np.median(luck)), "beat": {k: float((luck < res[k]["gain"]).mean()) for k in res}, "fit": float(np.median(fit)), "fitBeat": {k: float((fit < res[k]["gain"]).mean()) for k in res}}, "buys": buys}
-    save(fv.clean(out), OUT)
     for k, v in res.items():
-        print(f"{k:11}", round(v["paid"]), round(v["value"]), f"{v['gain']:+.1%}", f"irr {v['irr']:.1%}", "ปันผล", round(v["dividends"]), "ว่าง", v["idle"], "ชนะสุ่ม", out["luck"]["beat"][k], out["luck"]["fitBeat"][k], len(v["held"]))
+        print(f"{k:11}", round(v["paid"]), round(v["value"]), f"{v['gain']:+.1%}", f"irr {v['irr']:.1%} ลง {v['drop']:.1%}", "ปันผล", round(v["dividends"]), "ว่าง", v["idle"], "ชนะสุ่ม", out["luck"]["beat"][k], out["luck"]["fitBeat"][k], len(v["held"]))
     print("สุ่ม", out["luck"]["mid"], out["luck"]["fit"], "\nคะแนนสูงสุด", " ".join(res["month"]["buy"]), "\nมีเหตุผล", " ".join(str(x) for x in chosen))
+    out["pool"] = [len(l) for l in top]
+    return fv.clean(out)
+
+def main():
+    save(compute(then.load(), fetch_tdex(), START, "--news" in sys.argv), OUT)
 
 if __name__ == "__main__":
     main()

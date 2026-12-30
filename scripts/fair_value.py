@@ -130,11 +130,11 @@ def robust(cands, draws=5000):
     top = (m @ w.T).argmax(axis=0)
     return {c["symbol"]: round(float((top == j).mean()), 3) for j, c in enumerate(cands)}
 
-def history_test(data, worth, rate):
+def history_test(data, worth, rate, start="2024-05-06", years=None):
     """ทุกสิ้นเดือน จัดอันดับส่วนลดจากสูตรด้วยงบปี ดอกเบี้ย ค่าเงิน และรายชื่อ SET100 ที่รู้ในวันนั้น แล้วดูผลตอบแทนรวมปันผลหลังจากนั้น"""
     import then
     P = pd.DataFrame({s: bars(x) for s, (_, x) in data.items()})
-    days = P.index[P.index >= "2024-05-06"][::4]
+    days = P.index[P.index >= start][::4]
     A = {s: table(x["annual"]) for s, (_, x) in data.items()}
     out = {}
     for h in (26, 52):
@@ -149,6 +149,7 @@ def history_test(data, worth, rate):
                     continue
                 a = A[s][[c for c in A[s].columns if pd.Timestamp(c) + pd.Timedelta(days=120) <= d]] if not A[s].empty else A[s]
                 p0, p1 = P.at[d, s], P.at[end, s]
+                a = a.iloc[:, -years:] if years else a
                 if a.shape[1] < 2 or p0 != p0 or p1 != p1:
                     continue
                 i = inputs(a, pd.DataFrame(), get(a, "Ordinary Shares Number"), then.rate(x, d), dividends(x, d))

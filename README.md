@@ -20,6 +20,7 @@ public/
   data/picks.json          หุ้นประจำสัปดาห์ ผลที่ผ่านมา และผลตรวจงบ (สร้างโดยสคริปต์)
   data/tests.json          ผลของ more_tests.py รันเองเมื่อแก้กฎหรือสูตร
   data/value_test.json     ผลของ value_long.py ทดสอบซื้อหุ้นที่ถูกกว่ามูลค่าตั้งแต่ปี 2565
+  data/long_tests.json     ผลของ long_tests.py ทดสอบทุกตารางซ้ำตั้งแต่ปี 2565
   data/dividend_test.json ผลของ dividend_test.py ซื้อหุ้นปันผลทุกเดือน พร้อมเหตุผลของแต่ละครั้ง
   data/basket.json         พอร์ตหุ้นปันผล 20 ตัว ผลจริงเทียบกับ TDEX (สร้างโดยสคริปต์ จดเพิ่มทุกวัน ห้ามแก้)
   data/basket_test.json    ผลย้อนหลังของพอร์ตนี้ตั้งแต่ปี 2551
@@ -43,6 +44,7 @@ scripts/weekly_picks.py    ตรวจงบ ให้คะแนน และ
 scripts/fair_value.py      คำนวณราคาที่ควรเป็น และเลือกหุ้นปันผลหนึ่งตัว
 scripts/more_tests.py      ทดสอบย้อนหลังแบบอื่น รันด้วยมือ (ซื้อตัวเดียว ตั้งขาย 1% และสูตรของ Graham)
 scripts/value_long.py      ทดสอบซื้อหุ้นที่ถูกกว่ามูลค่าให้ยาวขึ้น ใช้งบเก่าจาก SEC Open Data รันด้วยมือ
+scripts/long_tests.py      ทดสอบทุกตารางซ้ำให้ยาวขึ้น ใช้งบเก่าชุดเดียวกับ value_long.py รันด้วยมือ
 scripts/dividend_test.py   ทดสอบซื้อหุ้นปันผลทุกเดือน รันด้วยมือ ใส่ --news เพื่อดึงพาดหัวข่าวเก่าที่ยังไม่มี
 scripts/dividend_basket.py พอร์ตหุ้นปันผล 20 ตัว กติกาล็อกแล้ว ใส่ --test เพื่อทดสอบย้อนหลัง
 scripts/then.py            ข้อมูลเท่าที่รู้ในวันนั้น การทดสอบย้อนหลังทุกแบบอ่านผ่านไฟล์นี้
@@ -124,7 +126,7 @@ cd public && python -m http.server 8000     # เปิด http://localhost:8000
 
 `fair_value.py` ใช้สูตร residual income แบบสามช่วงของ Frankel และ Lee (1998) คำอธิบายอยู่ในหน้า `#dividend-how` อัตราผลตอบแทนที่ควรได้อยู่ที่ `RF` และ `ERP` ต้นไฟล์ ควรปรับปีละครั้งตามพันธบัตรรัฐบาลไทย 10 ปีและตารางของ Damodaran แล้วแก้ `RATE_DATE` ด้วย เกณฑ์และน้ำหนักของหุ้นปันผลอยู่ใน `dividend_scores` รันพร้อม `--test` เมื่อแก้สูตรเพื่อดูว่าหุ้นที่ถูกกว่าสูตรให้ผลตอบแทนดีกว่าจริงไหม
 
-`value_long.py` ต้องมีรหัสฟรีจาก [SEC Open Data](https://secopendata.sec.or.th/) ใน `SEC_API_KEY` และโฟลเดอร์นอก repo สำหรับเก็บงบดิบ เช่น `python scripts/value_long.py ~/sec` ใช้เวลาราว 3 นาที ให้รัน `more_tests.py` ก่อน เพราะตารางบนเว็บเทียบกับผลเดิมในช่วงเดียวกัน
+`value_long.py` ต้องมีรหัสฟรีจาก [SEC Open Data](https://secopendata.sec.or.th/) ใน `SEC_API_KEY` และโฟลเดอร์นอก repo สำหรับเก็บงบดิบ เช่น `python scripts/value_long.py ~/sec` ใช้เวลาราว 3 นาที ให้รัน `more_tests.py` ก่อน เพราะตารางบนเว็บเทียบกับผลเดิมในช่วงเดียวกัน `long_tests.py` ใช้รหัสและโฟลเดอร์เดียวกัน ใช้เวลาราว 3 นาที
 
 ## ข่าวและอีเมลแจ้งเตือน
 

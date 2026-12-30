@@ -8,6 +8,7 @@ import pandas as pd
 from weekly_picks import ROOT, read, table, get
 
 LAG = pd.Timedelta(days=120)
+YEARS = None                                          # ให้ asof ใช้งบล่าสุดกี่ปี ไม่ใส่คือทุกปีที่มี
 SEEN = {"week": 5, "month": 45, "quarter": 150}
 # สิ้นไตรมาส: พันธบัตรไทย 10 ปี, หุ้นกู้ AAA อายุ 5 ปี จากสรุปรายไตรมาสของ ThaiBMA (ไตรมาสที่ไม่มีคือหาตัวเลขไม่ได้ ใช้ไตรมาสก่อนหน้า)
 YIELD = {"2021-12-31": (.0189, None), "2022-03-31": (.0235, None), "2022-09-30": (.0321, None), "2022-12-31": (.0264, None), "2023-03-31": (.0241, .0276), "2023-06-30": (.0258, .0302), "2023-09-30": (.0318, .0348), "2023-12-31": (.0270, None), "2024-03-31": (.0251, .0290), "2024-06-30": (.0268, .0315),
@@ -71,6 +72,7 @@ def asof(x, d):
         y["dividendsByYear"][v["date"][:4]] = y["dividendsByYear"].get(v["date"][:4], 0) + v["amount"]
     for k, t in x["annual"].items():
         ix = [i for i, p in enumerate(t["periods"]) if pd.Timestamp(p) + LAG <= d]
+        ix = sorted(ix, key=lambda i: t["periods"][i], reverse=True)[:YEARS] if YEARS else ix
         y["annual"][k] = {"periods": [t["periods"][i] for i in ix], "rows": [{**q, "values": [q["values"][i] for i in ix]} for q in t["rows"]]}
     a = table(y["annual"])
     sh = get(a, "Ordinary Shares Number") if not a.empty else None
