@@ -1,0 +1,80 @@
+{
+  "symbol": "TISCO",
+  "name_th": "บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน)",
+  "name_en": "TISCO Financial Group Public Company Limited",
+  "set_industry": "Financials",
+  "set_sector": "Banking",
+  "business_th": "ทิสโก้เป็นบริษัทโฮลดิ้งของธนาคารทิสโก้และบริษัทในกลุ่ม ธุรกิจหลักคือสินเชื่อเช่าซื้อรถยนต์ สินเชื่อทะเบียนรถภายใต้แบรนด์สมหวังเงินสั่งได้ และสินเชื่อธุรกิจ พร้อมรายได้ค่าธรรมเนียมจากประกันผ่านธนาคาร จัดการกองทุนสำรองเลี้ยงชีพและกองทุนรวม และนายหน้าหลักทรัพย์ กำไรของบริษัทแม่มาจากเงินปันผลและค่าบริการที่เก็บจากบริษัทย่อย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "net interest income + fees (รายการที่เปิดเผย)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ดอกเบี้ยสุทธิ",
+        "name_en": "Net interest income",
+        "value": 13502.34,
+        "share_pct": null
+      },
+      {
+        "name_th": "รายได้ค่าธรรมเนียมและบริการสุทธิ",
+        "name_en": "Net fee and service income",
+        "value": 4999.76,
+        "share_pct": null
+      }
+    ],
+    "note_th": "จาก MD&A ปี 2568 ค่าธรรมเนียมสุทธิคำนวณจากรายได้ค่าธรรมเนียม 5,480.25 หักค่าใช้จ่ายค่าธรรมเนียม 480.49 ล้านบาท ไม่ได้รวมกำไรจาก FVTPL และรายได้อื่น จึงไม่ได้คำนวณสัดส่วน ค่าธรรมเนียมธนาคารโต 6.5% จากประกันผ่านธนาคาร ค่าธรรมเนียมจัดการกองทุนโต 8.8% ส่วนค่านายหน้าลดลง"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับส่วนต่างดอกเบี้ยของสินเชื่อรถ ซึ่งสูงกว่าธนาคารทั่วไป NIM ปี 2568 อยู่ที่ 4.82% และขยายเป็น 5% ในไตรมาส 3 ปี 2569 เพราะต้นทุนเงินฝากลดเร็วกว่าดอกเบี้ยรับ ยอดขายรถใหม่ส่งผลทั้งต่อสินเชื่อเช่าซื้อและค่าธรรมเนียมประกันผ่านธนาคาร ส่วนผลขาดทุนจากรถยึดขึ้นกับราคารถมือสอง",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายขั้นต่ำเป็นร้อยละในแหล่งที่ตรวจ ในทางปฏิบัติทิสโก้จ่ายปันผลสูงและคงที่ที่ 7.75 บาทต่อหุ้นมาหลายปี ผู้บริหารยืนยันว่าจะจ่ายปันผลเท่าปีก่อน",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่าย 7.75 บาทต่อหุ้น เป็นปันผลระหว่างกาล 2.00 บาทเมื่อ 25 ก.ย. 2568 และงวดสุดท้าย 5.75 บาทจ่าย 19 พ.ค. 2569 ครึ่งแรกปี 2569 จ่ายระหว่างกาล 2.00 บาทเมื่อ 25 ก.ย. 2569",
+  "analysis_th": "ทิสโก้ทำ ROAE ราว 17% สูงในกลุ่มธนาคาร มี NIM กว้าง สำรองต่อหนี้เสีย 192.5% และ NPL ลดเหลือ 2.01% ในไตรมาส 3 ปี 2569 ด้วยฐานทุนสูงจึงจ่ายปันผลได้สม่ำเสมอ ข้อจำกัดคือสินเชื่อโตช้ามาก เพียง 1.2% จากต้นปี และพึ่งตลาดรถยนต์ซึ่งเผชิญราคารถ EV ที่ลดลงและหนี้ครัวเรือนสูง กำไรปี 2568 ลดลง 3.5% เพราะตั้งสำรองเพิ่ม",
+  "recent_th": "ไตรมาส 3 ปี 2569 กำไร 1,804.7 ล้านบาท เพิ่มขึ้น 4.3% จากรายได้ดอกเบี้ยสุทธิที่โต 6.2% และสำรองที่ลดลง 40.3% แม้กำไรจาก FVTPL ลดลงมาก ทุนธนชาต (TCAP) เข้ามาลงทุนในหุ้นทิสโก้ตามที่โบรกเกอร์รายงาน",
+  "sources": [
+    {
+      "title": "TISCO MD&A 2025",
+      "url": "https://www.tisco.co.th/wp-content/uploads/MDA-2025E.pdf",
+      "date": "2026-01"
+    },
+    {
+      "title": "TISCO Group Annual Report 2025",
+      "url": "https://www.tisco.co.th/wp-content/uploads/2025-group-annual-report-en.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: TISCO Reports Slight Dip in 2025 Profit",
+      "url": "https://www.kaohooninternational.com/?p=574307",
+      "date": "2026-01"
+    },
+    {
+      "title": "TISCO AGM 2026 notice (dividend 7.75 baht)",
+      "url": "https://www.tisco.co.th/wp-content/uploads/004-2026-set-call-agm-2026-en.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "DAOL Securities: TISCO 4Q25 analyst meeting",
+      "url": "https://www.daolsecurities.co.th/en/assets/0ce4e3a2-746d-4516-b918-6d997d9b84c3/TISCO_260115_CR_DAOL.pdf?quality=75",
+      "date": "2026-01"
+    },
+    {
+      "title": "Kaohoon International: TISCO Reports THB1.8 Billion of Net Profit in 3Q26",
+      "url": "https://www.kaohooninternational.com/?p=592604",
+      "date": "2026-10"
+    },
+    {
+      "title": "DAOL Securities: TCAP company update (เงินปันผลรับจาก TISCO)",
+      "url": "https://www.daolsecurities.co.th/assets/dc52aa96-808b-4e9c-921c-edcebcb51996/TCAP_260223_CR_DAOL.pdf?quality=75",
+      "date": "2026-02"
+    },
+    {
+      "title": "Phillip Securities: Bank sector, signs of higher payout ratios (ปันผลระหว่างกาล 1H26)",
+      "url": "https://www.poems.com.sg/stock-research/sector-report/bank-sector-signs-of-higher-payout-ratios/",
+      "date": "2026-08"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบยอดสินเชื่อแยกกลุ่ม (เช่าซื้อ สมหวังเงินสั่งได้ ธุรกิจ) เป็นตัวเลข ไม่ได้ตัวเลขรายได้ที่มิใช่ดอกเบี้ยรวมจึงไม่มี share_pct ไม่พบถ้อยคำนโยบายปันผล ไม่ได้ตัวเลขกำไร 9 เดือนปี 2569 และไม่ทราบสัดส่วนที่ TCAP ถือในทิสโก้"
+}

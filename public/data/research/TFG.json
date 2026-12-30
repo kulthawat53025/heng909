@@ -1,0 +1,114 @@
+{
+  "symbol": "TFG",
+  "name_th": "บริษัท ไทยฟู้ดส์ กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Thaifoods Group Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "ไทยฟู้ดส์เริ่มจากธุรกิจไก่เนื้อ หมู และอาหารสัตว์ แล้วขยายไปขายตรงถึงผู้บริโภคผ่านร้านไทยฟู้ดส์ เฟรช มาร์เก็ต ซึ่งตอนนี้เป็นแหล่งรายได้ใหญ่ที่สุดเกือบครึ่งหนึ่งของทั้งกลุ่ม มีฟาร์มหมูในเวียดนามและกำลังสร้างโรงงานอาหารสัตว์และธุรกิจไก่ที่นั่น นอกจากนี้ยังส่งออกไก่ไปญี่ปุ่น",
+  "segments": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ร้านค้าปลีก (ไทยฟู้ดส์ เฟรช มาร์เก็ต)",
+        "name_en": "Retail shops",
+        "value": 9543.78,
+        "share_pct": 46.72
+      },
+      {
+        "name_th": "ไก่ (ขายภายนอก)",
+        "name_en": "Poultry",
+        "value": 4699.48,
+        "share_pct": 23.0
+      },
+      {
+        "name_th": "หมู",
+        "name_en": "Swine",
+        "value": 2895,
+        "share_pct": 14.2
+      },
+      {
+        "name_th": "อาหารสัตว์ (ขายภายนอก)",
+        "name_en": "Animal feed",
+        "value": 2883,
+        "share_pct": 14.1
+      }
+    ],
+    "note_th": "รายได้ไตรมาส 3/2569 รวม 20,425.67 ล้านบาท สี่กลุ่มรวมกันราว 98% ส่วนที่เหลือราว 2% เป็นรายได้อื่นที่ข่าวไม่ได้แยก ยังไม่พบตารางแยกส่วนงานทั้งปี 2568"
+  },
+  "segments_extra": {
+    "period": "1Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ร้านค้าปลีก",
+        "name_en": "Retail",
+        "value": null,
+        "share_pct": 45.28
+      },
+      {
+        "name_th": "ไก่",
+        "name_en": "Poultry",
+        "value": null,
+        "share_pct": 23.29
+      },
+      {
+        "name_th": "หมู",
+        "name_en": "Swine",
+        "value": null,
+        "share_pct": 14.95
+      },
+      {
+        "name_th": "อาหารสัตว์",
+        "name_en": "Animal feed",
+        "value": null,
+        "share_pct": 14.46
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": null,
+        "share_pct": 2.0
+      }
+    ],
+    "note_th": "สัดส่วนรายได้ไตรมาส 1/2569 ตามที่ไทยรัฐรายงาน"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับจำนวนสาขาร้านค้าปลีกที่เพิ่มเร็ว จาก 533 สาขาในไตรมาส 3/2568 เป็น 787 สาขาในไตรมาส 3/2569 และราคาไก่กับหมูหน้าฟาร์มในไทยและเวียดนาม การขายตรงผ่านร้านของตัวเองช่วยให้มาร์จิ้นนิ่งกว่าการขายหน้าฟาร์ม ฝั่งต้นทุนคือวัตถุดิบอาหารสัตว์ เช่น ข้าวโพดและกากถั่วเหลือง",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายปันผลจากแหล่งที่เข้าถึงได้",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "สำหรับผลประกอบการปี 2568 จ่ายระหว่างกาลสามครั้งรวม 0.40 บาท (0.075 บาท 0.225 บาท และ 0.10 บาท) และงวดสุดท้าย 0.30 บาท รวม 0.70 บาทต่อหุ้น ปี 2569 มีการจ่ายระหว่างกาลอีก 0.10 บาท จ่ายวันที่ 11 ธันวาคม 2569 รูปแบบคือจ่ายระหว่างกาลหลายครั้งในปี",
+  "analysis_th": "ไทยฟู้ดส์เปลี่ยนตัวเองจากผู้เลี้ยงสัตว์ที่กำไรแกว่งตามราคาหน้าฟาร์มมาเป็นธุรกิจอาหารที่ขายตรงถึงผู้บริโภค ปี 2568 กำไรสุทธิ 7,440 ล้านบาทจากรายได้ 73,357 ล้านบาท และหุ้นขึ้นแรงในปี 2569 จุดแข็งคือร้านค้าปลีกที่โตเกือบ 40% ต่อปีและช่วยให้อัตรากำไรขั้นต้นขึ้นเป็น 21% ความเสี่ยงคือราคาหมูและไก่ที่ยังกระทบรายได้ฟาร์ม การลงทุนสาขาที่ต้องใช้เงินมาก และการลงทุนในเวียดนามที่จะเริ่มรับรู้รายได้ปี 2570",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 20,425.67 ล้านบาท โต 11.14% กำไรสุทธิ 2,024.50 ล้านบาท โต 18.80% ร้านค้าปลีกโต 38.46% ขณะที่รายได้หมูลด 18.29% และไก่ลด 3.42% ปี 2569 บริษัทตั้งเป้ารายได้โต 10% ถึง 15% เปิดร้านถึง 850 สาขา และใช้งบลงทุน 4,000 ถึง 4,500 ล้านบาท ราว 60% ไปที่ร้านค้าปลีก",
+  "sources": [
+    {
+      "title": "Retail Expansion Drives Thaifoods Group's 3Q26 Net Profit to THB2.02 Billion (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/?p=594480",
+      "date": "2026-11"
+    },
+    {
+      "title": "Dissecting TFG: The Top-Performing SET50 Stock (Thairath Money)",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2946959",
+      "date": "2026-07"
+    },
+    {
+      "title": "TFG Targets Retail and Vietnam Expansion in 2026 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/576823",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thai Foods Group Targets Record Revenue Growth and Retail Expansion in 2026 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/580907",
+      "date": "2026-04"
+    },
+    {
+      "title": "TFG sets aggressive 2026 expansion plan (aviNews)",
+      "url": "https://avinews.com/en/tfg-sets-aggressive-2026-expansion-plan/",
+      "date": "2026-02"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบตารางรายได้แยกส่วนงานและแยกประเทศ (ไทย เวียดนาม ญี่ปุ่น) สำหรับปี 2568 และไม่พบ 9M2569 รวม ใช้ไตรมาส 3/2569 และไตรมาส 1/2569 แทน ไม่พบข้อความนโยบายปันผล ต้องดูจาก 56-1 One Report 2568 (ยื่น 31 มี.ค. 2569)"
+}

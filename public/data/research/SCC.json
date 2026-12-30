@@ -1,0 +1,113 @@
+{
+  "symbol": "SCC",
+  "name_th": "บริษัท ปูนซิเมนต์ไทย จำกัด (มหาชน)",
+  "name_en": "The Siam Cement Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Construction Materials",
+  "business_th": "SCC หรือเอสซีจี เป็นบริษัทโฮลดิ้งที่ถือหุ้นธุรกิจหลักหลายสาย ได้แก่ ปูนซิเมนต์และวัสดุก่อสร้าง สมาร์ทลีฟวิ่ง ธุรกิจจัดจำหน่ายและค้าปลีก เซรามิก (SCGD) ปิโตรเคมี (SCGC) และบรรจุภัณฑ์ (SCGP) รายได้ก้อนใหญ่ที่สุดมาจากเคมิคอลส์ รองลงมาคือกลุ่มวัสดุก่อสร้างและค้าปลีก กับบรรจุภัณฑ์ ยอดขายครึ่งหนึ่งอยู่ในไทย อีกเกือบหนึ่งในสามมาจากอาเซียน",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "เคมิคอลส์ (SCGC)",
+        "name_en": "SCG Chemicals (SCGC)",
+        "value": 209313.0,
+        "share_pct": 36.66
+      },
+      {
+        "name_th": "สมาร์ทลีฟวิ่ง และจัดจำหน่ายและค้าปลีก",
+        "name_en": "SCG Smart Living and SCG Distribution & Retail",
+        "value": 131813.0,
+        "share_pct": 23.09
+      },
+      {
+        "name_th": "แพคเกจจิ้ง (SCGP)",
+        "name_en": "SCGP (packaging)",
+        "value": 124374.0,
+        "share_pct": 21.79
+      },
+      {
+        "name_th": "ซีเมนต์และผลิตภัณฑ์ก่อสร้างเพื่อความยั่งยืน",
+        "name_en": "SCG Cement and Green Solutions",
+        "value": 82723.0,
+        "share_pct": 14.49
+      },
+      {
+        "name_th": "เซรามิก (SCGD)",
+        "name_en": "SCG Decor (SCGD)",
+        "value": 22676.0,
+        "share_pct": 3.97
+      }
+    ],
+    "note_th": "ตัวเลขรายได้ของแต่ละธุรกิจเป็นยอดก่อนตัดรายการระหว่างกัน รวมกันได้ 570,899 ล้านบาท ส่วนรายได้จากการขายรวมหลังตัดรายการระหว่างกันและรายการอื่นเท่ากับ 496,925 ล้านบาท สัดส่วนร้อยละในตารางนี้คำนวณจากยอดรวมก่อนตัดรายการ จึงไม่ใช่สัดส่วนของรายได้รวมในงบ"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ประเทศไทย",
+        "name_en": "Thailand",
+        "value": null,
+        "share_pct": 53.0
+      },
+      {
+        "name_th": "อาเซียนนอกประเทศไทย (รวมเวียดนามราวร้อยละ 9)",
+        "name_en": "ASEAN excluding Thailand (incl. Vietnam ~9%)",
+        "value": null,
+        "share_pct": 29.0
+      },
+      {
+        "name_th": "ภูมิภาคอื่น (จีน เอเชียใต้ เอเชียตะวันออก สหรัฐฯ และอื่น ๆ)",
+        "name_en": "Rest of world",
+        "value": null,
+        "share_pct": 18.0
+      }
+    ],
+    "note_th": "สัดส่วนยอดขายตามประเทศจากเอกสารนำเสนอนักวิเคราะห์ 4Q2025 ภูมิภาคอื่นแบ่งเป็นจีนร้อยละ 4 เอเชียใต้ร้อยละ 4 เอเชียตะวันออกร้อยละ 3 สหรัฐฯ ร้อยละ 1 และอื่น ๆ ร้อยละ 6"
+  },
+  "revenue_drivers_th": "กำไรของเอสซีจีแกว่งตามสเปรดปิโตรเคมีของ SCGC เป็นหลัก ปี 2568 SCGC ขาดทุนจากสต็อกสินค้า 3,477 ล้านบาทเพราะมาร์จิ้นโลกถูกบีบ ฝั่งปูนซิเมนต์ขึ้นกับงานก่อสร้างภาครัฐและปริมาณขาย ปี 2568 ความต้องการปูนเทาในไทยโตร้อยละ 2 เวียดนามโตร้อยละ 12 กัมพูชาโตร้อยละ 13 ส่วนบรรจุภัณฑ์ถูกกดดันจากการแข่งขันด้านราคา ค่าเงินบาทที่แข็งค่าขึ้นราว 2.4 บาทต่อดอลลาร์ก็ทำให้รายได้ที่แปลงเป็นบาทลดลง",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายปันผลอย่างเป็นทางการในแหล่งที่ตรวจสอบรอบนี้ ข้อมูลที่ยืนยันได้คือปันผลปี 2568 คิดเป็นราวร้อยละ 43 ของกำไรสุทธิที่รายงาน 14,075 ล้านบาท",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ปี 2568 จ่ายรวมหุ้นละ 5.00 บาท คิดเป็นเงิน 6,000 ล้านบาท แบ่งเป็นงวดครึ่งปีแรกและครึ่งปีหลังงวดละ 2.50 บาท ที่ประชุมผู้ถือหุ้นวันที่ 25 มีนาคม 2569 อนุมัติแล้ว",
+  "analysis_th": "จุดแข็งของเอสซีจีคือฐานธุรกิจกว้างและกระแสเงินสดยังดี ปี 2568 EBITDA ที่ปรับรายการพิเศษแล้วอยู่ที่ 55,012 ล้านบาท หนี้สุทธิลดลง 14,845 ล้านบาท และ Net debt to EBITDA ดีขึ้นเป็น 5.5 เท่าจาก 6.3 เท่า แต่กำไรปกติยังบาง คือ 4,962 ล้านบาท เพราะเคมิคอลส์อยู่ในวัฏจักรขาลง ปี 2568 บริษัทปิดหรือปรับธุรกิจที่ไม่ทำกำไร เช่น แพลตฟอร์ม NocNoc ใช้ค่าใช้จ่ายราว 5,300 ล้านบาท สิ่งที่ต้องติดตามคือสเปรดปิโตรเคมี ความคืบหน้าโครงการ LSP และการฟื้นตัวของงานก่อสร้างในไทย",
+  "recent_th": "ต้นปี 2569 เอสซีจีตั้งเป้ารายได้โตร้อยละ 1 ถึง 3 ให้เกิน 5 แสนล้านบาท และคาดว่า EBITDA จะสูงกว่าปีก่อน วางงบลงทุนราว 30,000 ล้านบาท ส่วนโครงการ LSP ใช้อีเทนเป็นวัตถุดิบ คาดว่าจะเริ่มดำเนินการก่อนสิ้นปี 2570",
+  "sources": [
+    {
+      "title": "SCC Analyst Conference 4Q2025 (presentation)",
+      "url": "https://scc.listedcompany.com/misc/presentations/20260129-scc-analyst-conference-4q2025.pdf",
+      "date": "2026-01"
+    },
+    {
+      "title": "Kaohoon International: SCG Announces 2025 EBITDA",
+      "url": "https://www.kaohooninternational.com/markets/575700",
+      "date": "2026-01"
+    },
+    {
+      "title": "Kaohoon International: SCC's Net Profit Surges 122% in 2025",
+      "url": "https://www.kaohooninternational.com/markets/577394",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thairath: SCG targets revenue over 500 billion baht, LSP by 2027",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2910891",
+      "date": "2026-01"
+    },
+    {
+      "title": "SET factsheet SCC",
+      "url": "https://www.set.or.th/en/market/product/stock/quote/SCC/factsheet",
+      "date": "2026-07"
+    },
+    {
+      "title": "Prachachat: SCC AGM approves 5.00 baht dividend",
+      "url": "https://www.prachachat.net/finance/news-1984201",
+      "date": "2026-03"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่ได้ตารางรายได้แยกธุรกิจงวด 9M2026 และไม่พบข้อความนโยบายปันผลอย่างเป็นทางการ ตัวเลขรายได้ตามประเทศมีเฉพาะสัดส่วนร้อยละ"
+}

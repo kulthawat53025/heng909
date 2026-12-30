@@ -1,0 +1,105 @@
+{
+  "symbol": "CRC",
+  "name_th": "บริษัท เซ็นทรัล รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "Central Retail Corporation Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Commerce",
+  "business_th": "เซ็นทรัล รีเทลเป็นกลุ่มค้าปลีกหลายรูปแบบในไทยและเวียดนาม แบ่งเป็นกลุ่มอาหาร (Tops, Tops Daily, Go Wholesale, GO! และ Lan Chi ในเวียดนาม) กลุ่มฮาร์ดไลน์ (ไทวัสดุ, เพาเวอร์บาย, ออฟฟิศเมท, บีทูเอส) และกลุ่มแฟชั่น (ห้างเซ็นทรัล โรบินสัน ซูเปอร์สปอร์ต) และมีรายได้ค่าเช่าจากศูนย์การค้า 77 แห่ง ปี 2568 ขายธุรกิจห้าง Rinascente ในอิตาลีออกไปแล้ว",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "อาหาร",
+        "name_en": "Food",
+        "value": 111770.0,
+        "share_pct": 43.9
+      },
+      {
+        "name_th": "ฮาร์ดไลน์",
+        "name_en": "Hardline",
+        "value": 74940.0,
+        "share_pct": 29.4
+      },
+      {
+        "name_th": "แฟชั่น",
+        "name_en": "Fashion",
+        "value": 67910.0,
+        "share_pct": 26.7
+      }
+    ],
+    "note_th": "ตัวเลขรายกลุ่มมาจากตาราง Revenue by Segment ของ StockAnalysis (อ้างอิงข้อมูล S&P Global จากงบ) เป็นยอดก่อนตัดรายการระหว่างกลุ่ม 25,980 ล้านบาท ผลรวมหลังตัดรายการเท่ากับ 228,640 ล้านบาท สัดส่วนคิดจากยอดรวมก่อนตัดรายการ 254,620 ล้านบาท รายได้รวมจากการดำเนินงานต่อเนื่อง (ไม่รวมอิตาลี) ที่บริษัทรายงานคือ 253,165 ล้านบาท ซึ่งรวมค่าเช่าและรายได้อื่นด้วย"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": null,
+        "share_pct": 80.0
+      },
+      {
+        "name_th": "เวียดนาม",
+        "name_en": "Vietnam",
+        "value": null,
+        "share_pct": 20.0
+      }
+    ],
+    "note_th": "สัดส่วนยอดขายตามที่บริษัทแถลงแผนปี 2569 ไทยมี 3,596 ร้านใน 63 จังหวัด เวียดนามมี 127 ร้านใน 26 จังหวัด"
+  },
+  "revenue_drivers_th": "รายได้ขึ้นกับยอดขายสาขาเดิมของทั้งสามกลุ่ม ซึ่งติดลบมาราว 18 เดือนจนถึงไตรมาส 4/2568 (อาหาร -4% ฮาร์ดไลน์ -4% แฟชั่น -3%) ก่อนฟื้นในปี 2569 โดยไตรมาส 3/2569 SSSG กลุ่มอาหารบวก 7% ปัจจัยอื่นคือจำนวนสาขา Tops Daily และ Go Wholesale นักท่องเที่ยวที่ช้อปในห้าง ค่าเงินดองเวียดนาม และต้นทุนการเงินที่ลดลงเมื่อบริษัทใช้เงินจากการขาย Rinascente ลดหนี้",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายปันผลในแหล่งที่ตรวจรอบนี้",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "จากผลงานปี 2568 เสนอจ่ายปันผลปกติ 0.53 บาทต่อหุ้น และปันผลพิเศษงวดที่สองจากการขาย Rinascente อีก 0.58 บาท รวม 1.11 บาท ก่อนหน้านั้นจ่ายปันผลพิเศษงวดแรก 0.70 บาทในปี 2568 ปันผลพิเศษเป็นรายการครั้งคราวจากการขายธุรกิจ ไม่ใช่ระดับปกติ",
+  "analysis_th": "CRC กำลังปรับพอร์ตชัด ขาย Rinascente ในอิตาลี ออกจาก Nguyen Kim ในเวียดนาม ปิดสาขาเพาเวอร์บาย บีทูเอส และออฟฟิศเมทที่ไม่ทำกำไร แล้วหันไปเน้นอาหาร สุขภาพและความงาม และแฟชั่นแบรนด์ลิขสิทธิ์ ผลคือกำไรเริ่มฟื้นในปี 2569 และหนี้ลดลง หนี้มีภาระดอกเบี้ยสุทธิต่อทุนอยู่ที่ 0.8 เท่า แต่ยอดขายสาขาเดิมของฮาร์ดไลน์และแฟชั่นยังไม่กลับมาบวกอย่างมั่นคง และเวียดนามยังต้องพิสูจน์ฝีมือการบริหาร ที่ต้องติดตามคือ SSSG รายกลุ่ม และว่าการเติบโตของกลุ่มอาหารชดเชยความอ่อนแอของฮาร์ดไลน์ได้ต่อเนื่องหรือไม่",
+  "recent_th": "ไตรมาส 3/2569 รายได้รวม 61,185 ล้านบาท โต 4.9% กำไรสุทธิจากการดำเนินงานต่อเนื่อง 2,181 ล้านบาท โต 70% กลุ่มอาหารขาย 24,882 ล้านบาท โต 11.5% แฟชั่น 13,334 ล้านบาท โต 8.6% ต้นทุนการเงินลดลง 24.6% ต้นปี 2569 บริษัทรวมธุรกิจอาหารไทยและเวียดนามไว้ใต้ CEO คนเดียว และเข้าถือหุ้น 40% ใน JD Sports ประเทศไทย",
+  "sources": [
+    {
+      "title": "StockAnalysis: CRC Revenue by Segment (S&P Global data)",
+      "url": "https://stockanalysis.com/quote/bkk/CRC/financials/metrics",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: Central Retail Closes Q4 with 17% Core Profit Surge, Proposes 1.11 Baht Dividend",
+      "url": "https://www.kaohooninternational.com/markets/578204",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: Central Retail Accelerates Innovation in Action Strategy for 2026",
+      "url": "https://www.kaohooninternational.com/markets/578967",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: CRC Positioned for Growth in 2026 (broker note)",
+      "url": "https://www.kaohooninternational.com/markets/578958",
+      "date": "2026-03"
+    },
+    {
+      "title": "Inside Retail: Inside Central Retail's new strategy",
+      "url": "https://insideretail.asia/2026/03/15/inside-central-retails-new-strategy-to-become-thailands-market-leader/",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: Central Retail's Profit Surges 70% in 3Q26",
+      "url": "https://kaohooninternational.com/markets/594453",
+      "date": "2026-11"
+    },
+    {
+      "title": "Inside Retail: How is Central Retail reshaping its sprawling retail empire",
+      "url": "https://insideretail.com.au/business/how-is-central-retail-reshaping-its-sprawling-retail-empire-202609",
+      "date": "2026-09"
+    },
+    {
+      "title": "Inside Retail: Why is Central Retail's strategic reset still a work in progress",
+      "url": "https://insideretail.com.au/business/why-is-central-retails-strategic-reset-still-a-work-in-progress-202611",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตัวเลขรายกลุ่มมาจากผู้รวบรวมข้อมูล (StockAnalysis/S&P) ไม่ได้ตรวจกับหมายเหตุงบหรือ One Report โดยตรง ไม่พบมูลค่าบาทรายประเทศ ไม่พบรายได้ค่าเช่าปี 2568 แยก ไม่พบถ้อยคำนโยบายปันผล"
+}

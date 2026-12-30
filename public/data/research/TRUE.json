@@ -1,0 +1,105 @@
+{
+  "symbol": "TRUE",
+  "name_th": "บริษัท ทรู คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "True Corporation Public Company Limited",
+  "set_industry": "Technology",
+  "set_sector": "Information & Communication Technology",
+  "business_th": "ทรูเกิดจากการควบรวมทรูกับดีแทค ให้บริการมือถือภายใต้ทรูมูฟ เอช และดีแทค สิ้นปี 2568 มีลูกค้ามือถือ 47.5 ล้านเลขหมาย นอกจากนี้มีเน็ตบ้านทรูออนไลน์ 3.26 ล้านราย และทีวีบอกรับสมาชิกทรูวิชั่นส์ 1.05 ล้านราย รายได้ราวสองในสามมาจากค่าบริการมือถือ ที่เหลือคือเน็ตบ้าน การขายเครื่อง และค่าเช่าโครงข่าย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ค่าบริการมือถือ",
+        "name_en": "Mobile service",
+        "value": 130104.0,
+        "share_pct": 66.5
+      },
+      {
+        "name_th": "ทรูออนไลน์ (เน็ตบ้าน)",
+        "name_en": "Online (fixed broadband)",
+        "value": 25663.0,
+        "share_pct": 13.1
+      },
+      {
+        "name_th": "ทรูวิชั่นส์ (Pay TV)",
+        "name_en": "Pay TV",
+        "value": 6032.0,
+        "share_pct": 3.1
+      },
+      {
+        "name_th": "บริการอื่น",
+        "name_en": "Other services",
+        "value": 3020.0,
+        "share_pct": 1.5
+      },
+      {
+        "name_th": "ขายสินค้าและเครื่อง",
+        "name_en": "Product sales",
+        "value": 18957.0,
+        "share_pct": 9.7
+      },
+      {
+        "name_th": "ค่าเช่าโครงข่ายและคลื่น",
+        "name_en": "Network rental",
+        "value": 10893.0,
+        "share_pct": 5.6
+      },
+      {
+        "name_th": "ค่า IC",
+        "name_en": "Interconnection",
+        "value": 1000.0,
+        "share_pct": 0.5
+      }
+    ],
+    "note_th": "จาก MD&A ในแบบ 56-1 One Report 2568 รายได้รวม 195,669 ล้านบาท รายได้บริการไม่รวม IC 164,819 ล้านบาท ค่าเช่าโครงข่ายลดลงหลังสัญญาเช่าโครงข่ายกับ NT หมดอายุเมื่อ 3 สิงหาคม 2568"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ตัวแปรหลักคือจำนวนลูกค้ามือถือและ ARPU ปี 2568 ARPU เฉลี่ยอยู่ที่ 220 บาทต่อเดือน รายเดือน 423 บาท เติมเงิน 127 บาท ส่วนเน็ตบ้านอยู่ที่ 500 บาท ลูกค้าที่เปลี่ยนจากเครื่อง 4G หรือ 3G มาใช้เครื่อง 5G จ่ายเพิ่มราว 10 ถึง 15% ฝั่งกำไร ทรูได้ประโยชน์จากการลดต้นทุนหลังควบรวม EBITDA ปี 2568 โต 7% แม้รายได้รวมลดลง ภาระดอกเบี้ยจากหนี้สูงยังเป็นตัวกดกำไรสุทธิ",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 50 ของกำไรสุทธิตามงบการเงินรวม หลังหักทุนสำรองตามกฎหมาย จ่ายปีละสองครั้ง",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ปี 2568 เป็นปีแรกที่จ่ายปันผลหลังควบรวม ปันผลระหว่างกาลจากผลงาน 9 เดือน 0.19 บาทต่อหุ้น รวม 6,600 ล้านบาท และงวดสุดท้าย 0.12 บาทต่อหุ้น รวมราว 4,100 ล้านบาท อัตราจ่ายงวดสุดท้ายสูงกว่ากำไร (104%) สำหรับปี 2569 ประกาศปันผลระหว่างกาลหลังไตรมาส 3 อีก 0.16 บาทต่อหุ้น รวม 5,500 ล้านบาท",
+  "analysis_th": "ทรูพลิกจากขาดทุนมามีกำไรต่อเนื่องเจ็ดไตรมาสถึงไตรมาส 3 ปี 2569 และกำไรไตรมาสล่าสุดสูงสุดตั้งแต่ควบรวม ผลจากการลดต้นทุนเห็นชัด แต่รายได้ยังโตช้า ปี 2568 รายได้บริการไม่รวม IC ลดลง 0.7% และรายได้รวมลดลงจากค่าเช่าโครงข่ายที่หายไป หนี้ยังสูง แม้อัตราหนี้ต่อ EBITDA ลดจาก 4.0 เท่าเหลือ 3.6 เท่า เรื่องที่ควรติดตามคือการเติบโตของ ARPU จากการย้ายลูกค้าไป 5G งบลงทุนปี 2569 ที่ 25,000 ถึง 27,000 ล้านบาท และความไม่แน่นอนด้านกฎหมายที่บริษัทกล่าวถึงในไตรมาส 2",
+  "recent_th": "ไตรมาส 1 ปี 2569 กำไรสุทธิทำสถิติใหม่ 6,589 ล้านบาท ไตรมาส 3 รายได้บริการ 41,600 ล้านบาท โต 2.0% เมื่อปรับฐานแล้ว EBITDA 28,500 ล้านบาท กำไรสุทธิ 6,700 ล้านบาท ไตรมาสนี้มีน้ำท่วมกระทบลูกค้าราว 1 ล้านครัวเรือน และบริษัทตั้งค่าชดเชยไว้ในงบแล้ว",
+  "sources": [
+    {
+      "title": "True Corporation 56-1 One Report 2025, Enclosure 4 (MD&A)",
+      "url": "https://investor.true.th/storage/downloads/financial-documents/2025/true-or2025-enc-04-en.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "True Corporation IR: Dividend policy",
+      "url": "https://investor.true.th/en/dividend",
+      "date": "2026"
+    },
+    {
+      "title": "True Corporation Q4 2025 press release",
+      "url": "https://www.true.th/blog/en/q4-2025-2/",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: True first interim dividend 9M25",
+      "url": "https://www.kaohooninternational.com/markets/569276",
+      "date": "2025-11"
+    },
+    {
+      "title": "Quartr: TRUE Q3 2026 earnings summary",
+      "url": "https://quartr.com/events/true-corporation-public-company-limited-true-q3-2026_FLx7ZwNr",
+      "date": "2026-11"
+    },
+    {
+      "title": "Mitihoon: True Q3 2026 results and THB5.5bn interim dividend",
+      "url": "https://www.mitihoon.com/?p=691492",
+      "date": "2026-11"
+    },
+    {
+      "title": "Thairath Online: Q1/2026 telecom results",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2931416",
+      "date": "2026-05"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบรายได้แยกตามส่วนงานของงวด 9M2026 ส่วนรายละเอียดความไม่แน่นอนด้านกฎหมายที่บริษัทอ้างถึงในไตรมาส 2 ปี 2569 ยังไม่ได้ตรวจสอบ"
+}

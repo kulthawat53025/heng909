@@ -1,0 +1,137 @@
+{
+  "symbol": "CCET",
+  "name_th": "บริษัท แคล-คอมพ์ อีเล็คโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "Cal-Comp Electronics (Thailand) Public Company Limited",
+  "set_industry": "Technology",
+  "set_sector": "Electronic Components",
+  "business_th": "แคล-คอมพ์รับจ้างผลิตสินค้าอิเล็กทรอนิกส์ (EMS) ให้แบรนด์ต่างประเทศ สินค้ากลุ่มใหญ่ที่สุดคืออุปกรณ์ต่อพ่วงคอมพิวเตอร์ เช่น เครื่องพิมพ์และอุปกรณ์จัดเก็บข้อมูล รองลงมาคือผลิตภัณฑ์โทรคมนาคม ฐานผลิตหลักอยู่ในไทย และมีบริษัทย่อยในไต้หวัน บราซิล และฟิลิปปินส์ ธุรกิจนี้ยอดขายใหญ่แต่อัตรากำไรขั้นต้นอยู่ราว 5%",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "อุปกรณ์ต่อพ่วงคอมพิวเตอร์",
+        "name_en": "Computer peripherals",
+        "value": 147940.0,
+        "share_pct": 106.5
+      },
+      {
+        "name_th": "ผลิตภัณฑ์โทรคมนาคม",
+        "name_en": "Telecommunication products",
+        "value": 18140.0,
+        "share_pct": 13.1
+      },
+      {
+        "name_th": "รายได้ค่าบริการ",
+        "name_en": "Service income",
+        "value": 1370.0,
+        "share_pct": 1.0
+      },
+      {
+        "name_th": "รายได้อื่นที่ไม่ได้ปันส่วน",
+        "name_en": "Unallocated other income",
+        "value": 253.0,
+        "share_pct": 0.2
+      },
+      {
+        "name_th": "รายการตัดระหว่างกัน",
+        "name_en": "Eliminations",
+        "value": -28820.0,
+        "share_pct": -20.8
+      }
+    ],
+    "note_th": "จาก stockanalysis.com รายได้ตามส่วนงานก่อนตัดรายการระหว่างกัน ยอดรวม 138,890 ล้านบาท"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": 102370.0,
+        "share_pct": 73.8
+      },
+      {
+        "name_th": "ไต้หวัน",
+        "name_en": "Taiwan",
+        "value": 23870.0,
+        "share_pct": 17.2
+      },
+      {
+        "name_th": "บราซิล",
+        "name_en": "Brazil",
+        "value": 6060.0,
+        "share_pct": 4.4
+      },
+      {
+        "name_th": "ฟิลิปปินส์",
+        "name_en": "Philippines",
+        "value": 4040.0,
+        "share_pct": 2.9
+      },
+      {
+        "name_th": "สหรัฐอเมริกา",
+        "name_en": "United States",
+        "value": 1320.0,
+        "share_pct": 1.0
+      },
+      {
+        "name_th": "จีน",
+        "name_en": "China",
+        "value": 151.0,
+        "share_pct": 0.1
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 837.0,
+        "share_pct": 0.6
+      }
+    ],
+    "note_th": "จาก stockanalysis.com ตัวเลขน่าจะแบ่งตามประเทศที่ตั้งของบริษัทในกลุ่มที่ขาย ไม่ใช่ตลาดของผู้ใช้ปลายทาง จึงไม่ควรอ่านว่าลูกค้า 74% อยู่ในไทย"
+  },
+  "revenue_drivers_th": "ยอดขายขึ้นกับคำสั่งผลิตจากแบรนด์ลูกค้า โดยเฉพาะเครื่องพิมพ์และอุปกรณ์จัดเก็บข้อมูล ซึ่งในปี 2569 ความต้องการอุปกรณ์จัดเก็บข้อมูลดีขึ้น อัตรากำไรขั้นต้นต่ำมาก ไตรมาส 3 ปี 2569 อยู่ที่ 4.66% ราคาวัตถุดิบที่ขึ้นจึงกระทบกำไรได้ง่าย บริษัทรายงานงบเป็นดอลลาร์ด้วย ค่าเงินและต้นทุนดอกเบี้ยจากเงินกู้ระยะสั้นที่ใช้หมุนเวียนก็มีผลกับกำไรสุทธิ",
+  "dividend_policy_th": "ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลขจากแหล่งที่เข้าถึงได้ในรอบนี้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ช่วงหลังจ่ายปีละสองครั้ง งวดสุดท้ายของผลงานปี 2568 จ่าย 0.09 บาทต่อหุ้น (ขึ้นเครื่องหมาย XD 19 มีนาคม 2569) และปันผลระหว่างกาลปี 2569 อีก 0.07 บาท (XD 31 สิงหาคม 2569)",
+  "analysis_th": "แคล-คอมพ์มีขนาดยอดขายใหญ่ ปี 2568 อยู่ที่ 138,635 ล้านบาท แต่กำไรสุทธิเพียง 2,044 ล้านบาท ทุก 100 บาทของยอดขายเหลือกำไรราว 1.5 บาท ผลงานจึงอ่อนไหวกับต้นทุนเล็กน้อย ปี 2569 ยอดขายกลับมาโตจากเครื่องพิมพ์และอุปกรณ์จัดเก็บข้อมูล แต่บริษัทต้องกู้ระยะสั้นเพิ่มเพื่อหมุนเงินทุน และหนี้สุทธิสิ้นปี 2568 อยู่ราว 13,300 ล้านบาท สิ่งที่ควรติดตามคือมาร์จิ้นที่หดลงเมื่อเทียบปีก่อน ภาระดอกเบี้ย และการพึ่งพาลูกค้ากลุ่มเครื่องพิมพ์",
+  "recent_th": "ไตรมาส 3 ปี 2569 รายได้ 47,982.67 ล้านบาท โต 29.43% ในรูปดอลลาร์ กำไรสุทธิ 672.17 ล้านบาท โต 22.95% 9 เดือนแรกรายได้ 3,427.42 ล้านดอลลาร์ โต 10.93% กำไร 57.59 ล้านดอลลาร์ โต 19.51% ต้นทุนการเงินไตรมาส 3 เพิ่ม 29.89%",
+  "sources": [
+    {
+      "title": "stockanalysis.com CCET segment and geography revenue",
+      "url": "https://stockanalysis.com/quote/bkk/CCET/financials/metrics",
+      "date": "2026-10"
+    },
+    {
+      "title": "stockanalysis.com CCET income statement",
+      "url": "https://stockanalysis.com/quote/bkk/CCET/financials/income-statement/",
+      "date": "2026-07"
+    },
+    {
+      "title": "Kaohoon International: CCET 3Q26 net profit +23%",
+      "url": "https://kaohooninternational.com/markets/594727",
+      "date": "2026-11"
+    },
+    {
+      "title": "MarketScreener: CCET past dividends",
+      "url": "https://ae.marketscreener.com/quote/stock/CAL-COMP-ELECTRONICS-THAI-6492523/valuation-dividend/",
+      "date": "2026-09"
+    },
+    {
+      "title": "MarketScreener: CCET net debt",
+      "url": "https://in.marketscreener.com/quote/stock/CAL-COMP-ELECTRONICS-THAI-105525321/finances/",
+      "date": "2026-10"
+    },
+    {
+      "title": "stockanalysis.com CCET dividend",
+      "url": "https://stockanalysis.com/quote/bkk/CCET/dividend",
+      "date": "2026-04"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกตามชนิดสินค้าละเอียดกว่ากลุ่มอุปกรณ์ต่อพ่วงคอมพิวเตอร์ เช่น เครื่องพิมพ์ อุปกรณ์จัดเก็บข้อมูล หรือ IoT ไม่พบรายชื่อลูกค้าหลักและตลาดปลายทาง ไม่พบนโยบายปันผล ยังไม่ได้อ่าน 56-1 ฉบับเต็ม"
+}

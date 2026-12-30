@@ -1,0 +1,153 @@
+{
+  "symbol": "GUNKUL",
+  "name_th": "บริษัท กันกุลเอ็นจิเนียริ่ง จำกัด (มหาชน)",
+  "name_en": "Gunkul Engineering Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "กันกุลมีธุรกิจสามขา ขาแรกคือผลิตไฟจากพลังงานลมและแสงอาทิตย์ขายให้รัฐและเอกชน ขาที่สองคืองานรับเหมาออกแบบและก่อสร้างสถานีไฟฟ้าและสายส่ง (EPC) ขาที่สามคือผลิตและขายอุปกรณ์ไฟฟ้า รายได้ก้อนใหญ่ที่สุดมาจากงานก่อสร้าง แต่กำไรส่วนใหญ่มาจากการขายไฟ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้จากการก่อสร้างและให้บริการ",
+        "name_en": "Construction services and rendering of services",
+        "value": 3372.85,
+        "share_pct": 39.83
+      },
+      {
+        "name_th": "รายได้จากการขายไฟฟ้า",
+        "name_en": "Sale of electricity",
+        "value": 2244.37,
+        "share_pct": 26.5
+      },
+      {
+        "name_th": "รายได้จากการขายสินค้า",
+        "name_en": "Sale of goods",
+        "value": 1570.24,
+        "share_pct": 18.54
+      },
+      {
+        "name_th": "รายได้จากการขายสินทรัพย์ภายใต้สัญญาเช่าการเงิน",
+        "name_en": "Sale of assets under finance lease",
+        "value": 610.05,
+        "share_pct": 7.2
+      },
+      {
+        "name_th": "ดอกเบี้ยรับจากสัญญาเช่าการเงิน",
+        "name_en": "Interest income from finance lease",
+        "value": 405.67,
+        "share_pct": 4.79
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Other income",
+        "value": 265.06,
+        "share_pct": 3.13
+      }
+    ],
+    "note_th": "ตัวเลขจากหน้า Financial Highlights ของบริษัท รายได้รวม 8,468.24 ล้านบาท ลดลงจาก 9,731.24 ล้านบาทในปี 2567 เพราะจังหวะรับรู้งานก่อสร้างและการเบิกจ่ายงบภาครัฐที่ช้า"
+  },
+  "segments_extra": {
+    "period": "9M2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้จากการก่อสร้างและให้บริการ",
+        "name_en": "Construction services and rendering of services",
+        "value": 3891.96,
+        "share_pct": 48.12
+      },
+      {
+        "name_th": "รายได้จากการขายสินค้า",
+        "name_en": "Sale of goods",
+        "value": 1709.67,
+        "share_pct": 21.14
+      },
+      {
+        "name_th": "รายได้จากการขายไฟฟ้า",
+        "name_en": "Sale of electricity",
+        "value": 1706.13,
+        "share_pct": 21.09
+      },
+      {
+        "name_th": "ดอกเบี้ยรับจากสัญญาเช่าการเงิน",
+        "name_en": "Interest income from finance lease",
+        "value": 334.49,
+        "share_pct": 4.14
+      },
+      {
+        "name_th": "รายได้จากกำไรพิเศษ",
+        "name_en": "Extra profit",
+        "value": 220.59,
+        "share_pct": 2.73
+      },
+      {
+        "name_th": "รายได้จากการขายสินทรัพย์ภายใต้สัญญาเช่าการเงิน",
+        "name_en": "Sale of assets under finance lease",
+        "value": 131.43,
+        "share_pct": 1.62
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Other income",
+        "value": 94.53,
+        "share_pct": 1.17
+      }
+    ],
+    "note_th": "รายได้ 9 เดือนแรกปี 2569 รวม 8,088.80 ล้านบาท เท่ากับราว 96% ของรายได้ทั้งปี 2568 แล้ว ส่วนที่โตชัดคืองานก่อสร้าง"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขายไฟขึ้นกับความเร็วลม แสงแดด และค่า Ft ไตรมาส 1/2568 ไฟจากพลังงานลมขายได้มากขึ้น 57% งาน EPC ขึ้นกับงานในมือ ซึ่งต้นปี 2569 มีราว 8,000 ล้านบาท ตั้งใจรับรู้ในปีนี้ 5,500 ล้านบาท ส่วนอุปกรณ์ไฟฟ้าขึ้นกับการเบิกจ่ายงบของรัฐและการไฟฟ้า มาร์จิ้นขั้นต้นปี 2568 ขึ้นเป็น 34.64% จากต้นทุนขายที่ลดลง 17.57%",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 40 ของกำไรสุทธิตามงบการเงินเฉพาะกิจการ",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "ปี 2568 จ่ายเป็นปันผลระหว่างกาลรวมหุ้นละ 0.12 บาท รวมงวดไตรมาสแรก 0.08 บาท แล้วคณะกรรมการงดจ่ายปันผลประจำปีเพิ่ม เพราะถือว่าจ่ายระหว่างกาลครบแล้ว การจ่ายจึงขึ้นกับมติคณะกรรมการรายงวด",
+  "analysis_th": "ปี 2568 รายได้ลดลง 13% แต่กำไรสุทธิโต 7% เป็น 1,768.84 ล้านบาท และกำไรปกติโต 13.2% เป็น 1,812 ล้านบาท เพราะคุมต้นทุนได้และต้นทุนการเงินลดลง 11.78% จุดแข็งคือรายได้ขายไฟที่มาร์จิ้นสูงช่วยพยุงกำไร และงาน EPC ที่ได้อานิสงส์จากการลงทุนสายส่งกับดาต้าเซ็นเตอร์ ความเสี่ยงคืองานก่อสร้างมีมาร์จิ้นต่ำกว่าและรายได้ไม่สม่ำเสมอ บริษัทยังวางงบลงทุน 5 ปีราว 40,000 ล้านบาท ซึ่งจะเพิ่มหนี้ ณ 9 เดือนแรกปี 2568 หนี้สุทธิที่มีภาระดอกเบี้ยต่อทุนอยู่ที่ 0.92 เท่า",
+  "recent_th": "บริษัทตั้งเป้ารายได้ปี 2569 ที่ 10,000 ล้านบาท แบ่งเป็น EPC ราว 50% พลังงานสะอาด 30% และซื้อขายอุปกรณ์ 20% กำไรครึ่งแรกปี 2569 อยู่ที่ 1,030.75 ล้านบาท และรายได้ 9 เดือนอยู่ที่ 8,088.80 ล้านบาท บริษัทคาดว่าโซลาร์ฟาร์มขนาดใหญ่จะเริ่ม COD ช่วงปลายปี",
+  "sources": [
+    {
+      "title": "Gunkul Financial Highlights (revenue proportion 2023 to 9M2026)",
+      "url": "https://www.gunkul.com/en/investor-relations/financial-info/financial-highlights",
+      "date": "2026-11"
+    },
+    {
+      "title": "GUNKUL Factsheet FY2025 (dividend policy)",
+      "url": "https://hub.optiwise.io/storage/123/factsheet/2025/gunkul-factsheet-fy2025.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: GUNKUL Delivers 7% Net Profit Growth in 2025",
+      "url": "https://www.kaohooninternational.com/markets/578174",
+      "date": "2026-03"
+    },
+    {
+      "title": "Gunkul news: 13.2% profit growth in FY2025",
+      "url": "https://www.gunkul.com/en/newsroom/corporate-news/2772/gunkul-reports-132-profit-growth-in-fy2025-setting-course-for-2000-mw-green-energy-and-digital-infrastructure-leadership",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: GUNKUL Targets THB10 Billion Revenue",
+      "url": "https://www.kaohooninternational.com/markets/576829",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: GUNKUL THB40 Billion Five-Year CAPEX Plan",
+      "url": "https://www.kaohooninternational.com/?p=578309",
+      "date": "2026-03"
+    },
+    {
+      "title": "Gunkul news: Q1/2025 core profit and THB 0.08 interim dividend",
+      "url": "https://www.gunkul.com/en/newsroom/corporate-news/2740",
+      "date": "2025-05"
+    },
+    {
+      "title": "Thairath: GUNKUL builds green energy portfolio, solar farms COD late 2026",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2921424",
+      "date": "2026"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบกำไรสุทธิ 9M2026 ทั้งงวดและปันผลระหว่างกาลปี 2569 ในแหล่งที่ตรวจสอบ ไม่พบรายได้ตามประเทศ"
+}

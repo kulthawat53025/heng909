@@ -1,0 +1,99 @@
+{
+  "symbol": "AP",
+  "name_th": "บริษัท เอพี (ไทยแลนด์) จำกัด (มหาชน)",
+  "name_en": "AP (Thailand) Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Property Development",
+  "business_th": "เอพีพัฒนาที่อยู่อาศัยเพื่อขายครอบคลุมทุกระดับราคา ทั้งบ้านเดี่ยว บ้านแฝด ทาวน์โฮม และคอนโดมิเนียม รายได้เกือบทั้งหมดมาจากการโอนบ้านให้ลูกค้า คอนโดส่วนใหญ่ทำร่วมทุนกับมิตซูบิชิ เอสเตท ของญี่ปุ่น ซึ่งรับรู้ผ่านส่วนแบ่งกำไรร่วมทุน ส่วนที่เหลือเป็นรายได้บริหารและบริการ เช่น บริหารนิติบุคคลและนายหน้า",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ขายอสังหาริมทรัพย์ (แนวราบและคอนโดของ AP เอง)",
+        "name_en": "Real estate sales",
+        "value": null,
+        "share_pct": 97.15
+      },
+      {
+        "name_th": "บริหารและบริการ",
+        "name_en": "Management & services",
+        "value": null,
+        "share_pct": 2.85
+      }
+    ],
+    "note_th": "สัดส่วนจาก Listed Company Snapshot ของตลาดหลักทรัพย์ฯ รายได้รวมตามงบรวมปี 2568 คือ 37,625.87 ล้านบาท ไม่รวมรายได้คอนโดร่วมทุน ซึ่งรับรู้เป็นส่วนแบ่งกำไร แหล่งที่เข้าถึงได้ไม่ให้มูลค่าแยกแนวราบกับคอนโดทั้งปี"
+  },
+  "segments_extra": {
+    "period": "4Q2025",
+    "basis": "revenue (including 100% of JVs)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้อสังหาริมทรัพย์",
+        "name_en": "Property revenue",
+        "value": 12320.0,
+        "share_pct": 97.6
+      },
+      {
+        "name_th": "รายได้บริการ",
+        "name_en": "Services revenue",
+        "value": 305.0,
+        "share_pct": 2.4
+      }
+    ],
+    "note_th": "ไตรมาส 4/2568 ไตรมาสเดียว รวมรายได้ร่วมทุนเต็ม 100% ยอดรวม 12,625 ล้านบาท ตามงบรวมรายได้ไตรมาสนี้ราว 10,500 ล้านบาท ซึ่งบทวิเคราะห์ InnovestX ระบุว่า 90% มาจากแนวราบ"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับยอดขายแนวราบที่สร้างเสร็จแล้วโอนได้เร็ว และจังหวะสร้างเสร็จของคอนโดร่วมทุน ปี 2568 ยอดขาย (presales) 46,865 ล้านบาท ทรงตัวจากปีก่อนและสูงสุดในกลุ่ม backlog ณ ต้นปี 2569 รวม 42,755 ล้านบาท แบ่งเป็นแนวราบ 21,544 ล้านบาท คอนโดร่วมทุน 16,965 ล้านบาท และคอนโดของ AP เอง 4,246 ล้านบาท ยอดโอนถูกจำกัดด้วยอัตราปฏิเสธสินเชื่อของธนาคาร",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่เกินร้อยละ 50 ของกำไรสุทธิตามงบการเงินรวมในแต่ละปี โดยพิจารณาผลการดำเนินงาน ฐานะการเงิน สภาพคล่อง และแผนขยายธุรกิจ",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "สำหรับผลงานปี 2568 จ่ายปันผลครั้งเดียว 0.52 บาทต่อหุ้น ขึ้น XD 6 พฤษภาคม 2569 จ่าย 21 พฤษภาคม 2569 ลดลงจาก 0.60 บาทของปีก่อนตามกำไรที่ลดลง 14%",
+  "analysis_th": "AP มีจุดแข็งที่สินค้าแนวราบซึ่งตอบโจทย์คนซื้ออยู่จริงและมีหลายระดับราคา ทำให้ยอดขายและรายได้ยืนได้ดีกว่ารายอื่นในตลาดที่ซบเซา หนี้สุทธิต่อทุนประมาณ 0.6 เท่า และได้อันดับเครดิต A จาก TRIS ความเสี่ยงคือกำลังซื้อกลุ่มกลางถึงล่างที่เปราะบาง อัตราปฏิเสธสินเชื่อ และการแข่งขันด้านราคาที่กดมาร์จิ้น กำไรปี 2568 ลดลง 14% เหลือ 4,316 ล้านบาท ควรติดตามการโอนคอนโดร่วมทุนที่เลื่อนมาจากผลแผ่นดินไหวปี 2568",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้แบบรวมร่วมทุน 100% อยู่ที่ 35,077 ล้านบาท เพิ่มขึ้น 5% กำไรสุทธิ 3,174 ล้านบาท เพิ่มขึ้น 5% ไตรมาส 3 รายได้ตามงบ 11,165 ล้านบาท เพิ่มขึ้น 21.6% และรายได้แนวราบทำสถิติ 9,813 ล้านบาท บริษัทเพิ่มแผนเปิดโครงการเป็น 49 โครงการ มูลค่า 59,000 ล้านบาท",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot AP YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/AP-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-02"
+    },
+    {
+      "title": "AP Company Snapshot FY2025",
+      "url": "https://investor.apthai.com/storage/downloads/company-snapshot/2026/02/20260227-ap-company-snapshot-fy2025-en.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "AP Investor Relations home (presales, backlog)",
+      "url": "https://investor.apthai.com/en/home-preview",
+      "date": "2026-03"
+    },
+    {
+      "title": "InnovestX: AP 4Q25 earnings",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/ap-earnings-20260227",
+      "date": "2026-02"
+    },
+    {
+      "title": "AP AGM 2025 invitation (dividend policy)",
+      "url": "https://uk.marketscreener.com/quote/stock/AP-THAILAND-13236729/news/AP-Thailand-Invitation-to-the-2025-Annual-General-Meeting-of-Shareholders-AGM-49393613/",
+      "date": "2025-03"
+    },
+    {
+      "title": "Panphol: AP dividend table",
+      "url": "https://aio.panphol.com/stock/AP/dividend",
+      "date": "2026-10"
+    },
+    {
+      "title": "แนวหน้า: ผลงาน 9 เดือน AP และแสนสิริ",
+      "url": "https://www.naewna.com/n/?p=163029",
+      "date": "2026-11"
+    },
+    {
+      "title": "กรุงเทพธุรกิจ: Top 10 กำไรอสังหาฯ Q3/69",
+      "url": "https://www.bangkokbiznews.com/business/property/1261423",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไฟล์ MD&A 4Q2025 ของบริษัทเปิดอ่านไม่ได้ จึงไม่มีมูลค่ารายได้แนวราบกับคอนโดทั้งปี 2568 และไม่มีส่วนแบ่งกำไรร่วมทุนเป็นตัวเลข นโยบายปันผลอ้างจากหนังสือเชิญประชุมปี 2568 ไม่พบฉบับปี 2569"
+}

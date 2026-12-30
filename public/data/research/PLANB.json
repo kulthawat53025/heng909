@@ -1,0 +1,109 @@
+{
+  "symbol": "PLANB",
+  "name_th": "บริษัท แพลน บี มีเดีย จำกัด (มหาชน)",
+  "name_en": "Plan B Media Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Media & Publishing",
+  "business_th": "แพลน บี เป็นผู้ให้บริการสื่อโฆษณานอกบ้าน (OOH) รายใหญ่ ทั้งบิลบอร์ด จอดิจิทัล สื่อในสนามบิน สื่อในห้าง และสื่อบนระบบขนส่ง และตั้งแต่ พ.ค. 2568 รับบริหารการขายสื่อของ VGI ในระบบรถไฟฟ้า BTS อีกขาคือการตลาดแบบมีส่วนร่วม (Engagement Marketing) ได้แก่ สปอร์ตมาร์เก็ตติ้ง สิทธิ์ทางการตลาด English Premier League ธุรกิจมวยไทยเวทีราชดำเนิน การบริหารศิลปิน และงานอีเวนต์ คอนเสิร์ต",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "สื่อโฆษณานอกบ้าน (OOH)",
+        "name_en": "Out-of-home media",
+        "value": 7568.0,
+        "share_pct": 79.4
+      },
+      {
+        "name_th": "การตลาดแบบมีส่วนร่วม (ส่วนต่าง)",
+        "name_en": "Engagement marketing (residual)",
+        "value": 1960.0,
+        "share_pct": 20.6
+      }
+    ],
+    "note_th": "รายได้จากการขายและบริการ 9,528 ล้านบาท (รายได้รวมรวมรายได้อื่นอยู่ที่ 9,610 ล้านบาท) รายได้ OOH 7,568 ล้านบาทมาจากสรุป MD&A ของ Panphol ส่วน Engagement Marketing คำนวณเป็นส่วนต่าง ไม่พบการแยกย่อยตามประเภทสื่อเป็นตัวเลขบาท ปี 2567 OOH อยู่ที่ 7,269 ล้านบาทจาก 9,138 ล้านบาท ซึ่งใกล้เคียงสัดส่วนนี้"
+  },
+  "segments_extra": {
+    "period": "2Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "สื่อโฆษณานอกบ้าน (OOH)",
+        "name_en": "Out-of-home media",
+        "value": null,
+        "share_pct": 76.0
+      },
+      {
+        "name_th": "การตลาดแบบมีส่วนร่วม",
+        "name_en": "Engagement marketing",
+        "value": null,
+        "share_pct": 24.0
+      }
+    ],
+    "note_th": "สัดส่วนรายได้จาก IR Newsletter ฉบับ ส.ค. 2569 ช่วงไตรมาส 2 ปี 2569 ที่รายได้รวม 2,571 ล้านบาท ส่วนไตรมาส 1 ปี 2569 รายได้ OOH อยู่ที่ 1,830 ล้านบาท คิดเป็น 73.7% ของรายได้ 2,484 ล้านบาท"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ OOH ขึ้นกับงบโฆษณาของแบรนด์ อัตราการใช้สื่อ (ปี 2568 เฉลี่ย 73.5%) จำนวนป้ายและจอที่เพิ่มขึ้น และคนเดินทางในเมือง สื่อดิจิทัลและสนามบินเป็นตัวหนุน ส่วน Engagement Marketing ผันผวนตามอีเวนต์ใหญ่ เช่น ปีที่มีโอลิมปิก และตามรายได้มวยไทยกับนักท่องเที่ยว ต้นทุนหลักคือค่าเช่าพื้นที่สื่อ ซึ่งเป็นต้นทุนคงที่ เมื่ออัตราการใช้สื่อสูงขึ้น อัตรากำไรจึงขยายเร็ว",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 50 ของกำไรสุทธิตามงบเฉพาะกิจการ หลังหักภาษีและสำรองตามกฎหมาย และบริษัทย่อยมีนโยบายจ่ายไม่น้อยกว่าร้อยละ 50 เช่นกัน",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวม 0.2109 บาทต่อหุ้น คิดเป็นอัตราจ่ายร้อยละ 87.7 แบ่งเป็นระหว่างกาลงวด 9 เดือน 0.1674 บาท (จ่าย 9 ธ.ค. 2568) และงวดสุดท้าย 0.0435 บาท ส่วนงวด 6 เดือนปี 2569 ประกาศจ่ายระหว่างกาล 0.0435 บาท ขึ้น XD 27 ส.ค. 2569",
+  "analysis_th": "PLANB มีเครือข่ายสื่อนอกบ้านกว้าง กระแสเงินสดดี (ปี 2568 กระแสเงินสดอิสระ 2,509 ล้านบาท) และเพิ่มรายได้จากการบริหารสื่อ VGI ส่วนธุรกิจมวยไทยกับ EPL ช่วยกระจายรายได้ ประเด็นใหญ่ปี 2569 คือการลงทุนราว 7,219 ล้านบาทถือหุ้น COM7 ร้อยละ 11.01 ซึ่งใช้เงินกู้และทำให้ดอกเบี้ยจ่ายสูงขึ้น โดยโบรกเกอร์มองว่าเป็นการเดิมพันเรื่อง synergy มากกว่าปันผล ความเสี่ยงอื่นคืองบโฆษณาที่ผูกกับเศรษฐกิจ และสัญญาสิทธิ์สื่อที่ต้องต่ออายุ สิ่งที่ควรดูคืออัตราการใช้สื่อ ภาระหนี้หลังดีล COM7 และส่วนแบ่งกำไรจาก COM7",
+  "recent_th": "ปี 2569 รายได้โตทุกไตรมาส ไตรมาส 1 รายได้ 2,484 ล้านบาท โต 10.3% ไตรมาส 2 รายได้ 2,571 ล้านบาท กำไร 297 ล้านบาท และไตรมาส 3 รายได้ 2,565 ล้านบาท โต 10.8% กำไร 320 ล้านบาท โต 10.2% โดยเริ่มรับรู้ส่วนแบ่งกำไร COM7 ตั้งแต่ ก.ย. 2569 ดีล COM7 ปิดเมื่อ 30 มิ.ย. 2569 เพิ่มสัดส่วนจาก 3.89% เป็น 11.01%",
+  "sources": [
+    {
+      "title": "Kaohoon International: Plan B Achieves Record Net Profit of THB1.1 Billion in 2025",
+      "url": "https://www.kaohooninternational.com/markets/576888",
+      "date": "2026-02"
+    },
+    {
+      "title": "Panphol: PLANB ประจำปี 2568 (รายได้ OOH 7,568 ล้านบาท)",
+      "url": "https://aio.panphol.com/stock/PLANB/fin/42568",
+      "date": "2026-02"
+    },
+    {
+      "title": "PLANB IR Newsletter Vol.02/2026 (EN)",
+      "url": "https://investor.planbmedia.co.th/storage/content/downloads/ir-newsletter/20260818-planb-newsletter-vol02-2026-en.pdf",
+      "date": "2026-08"
+    },
+    {
+      "title": "PLANB IR: Dividend policy and payment",
+      "url": "https://investor.planbmedia.co.th/en/shareholder-info/dividend-policy-and-payment",
+      "date": "2026-12"
+    },
+    {
+      "title": "Kaohoon International: PLANB 10% Profit Growth in 2Q26, THB0.0435 Dividend",
+      "url": "https://www.kaohooninternational.com/markets/588523",
+      "date": "2026-08"
+    },
+    {
+      "title": "ข่าวหุ้น: PLANB กำไร Q3 โต 10% แตะ 320 ล้าน บุ๊กส่วนแบ่ง COM7",
+      "url": "https://www.kaohoon.com/news/880634",
+      "date": "2026-11"
+    },
+    {
+      "title": "กรุงเทพธุรกิจ: PLANB ทุ่ม 7.2 พันล้าน ถือหุ้น COM7 11.01%",
+      "url": "https://www.bangkokbiznews.com/finance/stock/1240973",
+      "date": "2026-07"
+    },
+    {
+      "title": "ฐานเศรษฐกิจ: โบรกชี้ดีล COM7 เดิมพัน Synergy มากกว่าปันผล",
+      "url": "https://www.thansettakij.com/finance/662838",
+      "date": "2026-07"
+    },
+    {
+      "title": "Thairath Money: PLANB Q1 2026 OOH revenue 1,830 million baht",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2935499",
+      "date": "2026-05"
+    },
+    {
+      "title": "Panphol: GLOBLEX คาดดอกเบี้ยจ่ายเพิ่มจากเงินกู้ลงทุน COM7",
+      "url": "https://aio.panphol.com/blog/26434",
+      "date": "2026-10"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกตามประเภทสื่อ (ขนส่ง สนามบิน บิลบอร์ด ดิจิทัล ห้าง) และแยกย่อย Engagement Marketing (กีฬา มวย ศิลปิน อีเวนต์) เป็นตัวเลขบาท ตัวเลข OOH ปี 2568 มาจากเว็บสรุป MD&A ควรตรวจกับ MD&A ต้นฉบับ"
+}

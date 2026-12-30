@@ -1,0 +1,99 @@
+{
+  "symbol": "PTG",
+  "name_th": "บริษัท พีทีจี เอ็นเนอยี จำกัด (มหาชน)",
+  "name_en": "PTG Energy Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "PTG เป็นเจ้าของสถานีบริการน้ำมันพีที มีส่วนแบ่งตลาดค้าปลีกน้ำมันราว 22% และขายก๊าซ LPG ผ่านสถานีของตัวเอง นอกจากนี้ทำธุรกิจ Non-Oil เช่น กาแฟพันธุ์ไทย Max Mart Coffee World และ Autobacs ฐานลูกค้าสำคัญคือสมาชิกบัตร PT Max Card",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจน้ำมันและ LPG",
+        "name_en": "Oil (incl. LPG)",
+        "value": 200687.0,
+        "share_pct": 89.5
+      },
+      {
+        "name_th": "ธุรกิจ Non-Oil",
+        "name_en": "Non-Oil",
+        "value": 23654.0,
+        "share_pct": 10.5
+      }
+    ],
+    "note_th": "รายได้ Non-Oil 23,654 ล้านบาทมาจากข่าวผลประกอบการปี 2568 ส่วนธุรกิจน้ำมันคำนวณจากรายได้รวม 224,341 ล้านบาทหัก Non-Oil จึงอาจรวมรายได้อื่นเล็กน้อยไว้ด้วย สัดส่วนคิดจากรายได้รวม"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "gross profit",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจน้ำมันและ LPG",
+        "name_en": "Oil (incl. LPG)",
+        "value": 11007.0,
+        "share_pct": 62.9
+      },
+      {
+        "name_th": "ธุรกิจ Non-Oil",
+        "name_en": "Non-Oil",
+        "value": 6482.0,
+        "share_pct": 37.1
+      }
+    ],
+    "note_th": "กำไรขั้นต้นรวม 17,489 ล้านบาท โดย Non-Oil 6,482 ล้านบาท คิดเป็น 37.1% ตามที่บริษัทแถลง ตัวเลขธุรกิจน้ำมันคำนวณจากส่วนต่าง"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ฝั่งน้ำมันขึ้นกับปริมาณขายและราคาขายปลีก แต่กำไรขึ้นกับค่าการตลาดต่อลิตรซึ่งถูกกดเมื่อภาครัฐคุมราคาช่วงน้ำมันแพง ฝั่ง Non-Oil โตตามจำนวนสาขากาแฟพันธุ์ไทยและยอดขายสาขาเดิม และมีอัตรากำไรขั้นต้นสูงกว่าน้ำมันมาก ปี 2568 Non-Oil ทำรายได้ราว 10.5% แต่ให้กำไรขั้นต้น 37.1%",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 30 ของกำไรสุทธิตามงบการเงินเฉพาะบริษัท หลังหักภาษีและเงินสำรองตามกฎหมาย โดยขึ้นกับผลการดำเนินงาน ฐานะการเงิน และแผนลงทุน",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "งวดปี 2568 จ่าย 0.35 บาทต่อหุ้น กำหนดจ่าย 15 พ.ค. 2569 จากกำไรสุทธิทั้งปี 1,074 ล้านบาท",
+  "analysis_th": "PTG กำลังเปลี่ยนจากปั๊มน้ำมันไปเป็นธุรกิจค้าปลีกที่มีกาแฟพันธุ์ไทยเป็นแกน ปี 2568 รายได้กาแฟพันธุ์ไทยโต 134.3% และ EBITDA รวมโต 11.3% เป็น 6,899 ล้านบาท แต่กำไรสุทธิยังบาง เพราะค่าการตลาดน้ำมันผันผวนและภาระดอกเบี้ยจากการขยายสาขา ปี 2569 วิกฤตช่องแคบฮอร์มุซทำให้บริษัทลดเป้ายอดขายน้ำมันและเป้าขยายสาขา สิ่งที่ต้องติดตามคือการเติบโตของ Non-Oil ที่ชะลอลงเหลือหลักเดียวในไตรมาส 3 และค่าการตลาดเมื่อราคาน้ำมันกลับสู่ปกติ",
+  "recent_th": "ไตรมาสแรกปี 2569 ขาดทุนสุทธิ 205 ล้านบาท ก่อนกลับมามีกำไร 74 ล้านบาทในไตรมาส 2 และ 96 ล้านบาทในไตรมาส 3 ไตรมาส 3 รายได้ Non-Oil 6,668 ล้านบาท โต 9.1% และกาแฟพันธุ์ไทยมี 2,577 สาขา",
+  "sources": [
+    {
+      "title": "Thaipost: PTG 2025 results and dividend 0.35",
+      "url": "https://www.thaipost.net/economy-news/954036/",
+      "date": "2026-02"
+    },
+    {
+      "title": "Amarin TV: PTG 2025 Non-Oil revenue 23,654 MB",
+      "url": "https://www.amarintv.com/spotlight/finance/539395",
+      "date": "2026-02"
+    },
+    {
+      "title": "Mitihoon: PTG 2025 revenue 224,341 MB",
+      "url": "https://www.mitihoon.com/2026/02/26/620660/",
+      "date": "2026-02"
+    },
+    {
+      "title": "PTG IR: dividend policy",
+      "url": "https://investor.ptgenergy.co.th/th/shareholder-information/dividend-information",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: PTG 1Q26 net loss",
+      "url": "https://www.kaohooninternational.com/?p=582645",
+      "date": "2026-05"
+    },
+    {
+      "title": "Thansettakij: PTG 2Q2026 profit 74 MB",
+      "url": "https://www.thansettakij.com/finance/666446",
+      "date": "2026-08"
+    },
+    {
+      "title": "Share2Trade: PTG 3Q2026 results",
+      "url": "https://www.share2trade.com/news/61173/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: PTG revised 2026 targets after Hormuz closure",
+      "url": "https://www.kaohooninternational.com/markets/589207",
+      "date": "2026-08"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "รายได้ธุรกิจน้ำมันและ LPG ปี 2568 ไม่ได้แยกออกมาในแหล่งที่อ่าน จึงคำนวณจากส่วนต่าง ไม่พบตารางรายได้รายธุรกิจของ 9M2569 ครบทั้งตาราง"
+}

@@ -1,0 +1,81 @@
+{
+  "symbol": "KTB",
+  "name_th": "ธนาคารกรุงไทย จำกัด (มหาชน)",
+  "name_en": "Krung Thai Bank Public Company Limited",
+  "set_industry": "Financials",
+  "set_sector": "Banking",
+  "business_th": "ธนาคารกรุงไทยเป็นธนาคารพาณิชย์ที่มีกองทุนเพื่อการฟื้นฟูฯ ของรัฐเป็นผู้ถือหุ้นใหญ่ ลูกค้าเด่นคือหน่วยงานรัฐ ข้าราชการ และรายย่อย ผ่านแอปเป๋าตังและกรุงไทย NEXT รายได้หลักมาจากดอกเบี้ยสุทธิจากสินเชื่อรายย่อย สินเชื่อภาครัฐ และธุรกิจขนาดใหญ่ อีกส่วนมาจากค่าธรรมเนียม wealth และรายได้จากตลาดเงินตลาดทุน กลุ่มยังมีบัตรกรุงไทย (KTC) เป็นบริษัทย่อย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "operating income (รายได้ดอกเบี้ยสุทธิ + รายได้ที่มิใช่ดอกเบี้ย)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ดอกเบี้ยสุทธิ",
+        "name_en": "Net interest income",
+        "value": 105781.0,
+        "share_pct": 65.9
+      },
+      {
+        "name_th": "รายได้ค่าธรรมเนียมและบริการสุทธิ",
+        "name_en": "Net fees and service income",
+        "value": 22957.0,
+        "share_pct": 14.3
+      },
+      {
+        "name_th": "รายได้จากการดำเนินงานอื่น (ตลาดเงินตลาดทุน กำไรจากเงินลงทุน เงินปันผล)",
+        "name_en": "Other operating income",
+        "value": 31890.0,
+        "share_pct": 19.9
+      }
+    ],
+    "note_th": "งบการเงินรวมปี 2568 รายได้จากการดำเนินงานรวม 160,628 ล้านบาท รายได้จากการดำเนินงานอื่นเพิ่มขึ้น 59.4% จากธุรกิจตลาดเงินตลาดทุนและกำไรจากเงินลงทุน"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ดอกเบี้ยสุทธิราวสองในสามของรายได้รวม NIM ลดจาก 3.29% ในปี 2567 เป็น 2.82% ในปี 2568 และ 2.44% ใน 9 เดือนปี 2569 ส่วนหนึ่งเพราะธนาคารลดดอกเบี้ยให้ลูกหนี้ตามมาตรการช่วยเหลือ สิ่งที่ชดเชยคือสินเชื่อที่โต 10% ในปี 2569 จากรายย่อย ธุรกิจใหญ่ และภาครัฐ ค่าธรรมเนียม wealth และกำไรจากเงินลงทุนซึ่งผันผวนตามตลาดพันธบัตร",
+  "dividend_policy_th": "เอกสารโบรกเกอร์ระบุนโยบายจ่ายประมาณ 40% ของกำไรสุทธิ แต่ในทางปฏิบัติช่วงหลังจ่ายสูงกว่านั้นและมีปันผลพิเศษ",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวม 2.67 บาทต่อหุ้น รวมปันผลพิเศษ 0.60 บาท โดยจ่ายระหว่างกาล 0.43 บาทเมื่อ 27 พ.ย. 2568 และส่วนที่เหลือ 2.24 บาทเมื่อ 30 เม.ย. 2569 ปันผลระหว่างกาลของกรุงไทยมักประกาศช้ากว่าธนาคารอื่นราวเดือนพฤศจิกายน",
+  "analysis_th": "กรุงไทยมีเงินสำรองหนาที่สุดกลุ่มหนึ่ง สำรองต่อหนี้เสีย 205.3% และต้นทุนต่อรายได้ต่ำราว 38.8% ใน 9 เดือนปี 2569 ทำให้กำไรนิ่งแม้ NIM ลดแรง สินเชื่อที่โต 10% สูงสุดในกลุ่มธนาคารใหญ่ช่วยพยุงรายได้ แต่ NIM 2.44% ก็ต่ำลงมาก และกำไรส่วนหนึ่งพึ่งกำไรจากเงินลงทุนซึ่งไม่แน่นอน ความเป็นธนาคารของรัฐทำให้ต้องรับบทช่วยลูกหนี้ตามนโยบาย ซึ่งกระทบ NIM ได้อีก",
+  "recent_th": "9 เดือนปี 2569 กำไรสุทธิ 37,145 ล้านบาท ลดลง 0.8% NPL 2.93% credit cost 0.98% ธนาคารปรับโครงสร้างตั้งบริษัทโฮลดิ้ง Krungthai Allianz Holding และ Krungthai Capital Holding และเปิดบริการ PromptFund ซื้อขายกองทุนบนบล็อกเชน Fitch และ Moody's ปรับแนวโน้มอันดับเครดิตเป็นมีเสถียรภาพ",
+  "sources": [
+    {
+      "title": "Kaohoon International: KTB Reports 4.5% Earnings Growth in 2025",
+      "url": "https://www.kaohooninternational.com/?p=575044",
+      "date": "2026-01"
+    },
+    {
+      "title": "Thairath: KTB 2025 net profit 48.2 billion baht",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2909241",
+      "date": "2026-01"
+    },
+    {
+      "title": "InfoQuest: KTB กำไร Q3/69",
+      "url": "https://www.infoquest.co.th/?p=667201",
+      "date": "2026-10"
+    },
+    {
+      "title": "ฐานเศรษฐกิจ: KTB กำไร Q3 สินเชื่อโต 10% NPL 2.93%",
+      "url": "https://www.thansettakij.com/finance/671949",
+      "date": "2026-10"
+    },
+    {
+      "title": "MarketScreener: KTB AGM approves FY2025 dividend THB 2.67",
+      "url": "https://www.marketscreener.com/news/krung-thai-bank-public-company-limited-approves-ordinary-dividend-for-the-year-ended-december-31-20-ce7e50d3d98cf125",
+      "date": "2026-04"
+    },
+    {
+      "title": "Pi Securities: KTB research (dividend policy approx. 40%)",
+      "url": "https://api.prod.pi.financial/cms/assets/9b2effb0-c460-47aa-a249-9af77fdf979a",
+      "date": "2026-01"
+    },
+    {
+      "title": "ธปท. ผลการประชุม กนง. ครั้งที่ 1/2569 (ลดดอกเบี้ยเป็น 1.00%)",
+      "url": "https://www.bot.or.th/th/news-and-media/news/mpc/news-20260225-5aG7DDZ1.html",
+      "date": "2026-02"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบตัวเลขค่าธรรมเนียมแยกประเภทและสินเชื่อแยกกลุ่มลูกค้าเป็นตัวเลข นโยบายปันผลมาจากเอกสารโบรกเกอร์ ไม่ใช่เอกสารของธนาคารโดยตรง ยังไม่พบประกาศปันผลระหว่างกาลงวด 1H2569"
+}

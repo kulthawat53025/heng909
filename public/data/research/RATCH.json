@@ -1,0 +1,141 @@
+{
+  "symbol": "RATCH",
+  "name_th": "บริษัท ราช กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "RATCH Group Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "ราช กรุ๊ป เป็นบริษัทโฮลดิ้งที่ลงทุนในโรงไฟฟ้าผ่านบริษัทย่อย บริษัทร่วม และกิจการร่วมค้า ทั้งโรงไฟฟ้าพลังความร้อน โรงไฟฟ้าพลังน้ำ และพลังงานหมุนเวียน ในไทย ลาว ออสเตรเลีย อินโดนีเซีย ฟิลิปปินส์ และเวียดนาม อีกส่วนเป็นธุรกิจเกี่ยวเนื่อง เช่น งานเดินเครื่องและบำรุงรักษา ซ่อมบำรุงกังหันก๊าซ และผลิตน้ำประปา รายได้ราวหนึ่งในห้ามาจากส่วนแบ่งกำไรของโรงไฟฟ้าที่ไม่ได้รวมงบ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "total revenues (sales, lease income, share of profit, other income)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้จากการขายและให้บริการ",
+        "name_en": "Revenue from sales and rendering of services",
+        "value": 24530.0,
+        "share_pct": 68.29
+      },
+      {
+        "name_th": "ส่วนแบ่งกำไรจากบริษัทร่วมและการร่วมค้า",
+        "name_en": "Share of profit of associates and JVs",
+        "value": 6897.0,
+        "share_pct": 19.2
+      },
+      {
+        "name_th": "รายได้ตามสัญญาเช่า",
+        "name_en": "Revenue from lease contracts",
+        "value": 2552.0,
+        "share_pct": 7.1
+      },
+      {
+        "name_th": "รายได้อื่น (ค่าบริหารจัดการ ดอกเบี้ย เงินปันผล อื่น ๆ)",
+        "name_en": "Other income (management fee, interest, dividend, other)",
+        "value": 1940.0,
+        "share_pct": 5.4
+      }
+    ],
+    "note_th": "ตัวเลขจาก MD&A ปี 2568 รายได้รวม 35,919 ล้านบาท ส่วนแบ่งกำไร 6,897 ล้านบาทมาจากโรงไฟฟ้า IPP 5,494 ล้านบาท SPP 275 ล้านบาท พลังน้ำและพลังงานหมุนเวียน 608 ล้านบาท และโครงสร้างพื้นฐานกับอื่น ๆ 519 ล้านบาท รายได้อื่นแยกเป็นค่าบริการบริหาร 334 ดอกเบี้ยรับ 889 เงินปันผลรับ 14 และอื่น ๆ 703 ล้านบาท"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "revenue from sales and rendering of services, by operating company",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงไฟฟ้าราชบุรี (RG)",
+        "name_en": "Ratchaburi Electricity Generating (RG)",
+        "value": 5744.0,
+        "share_pct": 23.42
+      },
+      {
+        "name_th": "ราช ออสเตรเลีย (RAC)",
+        "name_en": "RATCH-Australia (RAC)",
+        "value": 5270.0,
+        "share_pct": 21.48
+      },
+      {
+        "name_th": "หินกองเพาเวอร์ (HKP)",
+        "name_en": "Hin Kong Power (HKP)",
+        "value": 5149.0,
+        "share_pct": 20.99
+      },
+      {
+        "name_th": "RPE",
+        "name_en": "RPE",
+        "value": 3103.0,
+        "share_pct": 12.65
+      },
+      {
+        "name_th": "RCO",
+        "name_en": "RCO",
+        "value": 2733.0,
+        "share_pct": 11.14
+      },
+      {
+        "name_th": "RER",
+        "name_en": "RER",
+        "value": 2040.0,
+        "share_pct": 8.32
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 489.0,
+        "share_pct": 1.99
+      }
+    ],
+    "note_th": "ยอดรวม 24,528 ล้านบาท ต่างจากยอดรวมใน MD&A 24,530 ล้านบาทเพราะการปัดเศษ ชื่อย่อ RPE RCO RER ใช้ตามที่ MD&A ระบุ RAC คือพอร์ตในออสเตรเลีย จึงพอใช้ดูสัดส่วนรายได้ต่างประเทศคร่าว ๆ ได้"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขายไฟของโรงไฟฟ้าในไทยมาจากค่าความพร้อมจ่ายตามสัญญากับ กฟผ. และค่าพลังงานที่ส่งผ่านต้นทุนเชื้อเพลิง ไตรมาส 3/2569 รายได้รวม 16,006 ล้านบาท แต่ถ้าตัดค่าเชื้อเพลิงที่ส่งผ่านออกจะเหลือ 8,389 ล้านบาท ตัวเปลี่ยนเกมคือสัญญาที่หมดอายุและโครงการใหม่ โรงไฟฟ้าพลังความร้อนราชบุรีสองหน่วย หน่วยละ 735 เมกะวัตต์ หยุดเดินเครื่องเมื่อ 30 ตุลาคม 2568 ขณะที่หินกองหน่วย 2 เริ่ม COD 1 มกราคม 2568 ส่วนแบ่งกำไรจากเขื่อนในลาวขึ้นลงตามฤดูน้ำ และฟาร์มลมในออสเตรเลียขึ้นกับความเร็วลม",
+  "dividend_policy_th": "บริษัทเคยระบุนโยบายว่าจ่ายปันผลไม่น้อยกว่าร้อยละ 40 ของกำไร (อ้างอิงข่าวปี 2563) ปันผลปี 2568 คิดเป็นร้อยละ 55.94 ของกำไรสุทธิ",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "ผลงานปี 2568 อนุมัติปันผลรวมหุ้นละ 1.60 บาท เป็นเงิน 3,480 ล้านบาท จ่าย 22 พฤษภาคม 2569 เท่ากับอัตรา 1.60 บาทที่จ่ายต่อเนื่องหลายปี ผลงานปี 2567 แบ่งจ่ายเป็นระหว่างกาล 0.80 บาทกับงวดสุดท้าย 0.80 บาท แต่ข่าวของปี 2568 พูดถึงการจ่ายประจำปีครั้งเดียว",
+  "analysis_th": "จุดแข็งคือพอร์ตกระจายหลายประเทศและหลายเชื้อเพลิง ปี 2568 กำไรสุทธิ 6,220 ล้านบาท โต 1.5% แม้โรงไฟฟ้าราชบุรีหมดสัญญา และ EBITDA อยู่ที่ 15,322 ล้านบาท แต่การเติบโตค่อนข้างช้า 9 เดือนแรกปี 2569 กำไรสุทธิ 4,846 ล้านบาท ลดลง 11% เพราะรายได้ราชบุรีหายไปและส่วนแบ่งกำไรโรงไฟฟ้าต่างประเทศลดลง ด้านงบดุล บริษัทคืนเงินกู้สุทธิ 6,119 ล้านบาทในไตรมาส 3 หนี้สินรวมเหลือ 129,584 ล้านบาท สิ่งที่ต้องติดตามคือโครงการใหม่ที่จะมาแทนกำลังผลิตที่หมดสัญญา",
+  "recent_th": "ไตรมาส 3/2569 กำไรสุทธิ 2,218 ล้านบาท โต 2.3% และ EBITDA 4,922 ล้านบาท โต 16.4% จากหินกองที่เดินเครื่องมากขึ้น ครึ่งแรกปี 2569 กำไร 2,628 ล้านบาท ปลายปี 2568 บริษัทย่อยซื้อหุ้น RPCL เพิ่ม 15.625% ราว 774 ล้านบาท ทำให้ถือทางอ้อมรวม 40.625%",
+  "sources": [
+    {
+      "title": "RATCH MD&A for the year ended 31 December 2025",
+      "url": "https://ratch.listedcompany.com/misc/mdna/20260227-ratch-mdna-fy2025-en.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "RATCH company news: 2025 net profit THB 6,220 million, THB 1.60 dividend",
+      "url": "https://www.ratch.co.th/en/updates/company-news/1340/ratch-posts-thb-6220-million-net-profit-in-2025-approves-thb-3480-million-dividend-thb-160-per-share-payable-on-22-may-2026",
+      "date": "2026-02"
+    },
+    {
+      "title": "RATCH company news: 2024 results and dividend (interim 0.80)",
+      "url": "https://www.ratch.co.th/en/updates/company-news/1258/",
+      "date": "2025-02"
+    },
+    {
+      "title": "SET Listed Company Snapshot RATCH YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/RATCH-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: RATCH 3Q26 profit edges up to THB2.2 billion",
+      "url": "https://kaohooninternational.com/markets/594723",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon: RATCH Q3/69 and 9M results",
+      "url": "https://www.kaohoon.com/news/880995",
+      "date": "2026-11"
+    },
+    {
+      "title": "Mitihoon: RATCH 1H2026 net profit THB 2,628 million",
+      "url": "https://www.mitihoon.com/?p=667302",
+      "date": "2026-08"
+    },
+    {
+      "title": "Mitihoon: RATCH interim dividend 2020 (policy not less than 40%)",
+      "url": "https://www.mitihoon.com/?p=194862",
+      "date": "2020-08"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ข้อความนโยบายปันผลอ้างจากข่าวปี 2563 ยังไม่ได้ยืนยันกับ 56-1 One Report 2568 ยังไม่ยืนยันว่าผลงานปี 2568 มีการจ่ายปันผลระหว่างกาลหรือไม่ ไม่พบตารางรายได้ 9M2026 แยกรายโรงไฟฟ้า ไม่พบรายได้แยกตามประเทศ และไม่ได้ขยายชื่อเต็มของ RPE RCO RER"
+}

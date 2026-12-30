@@ -1,0 +1,131 @@
+{
+  "symbol": "OSP",
+  "name_th": "บริษัท โอสถสภา จำกัด (มหาชน)",
+  "name_en": "Osotspa Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "โอสถสภาผลิตและขายเครื่องดื่มชูกำลังและเครื่องดื่มฟังก์ชัน เช่น เอ็ม-150 ลิโพ ฉลาม คาลพิสแลคโตะ และซีวิท มีผลิตภัณฑ์ของใช้ส่วนบุคคลอย่างเบบี้มายด์และทเวลฟ์พลัส รวมถึงยาสามัญประจำบ้านและลูกอม เช่น ทัมใจ โบตัน และรับผลิต OEM ตลาดต่างประเทศหลักคือเมียนมา กัมพูชาและลาว",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "เครื่องดื่ม",
+        "name_en": "Beverages",
+        "value": null,
+        "share_pct": 84.0
+      },
+      {
+        "name_th": "ของใช้ส่วนบุคคล",
+        "name_en": "Personal care",
+        "value": null,
+        "share_pct": 11.0
+      },
+      {
+        "name_th": "อื่น ๆ (สินค้าเพื่อสุขภาพ ลูกอม และ OEM)",
+        "name_en": "Others (health, confectionery, OEM)",
+        "value": null,
+        "share_pct": 5.0
+      }
+    ],
+    "note_th": "สัดส่วนตามที่ผู้บริหารเปิดเผยกับฐานเศรษฐกิจ ยอดขายรวมปี 2568 เท่ากับ 25,561 ล้านบาท ลดลง 5.6% แหล่งข้อมูลไม่ได้ให้มูลค่าเป็นบาทของแต่ละกลุ่ม"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "เครื่องดื่มในประเทศ",
+        "name_en": "Domestic beverages",
+        "value": 3809,
+        "share_pct": 66.3
+      },
+      {
+        "name_th": "เครื่องดื่มต่างประเทศ",
+        "name_en": "International beverages",
+        "value": 859,
+        "share_pct": 15.0
+      },
+      {
+        "name_th": "ของใช้ส่วนบุคคล",
+        "name_en": "Personal care",
+        "value": 796,
+        "share_pct": 13.9
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 277,
+        "share_pct": 4.8
+      }
+    ],
+    "note_th": "ยอดขายไตรมาส 3/2569 รวม 5,741 ล้านบาท รายการอื่น ๆ 277 ล้านบาทคำนวณจากยอดรวมหักสามกลุ่มที่ข่าวระบุ"
+  },
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ไทยและอื่น ๆ",
+        "name_en": "Thailand and others",
+        "value": 19068,
+        "share_pct": 74.6
+      },
+      {
+        "name_th": "เครื่องดื่มต่างประเทศ",
+        "name_en": "International beverages",
+        "value": 6493,
+        "share_pct": 25.4
+      }
+    ],
+    "note_th": "เครื่องดื่มต่างประเทศ 6,493 ล้านบาท โต 4.8% จากเมียนมาและลาว ส่วนไทยและอื่น ๆ คำนวณจากยอดขายรวม 25,561 ล้านบาทหักเครื่องดื่มต่างประเทศ"
+  },
+  "revenue_drivers_th": "รายได้ขึ้นกับยอดขายเครื่องดื่มชูกำลังในประเทศที่แข่งราคาหนักกับคาราบาว ช่องทางร้านค้าปลีกรายย่อย และการเติบโตในเมียนมา ต้นทุนสำคัญคือน้ำตาล ขวดแก้วและก๊าซที่ใช้ผลิตขวด การรวมโรงงานผลิตเครื่องดื่มช่วยให้ต้นทุนลดลงราว 300 ล้านบาท ส่วนของใช้ส่วนบุคคลมีมาร์จิ้นสูงกว่าเครื่องดื่มและช่วยดันอัตรากำไรขั้นต้นรวม",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าร้อยละ 60 ของกำไรสุทธิตามงบการเงินรวม หลังหักทุนสำรองตามกฎหมายหรือข้อบังคับบริษัท",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลประกอบการปี 2568 จ่ายระหว่างกาลครึ่งปีแรก 0.40 บาท และงวดครึ่งปีหลัง 0.40 บาท (จ่ายพฤษภาคม 2569) รวม 0.80 บาทต่อหุ้น",
+  "analysis_th": "ปี 2568 ยอดขายลดลง 5.6% เพราะปรับระบบขายและกระจายสินค้าในประเทศตอนต้นปี แต่กำไรปกติโต 15.3% เป็น 3,503 ล้านบาท และอัตรากำไรขั้นต้นขึ้นเกิน 40% เป็นครั้งแรก กำไรสุทธิ 3,667 ล้านบาทรวมกำไรจากการขายเงินลงทุนโรงงานขวดแก้วในเมียนมา 295 ล้านบาท จุดแข็งคือฐานะการเงินเป็นเงินสดสุทธิและแบรนด์ที่หลากหลาย ความเสี่ยงคือการแข่งขันในตลาดเครื่องดื่มชูกำลัง กำลังซื้อในประเทศ และความไม่แน่นอนตามแนวชายแดน",
+  "recent_th": "ไตรมาส 3/2569 ยอดขาย 5,741 ล้านบาท โต 2.5% กำไรสุทธิ 946 ล้านบาท โต 35.1% อัตรากำไรขั้นต้น 40.5% ของใช้ส่วนบุคคลโต 19.8% ขณะที่เครื่องดื่มในประเทศโตเพียง 0.9% ปี 2569 บริษัทตั้งเป้ายอดขายโต 4% ถึง 6% และรักษาอัตรากำไรขั้นต้นไม่ต่ำกว่า 40%",
+  "sources": [
+    {
+      "title": "OSP Records 124% Profit Surge in 2025 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577911",
+      "date": "2026-02"
+    },
+    {
+      "title": "โครงสร้างรายได้โอสถสภาปี 2568 (ฐานเศรษฐกิจ)",
+      "url": "https://www.thansettakij.com/business/652402",
+      "date": "2026-03"
+    },
+    {
+      "title": "OSP Net Profit Jumps 35% in 3Q26 (Kaohoon International)",
+      "url": "https://kaohooninternational.com/markets/594494",
+      "date": "2026-11"
+    },
+    {
+      "title": "Osotspa Unveils 2026 Strategy (Osotspa newsroom)",
+      "url": "https://www.osotspa.com/en/newsroom/news-releases/864/osotspa-unveils-2026-strategy-driving-3-growth-engines-to-fortify-beverage-core-premiumize-personal-care-and-scale-internationally-with-mid-single-digit-growth-target",
+      "date": "2026-03"
+    },
+    {
+      "title": "Osotspa Reaffirms Growth Targets for 2026 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/?p=590424",
+      "date": "2026-08"
+    },
+    {
+      "title": "Osotspa Dividend Policy and Payments",
+      "url": "https://osotspa.com/en/investor-relations/shareholder-info/dividend-policy-and-payments",
+      "date": "2026"
+    },
+    {
+      "title": "ผลประชุมผู้ถือหุ้นปี 2569 OSP (แนวหน้า)",
+      "url": "https://www.naewna.com/business/961499",
+      "date": "2026-04"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบมูลค่าเป็นบาทของเครื่องดื่มในประเทศและของใช้ส่วนบุคคลสำหรับปี 2568 และไม่พบตัวเลข 9M2569 รวม มีเพียงไตรมาส 3/2569"
+}

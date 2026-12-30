@@ -1,0 +1,149 @@
+{
+  "symbol": "BTG",
+  "name_th": "บริษัท เบทาโกร จำกัด (มหาชน)",
+  "name_en": "Betagro Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "เบทาโกรเป็นผู้ผลิตอาหารครบวงจร ตั้งแต่อาหารสัตว์และผลิตภัณฑ์สุขภาพสัตว์ ฟาร์มหมูและไก่ ไข่ เนื้อสัตว์สด ไปจนถึงอาหารแปรรูปภายใต้แบรนด์เบทาโกร เอส-เพียว และอิทาดากิ มีธุรกิจส่งออกไก่ปรุงสุกไปยุโรปและญี่ปุ่น ธุรกิจต่างประเทศในกัมพูชา ลาวและเมียนมา และอาหารสัตว์เลี้ยง รายได้ราว 80% มาจากในประเทศ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจเกษตร (อาหารสัตว์ ผลิตภัณฑ์สุขภาพสัตว์)",
+        "name_en": "Agro business",
+        "value": 31874.1,
+        "share_pct": 26.0
+      },
+      {
+        "name_th": "อาหารแบรนด์สำหรับผู้บริโภค",
+        "name_en": "Consumer food",
+        "value": 35500.4,
+        "share_pct": 29.0
+      },
+      {
+        "name_th": "เนื้อสัตว์ไม่บรรจุแพ็ก",
+        "name_en": "Non-package meat",
+        "value": 9286.2,
+        "share_pct": 7.6
+      },
+      {
+        "name_th": "ผลพลอยได้และอาหารอื่น",
+        "name_en": "Co & by-products and other food",
+        "value": 13589.1,
+        "share_pct": 11.1
+      },
+      {
+        "name_th": "ปศุสัตว์ (สัตว์มีชีวิต)",
+        "name_en": "Livestock",
+        "value": 5637.7,
+        "share_pct": 4.6
+      },
+      {
+        "name_th": "ส่งออก",
+        "name_en": "Export business",
+        "value": 14645.8,
+        "share_pct": 12.0
+      },
+      {
+        "name_th": "ธุรกิจต่างประเทศ",
+        "name_en": "International business",
+        "value": 9082.9,
+        "share_pct": 7.4
+      },
+      {
+        "name_th": "อาหารสัตว์เลี้ยง",
+        "name_en": "Pet business",
+        "value": 2659.8,
+        "share_pct": 2.2
+      },
+      {
+        "name_th": "ธุรกิจใหม่และอื่น ๆ",
+        "name_en": "New and other businesses",
+        "value": 94.5,
+        "share_pct": 0.1
+      }
+    ],
+    "note_th": "ตาม 56-1 One Report 2568 ยอดรวมส่วนงาน 122,370.4 ล้านบาท (รายได้รวมทั้งหมด 122,950.3 ล้านบาทรวมรายได้อื่น) อาหารแบรนด์ เนื้อสัตว์ไม่บรรจุแพ็ก ผลพลอยได้ และปศุสัตว์ รวมกันคือธุรกิจอาหารในไทย สัดส่วนคำนวณจากยอดรวมส่วนงาน"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": 97359.2,
+        "share_pct": 79.6
+      },
+      {
+        "name_th": "อาเซียน (ไม่รวมไทย)",
+        "name_en": "Southeast Asia excl. Thailand",
+        "value": 10864.3,
+        "share_pct": 8.9
+      },
+      {
+        "name_th": "เอเชียอื่น",
+        "name_en": "Asia excl. Southeast Asia",
+        "value": 7407.1,
+        "share_pct": 6.1
+      },
+      {
+        "name_th": "ยุโรป",
+        "name_en": "Europe",
+        "value": 5993.8,
+        "share_pct": 4.9
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 746.0,
+        "share_pct": 0.6
+      }
+    ],
+    "note_th": "ตาม 56-1 One Report 2568"
+  },
+  "revenue_drivers_th": "รายได้และกำไรขึ้นกับราคาหมู ไก่ และไข่ในประเทศเป็นหลัก ครึ่งแรกปี 2568 ราคาหมูสูงเพราะโรคระบาดทำให้หมูขาดตลาด กำไรจึงพุ่ง ฝั่งต้นทุนคือข้าวโพด กากถั่วเหลืองและปลาป่นที่ใช้ทำอาหารสัตว์ การส่งออกไก่ปรุงสุกไปยุโรปและญี่ปุ่นขึ้นกับคำสั่งซื้อและค่าเงินบาท ส่วนการขยับไปขายอาหารแปรรูปและช่องทางฟู้ดเซอร์วิสช่วยให้มาร์จิ้นนิ่งขึ้น",
+  "dividend_policy_th": "จ่ายไม่ต่ำกว่าร้อยละ 30 ของกำไรสุทธิตามงบการเงินเฉพาะกิจการหลังหักภาษีและทุนสำรอง โดยพิจารณางบการเงินรวมประกอบ คณะกรรมการอาจจ่ายเงินปันผลระหว่างกาลได้",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "ผลประกอบการปี 2568 จ่าย 1.50 บาทต่อหุ้นครั้งเดียวสำหรับงวด 1 มกราคม ถึง 31 ธันวาคม 2568 จ่ายวันที่ 20 พฤษภาคม 2569 เพิ่มจาก 0.50 บาทของปีก่อน ตามกำไรที่โต 171%",
+  "analysis_th": "ปี 2568 เป็นปีที่ดีมาก กำไรสุทธิ 6,684.6 ล้านบาท โต 171% และอัตรากำไรขั้นต้นขึ้นเป็น 16.9% จาก 13.5% จากราคาหมูที่สูงและสินค้าแปรรูปที่มากขึ้น แต่ฐานกำไรนี้สูงเพราะราคาเนื้อสัตว์เป็นใจ ไตรมาส 1/2569 กำไรจึงลดลง 47% เมื่อราคาหมูและไก่อ่อนตัว จุดแข็งคือแบรนด์ในประเทศ การส่งออกไปยุโรปและญี่ปุ่น และธุรกิจอาหารสัตว์เลี้ยงที่โตต่อเนื่อง ความเสี่ยงคือวัฏจักรราคาเนื้อสัตว์ โรคระบาด และต้นทุนวัตถุดิบอาหารสัตว์",
+  "recent_th": "ไตรมาส 3/2569 รายได้รวม 33,060 ล้านบาท โต 7.5% กำไรสุทธิ 1,300.6 ล้านบาท โต 11.5% กำไรปกติ 1,270 ล้านบาท โต 2.8% ค่าใช้จ่ายขายและบริหารลดเป็น 9.8% ของรายได้ บริษัทขยายกำลังผลิตโรงงานไก่ปรุงสุกเพื่อส่งออกทั้งสามแห่ง และมีคำสั่งซื้อจากยุโรปและญี่ปุ่นถึงสิ้นปี",
+  "sources": [
+    {
+      "title": "Betagro 56-1 One Report 2025 (EN)",
+      "url": "https://btg.listedcompany.com/misc/one-report/2025/20260319-btg-one-report-2025-en.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Betagro Reports 171% Net Profit Growth in 2025 with THB1.50 Dividend (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577760",
+      "date": "2026-02"
+    },
+    {
+      "title": "Betagro Reports 170% Profit Growth in 2025 with Margin Expansion and Portfolio Shift (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577829",
+      "date": "2026-02"
+    },
+    {
+      "title": "BTG Faces Challenging 1Q26 as Soft Livestock Prices Hit Bottom Line (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/?p=582611",
+      "date": "2026-05"
+    },
+    {
+      "title": "Betagro's Profit Surges 12% in 3Q26 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/594339",
+      "date": "2026-11"
+    },
+    {
+      "title": "Betagro Q3 2026 profit rises 11.5% (aviNews)",
+      "url": "https://avinews.com/en/betagro-q3-2026-profit-rises-11-5/",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบตารางรายได้แยกส่วนงานสำหรับ 9M2569 ไม่พบว่ามีการจ่ายปันผลระหว่างกาลในปี 2569 หรือไม่"
+}

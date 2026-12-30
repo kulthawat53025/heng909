@@ -1,0 +1,157 @@
+{
+  "symbol": "GST",
+  "name_th": "บริษัท กัลฟ์ สเปซ เทคโนโลยี จำกัด (มหาชน) (เดิมชื่อ บริษัท ไทยคม จำกัด (มหาชน))",
+  "name_en": "Gulf Space Technology Public Company Limited (formerly Thaicom Public Company Limited)",
+  "set_industry": "Technology",
+  "set_sector": "Information & Communication Technology",
+  "business_th": "GST ไม่ใช่หุ้นเข้าใหม่ แต่คือไทยคม ผู้ให้บริการดาวเทียมสื่อสารที่ก่อตั้งปี 2534 ซึ่งเปลี่ยนชื่อและเปลี่ยนชื่อย่อจาก THCOM เป็น GST โดยเริ่มซื้อขายด้วยชื่อใหม่ 28 กันยายน 2569 กลุ่มกัลฟ์ถือหุ้นใหญ่ผ่าน Gulf Edge โดยมีสัดส่วน 41.14% หลังทำคำเสนอซื้อเมื่อรับหุ้นต่อจากอินทัช รายได้เกือบทั้งหมดมาจากการให้เช่าช่องสัญญาณดาวเทียมไทยคม 7 และ 8 แก่ผู้ให้บริการโทรทัศน์ บรอดแบนด์ และหน่วยงานรัฐ บริษัทกำลังขยายไปสู่ธุรกิจข้อมูลจากอวกาศ เช่น GEOINT และ CarbonWatch และมีเงินลงทุนในบริษัทโทรคมนาคม LTC ในลาว",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจดาวเทียมและบริการที่เกี่ยวข้อง",
+        "name_en": "Satellite business services",
+        "value": 2450.0,
+        "share_pct": 98.8
+      },
+      {
+        "name_th": "อินเทอร์เน็ตและสื่อ",
+        "name_en": "Internet services and media",
+        "value": 32.0,
+        "share_pct": 1.3
+      },
+      {
+        "name_th": "รายการตัดระหว่างกัน",
+        "name_en": "Eliminations",
+        "value": -10.0,
+        "share_pct": -0.4
+      }
+    ],
+    "note_th": "ตัวเลขจาก stockanalysis.com ซึ่งปัดเป็นหลักสิบล้านบาท รายได้จากการขายและบริการรวม 2,480 ล้านบาท ต่างจากรายได้รวม 2,737 ล้านบาทที่สื่อรายงาน ซึ่งน่าจะรวมรายได้อื่นด้วย ผลประกอบการธุรกิจโทรศัพท์ในลาวรับรู้เป็นส่วนแบ่งกำไรขาดทุนจากการร่วมค้า ไม่อยู่ในรายได้"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจดาวเทียมและบริการที่เกี่ยวข้อง",
+        "name_en": "Satellite and related services",
+        "value": 491.0,
+        "share_pct": 80.4
+      },
+      {
+        "name_th": "อินเทอร์เน็ตและสื่อในประเทศ",
+        "name_en": "Domestic internet and media",
+        "value": 120.0,
+        "share_pct": 19.6
+      }
+    ],
+    "note_th": "รายได้จากการขายและบริการไตรมาส 3 ปี 2569 ตามข่าวผลประกอบการ รายได้อินเทอร์เน็ตและสื่อกระโดดจาก 3 ล้านบาทเพราะรับรู้งานระบบวิทยุไมโครเวฟ IP ให้กองบัญชาการกองทัพไทย"
+  },
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": 1730.0,
+        "share_pct": 70.0
+      },
+      {
+        "name_th": "ออสเตรเลีย",
+        "name_en": "Australia",
+        "value": 270.11,
+        "share_pct": 10.9
+      },
+      {
+        "name_th": "อินเดีย",
+        "name_en": "India",
+        "value": 166.89,
+        "share_pct": 6.8
+      },
+      {
+        "name_th": "เมียนมา",
+        "name_en": "Myanmar",
+        "value": 81.67,
+        "share_pct": 3.3
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 230.66,
+        "share_pct": 9.3
+      }
+    ],
+    "note_th": "จาก stockanalysis.com ยอดรวมตามภูมิภาค 2,470 ล้านบาท ต่างจากยอดตามส่วนงานเล็กน้อยจากการปัดเศษ"
+  },
+  "revenue_drivers_th": "รายได้มาจากสัญญาเช่าช่องสัญญาณดาวเทียม ซึ่งค่อย ๆ ลดลงตามความต้องการด้านบรอดคาสต์ที่หดตัว และตามอายุดาวเทียมไทยคม 4 ที่หมดลง รายได้โครงการภาครัฐเข้ามาเป็นก้อน เช่น งานระบบสายอากาศและภาคพื้นดินของ GISTDA ที่รับรู้ 153 ล้านบาทในปี 2568 กำไรสุทธิผันผวนตามค่าเงิน เพราะรายได้และหนี้บางส่วนเป็นดอลลาร์ และตามส่วนแบ่งผลขาดทุนจาก LTC ที่ขึ้นกับค่าเงินกีบ",
+  "dividend_policy_th": "ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลขจากแหล่งที่เข้าถึงได้ในรอบนี้",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "ยังไม่ได้ยืนยันการจ่ายปันผลจากผลงานปี 2568 ข้อมูลสรุปของตลาดหลักทรัพย์ ณ 30 กันยายน 2568 แสดงอัตราผลตอบแทนปันผล 2.95% แต่ไม่ได้ระบุจำนวนเงินและงวดที่จ่าย",
+  "analysis_th": "GST เป็นธุรกิจขนาดเล็ก รายได้ไม่ถึง 3,000 ล้านบาทต่อปี แต่มีกลุ่มกัลฟ์เป็นผู้ถือหุ้นใหญ่ กำไรจากการดำเนินงานปี 2568 เพิ่มเป็น 401 ล้านบาทจาก 109 ล้านบาท ขณะที่กำไรสุทธิมีเพียง 40 ล้านบาท ตัวเลขกำไรจึงอ่อนไหวต่อค่าเงินและรายการพิเศษ ช่วงสองสามปีข้างหน้าต้องลงทุนดาวเทียมไทยคม 9 และ 10 ซึ่งไทยคม 10 มีวงเงินกู้ 184 ล้านดอลลาร์รองรับ สิ่งที่ควรติดตามคือรายได้ใหม่จะมาทดแทนไทยคม 4 ได้เร็วแค่ไหน และธุรกิจข้อมูลอวกาศจะทำรายได้เป็นกอบเป็นกำได้จริงหรือไม่",
+  "recent_th": "นอกจากการเปลี่ยนชื่อ NT แจ้งยุติบริการดาวเทียมไทยคม 4 วันที่ 8 พฤศจิกายน 2569 และเริ่มนำออกจากวงโคจรตั้งแต่ 9 พฤศจิกายน บริษัทแจ้งว่าเตรียมการไว้แล้วและไม่กระทบความต่อเนื่องของบริการลูกค้า 9 เดือนแรกปี 2569 รายได้รวม 2,072 ล้านบาท กำไรสุทธิ 488.59 ล้านบาท หนุนด้วยกำไรจากอัตราแลกเปลี่ยน 258 ล้านบาท แต่ไตรมาส 3 ขาดทุน 11.66 ล้านบาท",
+  "sources": [
+    {
+      "title": "Kaohoon International: Thaicom rebrands as Gulf Space Technology, ticker GST",
+      "url": "https://www.kaohooninternational.com/?p=591284",
+      "date": "2026-09"
+    },
+    {
+      "title": "Advanced Television: Thaicom now Gulf Space Technology (trading as GST from 28 Sep)",
+      "url": "https://www.advanced-television.com/?p=292766",
+      "date": "2026-09"
+    },
+    {
+      "title": "stockanalysis.com GST company profile",
+      "url": "https://stockanalysis.com/quote/bkk/GST/company/",
+      "date": "2026-10"
+    },
+    {
+      "title": "stockanalysis.com GST segment and geography revenue",
+      "url": "https://stockanalysis.com/quote/bkk/GST/financials/metrics",
+      "date": "2026-12"
+    },
+    {
+      "title": "Posttoday: THCOM FY2025 results",
+      "url": "https://www.posttoday.com/business/stockholder/737826",
+      "date": "2026-02"
+    },
+    {
+      "title": "SET Listed Company Snapshot THCOM 9M/2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/9M/THCOM-9M68-ListedCompanySnapshot-EN.html",
+      "date": "2025-11"
+    },
+    {
+      "title": "Kaohoon International: GST 3Q26 revenue up 22%",
+      "url": "https://www.kaohooninternational.com/markets/594034",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon: GST 3Q2569 net loss, 9M profit",
+      "url": "https://kaohoon.com/news/878329",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: THAICOM 4 de-orbiting",
+      "url": "https://www.kaohooninternational.com/markets/594125",
+      "date": "2026-11"
+    },
+    {
+      "title": "Nation Thailand: Thaicom Q3/2025 results (THAICOM 10 financing)",
+      "url": "https://www.nationthailand.com/pr-news/40058949",
+      "date": "2025-11"
+    },
+    {
+      "title": "ASEAN NOW: GST urges national spaceport roadmap",
+      "url": "https://aseannow.com/thailand-news/gulf-space-technology-urges-national-spaceport-roadmap-by-2029-r5337/",
+      "date": "2026"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบวันที่ไทยคมเข้าจดทะเบียนในตลาดหลักทรัพย์ครั้งแรกจากแหล่งที่เปิดได้ ไม่พบนโยบายปันผลและจำนวนปันผลล่าสุด ตัวเลขรายส่วนงานปี 2568 ได้จาก stockanalysis.com ที่ปัดเศษ ยังไม่ได้เทียบกับ 56-1 ฉบับเต็ม กำหนดยิงดาวเทียมไทยคม 9 ยังไม่ชัด แหล่งข่าวระบุเพียงว่าจะขึ้นในปีหน้าและไทยคม 10 ในปี 2572 แต่ไม่ได้ระบุวันที่ของบทความ"
+}

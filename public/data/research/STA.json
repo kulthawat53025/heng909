@@ -1,0 +1,120 @@
+{
+  "symbol": "STA",
+  "name_th": "บริษัท ศรีตรังแอโกรอินดัสทรี จำกัด (มหาชน)",
+  "name_en": "Sri Trang Agro-Industry Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Agribusiness",
+  "business_th": "ศรีตรังเป็นผู้ผลิตยางธรรมชาติครบวงจรรายใหญ่ของโลก ผลิตยางแท่ง (TSR) ยางแผ่นรมควัน (RSS) และน้ำยางข้น มีโรงงานในไทย อินโดนีเซีย เมียนมาและไอวอรีโคสต์ ขายให้ผู้ผลิตยางล้อเป็นหลัก และถือหุ้นใหญ่ราว 50.6% ในศรีตรังโกลฟส์ (STGT) ผู้ผลิตถุงมือยาง ปี 2569 เริ่มขยายไปธุรกิจปาล์ม",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ยางธรรมชาติ",
+        "name_en": "Natural rubber",
+        "value": 89617.9,
+        "share_pct": 79.0
+      },
+      {
+        "name_th": "ถุงมือยาง",
+        "name_en": "Gloves",
+        "value": 23778.8,
+        "share_pct": 21.0
+      }
+    ],
+    "note_th": "รายได้รวม 113,477.8 ล้านบาท ส่วนที่เหลือราว 81 ล้านบาทเป็นธุรกิจอื่น ยอดขายยางธรรมชาติ 1,415,715 ตัน ถุงมือ 37,102 ล้านชิ้น ตัวเลขยางธรรมชาติตามข่าวบริษัท หมายเหตุส่วนงานก่อนตัดรายการระหว่างกันระบุ 96,620 ล้านบาท"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ยางธรรมชาติ",
+        "name_en": "Natural rubber",
+        "value": 23441.9,
+        "share_pct": 79.4
+      }
+    ],
+    "note_th": "รายได้รวมไตรมาส 3/2569 เท่ากับ 29,519.7 ล้านบาท ปริมาณยาง 300,930 ตัน ในจำนวนนี้เป็นยางที่ผ่านเกณฑ์ EUDR 47,348 ตัน (15.7%) ข่าวไม่ได้ระบุรายได้ถุงมือแยก"
+  },
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "จีน",
+        "name_en": "China",
+        "value": null,
+        "share_pct": 52.0
+      },
+      {
+        "name_th": "เอเชียอื่น",
+        "name_en": "Other Asia",
+        "value": null,
+        "share_pct": 13.0
+      },
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": null,
+        "share_pct": 13.0
+      },
+      {
+        "name_th": "อเมริกา",
+        "name_en": "Americas",
+        "value": null,
+        "share_pct": 12.0
+      },
+      {
+        "name_th": "ยุโรป",
+        "name_en": "Europe",
+        "value": null,
+        "share_pct": 8.0
+      }
+    ],
+    "note_th": "สัดส่วนรวม 98% ตามที่ European Rubber Journal รายงาน อีกราว 2% เป็นภูมิภาคอื่นที่ไม่ได้ระบุ"
+  },
+  "revenue_drivers_th": "รายได้แปรตามราคายางในตลาดโลก เช่น ราคา SICOM TSR20 และปริมาณขาย ซึ่งขึ้นกับความต้องการของผู้ผลิตยางล้อในจีน มาร์จิ้นมาจากส่วนต่างระหว่างราคาขายกับราคายางดิบที่ซื้อจากเกษตรกร ซึ่งแกว่งตามสภาพอากาศและนโยบายของประเทศผู้ผลิต กฎ EUDR ของยุโรปเปิดโอกาสขายยางพรีเมียม ส่วนถุงมือขึ้นกับราคาขายเฉลี่ยและค่าเงินบาท",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายปันผลจากแหล่งที่เข้าถึงได้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "แม้ปี 2568 ขาดทุน บริษัทยังจ่ายปันผลจากกำไรสะสม 0.50 บาทต่อหุ้น (จ่าย 8 พฤษภาคม 2569) ปีก่อนหน้าจ่ายรวม 1.00 บาทจากผลประกอบการปี 2567 และในเดือนกันยายน 2569 จ่ายระหว่างกาลจากผลงวดครึ่งแรกปี 2569 อีก 0.50 บาทต่อหุ้น",
+  "analysis_th": "ปี 2568 รายได้ทรงตัวที่ 113,478 ล้านบาท แต่พลิกเป็นขาดทุนสุทธิ 1,265.7 ล้านบาท จากราคายางที่ลงกว่า 20% หลังมาตรการภาษีของสหรัฐฯ ราคาถุงมือที่แข่งกันรุนแรง และค่าใช้จ่ายจากน้ำท่วมหาดใหญ่ปลายปี ปี 2569 ราคายางฟื้นและบริษัทกลับมามีกำไร จุดแข็งคือขนาดและการควบคุมห่วงโซ่อุปทานที่ตรวจสอบย้อนกลับได้ ความเสี่ยงคือราคายางผันผวน การพึ่งตลาดจีนถึงครึ่งหนึ่งของรายได้ และผลประกอบการของ STGT",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 29,519.7 ล้านบาท โต 36.8% กำไรสุทธิ 494.9 ล้านบาท ราคา SICOM TSR20 เฉลี่ย 228.5 เซนต์ต่อกิโลกรัม สูงขึ้น 34.2% จากปีก่อน 9 เดือนแรกปี 2569 รายได้ 87,365.2 ล้านบาท โต 0.7% และกำไรสุทธิ 2,035.3 ล้านบาท พลิกจากขาดทุนในปีก่อน",
+  "sources": [
+    {
+      "title": "STA Faces Downturn in 2025 amid Squeezed Margin (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577411",
+      "date": "2026-02"
+    },
+    {
+      "title": "Rubber volumes lift Sri Trang Q4 revenue, but full-year loss widens (European Rubber Journal)",
+      "url": "https://www.european-rubber-journal.com/article/2098971/rubber-volumes-lift-sri-trang-q4-revenue-but-full-year-loss-widens",
+      "date": "2026-02"
+    },
+    {
+      "title": "Sri Trang Agro-Industry FY25 results (Tiger Brokers, SGX filing summary)",
+      "url": "https://www.itiger.com/news/1154984790",
+      "date": "2026-02"
+    },
+    {
+      "title": "STA Posts THB495 Million Net Profit in 3Q26 From Higher Selling Prices (Kaohoon International)",
+      "url": "https://kaohooninternational.com/markets/594409",
+      "date": "2026-11"
+    },
+    {
+      "title": "STA interim dividend 1H2026 (SGX announcement)",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/TH9NH2JKL64T4FVB/895a32904fd2631a59668493e06a94081faa127dc99ad2a8b6c48b02568666a4",
+      "date": "2026-08"
+    },
+    {
+      "title": "STA 2Q2025 MD&A (SGX)",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/9NGNF64YCQMCB9LA/854971_STA%20MD_A_2Q25_EN_Final.pdf",
+      "date": "2025-08"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกตามผลิตภัณฑ์ยาง (TSR RSS น้ำยางข้น) สำหรับปี 2568 และไม่พบสัดส่วนรายประเทศสำหรับ 9M2569 ไม่พบข้อความนโยบายปันผลอย่างเป็นทางการ การระบุว่าการจ่ายปันผลระหว่างกาล 0.50 บาทในปี 2569 เป็นของ STA อิงจากประกาศ SGX ที่ผลค้นหาไม่ได้แสดงชื่อบริษัทชัดเจน ควรตรวจซ้ำ"
+}

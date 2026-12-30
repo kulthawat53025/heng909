@@ -1,0 +1,124 @@
+{
+  "symbol": "PTTGC",
+  "name_th": "บริษัท พีทีที โกลบอล เคมิคอล จำกัด (มหาชน)",
+  "name_en": "PTT Global Chemical Public Company Limited",
+  "set_industry": "Industrials",
+  "set_sector": "Petrochemicals & Chemicals",
+  "business_th": "GC เป็นบริษัทปิโตรเคมีและการกลั่นในกลุ่ม ปตท. ธุรกิจต้นน้ำมีโรงงานโอเลฟินส์ อะโรเมติกส์ และโรงกลั่นน้ำมัน ถัดมาคือเคมีภัณฑ์ขั้นกลาง เม็ดพลาสติกและเคมีภัณฑ์ เคมีภัณฑ์ชนิดพิเศษซึ่งรวม allnex และธุรกิจชีวภาพและเศรษฐกิจหมุนเวียน รายได้ราวครึ่งหนึ่งมาจากธุรกิจต้นน้ำ กำไรขึ้นกับสเปรดผลิตภัณฑ์เป็นหลัก",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจต้นน้ำ (โอเลฟินส์ อะโรเมติกส์ โรงกลั่น)",
+        "name_en": "Upstream (olefins, aromatics, refinery)",
+        "value": 241787.0,
+        "share_pct": 49.6
+      },
+      {
+        "name_th": "เม็ดพลาสติกและเคมีภัณฑ์",
+        "name_en": "Polymers and chemicals",
+        "value": 87285.0,
+        "share_pct": 17.9
+      },
+      {
+        "name_th": "เคมีภัณฑ์ชนิดพิเศษ",
+        "name_en": "Performance chemicals",
+        "value": 77638.0,
+        "share_pct": 15.9
+      },
+      {
+        "name_th": "เคมีภัณฑ์ขั้นกลาง",
+        "name_en": "Intermediates",
+        "value": 59870.0,
+        "share_pct": 12.3
+      },
+      {
+        "name_th": "ชีวภาพและเศรษฐกิจหมุนเวียน",
+        "name_en": "Bio and circularity",
+        "value": 18705.0,
+        "share_pct": 3.8
+      },
+      {
+        "name_th": "บริการและอื่น ๆ",
+        "name_en": "Service and others",
+        "value": 2300.0,
+        "share_pct": 0.5
+      }
+    ],
+    "note_th": "รายได้จากลูกค้าภายนอกแยกตามหน่วยธุรกิจ ตามสรุปผลประกอบการไตรมาส 4 ปี 2568 จาก Quartr ยอดรวม 487,585 ล้านบาท ต่างจากรายได้รวมที่รายงาน 484,907 ล้านบาท แหล่งที่พบไม่แยกรายได้ของโอเลฟินส์ อะโรเมติกส์ และโรงกลั่นออกจากกัน"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "adjusted EBITDA",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจต้นน้ำ",
+        "name_en": "Upstream",
+        "value": 8275.0,
+        "share_pct": 52.1
+      },
+      {
+        "name_th": "เม็ดพลาสติกและเคมีภัณฑ์",
+        "name_en": "Polymers and chemicals",
+        "value": 3433.0,
+        "share_pct": 21.6
+      },
+      {
+        "name_th": "เคมีภัณฑ์ชนิดพิเศษ",
+        "name_en": "Performance chemicals",
+        "value": 2999.0,
+        "share_pct": 18.9
+      }
+    ],
+    "note_th": "EBITDA ปรับปรุงไตรมาส 3 ปี 2569 รวม 15,895 ล้านบาท ข่าวระบุเพียงสามหน่วยธุรกิจนี้ ส่วนที่เหลือราว 7% มาจากเคมีภัณฑ์ขั้นกลาง ชีวภาพ และอื่น ๆ ซึ่งไม่มีตัวเลขแยก"
+  },
+  "geography": null,
+  "revenue_drivers_th": "กำไรขึ้นกับสเปรดระหว่างผลิตภัณฑ์กับวัตถุดิบ เช่น ราคาเม็ด PE เทียบแนฟทา สเปรด PX และเบนซีน และค่าการกลั่น (GRM) ซึ่งไตรมาส 3 ปี 2569 อยู่ที่ 14.3 ดอลลาร์ต่อบาร์เรล ปริมาณขายลดลงทุกครั้งที่หยุดซ่อมบำรุง เช่น โรงกลั่นหยุด 50 วันในไตรมาส 4 ปี 2568 ทำให้ EBITDA โรงกลั่นหายไปราว 1,700 ล้านบาท ภาวะกำลังผลิตส่วนเกินของโอเลฟินส์และพอลิเมอร์ในเอเชีย และมาตรการคุมราคาดีเซลในประเทศ ก็กดกำไรเช่นกัน",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 30 ของกำไรสุทธิหลังหักภาษีและเงินสำรองทุกประเภท โดยขึ้นกับแผนการลงทุนและความจำเป็นอื่น",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "ปี 2567 และ 2568 ขาดทุนทั้งสองปี แต่บริษัทยังจ่ายปันผลปีละ 0.50 บาทต่อหุ้นจากกำไรสะสม ผลงานปี 2568 จ่ายเมื่อ 24 เมษายน 2569 ช่วงหลังไม่ได้จ่ายปันผลระหว่างกาล",
+  "analysis_th": "ปี 2568 เป็นปีที่ยากต่อเนื่อง รายได้ลดลง 20% เหลือ 484,907 ล้านบาท EBITDA ปรับปรุง 20,846 ล้านบาท และขาดทุนสุทธิ 14,600 ล้านบาท แต่บริษัทลดหนี้ได้ราว 90,000 ล้านบาทนับจากไตรมาส 3 ปี 2567 ทำให้ดอกเบี้ยจ่ายลดลง ปี 2569 กำไรพลิกกลับเพราะสเปรดดีขึ้นจากอุปทานตึงตัว ซึ่งเป็นปัจจัยภายนอกที่บริษัทควบคุมไม่ได้ เรื่องใหญ่ที่ต้องติดตามคือแผนรวมธุรกิจโอเลฟินส์และโพลีโอเลฟินส์ในไทยเข้ากับ SCGC ซึ่งจะเปลี่ยนโครงสร้างรายได้ของ GC อย่างมาก",
+  "recent_th": "ไตรมาส 3 ปี 2569 รายได้ 165,092 ล้านบาท โต 30% กำไรสุทธิ 9,756 ล้านบาท จากขาดทุน 2,916 ล้านบาทปีก่อน แต่ EBITDA ลดลง 41% จากไตรมาส 2 คณะกรรมการอนุมัติแผนรวมธุรกิจโอเลฟินส์และโพลีโอเลฟินส์ในไทยกับ SCG Chemicals และนำเข้าที่ประชุมผู้ถือหุ้นวันที่ 3 ธันวาคม 2569",
+  "sources": [
+    {
+      "title": "Quartr: PTTGC Q4 2025 earnings summary (segment external revenues)",
+      "url": "https://quartr.com/events/ptt-global-chemical-public-company-limited-pttgc-q4-2025_F6jxlZPS",
+      "date": "2026-02"
+    },
+    {
+      "title": "PTTGC IR: Dividend information",
+      "url": "https://www.pttgcgroup.com/en/investor-relations/shareholder-information/dividend-information",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: PTTGC FY2025",
+      "url": "https://www.kaohooninternational.com/markets/576586",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: KKPS on PTTGC 4Q25",
+      "url": "https://www.kaohooninternational.com/markets/576723",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: PTTGC 3Q26 net profit and SCGC merger",
+      "url": "https://kaohooninternational.com/markets/594420",
+      "date": "2026-11"
+    },
+    {
+      "title": "Simply Wall St: PTTGC dividend announcements",
+      "url": "https://simplywall.st/ja/stocks/th/materials/set-pttgc/ptt-global-chemical-shares",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: PTTGC 2024 dividend",
+      "url": "https://www.kaohooninternational.com/markets/552646",
+      "date": "2025-02"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกโอเลฟินส์ อะโรเมติกส์ และโรงกลั่นเป็นรายบรรทัด แหล่งที่พบรวมไว้ในธุรกิจต้นน้ำ ไม่พบ EBITDA ทุกหน่วยธุรกิจของงวด 9M2026 ไม่พบผลการลงมติผู้ถือหุ้นวันที่ 3 ธันวาคม 2569 เรื่องรวมธุรกิจกับ SCGC และรายละเอียดอัตราแลกหุ้น ข้อมูลปันผล 0.50 บาทสำหรับผลงานปี 2568 มาจาก Simply Wall St ยังไม่ได้เทียบกับประกาศตลาดหลักทรัพย์โดยตรง"
+}

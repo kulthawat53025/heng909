@@ -1,0 +1,86 @@
+{
+  "symbol": "SIRI",
+  "name_th": "บริษัท แสนสิริ จำกัด (มหาชน)",
+  "name_en": "Sansiri Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Property Development",
+  "business_th": "แสนสิริพัฒนาบ้านและคอนโดมิเนียมเพื่อขาย โดยเน้นตลาดกลางถึงบน และมีธุรกิจบริการด้านอสังหาฯ เช่น นายหน้า บริหารอาคาร และโรงแรม รวมถึงธุรกิจลงทุน รายได้ส่วนใหญ่มาจากการโอนโครงการ ส่วนหนึ่งทำผ่านบริษัทร่วมทุนซึ่งรับรู้เป็นส่วนแบ่งกำไร",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "พัฒนาอสังหาฯ (รายได้ขายโครงการ)",
+        "name_en": "Property development (project sales)",
+        "value": 29352.0,
+        "share_pct": 85.0
+      },
+      {
+        "name_th": "บริการด้านอสังหาฯ (นายหน้า บริหารอาคาร โรงแรม)",
+        "name_en": "Property services",
+        "value": null,
+        "share_pct": 10.0
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": null,
+        "share_pct": 5.0
+      }
+    ],
+    "note_th": "สัดส่วนและรายได้ขายโครงการ 29,352 ล้านบาทจาก Listed Company Snapshot ของตลาดหลักทรัพย์ฯ รายได้รวมตามงบ 34,939.87 ล้านบาท ไทยรัฐรายงานว่ารายได้ขายโครงการแบ่งเป็นบ้านราว 51% และคอนโดราว 49%"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับจำนวนคอนโดที่สร้างเสร็จพร้อมโอนในแต่ละปีและยอดโอนบ้านแนวราบ ปี 2568 มี presales 41,700 ล้านบาท เพิ่มขึ้น 2% และ backlog ณ สิ้นปี 19,731 ล้านบาท ทยอยรับรู้ในปี 2569 ถึง 2571 สต็อกพร้อมอยู่ 13,800 ล้านบาท ส่วนใหญ่เป็นคอนโด 9,000 ล้านบาท มาร์จิ้นขึ้นกับโปรโมชันเร่งโอนและส่วนแบ่งกำไรจากร่วมทุน",
+  "dividend_policy_th": "จ่ายเงินปันผลรวมแต่ละปีประมาณร้อยละ 50 ของกำไรสุทธิตามงบการเงินรวม หลังหักทุนสำรองตามกฎหมายและนโยบายบริษัท",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "สำหรับผลงานปี 2568 จ่ายปันผลระหว่างกาล 0.05 บาทต่อหุ้นในเดือนกันยายน 2568 และงวดสุดท้าย 0.08 บาท จ่าย 20 พฤษภาคม 2569 ปี 2569 จ่ายระหว่างกาลแล้ว 0.05 บาท เมื่อ 11 กันยายน 2569",
+  "analysis_th": "แสนสิริทำกำไรสุทธิสูงสุดในกลุ่มอสังหาฯ ปี 2568 ที่ 4,513 ล้านบาท แม้ลดลง 14% และยังรักษายอดขายได้ใกล้เคียงเดิม จุดแข็งคือแบรนด์ในตลาดบนและความสามารถปิดการขายโครงการคอนโด ข้อควรระวังคือหนี้ค่อนข้างสูง Snapshot ระบุ D/E 1.90 เท่า สต็อกคอนโดพร้อมอยู่ยังมาก และบริษัทระดมทุนด้วยหุ้นกู้ต่อเนื่อง สิ่งที่ต้องติดตามคือความเร็วในการระบายสต็อกคอนโดและการรักษาอัตรากำไรขั้นต้นจากการขายที่ราว 31%",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 8,638 ล้านบาท เพิ่มขึ้น 8.1% กำไรสุทธิ 1,258 ล้านบาท เพิ่มขึ้น 25.7% สูงสุดในกลุ่มอสังหาฯ ไตรมาสนั้น ยอดขาย 9 เดือน 36,400 ล้านบาท หรือ 76% ของเป้า 48,000 ล้านบาท ปีนี้ออกหุ้นกู้รวมถึง Green Bond ครั้งแรกเพื่อรองรับแผนเปิด 33 โครงการ มูลค่า 51,000 ล้านบาท",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot SIRI YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/SIRI-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thairath Online: listed developers 2025 results",
+      "url": "https://en.thairath.co.th/money/business_marketing/marketing_trends/2919584",
+      "date": "2026-03"
+    },
+    {
+      "title": "Sansiri Form 56-1 One Report 2024 (dividend policy)",
+      "url": "https://assets.sansiri.com/o77site/pdf/investor/siri-ar-2024-en.pdf",
+      "date": "2025-03"
+    },
+    {
+      "title": "Kaohoon International: Sansiri 2025 condo sales, THB0.08 dividend",
+      "url": "https://www.kaohooninternational.com/markets/578046",
+      "date": "2026-02"
+    },
+    {
+      "title": "Panphol: SIRI dividend table",
+      "url": "https://aio.panphol.com/stock/SIRI/dividend",
+      "date": "2026-10"
+    },
+    {
+      "title": "กรุงเทพธุรกิจ: Top 10 กำไรอสังหาฯ Q3/69",
+      "url": "https://www.bangkokbiznews.com/business/property/1261423",
+      "date": "2026-11"
+    },
+    {
+      "title": "แนวหน้า: ผลงาน 9 เดือน AP และแสนสิริ",
+      "url": "https://www.naewna.com/n/?p=163029",
+      "date": "2026-11"
+    },
+    {
+      "title": "มิติหุ้น: SIRI ออกหุ้นกู้และแผนปี 2569",
+      "url": "https://www.mitihoon.com/?p=622910",
+      "date": "2026"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่มีมูลค่าบาทของรายได้บริการและรายได้อื่น และไม่ได้อ่าน 56-1 ปี 2568 โดยตรง นโยบายปันผลอ้างจาก 56-1 ปี 2567 เป้ายอดขายปี 2569 สองแหล่งไม่ตรงกัน Snapshot ต้นปีระบุ 41,000 ล้านบาท ขณะที่ข่าวกลางปีระบุ 48,000 ล้านบาท ซึ่งอาจเป็นการปรับเป้า"
+}

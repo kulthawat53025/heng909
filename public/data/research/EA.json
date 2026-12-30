@@ -1,0 +1,105 @@
+{
+  "symbol": "EA",
+  "name_th": "บริษัท พลังงานบริสุทธิ์ จำกัด (มหาชน)",
+  "name_en": "Energy Absolute Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "พลังงานบริสุทธิ์ หรือ EA ทำเงินหลักจากโรงไฟฟ้าพลังงานแสงอาทิตย์และพลังงานลมที่ขายไฟให้รัฐ ซึ่งหลายโครงการได้ส่วนเพิ่มค่าไฟ (Adder) ที่กำลังทยอยหมดอายุ ธุรกิจอื่นคือไบโอดีเซล การประกอบรถโดยสารไฟฟ้าและแบตเตอรี่ผ่านบริษัทในกลุ่ม และธุรกิจใหม่อย่างคาร์บอนเครดิต การจัดการขยะ และโซลาร์รูฟท็อป",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงไฟฟ้าพลังงานหมุนเวียน",
+        "name_en": "Renewable power plants",
+        "value": 9247.16,
+        "share_pct": 67.83
+      },
+      {
+        "name_th": "ธุรกิจอื่น (ไบโอดีเซล ยานยนต์ไฟฟ้า แบตเตอรี่ และอื่น ๆ) ส่วนที่เหลือ",
+        "name_en": "Other businesses (biodiesel, EV, batteries, others), remainder",
+        "value": 4385.24,
+        "share_pct": 32.17
+      }
+    ],
+    "note_th": "รายได้รวมปี 2568 เท่ากับ 13,632.40 ล้านบาท ลดลง 26.4% ข่าวให้ตัวเงินเฉพาะโรงไฟฟ้า ส่วนที่เหลือได้จากการหักลบ ข่าวบอกเพียงว่ารายได้ EV ลดลง 57.4% และไบโอดีเซลลดลง 51.1% หลังเปลี่ยนเป็นรับจ้างผลิต"
+  },
+  "segments_extra": {
+    "period": "9M2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้จากการขายและให้บริการ",
+        "name_en": "Sales and services",
+        "value": 6392.115,
+        "share_pct": 69.51
+      },
+      {
+        "name_th": "รายได้ส่วนเพิ่มราคาค่าไฟ (Adder)",
+        "name_en": "Adder subsidy revenue",
+        "value": 2537.154,
+        "share_pct": 27.59
+      },
+      {
+        "name_th": "รายได้อื่น (ส่วนที่เหลือ)",
+        "name_en": "Other income (remainder)",
+        "value": 266.868,
+        "share_pct": 2.9
+      }
+    ],
+    "note_th": "ตัวเลข 9 เดือนแรกปี 2569 จากสรุปงบการเงินของ Quartr รายได้รวม 9,196.137 ล้านบาท เทียบกับ 10,499.478 ล้านบาทปีก่อน แถวสุดท้ายได้จากการหักลบ ไตรมาส 3/2569 รายได้จากพลังงานลมอยู่ที่ 1,684.16 ล้านบาท และคาร์บอนเครดิต ขยะ กับโซลาร์รูฟท็อปรวมกัน 566.40 ล้านบาท"
+  },
+  "geography": null,
+  "revenue_drivers_th": "ตัวแปรใหญ่ที่สุดคือ Adder ที่หมดอายุ ปี 2568 การหมด Adder ของโซลาร์ลำปางทำให้รายได้หายไป 1,207.86 ล้านบาท รายได้ลมขึ้นกับความเร็วลมในแต่ละฤดู ไบโอดีเซลขึ้นกับสัดส่วนผสมที่รัฐกำหนดและการเปลี่ยนไปรับจ้างผลิต ส่วน EV ขึ้นกับจังหวะส่งมอบรถ โดยเฉพาะรถโดยสารไฟฟ้า 1,520 คันให้ ขสมก. ที่เริ่มผลิตจำนวนมากเมื่อ 1 กันยายน 2569",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายปันผลในแหล่งที่ตรวจสอบ ที่ประชุมผู้ถือหุ้นปี 2569 อนุมัติงดจ่ายปันผลสำหรับผลงานปี 2568 เพื่อเก็บสภาพคล่อง",
+  "dividend_frequency": "none",
+  "dividend_notes_th": "ที่ประชุมสามัญผู้ถือหุ้นวันที่ 24 เมษายน 2569 อนุมัติงดจ่ายปันผลปี 2568 หลังบริษัทขาดทุนสุทธิส่วนของบริษัทใหญ่ 4,856.80 ล้านบาท และกำลังบริหารหนี้หุ้นกู้",
+  "analysis_th": "ปัญหาหลักของ EA คือความเชื่อมั่นด้านธรรมาภิบาลกับหนี้ ปี 2567 ก.ล.ต. กล่าวโทษอดีตผู้บริหาร คือคุณสมโภชน์ อาหุนัย และคุณอมร ทรัพย์ทวีกุล เรื่องการจัดซื้อช่วงปี 2556 ถึง 2558 และอัยการยื่นฟ้องในปี 2568 ปีเดียวกันบริษัทต้องขอเลื่อนไถ่ถอนหุ้นกู้หลายรุ่น เพิ่มทุน 7,422 ล้านบาท และบันทึกรายการที่ไม่ใช่เงินสด 7,208 ล้านบาท ทั้งหนี้สงสัยจะสูญจากกลุ่มไทย สมายล์ บัส และการด้อยค่าสินทรัพย์ ด้านบวกคือกระแสเงินสดจากโรงไฟฟ้ายังดี 9 เดือนแรกปี 2569 เงินสดจากการดำเนินงาน 4,988 ล้านบาท และหนี้สินต่อทุนลดจาก 1.63 เป็น 1.58 เท่า สิ่งที่ต้องติดตามคือการส่งมอบรถ ขสมก. และรายได้ที่จะมาแทน Adder",
+  "recent_th": "ไตรมาส 3/2569 กลับมามีกำไรส่วนของบริษัทใหญ่ 450.23 ล้านบาท ส่วนหนึ่งมาจากการกลับรายการหนี้สงสัยจะสูญ ถ้าตัดรายการที่ไม่ใช่เงินสดจะเหลือ 217.77 ล้านบาท 9 เดือนแรกบริษัทรายงานกำไรส่วนของบริษัทใหญ่ 556.04 ล้านบาท ธุรกิจขยะที่เกาะล้านเริ่มเดินงานเดือนกุมภาพันธ์ 2569 และโรงไฟฟ้าขยะภูเก็ตคืบหน้าราว 68% คาด COD ไตรมาส 2/2570",
+  "sources": [
+    {
+      "title": "Kaohoon International: EA Reports THB13 Billion Revenue in 2025",
+      "url": "https://www.kaohooninternational.com/?p=578048",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: Energy Absolute Returns to Profit in 3Q26",
+      "url": "https://kaohooninternational.com/markets/594660",
+      "date": "2026-11"
+    },
+    {
+      "title": "ThaiPR: EA Returns to Profit in Q3 with THB 450 Million (9M figures)",
+      "url": "https://www.thaipr.net/?p=3778275",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: Energy Absolute Q3 2026 earnings summary",
+      "url": "https://quartr.com/events/energy-absolute-public-company-limited-ea-q3-2026_FM8KKYGC",
+      "date": "2026-12"
+    },
+    {
+      "title": "Thansettakij: EA AGM 2026 approves omission of 2025 dividend",
+      "url": "https://www.thansettakij.com/social-biz/657754",
+      "date": "2026-04"
+    },
+    {
+      "title": "Kaohoon International: Former Energy Absolute executives face lawsuit",
+      "url": "https://www.kaohooninternational.com/?p=560280",
+      "date": "2025-06"
+    },
+    {
+      "title": "Nation Thailand: EA shares suspended after CEO and deputy resign amid fraud probe",
+      "url": "https://www.nationthailand.com/business/corporate/40039695",
+      "date": "2024-07"
+    },
+    {
+      "title": "Kaohoon International: Energy Absolute aims to solve trade restrictions (debenture extension)",
+      "url": "https://www.kaohooninternational.com/?p=560757",
+      "date": "2025-07"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้ปี 2568 แยกไบโอดีเซลและ EV เป็นตัวเงิน ตัวเลข 9 เดือนปี 2569 ขัดกัน Quartr สรุปว่างบรวมขาดทุนสุทธิ 31.394 ล้านบาท แต่ข่าวบริษัทระบุกำไรส่วนของบริษัทใหญ่ 556.04 ล้านบาท อาจต่างกันที่นิยามหรือส่วนของผู้ถือหุ้นส่วนน้อย ควรตรวจกับงบการเงินจริง ไม่พบข้อความนโยบายปันผลและสถานะคดีอดีตผู้บริหารล่าสุดในปี 2569"
+}

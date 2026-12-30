@@ -1,0 +1,61 @@
+{
+  "symbol": "SPRC",
+  "name_th": "บริษัท สตาร์ ปิโตรเลียม รีไฟน์นิ่ง จำกัด (มหาชน)",
+  "name_en": "Star Petroleum Refining Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "SPRC เป็นโรงกลั่นน้ำมันในนิคมมาบตาพุด จังหวัดระยอง กลุ่มเชฟรอนเป็นผู้ถือหุ้นใหญ่ รายได้มาจากการขายน้ำมันสำเร็จรูป และตั้งแต่ปี 2568 ได้รวมธุรกิจการตลาดเข้ามาหลังซื้อ Star Fuels ซึ่งดูแลสถานีบริการคาลเท็กซ์ในไทย บริษัทรายงานงบเป็นสกุลดอลลาร์สหรัฐ",
+  "segments": null,
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ผลประกอบการขึ้นกับค่าการกลั่นและส่วนต่างกำไรรวมทั้งองค์กร (enterprise margin) ซึ่งปี 2568 เฉลี่ย 7.3 ดอลลาร์ต่อบาร์เรล อัตราการใช้กำลังกลั่น และกำไรขาดทุนสต็อกน้ำมัน หลังรวม Star Fuels กำไรจากช่องทางค้าปลีกและการขายในประเทศเริ่มมีบทบาทมากขึ้น",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายจ่ายปันผลเป็นตัวเลขจากแหล่งที่ค้นได้ บริษัทระบุกลยุทธ์ว่าเน้นปันผลที่สม่ำเสมอ (reliable dividends) และรักษาฐานะการเงิน",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายรวม 0.45 บาทต่อหุ้น (ระหว่างกาล 0.15 บาท และงวดหลัง 0.30 บาทจ่ายเมื่อ พ.ค. 2569) งวดครึ่งแรกปี 2569 ประกาศจ่ายระหว่างกาล 0.50 บาทต่อหุ้น สูงกว่าทั้งปีก่อน",
+  "analysis_th": "ปี 2568 SPRC มีรายได้ 7,317.8 ล้านดอลลาร์ กำไรสุทธิ 78.8 ล้านดอลลาร์ และกำไรปรับปรุงไม่รวมสต็อก 145.3 ล้านดอลลาร์ ปี 2569 กำไรพลิกขึ้นแรงจากค่าการกลั่นและกำไรสต็อก 9 เดือนแรกกำไรสุทธิ 750.2 ล้านดอลลาร์ จุดที่ต้องระวังคือกำไรราวครึ่งหนึ่งเป็นกำไรสต็อกน้ำมันที่ไม่เกิดซ้ำ และบริษัทเป็นโรงกลั่นเดี่ยวที่หยุดซ่อมบำรุงใหญ่ในไตรมาส 1 ปี 2569 สิ่งที่ต้องติดตามคือผลจากการรวมธุรกิจค้าปลีก และค่าการกลั่นเมื่อสถานการณ์ตะวันออกกลางกลับสู่ปกติ",
+  "recent_th": "9 เดือนแรกปี 2569 กำไรสุทธิ 750.2 ล้านดอลลาร์ และกำไรปรับปรุงไม่รวมสต็อก 389.0 ล้านดอลลาร์ ไตรมาส 3 อัตราใช้กำลังกลั่น 89.2% บริษัทลดการพึ่งพาน้ำมันดิบตะวันออกกลางเหลือราว 25% ภายในเดือน มิ.ย. 2569",
+  "sources": [
+    {
+      "title": "ThaiPR: SPRC full year 2025 results",
+      "url": "https://www.thaipr.net/?p=3692782",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: SPRC 2025 dividend 0.45",
+      "url": "https://www.kaohooninternational.com/?p=576908",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: SPRC Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/star-petroleum-refining-public-company-limited-sprc-q4-2025_Ftliwvoj",
+      "date": "2026-09"
+    },
+    {
+      "title": "ThaiPR: SPRC 2Q2026 and interim dividend 0.50",
+      "url": "https://www.thaipr.net/?p=3750458",
+      "date": "2026-08"
+    },
+    {
+      "title": "ThaiPR: SPRC Q3/2026 results",
+      "url": "https://www.thaipr.net/?p=3779642",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: SPRC Q1 2026 earnings summary (crude sourcing)",
+      "url": "https://quartr.com/events/star-petroleum-refining-public-company-limited-sprc-q1-2026_Ftliwvoz",
+      "date": "2026-09"
+    },
+    {
+      "title": "MarketScreener: SPRC scheduled shutdown Q1/2026",
+      "url": "https://uk.marketscreener.com/quote/stock/STAR-PETROLEUM-REFINING-26287778/news/",
+      "date": "2025-05"
+    },
+    {
+      "title": "StockAnalysis: SPRC dividend history",
+      "url": "https://stockanalysis.com/quote/bkk/SPRC/dividend",
+      "date": "2026-04"
+    }
+  ],
+  "confidence": "low",
+  "gaps": "ไม่พบตารางรายได้แยกระหว่างโรงกลั่นกับธุรกิจการตลาด (Star Fuels) หรือแยกตามภูมิภาค จึงใส่ segments เป็น null ไม่พบนโยบายปันผลที่ระบุเป็นร้อยละ และ SET อาจจัด SPRC อยู่ในหมวดพลังงานแต่ไม่ได้ยืนยันจากหน้า SET โดยตรง"
+}

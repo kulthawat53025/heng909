@@ -1,0 +1,86 @@
+{
+  "symbol": "SCB",
+  "name_th": "บริษัท เอสซีบี เอกซ์ จำกัด (มหาชน)",
+  "name_en": "SCB X Public Company Limited",
+  "set_industry": "Financials",
+  "set_sector": "Banking",
+  "business_th": "SCBX เป็นบริษัทแม่ของกลุ่มไทยพาณิชย์ รายได้หลักมาจากธนาคารไทยพาณิชย์ ซึ่งมีจุดแข็งด้านลูกค้ารายย่อยกำลังซื้อสูงและธุรกิจบริหารความมั่งคั่ง อีกส่วนมาจากกลุ่มสินเชื่อผู้บริโภคและดิจิทัล เช่น CardX (บัตรเครดิตและสินเชื่อบุคคล) AutoX (สินเชื่อทะเบียนรถ) และ SCB 10X ที่ลงทุนในเทคโนโลยี",
+  "segments": {
+    "period": "FY2025",
+    "basis": "operating income (รายได้ดอกเบี้ยสุทธิ + ค่าธรรมเนียมและรายได้อื่น + รายได้จากการลงทุนและการค้า)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ดอกเบี้ยสุทธิ",
+        "name_en": "Net interest income",
+        "value": 119117.0,
+        "share_pct": 69.4
+      },
+      {
+        "name_th": "ค่าธรรมเนียมและรายได้อื่น",
+        "name_en": "Fee and other income",
+        "value": 41695.0,
+        "share_pct": 24.3
+      },
+      {
+        "name_th": "รายได้จากการลงทุนและการค้า",
+        "name_en": "Investment and trading income",
+        "value": 10771.0,
+        "share_pct": 6.3
+      }
+    ],
+    "note_th": "ตัวเลขงบการเงินรวมปี 2568 ตามที่ SCBX แถลง รวมสามรายการได้ 171,583 ล้านบาท ค่าธรรมเนียมเติบโตจากธุรกิจ wealth ธุรกรรมการเงิน และค่าธรรมเนียมสินเชื่อ รายได้จากการลงทุนเพิ่มขึ้น 369.8% จากกำไรเงินลงทุนของธนาคารและ SCB 10X ไม่พบตัวเลขรายได้แยกตามบริษัทย่อย"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ดอกเบี้ยสุทธิคิดเป็นราว 69% ของรายได้ ปี 2568 ลดลง 8.0% จาก NIM ที่แคบลงหลังลดดอกเบี้ยนโยบายสี่ครั้ง และสินเชื่อที่หดตัว 2.1% เพราะกลุ่มคุมการปล่อยสินเชื่อใหม่ ค่าธรรมเนียม wealth เป็นตัวโตหลัก ส่วนรายได้จากการลงทุนแกว่งตามตลาดพันธบัตร ในไตรมาส 3 ปี 2569 พลิกเป็นขาดทุน 424 ล้านบาทเมื่ออัตราผลตอบแทนพันธบัตรขึ้น",
+  "dividend_policy_th": "จ่ายปันผลไม่ต่ำกว่า 30% ของกำไรสุทธิประจำปีตามงบการเงินรวม",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายระหว่างกาล 2.00 บาทเมื่อ 19 ก.ย. 2568 และงวดสุดท้าย 9.28 บาทเมื่อ 7 พ.ค. 2569 สำหรับครึ่งแรกปี 2569 จ่ายระหว่างกาล 2.00 บาท เท่ากับปีก่อน",
+  "analysis_th": "กลุ่มมีธุรกิจ wealth ที่แข็งแรงและควบคุมต้นทุนได้ดี ต้นทุนต่อรายได้ 42.1% ใน 9 เดือนปี 2569 คุณภาพหนี้ของธนาคารดีขึ้นหกไตรมาสติด NPL ธนาคาร 2.95% แต่ระดับกลุ่มอยู่ที่ 3.21% เพราะ AutoX ปรับพอร์ต ความเสี่ยงคือสินเชื่อผู้บริโภคไม่มีหลักประกันผ่าน CardX ซึ่งอ่อนไหวต่อหนี้ครัวเรือน และกำไรที่ผันผวนตามรายได้จากการลงทุน ต้องติดตามการเปลี่ยนซีอีโอต้นปี 2570 ว่าจะเปลี่ยนทิศทางธุรกิจดิจิทัลแค่ไหน",
+  "recent_th": "9 เดือนปี 2569 กำไรสุทธิ 31,989 ล้านบาท ลดลง 14.3% ไตรมาส 3 กำไร 10,677 ล้านบาท NIM ฟื้นเป็น 3.07% ค่าธรรมเนียม 9 เดือนโต 12.8% เกินเป้าทั้งปี credit cost 1.37% ดร.อารักษ์ สุธีวงศ์ จะเป็นซีอีโอ SCBX ตั้งแต่ 1 ม.ค. 2570",
+  "sources": [
+    {
+      "title": "SCBX reports 2025 net profit of Baht 47,488 million (ข่าวผลประกอบการที่เผยแพร่ซ้ำ)",
+      "url": "https://vn.linkedin.com/in/tran-huy-95803160",
+      "date": "2026-01"
+    },
+    {
+      "title": "Nation Thailand: Thai Banks Navigate 2025 Turbulence",
+      "url": "https://www.nationthailand.com/business/banking-finance/40061532",
+      "date": "2026-01"
+    },
+    {
+      "title": "Kaohoon International: SCBX Posts 3Q26 Net Profit of THB10,677 Million",
+      "url": "https://www.kaohooninternational.com/?p=593022",
+      "date": "2026-10"
+    },
+    {
+      "title": "ThaiPR: SCBX 3Q26 / CEO transition",
+      "url": "https://www.thaipr.net/?p=3771376",
+      "date": "2026-10"
+    },
+    {
+      "title": "SCBX Dividend Policy and Payments",
+      "url": "https://investor.scbx.com/en/shareholder-info/dividend-policy-and-payments",
+      "date": "2026"
+    },
+    {
+      "title": "ข่าวหุ้น: ส่องเงินปันผลแบงก์ (SCB 9.28 บาท)",
+      "url": "https://www.kaohoon.com/news/816420",
+      "date": "2026-02"
+    },
+    {
+      "title": "ประชาชาติ: SCBX ปันผลระหว่างกาล 2 บาท",
+      "url": "https://www.prachachat.net/finance/news-1873573",
+      "date": "2025-08"
+    },
+    {
+      "title": "Phillip Securities: Bank sector, signs of higher payout ratios (ปันผลระหว่างกาล 1H26)",
+      "url": "https://www.poems.com.sg/stock-research/sector-report/bank-sector-signs-of-higher-payout-ratios/",
+      "date": "2026-08"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่ได้ตัวเลขกำไรหรือรายได้แยก CardX AutoX SCB 10X ข่าวผลประกอบการปี 2568 ฉบับที่อ่านได้เป็นฉบับเผยแพร่ซ้ำ เพราะเว็บ scb.co.th บล็อกการเข้าถึง ไม่ได้ตัวเลขรายได้ 9 เดือนปี 2569 ครบทุกบรรทัด ไม่พบ payout ratio ปี 2568 จากแหล่งทางการ"
+}

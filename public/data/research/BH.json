@@ -1,0 +1,105 @@
+{
+  "symbol": "BH",
+  "name_th": "บริษัท โรงพยาบาลบำรุงราษฎร์ จำกัด (มหาชน)",
+  "name_en": "Bumrungrad Hospital Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Health Care Services",
+  "business_th": "บำรุงราษฎร์เป็นโรงพยาบาลเอกชนระดับพรีเมียมย่านสุขุมวิท มีเตียงจดทะเบียน 580 เตียง และรับผู้ป่วยนอกได้กว่า 5,500 รายต่อวัน รายได้ราวสองในสามมาจากผู้ป่วยต่างชาติ ทั้งผู้ป่วยที่บินมารักษาและชาวต่างชาติที่อาศัยในไทย นอกจากนี้มีธุรกิจเวชศาสตร์ชะลอวัย VitalLife และกำลังสร้างโรงพยาบาลบำรุงราษฎร์ ภูเก็ต",
+  "segments": {
+    "period": "FY2025",
+    "basis": "hospital revenue by patient nationality",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ผู้ป่วยชาวไทย",
+        "name_en": "Thai patients",
+        "value": null,
+        "share_pct": 34.4
+      },
+      {
+        "name_th": "ผู้ป่วยชาวต่างชาติ",
+        "name_en": "Non-Thai patients",
+        "value": null,
+        "share_pct": 65.6
+      }
+    ],
+    "note_th": "รายได้ค่ารักษาพยาบาลปี 2568 รวม 25,134 ล้านบาท (รายได้รวม 25,449 ล้านบาท) สัดส่วนต่างชาติ 65.6% ตามที่รายงาน สัดส่วนคนไทยคำนวณจาก 100 ลบ 65.6"
+  },
+  "segments_extra": {
+    "period": "2Q2025",
+    "basis": "net patient revenue by nationality",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ผู้ป่วยชาวไทย",
+        "name_en": "Thai",
+        "value": null,
+        "share_pct": 36.0
+      },
+      {
+        "name_th": "ผู้ป่วยตะวันออกกลาง",
+        "name_en": "Middle East",
+        "value": null,
+        "share_pct": 23.0
+      },
+      {
+        "name_th": "ผู้ป่วยต่างชาติอื่น",
+        "name_en": "Other non-Thai",
+        "value": null,
+        "share_pct": 41.0
+      }
+    ],
+    "note_th": "จากเอกสารนำเสนอไตรมาส 2/2568 แสดงให้เห็นว่าตะวันออกกลางคือตลาดต่างชาติที่ใหญ่ที่สุด"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับจำนวนผู้ป่วยต่างชาติและค่ารักษาต่อราย ตลาดตะวันออกกลาง (กาตาร์ ยูเออี คูเวต ซาอุดีอาระเบีย) เป็นตัวแปรใหญ่ ทั้งจากฤดูกาลรอมฎอนและการชำระเงินของหน่วยงานรัฐต่างประเทศ ไตรมาส 4/2568 revenue intensity ของผู้ป่วยตะวันออกกลางเพิ่ม 16.4% ต้นปี 2569 มีการปรับราคาขึ้นราว 4% EBITDA margin ปี 2568 อยู่ที่ 39.9% ซึ่งสูงที่สุดกลุ่มหนึ่งในตลาด",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายปันผลอย่างเป็นทางการในแหล่งที่ค้นได้ ในทางปฏิบัติจ่ายปีละสองครั้ง และปันผลระหว่างกาลครึ่งแรกปี 2568 คิดเป็นร้อยละ 44 ของกำไรต่อหุ้น",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายรวม 11 บาทต่อหุ้น คือปันผลระหว่างกาล 2 บาท ปันผลงวดท้ายปี 3 บาท และปันผลพิเศษ 6 บาท ซึ่งอาศัยฐานะเงินสดสุทธิที่แข็งแรง ขึ้น XD 17 มี.ค. 2569 จ่าย 12 พ.ค. 2569",
+  "analysis_th": "BH มีอัตรากำไรสูงมาก ไม่มีหนี้สุทธิ และแบรนด์เป็นที่รู้จักในตลาดการแพทย์ระหว่างประเทศ ทำให้จ่ายปันผลพิเศษได้ แต่การพึ่งพาผู้ป่วยต่างชาติกว่า 65% ทำให้รายได้ผันผวนตามสถานการณ์ตะวันออกกลาง เมียนมา กัมพูชา และจีน รายได้ปี 2568 ลดลง 2% และกำไรลด 3.4% ส่วนหนึ่งเพราะสิทธิประโยชน์ภาษี BOI ลดลง สิ่งที่ต้องติดตามคือความคืบหน้าโรงพยาบาลภูเก็ต การเจรจากับผู้จ่ายเงินจากคูเวตและซาอุดีอาระเบีย และความเสี่ยงจากระบบ co-payment ของประกันสุขภาพ",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้รวม 19,253 ล้านบาท กำไรสุทธิ 5,744 ล้านบาท ไตรมาส 3/2569 รายได้ 6,727 ล้านบาท กำไร 2,065 ล้านบาท ไตรมาส 1/2569 รายได้ผู้ป่วยต่างชาติโต 4.2% ขณะที่ผู้ป่วยไทยลด 3.6% นักวิเคราะห์คาดไตรมาส 4 ได้แรงหนุนจากผู้ป่วยที่เลื่อนมาหลังน้ำท่วมและการฟื้นของตะวันออกกลาง",
+  "sources": [
+    {
+      "title": "Kaohoon International: BH 2025 results, special dividend",
+      "url": "https://www.kaohooninternational.com/markets/577281",
+      "date": "2026-02"
+    },
+    {
+      "title": "Investing.com: Bumrungrad Q2 2025 slides",
+      "url": "https://ng.investing.com/news/company-news/bumrungrad-hospital-q2-2025-slides-record-ebitda-margin-despite-revenue-decline-93CH-2040224",
+      "date": "2025-08"
+    },
+    {
+      "title": "Bumrungrad IR: Q2 2025 results press release",
+      "url": "https://investor.bumrungrad.com/news.html/id/2578219/group/newsroom_press",
+      "date": "2025-08"
+    },
+    {
+      "title": "Quartr: BH Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/bumrungrad-hospital-pcl-bh-q4-2025_FYYBLrvm",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: BH eyes growth in 1Q26",
+      "url": "https://www.kaohooninternational.com/markets/577936",
+      "date": "2026-03"
+    },
+    {
+      "title": "DBS: BH company note",
+      "url": "https://www.dbs.com/content/article/pdf/AXJ_Equities/BH_cio.pdf",
+      "date": "2026-05"
+    },
+    {
+      "title": "Nation Thailand: hospital 1Q26 results",
+      "url": "https://www.nationthailand.com/health-wellness/40066609",
+      "date": "2026-05"
+    },
+    {
+      "title": "โพสต์ทูเดย์: ผ่างบ 5 หุ้นกลุ่ม รพ. ไตรมาส 3 และ 9 เดือนแรกปี 69",
+      "url": "https://www.posttoday.com/business/stockholder/752128",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบมูลค่ารายได้ผู้ป่วยไทยและต่างชาติเป็นบาท สัดส่วนผู้ป่วยนอกและผู้ป่วยใน และถ้อยคำนโยบายปันผลอย่างเป็นทางการ ตัวเลขสัดส่วนไตรมาส 1/2569 จาก Nation Thailand ไม่ได้ระบุชื่อบริษัทชัดในข้อความที่เห็นจึงไม่ได้ใส่"
+}

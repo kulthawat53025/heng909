@@ -1,0 +1,122 @@
+{
+  "symbol": "KCE",
+  "name_th": "บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน)",
+  "name_en": "KCE Electronics Public Company Limited",
+  "set_industry": "Technology",
+  "set_sector": "Electronic Components",
+  "business_th": "เคซีอีผลิตแผ่นวงจรพิมพ์ (PCB) ทั้งแบบสองหน้า หลายชั้น และ HDI ลูกค้าหลักอยู่ในอุตสาหกรรมยานยนต์ บริษัทผลิตวัตถุดิบบางส่วนเองผ่านธุรกิจเคมีและธุรกิจ prepreg กับ laminate จึงมีรายได้ระหว่างกันสูง ยุโรปเป็นตลาดใหญ่ที่สุด และในปี 2567 ถึง 2568 บริษัทซื้อสำนักงานขายในอังกฤษและ KCE Printed Circuit Boards GmbH เพื่อคุมช่องทางขายในยุโรปเอง",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจแผ่นวงจรพิมพ์ (PCB)",
+        "name_en": "Printed circuit boards",
+        "value": 16560.0,
+        "share_pct": 126.7
+      },
+      {
+        "name_th": "ธุรกิจเคมี",
+        "name_en": "Chemicals",
+        "value": 900.77,
+        "share_pct": 6.9
+      },
+      {
+        "name_th": "ธุรกิจ prepreg และ laminate",
+        "name_en": "Prepreg and laminate",
+        "value": 2620.0,
+        "share_pct": 20.0
+      },
+      {
+        "name_th": "รายการตัดระหว่างกัน",
+        "name_en": "Eliminations",
+        "value": -7000.0,
+        "share_pct": -53.6
+      }
+    ],
+    "note_th": "จาก stockanalysis.com รายได้ตามส่วนงานก่อนตัดรายการระหว่างกัน ธุรกิจเคมีและ laminate ส่วนใหญ่ขายให้โรงงาน PCB ในกลุ่มเอง รายได้จากการขายรวม 13,074.7 ล้านบาท"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ยุโรป",
+        "name_en": "Europe",
+        "value": 7460.0,
+        "share_pct": 45.0
+      },
+      {
+        "name_th": "เอเชีย",
+        "name_en": "Asia",
+        "value": 6160.0,
+        "share_pct": 37.2
+      },
+      {
+        "name_th": "อเมริกา",
+        "name_en": "America",
+        "value": 2940.0,
+        "share_pct": 17.8
+      }
+    ],
+    "note_th": "จาก stockanalysis.com ตัวเลขตามภูมิภาคเป็นยอดก่อนหักรายได้ระหว่างส่วนงาน 4,860 ล้านบาท สัดส่วนคิดเทียบยอดก่อนหัก 16,560 ล้านบาท"
+  },
+  "revenue_drivers_th": "ยอดขายขึ้นกับปริมาณการผลิตรถยนต์ทั่วโลกและราคาขายเฉลี่ยต่อตารางฟุต ซึ่งใน 3Q26 อยู่ที่ 14.7 ดอลลาร์ ราคาทองแดงเป็นต้นทุนสำคัญ ปี 2568 ทองแดงที่แพงขึ้นกดต้นทุนราว 0.93% ของยอดขาย รายได้เป็นดอลลาร์ ค่าเงินบาทที่แข็งทำให้รายได้ปี 2568 หายไปราว 677 ล้านบาท สัดส่วน HDI ที่มาร์จิ้นสูงและอัตราการใช้กำลังผลิต (65% ในปี 2568) มีผลต่ออัตรากำไรขั้นต้นโดยตรง",
+  "dividend_policy_th": "ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลขจากแหล่งที่เข้าถึงได้ในรอบนี้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "จ่ายปีละสองครั้งจากผลงานแต่ละครึ่งปี ผลงานปี 2568 จ่ายรวม 1.20 บาทต่อหุ้น คือ 0.60 บาทในเดือนกันยายน 2568 และอีก 0.60 บาท เมื่อ 8 พฤษภาคม 2569 แม้กำไรต่อหุ้นทั้งปีมีเพียง 0.70 บาท จึงต้องใช้กำไรสะสมส่วนหนึ่ง ครึ่งแรกปี 2569 อนุมัติปันผลระหว่างกาลแล้ว",
+  "analysis_th": "ปี 2568 เป็นปีที่หนัก กำไรสุทธิลดลง 49.5% เหลือ 832.7 ล้านบาท จากบาทแข็ง ทองแดงแพง และยอดรถยนต์ชะลอ ปี 2569 ภาพกลับด้าน บริษัทขึ้นราคาขายได้หลายรอบ และ HDI มีคำสั่งซื้อเกินกำลังผลิต ทำให้มาร์จิ้นขึ้นไปสูงสุดในรอบ 9 ไตรมาส ฐานะการเงินดี หนี้สินต่อทุน 0.11 เท่า ความเสี่ยงที่ต้องดูคือความผูกพันกับวงจรอุตสาหกรรมรถยนต์ ราคาทองแดง และการจ่ายปันผลเกินกำไรในปีที่ผลงานอ่อน",
+  "recent_th": "ไตรมาส 2 ปี 2569 กำไร 275.9 ล้านบาท โต 51.5% ยอดขาย HDI โต 19.9% ไตรมาส 3 กำไรสุทธิ 484.6 ล้านบาท โต 63% กำไรปกติ 443 ล้านบาท อัตรากำไรขั้นต้น 22.3% บริษัทขึ้นราคาขายราว 9 ถึง 10% ตั้งแต่ 1 สิงหาคม 2569 วางแผนขึ้นอีก 8 ถึง 9% และเพิ่มกำลังผลิต HDI 20 ถึง 30%",
+  "sources": [
+    {
+      "title": "stockanalysis.com KCE segment and geography revenue",
+      "url": "https://stockanalysis.com/quote/bkk/KCE/financials/metrics",
+      "date": "2026-10"
+    },
+    {
+      "title": "Kaohoon International: KCE 2025 earnings drop 50%",
+      "url": "https://www.kaohooninternational.com/markets/576691",
+      "date": "2026-02"
+    },
+    {
+      "title": "KCE newsroom: FY2025 MD&A press release",
+      "url": "https://kce.listedcompany.com/newsroom/0122NWS100220261716481140E.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: KCE 2Q26 profit +51%",
+      "url": "https://www.kaohooninternational.com/markets/588418",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kaohoon International: KCE 3Q26 net profit +63%",
+      "url": "https://www.kaohooninternational.com/?p=594056",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Café Invest: KCE 3Q26",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/kce-news-20261105",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Café Invest: KCE 2Q26 meeting notes",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/kce-earnings-20260814",
+      "date": "2026-08"
+    },
+    {
+      "title": "Simply Wall St: KCE dividend announcements",
+      "url": "https://simplywall.st/ja/stocks/de/tech/fra-nvpa/kce-electronics-shares/dividend",
+      "date": "2026"
+    },
+    {
+      "title": "Quartr: KCE Q4 2025 summary",
+      "url": "https://quartr.com/events/kce-electronics-public-company-limited-kce-q4-2025_F39Hawji",
+      "date": "2026-02"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบสัดส่วนรายได้ตามตลาดปลายทาง (ยานยนต์ อุตสาหกรรม อื่น ๆ) เป็นตัวเลข แหล่งข่าวระบุเพียงว่ายานยนต์เป็นตลาดหลัก ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลข และไม่พบจำนวนปันผลระหว่างกาลปี 2569"
+}

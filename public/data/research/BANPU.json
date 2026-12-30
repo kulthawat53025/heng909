@@ -1,0 +1,128 @@
+{
+  "symbol": "BANPU",
+  "name_th": "บริษัท บ้านปู จำกัด (มหาชน)",
+  "name_en": "Banpu Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "บ้านปูเป็นกลุ่มพลังงานที่มีรายได้ส่วนใหญ่ในต่างประเทศ ธุรกิจเหมืองถ่านหินอยู่ในอินโดนีเซีย ออสเตรเลีย จีน และมองโกเลีย ธุรกิจก๊าซธรรมชาติในสหรัฐฯ ผ่าน BKV และธุรกิจไฟฟ้าทั้งโรงไฟฟ้าก๊าซในเท็กซัส โรงไฟฟ้าในจีน และพลังงานหมุนเวียน ปี 2569 บ้านปูควบรวมกับบ้านปู เพาเวอร์ (BPP) เป็นบริษัทใหม่ภายใต้ชื่อ BANPU และรายงานงบเป็นดอลลาร์สหรัฐ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "USD million",
+    "items": [
+      {
+        "name_th": "เหมือง อินโดนีเซีย",
+        "name_en": "Next-Gen Mining: Indonesia",
+        "value": 1880.0,
+        "share_pct": 35.0
+      },
+      {
+        "name_th": "เหมือง ออสเตรเลีย",
+        "name_en": "Next-Gen Mining: Australia",
+        "value": 710.0,
+        "share_pct": 13.2
+      },
+      {
+        "name_th": "เหมือง จีนและมองโกเลีย",
+        "name_en": "Next-Gen Mining: China and Mongolia",
+        "value": 220.0,
+        "share_pct": 4.1
+      },
+      {
+        "name_th": "เหมือง ไทย",
+        "name_en": "Next-Gen Mining: Thailand",
+        "value": 49.0,
+        "share_pct": 0.9
+      },
+      {
+        "name_th": "ก๊าซธรรมชาติ สหรัฐฯ",
+        "name_en": "Natural Gas: United States",
+        "value": 913.0,
+        "share_pct": 17.0
+      },
+      {
+        "name_th": "ไฟฟ้าพลังความร้อน สหรัฐฯ",
+        "name_en": "Thermal power: United States",
+        "value": 684.0,
+        "share_pct": 12.7
+      },
+      {
+        "name_th": "ไฟฟ้าพลังความร้อน จีน",
+        "name_en": "Thermal power: China",
+        "value": 164.0,
+        "share_pct": 3.1
+      },
+      {
+        "name_th": "พลังงานหมุนเวียน (จีน เวียดนาม ออสเตรเลีย)",
+        "name_en": "Renewables",
+        "value": 43.0,
+        "share_pct": 0.8
+      },
+      {
+        "name_th": "Future Tech (เทคโนโลยีพลังงาน)",
+        "name_en": "Future Tech",
+        "value": 704.0,
+        "share_pct": 13.1
+      },
+      {
+        "name_th": "ตัดรายการระหว่างกัน",
+        "name_en": "Eliminations",
+        "value": -91.0,
+        "share_pct": null
+      }
+    ],
+    "note_th": "ตัวเลขจาก StockAnalysis (S&P Global) หน่วยล้านดอลลาร์ รวมหลังตัดรายการ 5,278 ล้านดอลลาร์ (ราว 173,423 ล้านบาท) ตรงกับที่บริษัทแถลง สัดส่วนคิดจากผลรวมก่อนตัดรายการ ข่าวของบริษัทระบุรายได้กลุ่มเหมืองรวม 2,770 ล้านดอลลาร์ หรือ 53% ของรายได้ ต่างจากผลรวมสี่ประเทศในตารางนี้เล็กน้อย"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ตัวแปรใหญ่ที่สุดคือราคาถ่านหินและปริมาณขาย ปี 2568 ขายถ่านหิน 35.3 ล้านตัน แต่ราคาขายเฉลี่ยลดลง 21% เหลือ 79.23 ดอลลาร์ต่อตัน ธุรกิจก๊าซขึ้นกับราคาก๊าซ Henry Hub ซึ่งปีก่อนเพิ่มขึ้น 41% ส่วนโรงไฟฟ้าในเท็กซัสขึ้นกับค่าไฟในตลาด ERCOT นอกจากนี้ค่าเงินบาทแข็งค่าทำให้บันทึกขาดทุนอัตราแลกเปลี่ยน 144 ล้านดอลลาร์ในปี 2568",
+  "dividend_policy_th": "เอกสารบริษัทปี 2563 ระบุนโยบายจ่ายปันผลประมาณร้อยละ 50 ของกำไรสุทธิตามงบการเงินรวม หลังหักสำรองตามกฎหมาย ยังไม่พบว่าบริษัทใหม่หลังควบรวมประกาศนโยบายใหม่หรือไม่",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "แม้ปี 2568 ขาดทุนสุทธิ บริษัทยังจ่ายปันผล 0.18 บาทต่อหุ้นจากกำไรสะสม จ่ายเมื่อ 29 เม.ย. 2569",
+  "analysis_th": "บ้านปูมีรายได้ปี 2568 5,278 ล้านดอลลาร์ และ EBITDA 1,191 ล้านดอลลาร์ แต่ขาดทุนสุทธิจากค่าเงินบาทแข็งและรายการพิเศษ ธุรกิจถ่านหินยังเป็นแหล่งรายได้หลักและผันผวนตามราคาโลก ส่วนก๊าซและไฟฟ้าในสหรัฐฯ เริ่มเป็นตัวช่วย บริษัทตั้งเป้าให้รายได้จากธุรกิจที่ไม่ใช่ถ่านหินเกิน 50% ภายในปี 2573 ความเสี่ยงคือหนี้สูง ผลขาดทุนอัตราแลกเปลี่ยน และแรงกดดันด้าน ESG ต่อถ่านหิน สิ่งที่ต้องติดตามคือผลจากการควบรวมกับ BPP และความต่อเนื่องของราคาถ่านหินกับก๊าซ",
+  "recent_th": "ปี 2569 ราคาถ่านหินและก๊าซขยับขึ้นจากความตึงเครียดในตะวันออกกลาง ไตรมาส 1 กำไรสุทธิ 12 ล้านดอลลาร์ และไตรมาส 2 กำไร 49 ล้านดอลลาร์หลังการควบรวม บริษัทใหม่จากการควบรวมกับ BPP มีแผนเข้าจดทะเบียนในไตรมาส 3 ปี 2569 ตั้งเป้าขายถ่านหินเกิน 45 ล้านตัน และผลิตก๊าซราว 960 ล้านลูกบาศก์ฟุตเทียบเท่าต่อวัน",
+  "sources": [
+    {
+      "title": "Kaohoon International: BANPU 2025 results, coal price and volume, dividend 0.18",
+      "url": "https://www.kaohooninternational.com/?p=577924",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: BANPU 2026 outlook, THB figures, non-coal target",
+      "url": "https://www.kaohooninternational.com/markets/578413",
+      "date": "2026-03"
+    },
+    {
+      "title": "Nation Thailand: Banpu 2025 net loss and 2026 coal target",
+      "url": "https://www.nationthailand.com/business/corporate/40063313",
+      "date": "2026-03"
+    },
+    {
+      "title": "Amarin TV: Banpu 2025 and NewCo listing plan",
+      "url": "https://www.amarintv.com/spotlight/finance/539893",
+      "date": "2026-03"
+    },
+    {
+      "title": "Thaipublica: Banpu post-amalgamation strategy, gas target",
+      "url": "https://thaipublica.org/2026/08/banpu-energy-symphonics-pr-28082026/",
+      "date": "2026-08"
+    },
+    {
+      "title": "Quartr: Banpu Q1 2026 earnings summary",
+      "url": "https://quartr.com/events/banpu-public-company-limited-banpu-q1-2026_FtQxZOj6",
+      "date": "2026-05"
+    },
+    {
+      "title": "StockAnalysis.com (ข้อมูล S&P Global Market Intelligence): Banpu revenue by segment and country",
+      "url": "https://stockanalysis.com/quote/bkk/BANPUU/financials/metrics",
+      "date": "2026"
+    },
+    {
+      "title": "Banpu AGM document 2020 (dividend policy approx 50%)",
+      "url": "https://www.banpu.com/wp-content/uploads/2019/11/financial_statement_322_c469c608c0530bf990f3e7426503b901.pdf",
+      "date": "2020-05"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตัวเลขขาดทุนสุทธิปี 2568 ไม่ตรงกันระหว่างแหล่ง (61.5 ล้านดอลลาร์ใน Nation และ Kaohoon เทียบ 45.9 ล้านดอลลาร์ใน Brand Buffet) ยังไม่ได้ใส่ตัวเลขนี้ในตาราง StockAnalysis ใช้ชื่อหลักทรัพย์ BANPUU ซึ่งอาจเป็นรหัสชั่วคราวหลังควบรวม ควรตรวจรหัสหลักทรัพย์ปัจจุบันกับ SET ไม่พบผลประกอบการไตรมาส 3 ปี 2569 และไม่พบนโยบายปันผลของบริษัทใหม่"
+}

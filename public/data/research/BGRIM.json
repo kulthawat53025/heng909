@@ -1,0 +1,165 @@
+{
+  "symbol": "BGRIM",
+  "name_th": "บริษัท บี.กริม เพาเวอร์ จำกัด (มหาชน)",
+  "name_en": "B.Grimm Power Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "บี.กริม เพาเวอร์ เป็นผู้ผลิตไฟฟ้าที่ทำเงินส่วนใหญ่จากโรงไฟฟ้า SPP ก๊าซแบบผลิตไฟและไอน้ำร่วมกันในนิคมอุตสาหกรรม ขายไฟให้ กฟผ. ตามสัญญาระยะยาว และขายไฟกับไอน้ำให้โรงงานในนิคม (IU) อีกส่วนเป็นโซลาร์ ลม และพลังน้ำในเวียดนาม ฟิลิปปินส์ ญี่ปุ่น เกาหลีใต้ และประเทศอื่น ณ มีนาคม 2569 มีโรงไฟฟ้า 71 แห่ง กำลังผลิตติดตั้ง 4,664 เมกะวัตต์ และรายได้ปี 2568 ราวร้อยละ 70.6 มาจากผู้ซื้อที่เป็นรัฐวิสาหกิจ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue by off-taker (share only)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "กฟผ. (EGAT)",
+        "name_en": "EGAT",
+        "value": null,
+        "share_pct": 64.0
+      },
+      {
+        "name_th": "ลูกค้าอุตสาหกรรมในไทย (IU)",
+        "name_en": "Industrial users, Thailand",
+        "value": null,
+        "share_pct": 22.0
+      },
+      {
+        "name_th": "EVN เวียดนาม",
+        "name_en": "EVN (Vietnam)",
+        "value": null,
+        "share_pct": 4.0
+      },
+      {
+        "name_th": "ลูกค้าอุตสาหกรรมในเวียดนาม",
+        "name_en": "Industrial users, Vietnam",
+        "value": null,
+        "share_pct": 3.0
+      },
+      {
+        "name_th": "กฟภ. และ กฟน.",
+        "name_en": "PEA & MEA",
+        "value": null,
+        "share_pct": 2.0
+      },
+      {
+        "name_th": "ไอน้ำในไทย",
+        "name_en": "Steam, Thailand",
+        "value": null,
+        "share_pct": 2.0
+      },
+      {
+        "name_th": "EDL และ EDC",
+        "name_en": "EDL & EDC",
+        "value": null,
+        "share_pct": 1.0
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": null,
+        "share_pct": 2.0
+      }
+    ],
+    "note_th": "สัดส่วนจากเอกสารนำเสนอนักวิเคราะห์ 4Q2025 รายได้รวมปี 2568 เท่ากับ 55,388 ล้านบาท เอกสารไม่ได้ให้ตัวเงินรายผู้ซื้อ จึงไม่ได้คำนวณ SET snapshot ปี 2568 แบ่งอีกแบบเป็นขายไฟฟ้าร้อยละ 96 และไอน้ำกับรายได้อื่นร้อยละ 4"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "revenue by energy type (share only)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ก๊าซธรรมชาติ",
+        "name_en": "Gas",
+        "value": null,
+        "share_pct": 86.4
+      },
+      {
+        "name_th": "โซลาร์",
+        "name_en": "Solar",
+        "value": null,
+        "share_pct": 5.1
+      },
+      {
+        "name_th": "ไฟฟ้าสำรองเพื่อการซื้อขาย",
+        "name_en": "Backup for power trading",
+        "value": null,
+        "share_pct": 2.8
+      },
+      {
+        "name_th": "ไอน้ำ",
+        "name_en": "Steam",
+        "value": null,
+        "share_pct": 1.8
+      },
+      {
+        "name_th": "พลังน้ำ",
+        "name_en": "Hydro",
+        "value": null,
+        "share_pct": 1.0
+      },
+      {
+        "name_th": "ลม",
+        "name_en": "Wind",
+        "value": null,
+        "share_pct": 0.6
+      },
+      {
+        "name_th": "โซลาร์รูฟท็อป",
+        "name_en": "Solar rooftop",
+        "value": null,
+        "share_pct": 0.4
+      }
+    ],
+    "note_th": "สัดส่วนจากเอกสารเดียวกัน รวมได้ร้อยละ 98.1 ส่วนที่ขาดไม่ได้ระบุในเอกสาร"
+  },
+  "geography": null,
+  "revenue_drivers_th": "ราคาขายไฟให้ กฟผ. ให้ IU และราคาไอน้ำ ขยับตามราคาก๊าซและค่า Ft ปีที่ก๊าซถูกลง รายได้จึงลดแต่มาร์จิ้นอาจดีขึ้น ไตรมาส 3/2568 ราคาก๊าซลดลง 11.1% เหลือ 298.56 บาทต่อล้านบีทียู และสำหรับปี 2569 บริษัทประเมินราคาก๊าซ SPP ไว้ที่ 270 ถึง 290 บาท ตัวขับเคลื่อนปริมาณคือ IU รายใหม่ ปี 2568 ต่อเชื่อมได้ 43.9 เมกะวัตต์ รวมลูกค้าดาต้าเซ็นเตอร์ สัญญากับ กฟผ. เหลืออายุเฉลี่ย 17.3 ปี สัญญากับ IU เหลือ 7.5 ปี กำไรสุทธิยังแกว่งตามอัตราแลกเปลี่ยนเพราะมีหนี้ดอลลาร์",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 50 ของกำไรปกติ (Normalised Net Profit) จากงบการเงินรวม เริ่มใช้กับปันผลปี 2567 ก่อนหน้านั้นใช้ร้อยละ 45",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวมหุ้นละ 0.412 บาท เป็นปันผลระหว่างกาล 0.18 บาทและงวดสุดท้าย 0.232 บาท ผลงานครึ่งแรกปี 2569 ประกาศปันผลระหว่างกาล 0.18 บาท",
+  "analysis_th": "จุดแข็งคือลูกค้าส่วนใหญ่เป็นรัฐวิสาหกิจและสัญญายาว รายได้จึงค่อนข้างนิ่ง ปี 2568 รายได้ 55,388 ล้านบาท กำไรปกติ 2,143 ล้านบาท ลดลง 3.8% จุดที่ต้องระวังคือหนี้ InnovestX ระบุว่าหนี้สินที่มีภาระดอกเบี้ยสุทธิต่อทุนอยู่ราว 2 เท่า และผู้บริหารกำลังหาพันธมิตรมาร่วมถือหุ้นโรงไฟฟ้าก๊าซ SPP เพื่อลดหนี้ สิ่งที่ต้องติดตามคือโครงการลมนอกชายฝั่ง Nakwol 1 ในเกาหลีใต้ ลม Huong Hoa 1 ในเวียดนาม และโอกาสจาก Direct PPA",
+  "recent_th": "ไตรมาส 2/2569 กำไรปกติ 478 ล้านบาท ไตรมาส 3/2569 กำไรสุทธิ 841 ล้านบาท โต 61.4% กำไรปกติ 706 ล้านบาท โต 70.5% ส่วนแบ่งกำไรบริษัทร่วมฟื้นเป็น 445 ล้านบาท จากขาดทุน 169 ล้านบาทปีก่อน ส่วนใหญ่มาจาก Nakwol 1 โซลาร์ CMT1 ขนาด 10 เมกะวัตต์ COD เมื่อ 28 มกราคม 2569",
+  "sources": [
+    {
+      "title": "BGRIM Analyst Meeting 4Q2025 presentation",
+      "url": "https://bgrim.listedcompany.com/misc/presentation/20260302-bgrim-am-4q2025.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "SET Listed Company Snapshot BGRIM YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/BGRIM-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: B.Grimm Power Delivers Solid 2025 Financial Performance",
+      "url": "https://www.kaohooninternational.com/markets/577768",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: BGRIM 3Q25 (gas price THB 298.56/MMBTU)",
+      "url": "https://www.kaohooninternational.com/?p=570325",
+      "date": "2025-11"
+    },
+    {
+      "title": "Thairath: BGRIM Q2 2026 and 0.18 baht interim dividend",
+      "url": "https://en.thairath.co.th/news/local/2952643",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kaohoon International: BGRIM 3Q26 net profit up 60%",
+      "url": "https://www.kaohooninternational.com/?p=594462",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Cafe Invest: BGRIM 3Q26 news",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/bgrim-news-20261111",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Cafe Invest: BGRIM 3Q26 earnings (net IBD/E about 2x)",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/bgrim-earnings-20261120",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "สัดส่วนรายได้มีเฉพาะร้อยละ ไม่มีตัวเงินรายผู้ซื้อ ไม่พบตาราง 9M2026 และไม่พบรายได้แยกตามประเทศ"
+}

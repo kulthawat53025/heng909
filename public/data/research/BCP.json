@@ -1,0 +1,184 @@
+{
+  "symbol": "BCP",
+  "name_th": "บริษัท บางจาก คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "Bangchak Corporation Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "บางจากมีโรงกลั่นสองแห่ง คือพระโขนงและบางจากศรีราชา (เดิมคือเอสโซ่) กำลังกลั่นรวม 294,000 บาร์เรลต่อวัน และสถานีบริการราว 2,194 แห่ง ส่วนแบ่งตลาดราว 28% นอกจากนี้มีธุรกิจเชื้อเพลิงชีวภาพผ่าน BBGI ธุรกิจเทรดดิ้งที่สิงคโปร์ ธุรกิจต้นน้ำผ่าน OKEA ในนอร์เวย์ และธุรกิจไฟฟ้า",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงกลั่นและการค้าน้ำมัน",
+        "name_en": "Refinery and oil trading",
+        "value": 416910.0,
+        "share_pct": 50.2
+      },
+      {
+        "name_th": "การตลาด (สถานีบริการและอุตสาหกรรม)",
+        "name_en": "Marketing",
+        "value": 364450.0,
+        "share_pct": 43.9
+      },
+      {
+        "name_th": "ทรัพยากรธรรมชาติ (OKEA)",
+        "name_en": "Natural resources",
+        "value": 25900.0,
+        "share_pct": 3.1
+      },
+      {
+        "name_th": "ผลิตภัณฑ์ชีวภาพ (BBGI)",
+        "name_en": "Bio-based products",
+        "value": 17840.0,
+        "share_pct": 2.1
+      },
+      {
+        "name_th": "ไฟฟ้าและโครงสร้างพื้นฐาน",
+        "name_en": "Power and infrastructure",
+        "value": 3560.0,
+        "share_pct": 0.4
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 1490.0,
+        "share_pct": 0.2
+      },
+      {
+        "name_th": "ตัดรายการระหว่างกัน",
+        "name_en": "Eliminations",
+        "value": -322580.0,
+        "share_pct": null
+      }
+    ],
+    "note_th": "ตัวเลขก่อนตัดรายการระหว่างกันจาก StockAnalysis (S&P Global) รายได้รวมหลังตัดรายการ 507,570 ล้านบาท ตรงกับที่บริษัทรายงาน สัดส่วนคิดจากผลรวมก่อนตัดรายการ โรงกลั่นขายน้ำมันให้ฝั่งการตลาดของตัวเองจำนวนมาก จึงมีรายการตัดระหว่างกันสูง"
+  },
+  "segments_extra": {
+    "period": "9M2026",
+    "basis": "EBITDA",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงกลั่น การตลาด และเชื้อเพลิงชีวภาพ",
+        "name_en": "Refinery, Marketing and Biofuels",
+        "value": 43741.0,
+        "share_pct": 65.6
+      },
+      {
+        "name_th": "ทรัพยากรธรรมชาติ (ต้นน้ำ)",
+        "name_en": "Natural Resources (Upstream)",
+        "value": 17199.0,
+        "share_pct": 25.8
+      },
+      {
+        "name_th": "ไฟฟ้าและโครงสร้างพื้นฐาน",
+        "name_en": "Power and Infrastructure",
+        "value": 4696.0,
+        "share_pct": 7.0
+      },
+      {
+        "name_th": "เทรดดิ้ง",
+        "name_en": "Trading",
+        "value": 1644.0,
+        "share_pct": 2.5
+      }
+    ],
+    "note_th": "EBITDA 9 เดือนแรกปี 2569 ตามข่าวผลประกอบการ EBITDA รวม 66,683 ล้านบาท สัดส่วนคิดจากยอดรวมนี้ ผลรวมสี่กลุ่มสูงกว่ายอดรวมเล็กน้อยเพราะยังมีส่วนกลางและรายการตัดระหว่างกัน"
+  },
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ประเทศไทย",
+        "name_en": "Thailand",
+        "value": 330950.0,
+        "share_pct": 65.2
+      },
+      {
+        "name_th": "สิงคโปร์",
+        "name_en": "Singapore",
+        "value": 108190.0,
+        "share_pct": 21.3
+      },
+      {
+        "name_th": "นอร์เวย์",
+        "name_en": "Norway",
+        "value": 25900.0,
+        "share_pct": 5.1
+      },
+      {
+        "name_th": "สปป.ลาว",
+        "name_en": "Laos",
+        "value": 12170.0,
+        "share_pct": 2.4
+      },
+      {
+        "name_th": "เกาหลีใต้",
+        "name_en": "Korea",
+        "value": 8250.0,
+        "share_pct": 1.6
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 22110.0,
+        "share_pct": 4.4
+      }
+    ],
+    "note_th": "จาก StockAnalysis (S&P Global) รวม 507,570 ล้านบาท"
+  },
+  "revenue_drivers_th": "กำไรหลักมาจากค่าการกลั่นและอัตราการใช้กำลังกลั่นของสองโรงกลั่น บวกค่าการตลาดสุทธิต่อลิตรของสถานีบริการ ซึ่ง 9 เดือนแรกปี 2569 อยู่ที่ 0.92 บาทต่อลิตร ธุรกิจ OKEA ขึ้นกับราคาน้ำมันและก๊าซในยุโรป ส่วนกำไรบัญชีโดนกระทบจากกำไรขาดทุนสต็อกน้ำมันและสัญญาป้องกันความเสี่ยงที่ 9 เดือนแรกขาดทุน 15,242 ล้านบาท",
+  "dividend_policy_th": "จ่ายปันผลไม่ต่ำกว่าร้อยละ 30 ของกำไรสุทธิหลังหักสำรองตามกฎหมาย ตามที่คณะกรรมการพิจารณา",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายเพียงงวดเดียว 1.05 บาทต่อหุ้นเมื่อ 24 เม.ย. 2569 โดยไม่มีปันผลระหว่างกาลเพราะครึ่งแรกปี 2568 ขาดทุน งวดครึ่งแรกปี 2569 จ่ายระหว่างกาล 3.00 บาทต่อหุ้น หรือราว 4,390 ล้านบาท คิดเป็น 24% ของกำไร",
+  "analysis_th": "บางจากเป็นหนึ่งในผู้ได้ประโยชน์มากที่สุดจากวิกฤตพลังงานปี 2569 9 เดือนแรกกำไรส่วนของบริษัทใหญ่ 28,232 ล้านบาท จากค่าการกลั่นปรับปรุงเฉลี่ย 18.10 ดอลลาร์ต่อบาร์เรล บริษัทได้ประโยชน์จากการรวมโรงกลั่นศรีราชา หน่วยผลิต SAF ที่เริ่มเดินเครื่อง พ.ค. 2569 และการซื้อ Chevron Hong Kong หนี้สินสุทธิต่อทุนลดลงเหลือ 0.91 เท่า แต่กำไรพึ่งพาค่าการกลั่นซึ่งเป็นวัฏจักร และยังมีความเสี่ยงจากการขาดทุนสัญญาป้องกันความเสี่ยง สิ่งที่ต้องติดตามคือการผลิตแหล่ง Bestla ของ OKEA และทิศทางค่าการกลั่นปี 2570",
+  "recent_th": "ไตรมาส 3 ปี 2569 กำไรส่วนของบริษัทใหญ่ 9,849 ล้านบาท แม้โรงกลั่นศรีราชาหยุดปรับปรุงหน่วยผลิต 28 วัน บริษัทซื้อ Chevron Hong Kong เสร็จเมื่อ 30 มิ.ย. 2569 และเปลี่ยนชื่อเป็น Bangchak Hong Kong ซึ่งเพิ่ม EBITDA 656 ล้านบาทในไตรมาสแรกที่รวมงบ ส่วนแหล่ง Bestla คาดเริ่มผลิตไตรมาส 4 ปี 2569",
+  "sources": [
+    {
+      "title": "StockAnalysis.com (ข้อมูล S&P Global Market Intelligence): BCP revenue by segment and geography",
+      "url": "https://stockanalysis.com/quote/bkk/BCP/financials/metrics",
+      "date": "2026"
+    },
+    {
+      "title": "Thairath Online: BCP 2025 profit and revenue 507.57 bn",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2913981",
+      "date": "2026-02"
+    },
+    {
+      "title": "Mitihoon: Bangchak 9M2026 results by business group",
+      "url": "https://www.mitihoon.com/?p=693115",
+      "date": "2026-11"
+    },
+    {
+      "title": "Bangchak factsheet Q2 2026 (dividend policy)",
+      "url": "https://investor.bangchak.co.th/en/document/viewer/stream/203355/factsheet-q2-2026",
+      "date": "2026-08"
+    },
+    {
+      "title": "Bangchak interim dividend notice 1H2026",
+      "url": "https://investor.bangchak.co.th/storage/document/shareholder-meetings/agm2026/bcp-interim-dividend-payment-en.pdf",
+      "date": "2026-09"
+    },
+    {
+      "title": "Bangchak 2025 dividend payment notice",
+      "url": "https://investor.bangchak.co.th/storage/document/shareholder-meetings/agm2026/bcp-dividend-payment-en.pdf",
+      "date": "2026-04"
+    },
+    {
+      "title": "Bangchak Q2 2026 results, BHK acquisition",
+      "url": "https://www.bangchak.co.th/en/newsroom/bangchak-news/1969/bangchak-reports-q2-2026-performance-saf-makes-its-first-contribution-reinforcing-core-business-performance",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kaohoon International: BCP 3Q26 utilisation and volumes",
+      "url": "https://www.kaohooninternational.com/markets/594162",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตารางรายได้ปี 2568 มาจาก StockAnalysis ไม่ได้ตรวจกับ 56-1 One Report โดยตรง ไม่พบรายได้รายกลุ่ม 9M2569 ที่สอดคล้องกันทั้งตาราง (ข่าวให้รายได้กลุ่มย่อยที่ยังไม่ตัดรายการระหว่างกัน) จึงใช้ EBITDA แทน"
+}

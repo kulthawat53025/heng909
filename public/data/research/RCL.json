@@ -1,0 +1,75 @@
+{
+  "symbol": "RCL",
+  "name_th": "บริษัท อาร์ ซี แอล จำกัด (มหาชน)",
+  "name_en": "Regional Container Lines Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Transportation & Logistics",
+  "business_th": "อาร์ ซี แอล เป็นสายเรือขนส่งตู้คอนเทนเนอร์ที่เน้นเส้นทางภายในเอเชีย ขยายไปตะวันออกกลางและอินเดีย รายได้หลักคือค่าระวางขนส่งตู้สินค้า อีกส่วนมาจากการให้สายเรืออื่นเช่าเรือระยะยาว ซึ่งช่วยพยุงกำไรในช่วงค่าระวางตก บริษัทรายงานผลการดำเนินงานโดยใช้ดอลลาร์สหรัฐเป็นสกุลหลัก",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้จากการเดินเรือ",
+        "name_en": "Shipping (freight) revenue",
+        "value": 36924.0,
+        "share_pct": 97.6
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Other income",
+        "value": 894.0,
+        "share_pct": 2.4
+      }
+    ],
+    "note_th": "รายได้รวมปี 2568 คือ 37,818 ล้านบาท ตามจดหมายข่าวนักลงทุนสัมพันธ์ รายได้จากการเดินเรือ 36,924 ล้านบาทมาจากสรุปเอกสารบริษัท รายได้อื่นคำนวณจากผลต่าง ไม่พบการแยกค่าระวางกับค่าเช่าเรือ"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับปริมาณตู้ที่ขนส่ง (liftings) และค่าระวางเฉลี่ยต่อตู้ ปี 2568 ปริมาณขนส่งเพิ่ม 8.8% แต่บาทแข็ง อัตราแลกเปลี่ยนเฉลี่ยลดจาก 35.5 เป็น 32.9 บาทต่อดอลลาร์ ทำให้กำไรที่เป็นบาทลดลง ปี 2569 ค่าระวางเฉลี่ย 9 เดือนขึ้นจาก 420 เป็น 520 ดอลลาร์ต่อตู้ จากความแออัดของท่าเรือและความขัดแย้งในตะวันออกกลาง แต่ปริมาณขนส่งลดลง ต้นทุนน้ำมันเรือ ค่าเช่าเรือ และค่าใช้พื้นที่บนเรือ (slot) เป็นต้นทุนหลัก",
+  "dividend_policy_th": "ไม่พบเอกสารนโยบายปันผลอย่างเป็นทางการในแหล่งที่ตรวจสอบรอบนี้",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "บริษัทจ่ายปันผลระหว่างกาลหลายครั้งต่อปี ปี 2568 จ่าย 0.50 บาทต่อหุ้น เมื่อ 5 ก.ย. 2568 และอีก 0.50 บาท เมื่อ 4 ธ.ค. 2568 ปี 2569 ประกาศปันผลระหว่างกาล 0.50 บาท จ่าย 4 ธ.ค. 2569",
+  "analysis_th": "RCL ทำกำไรได้ดีต่อเนื่อง ปี 2568 กำไรสุทธิ 8,167 ล้านบาท แม้ลดลง 10.9% จากผลค่าเงิน และ 9 เดือนแรกปี 2569 กำไร 6,910 ล้านบาท โต 8.6% เรือที่ให้เช่าระยะยาวช่วยลดความผันผวน แต่ธุรกิจยังผูกกับค่าระวางที่ขึ้นลงรุนแรง ปัจจัยหนุนในปี 2569 มาจากความขัดแย้งและความแออัดของท่าเรือ ซึ่งอาจคลี่คลายได้ ขณะที่อุปทานเรือใหม่ทั่วโลกยังสูง การสั่งต่อเรือ 12 ลำ รวม 44,600 TEU ส่งมอบตั้งแต่ปี 2571 จะเพิ่มกำลังขนส่งและภาระลงทุน",
+  "recent_th": "ไตรมาส 3 ปี 2569 กำไรสุทธิ 3,260 ล้านบาท เพิ่ม 64.7% จากไตรมาสก่อน ค่าระวางเฉลี่ย 624 ดอลลาร์ต่อตู้ ปริมาณขนส่ง 9 เดือนลดลง 232,000 TEU หรือ 11.7% จากการหยุดชะงักของเส้นทางอ่าวเปอร์เซีย",
+  "sources": [
+    {
+      "title": "RCL IR Newsletter YE2025 (TH)",
+      "url": "https://www-imedia.rclgroup.com/CorpWEB/PDF/InvRelation/IR NEWSLETTER YE2025 TH.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "Panphol AiO: สรุปผลประกอบการ RCL ปี 2568",
+      "url": "https://aio.panphol.com/stock/RCL/fin/42568",
+      "date": "2026-02"
+    },
+    {
+      "title": "Container News: RCL posts higher Q3 profit and orders 12 containerships",
+      "url": "https://container-news.com/rcl-posts-higher-q3-profit-and-orders-12-containerships/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: Kasikorn Reiterates Buy on RCL (2Q26)",
+      "url": "https://www.kaohooninternational.com/?p=588186",
+      "date": "2026-08"
+    },
+    {
+      "title": "RCL: Financial Results as at 30 September 2025",
+      "url": "https://rclgroup.com/PressReleaseArticle/NEWS1327",
+      "date": "2025-11"
+    },
+    {
+      "title": "Baird Maritime: RCL Q3 2025 profit, interim dividend THB0.50",
+      "url": "https://www.bairdmaritime.com/shipping/boxships/regional-container-lines-q3-profit-up-orders-two-14000teu-newbuilds",
+      "date": "2025-11"
+    },
+    {
+      "title": "InfoQuest: RCL ปันผลระหว่างกาล 0.50 บาท (ส.ค. 2568)",
+      "url": "https://www.infoquest.co.th/?p=519837",
+      "date": "2025-08"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบการแยกรายได้ค่าระวางกับรายได้ให้เช่าเรือ และรายได้ตามภูมิภาคเส้นทาง (ต้องเปิด 56-1 One Report 2568) ตัวเลขรายได้จากการเดินเรือมาจากเว็บสรุปเอกสาร ไม่ได้เปิด MD&A ตรง ไม่พบนโยบายปันผล และไม่แน่ใจว่ามีปันผลงวดสุดท้ายของปี 2568 หรือไม่"
+}

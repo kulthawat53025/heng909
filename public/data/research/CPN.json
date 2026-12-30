@@ -1,0 +1,123 @@
+{
+  "symbol": "CPN",
+  "name_th": "บริษัท เซ็นทรัลพัฒนา จำกัด (มหาชน)",
+  "name_en": "Central Pattana Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Property Development",
+  "business_th": "เซ็นทรัลพัฒนาเป็นผู้พัฒนาและบริหารศูนย์การค้ารายใหญ่ที่สุดของไทยภายใต้ชื่อเซ็นทรัล และต่อยอดเป็นโครงการมิกซ์ยูสที่มีอาคารสำนักงาน โรงแรม และที่อยู่อาศัยทั้งคอนโดและแนวราบอยู่รอบศูนย์ รายได้หลักคือค่าเช่าและค่าบริการจากผู้เช่าพื้นที่ในศูนย์การค้าและอาคารสำนักงาน ส่วนโรงแรมและการขายที่อยู่อาศัยเป็นรายได้เสริม บริษัทยังบริหารทรัพย์สินที่ขายเข้ากองทรัสต์ CPNREIT ด้วย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ค่าเช่าและบริการ (ศูนย์การค้าและสำนักงาน)",
+        "name_en": "Rental & services",
+        "value": 43721.0,
+        "share_pct": 82.5
+      },
+      {
+        "name_th": "โรงแรม",
+        "name_en": "Hotel",
+        "value": 1962.0,
+        "share_pct": 3.7
+      },
+      {
+        "name_th": "ขายที่อยู่อาศัย",
+        "name_en": "Residential",
+        "value": 4351.0,
+        "share_pct": 8.2
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Others",
+        "value": 2975.0,
+        "share_pct": 5.6
+      }
+    ],
+    "note_th": "ตัวเลขจากตาราง Performance Highlights บนเว็บนักลงทุนสัมพันธ์ของบริษัท รวม 53,009 ล้านบาท สัดส่วนคำนวณจากยอดรวมนี้"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ค่าเช่าและบริการ",
+        "name_en": "Rental & services",
+        "value": 11882.0,
+        "share_pct": 88.7
+      },
+      {
+        "name_th": "โรงแรม",
+        "name_en": "Hotel",
+        "value": 506.0,
+        "share_pct": 3.8
+      },
+      {
+        "name_th": "ขายที่อยู่อาศัย",
+        "name_en": "Residential",
+        "value": 530.0,
+        "share_pct": 4.0
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Others",
+        "value": 481.0,
+        "share_pct": 3.6
+      }
+    ],
+    "note_th": "เป็นตัวเลขไตรมาส 3/2569 ไตรมาสเดียว รวม 13,399 ล้านบาท ไม่พบตารางแยกธุรกิจงวด 9 เดือนจากแหล่งที่เข้าถึงได้"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ค่าเช่าขึ้นกับจำนวนพื้นที่เช่าที่เปิดใหม่ อัตราการเช่า และยอดขายของร้านค้าในศูนย์ เพราะสัญญาส่วนใหญ่เป็นสัญญาระยะสั้น ซึ่งบริษัทระบุว่าเกิน 88% ของพื้นที่ที่มีผู้เช่า ทำให้ปรับค่าเช่าตามตลาดได้เร็ว ปี 2568 รายได้ค่าเช่าเติบโต 4% จากค่าเช่าสาขาเดิมที่ขึ้น 4% และการเปิดเซ็นทรัล พาร์ค กับเซ็นทรัล กระบี่ ส่วนรายได้ที่อยู่อาศัยแกว่งตามรอบโอนคอนโดและการอนุมัติสินเชื่อของธนาคาร",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าประมาณร้อยละ 40 ของกำไรสุทธิจากการดำเนินงานตามงบการเงินรวม",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "สำหรับผลงานปี 2568 จ่ายปันผลครั้งเดียว 2.40 บาทต่อหุ้น ขึ้น XD 9 มีนาคม 2569 และจ่าย 19 พฤษภาคม 2569 อัตราจ่ายราว 57% ของกำไร สูงกว่าเกณฑ์ขั้นต่ำในนโยบายต่อเนื่องหลายปี",
+  "analysis_th": "จุดแข็งของ CPN คือฐานรายได้ค่าเช่าที่ใหญ่และสม่ำเสมอ ค่าเช่าและบริการคิดเป็นราว 82% ของรายได้ปี 2568 และอัตรากำไรขั้นต้นขึ้นไปถึง 58% หนี้สุทธิต่อทุนลดลงเหลือ 0.45 เท่า ทำให้มีที่ว่างสำหรับแผนลงทุนราว 1.2 แสนล้านบาทในปี 2568 ถึง 2572 ความเสี่ยงอยู่ที่กำลังซื้อในประเทศ การแข่งขันจากห้างใหม่และออนไลน์ และธุรกิจที่อยู่อาศัยซึ่งรายได้ปี 2568 ลดลง 30% จากการโอนที่ช้าและธนาคารเข้มงวดสินเชื่อ สิ่งที่ควรติดตามคือการเปิดเมกะโปรเจกต์ The Central ย่านพหลโยธิน และการรักษาการเติบโตของค่าเช่าสาขาเดิม",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 13,399 ล้านบาท เพิ่มขึ้น 9% กำไรหลัก 4,831 ล้านบาท เพิ่มขึ้น 15% รายได้ค่าเช่าทำสถิติสูงสุดเป็นไตรมาสที่ 5 ติดต่อกัน ขณะที่รายได้ที่อยู่อาศัยลดลง 15% จากสภาพอากาศและการโอนที่เลื่อนออกไป ไตรมาสแรกปี 2569 กำไรสุทธิ 4,971 ล้านบาท เพิ่มขึ้น 18%",
+  "sources": [
+    {
+      "title": "CPN Investor Relations: Performance Highlights",
+      "url": "https://investor.centralpattana.co.th/en/results-and-reporting/performance-highlights",
+      "date": "2026-11"
+    },
+    {
+      "title": "CPN Business Information FAQ",
+      "url": "https://investor.centralpattana.co.th/en/information-inquiry/faq/central-pattana-business-information",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: CPN's 2025 Net Profit Jumps to THB18 Billion",
+      "url": "https://www.kaohooninternational.com/markets/577556",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: CPN Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/central-pattana-public-company-limited-cpn-q4-2025_FMbitCBf",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: CPN Reports Solid 3Q26 Core Profit Growth of 15%",
+      "url": "https://www.kaohooninternational.com/markets/594153",
+      "date": "2026-11"
+    },
+    {
+      "title": "Nation Thailand: CPN 1Q2026 results",
+      "url": "https://www.nationthailand.com/business/corporate/40066300",
+      "date": "2026-05"
+    },
+    {
+      "title": "Matichon: CPN Q3 profit, The Central megaproject",
+      "url": "https://matichon.co.th/economy/news_5967942",
+      "date": "2026-11"
+    },
+    {
+      "title": "Panphol: CPN dividend table",
+      "url": "https://aio.panphol.com/stock/CPN/dividend",
+      "date": "2026-10"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบตารางรายได้แยกธุรกิจงวด 9M2026 จึงใส่เฉพาะไตรมาส 3/2569 ไม่ได้แยกรายได้ศูนย์การค้ากับอาคารสำนักงานออกจากกัน"
+}

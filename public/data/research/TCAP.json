@@ -1,0 +1,130 @@
+{
+  "symbol": "TCAP",
+  "name_th": "บริษัท ทุนธนชาต จำกัด (มหาชน)",
+  "name_en": "Thanachart Capital Public Company Limited",
+  "set_industry": "Financials",
+  "set_sector": "Banking",
+  "business_th": "ทุนธนชาตเป็นบริษัทโฮลดิ้งของกลุ่มธนชาต รายได้ส่วนใหญ่ไม่ได้มาจากการปล่อยกู้เอง แต่มาจากส่วนแบ่งกำไรของบริษัทร่วม คือทีทีบีที่ถือราว 24.93% รวมถึง MBK และ PRG บริษัทย่อยหลักคือราชธานีลิสซิ่ง (THANI) ที่ถือ 66.94% ทำสินเชื่อเช่าซื้อรถ และธนชาตประกันภัย (TNI) ที่ถือ 89.96%",
+  "segments": {
+    "period": "FY2025",
+    "basis": "operating income (รายได้ดอกเบี้ยสุทธิ + รายได้ที่มิใช่ดอกเบี้ย ตามงบการเงินรวม)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ส่วนแบ่งกำไรจากบริษัทร่วม (TTB, MBK, PRG)",
+        "name_en": "Share of profit from associates",
+        "value": 5707.0,
+        "share_pct": 51.3
+      },
+      {
+        "name_th": "รายได้ดอกเบี้ยสุทธิ (ส่วนใหญ่จาก THANI)",
+        "name_en": "Net interest income",
+        "value": 2622.0,
+        "share_pct": 23.5
+      },
+      {
+        "name_th": "รายได้จากการประกันภัยสุทธิ (TNI)",
+        "name_en": "Net insurance income",
+        "value": 1118.0,
+        "share_pct": 10.0
+      },
+      {
+        "name_th": "รายได้เงินปันผล",
+        "name_en": "Dividend income",
+        "value": 496.0,
+        "share_pct": 4.5
+      },
+      {
+        "name_th": "รายได้ค่าธรรมเนียมและบริการสุทธิ",
+        "name_en": "Net fees and service income",
+        "value": 317.0,
+        "share_pct": 2.8
+      },
+      {
+        "name_th": "กำไรจากทรัพย์สินรอการขาย เครื่องมือทางการเงิน เงินลงทุน และรายได้อื่น",
+        "name_en": "Gains on foreclosed assets, FVTPL, investments and other income",
+        "value": 875.0,
+        "share_pct": 7.9
+      }
+    ],
+    "note_th": "จาก MD&A ปี 2568 รายได้จากการดำเนินงานสุทธิ 11,135 ล้านบาท บรรทัดสุดท้ายรวมกำไรจากทรัพย์สินรอการขาย 171 กำไรจาก FVTPL 179 กำไรจากเงินลงทุน 76 และรายได้อื่น 449 ล้านบาท MD&A ไม่ได้แยกส่วนแบ่งกำไรรายบริษัทร่วม"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "net profit contribution (กำไรสุทธิรวมของกลุ่ม 8,264 ล้านบาท)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ส่วนแบ่งกำไรจากบริษัทร่วม (TTB, MBK, PRG)",
+        "name_en": "Share of profit from associates",
+        "value": 5707.0,
+        "share_pct": 69.1
+      },
+      {
+        "name_th": "ราชธานีลิสซิ่ง (THANI) งบรวม",
+        "name_en": "Ratchthani Leasing (consolidated)",
+        "value": 1148.0,
+        "share_pct": 13.9
+      },
+      {
+        "name_th": "ธนชาตประกันภัย (TNI)",
+        "name_en": "Thanachart Insurance",
+        "value": 1077.0,
+        "share_pct": 13.0
+      },
+      {
+        "name_th": "อื่น ๆ และรายการของบริษัทแม่",
+        "name_en": "Others and holding-level items",
+        "value": 332.0,
+        "share_pct": 4.0
+      }
+    ],
+    "note_th": "จาก factsheet 4Q25 และ company snapshot ปี 2568 ตัวเลขกำไรบริษัทย่อยเป็นกำไรสุทธิทั้งบริษัท ไม่ได้ปรับสัดส่วนการถือหุ้น บรรทัดอื่น ๆ คำนวณจากส่วนต่าง กำไรส่วนที่เป็นของบริษัทคือ 7,750 ล้านบาท"
+  },
+  "geography": null,
+  "revenue_drivers_th": "กำไรราวครึ่งหนึ่งของรายได้มาจากส่วนแบ่งกำไรของทีทีบี ผลงานของทีทีบีจึงเป็นตัวแปรหลัก รองลงมาคือคุณภาพหนี้ของราชธานีลิสซิ่งซึ่งขึ้นกับตลาดรถและราคารถยึด และผลการรับประกันของธนชาตประกันภัยซึ่งเจอเคลมจากน้ำท่วมหาดใหญ่ปลายปี 2568 เงินปันผลรับจากการลงทุนในหุ้นการเงินอื่นเป็นแหล่งรายได้ที่เพิ่มขึ้น",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายขั้นต่ำเป็นร้อยละในแหล่งที่ตรวจ บริษัทระบุว่าทยอยเพิ่มเงินปันผลต่อหุ้นมาตลอด และจ่ายปีละสองครั้ง",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวม 3.50 บาทต่อหุ้น เพิ่มจาก 3.30 บาท เป็นปันผลระหว่างกาล 1.30 บาทเมื่อ 30 ก.ย. 2568 และงวดครึ่งปีหลัง 2.20 บาท คิดเป็น 47.36% ของกำไรต่อหุ้น 7.39 บาท ครึ่งแรกปี 2569 เพิ่มปันผลระหว่างกาลเป็น 1.50 บาท",
+  "analysis_th": "ทุนธนชาตเป็นทางลงทุนในทีทีบีทางอ้อม บวกธุรกิจเช่าซื้อและประกันภัย กำไรปี 2568 โต 16.45% และ 9 เดือนปี 2569 โต 18.73% จากราชธานีลิสซิ่งที่ฟื้นและเงินปันผลรับที่มากขึ้น ข้อสังเกตคือกำไรขึ้นกับทีทีบีมาก ซึ่งสินเชื่อยังหดตัวและสิทธิประโยชน์ทางภาษีใกล้หมด โบรกเกอร์ DAOL ตั้งราคาเป้าหมายโดยอิง PBV เพียง 0.85 เท่า สะท้อนส่วนลดของหุ้นโฮลดิ้ง",
+  "recent_th": "9 เดือนปี 2569 กำไรส่วนที่เป็นของบริษัท 6,953 ล้านบาท เพิ่มขึ้น 18.73% ไตรมาส 3 กำไร 2,188 ล้านบาท ลดลง 17.18% จากไตรมาสก่อน เมื่อ 1 ก.ค. 2568 บริษัทโอนหุ้นหลักทรัพย์ธนชาต 89.97% ให้ทีทีบี บริษัทนี้จึงไม่เป็นบริษัทย่อยอีกต่อไป",
+  "sources": [
+    {
+      "title": "TCAP MD&A FY2025",
+      "url": "https://tcap.listedcompany.com/misc/mdna/20260220-tcap-mdna-fy2025-en.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "TCAP Factsheet 4Q25",
+      "url": "https://www.thanachart.co.th/storage/downloads/factsheet/20260305-tcap-factsheet-4q25.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "TCAP Company Snapshot FY25",
+      "url": "https://www.thanachart.co.th/storage/downloads/company-snapshot/2025/20251231-tcap-company-snapshot-fy25-en.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "ThaiPR: TCAP 2025 net profit +16.5%, dividend 3.50 baht",
+      "url": "https://www.thaipr.net/en/business_en/3695304",
+      "date": "2026-02"
+    },
+    {
+      "title": "Mitihoon: TCAP 9M2026 operating results",
+      "url": "https://www.mitihoon.com/?p=694590",
+      "date": "2026-11"
+    },
+    {
+      "title": "DAOL Securities: TCAP company update",
+      "url": "https://www.daolsecurities.co.th/assets/dc52aa96-808b-4e9c-921c-edcebcb51996/TCAP_260223_CR_DAOL.pdf?quality=75",
+      "date": "2026-02"
+    },
+    {
+      "title": "Phillip Securities: Bank sector, signs of higher payout ratios (ปันผลระหว่างกาล 1H26)",
+      "url": "https://www.poems.com.sg/stock-research/sector-report/bank-sector-signs-of-higher-payout-ratios/",
+      "date": "2026-08"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบส่วนแบ่งกำไรแยกรายบริษัทร่วม (TTB, MBK, PRG) ไม่พบถ้อยคำนโยบายปันผลทางการ ไม่ทราบสัดส่วนและมูลค่าที่ลงทุนในทิสโก้ ไม่ได้รายละเอียดรายได้ 9 เดือนปี 2569 แยกรายการ"
+}

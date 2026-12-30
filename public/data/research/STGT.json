@@ -1,0 +1,80 @@
+{
+  "symbol": "STGT",
+  "name_th": "บริษัท ศรีตรังโกลฟส์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "Sri Trang Gloves (Thailand) Public Company Limited",
+  "set_industry": "Consumer Products",
+  "set_sector": "Personal Products & Pharmaceuticals",
+  "business_th": "ศรีตรังโกลฟส์เป็นผู้ผลิตถุงมือยางรายใหญ่ที่สุดของไทยและหนึ่งในสามรายใหญ่ของโลก ผลิตถุงมือยางธรรมชาติแบบมีแป้งและไม่มีแป้ง และถุงมือไนไตรล์ ใช้ในทางการแพทย์และอุตสาหกรรม ขายไปกว่า 175 ประเทศ โดยมีศรีตรังแอโกรอินดัสทรีถือหุ้นใหญ่ราว 50.6%",
+  "segments": {
+    "period": "3M2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ถุงมือยาง",
+        "name_en": "Rubber gloves",
+        "value": null,
+        "share_pct": 99.6
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": null,
+        "share_pct": 0.4
+      }
+    ],
+    "note_th": "สัดส่วนโครงสร้างรายได้ตาม SET Listed Company Snapshot ไตรมาส 1/2568 รายได้ทั้งปี 2568 เท่ากับ 23,890.3 ล้านบาท จากถุงมือ 37,102 ล้านชิ้น ไม่พบการแยกรายได้ระหว่างถุงมือยางธรรมชาติกับไนไตรล์"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับปริมาณขายและราคาขายเฉลี่ยต่อพันชิ้น ซึ่งเป็นดอลลาร์ ปี 2568 ราคาเฉลี่ย 19.44 ดอลลาร์ต่อพันชิ้น สูงขึ้น 6.5% แต่คิดเป็นบาทกลับลดลง 0.8% เพราะเงินบาทแข็งค่า ต้นทุนหลักคือน้ำยางธรรมชาติและน้ำยางไนไตรล์ อัตราการใช้กำลังผลิตและกำลังผลิตใหม่ในอุตสาหกรรม โดยเฉพาะจากจีน มีผลต่อราคาขาย",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าร้อยละ 50 ของกำไรสุทธิตามงบการเงินเฉพาะกิจการ หลังหักภาษีและทุนสำรองตามข้อบังคับและกฎหมาย และไม่เกินกำไรสะสมในงบเฉพาะกิจการ",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "แม้ปี 2568 ขาดทุนสุทธิ 108.6 ล้านบาท คณะกรรมการยังเสนอจ่าย 0.50 บาทต่อหุ้นจากกำไรสะสม บริษัทเคยจ่ายเงินปันผลระหว่างกาลหลายครั้งต่อปีในอดีต จึงไม่มีรอบที่ตายตัว",
+  "analysis_th": "ปี 2568 รายได้ลดลง 4.4% และพลิกเป็นขาดทุนสุทธิ 108.6 ล้านบาท จากการแข่งขันราคา เงินบาทแข็ง และน้ำท่วมหาดใหญ่ปลายปีซึ่งทำให้บางโรงงานหยุดผลิตและมีค่าใช้จ่ายพิเศษ 634 ล้านบาท อัตราการใช้กำลังผลิตลดลงเหลือ 77.7% ในปี 2569 กำไรกลับมาจากราคาขายที่ปรับขึ้น การลดต้นทุน และเงินชดเชยประกัน จุดแข็งคือขนาดและการผลิตได้ทั้งถุงมือยางธรรมชาติและไนไตรล์ ความเสี่ยงคือกำลังผลิตใหม่ของคู่แข่ง ภาษีสหรัฐฯ และค่าเงินบาท",
+  "recent_th": "ไตรมาส 3/2569 ยอดขาย 6,086.9 ล้านบาท ทรงตัว กำไรสุทธิ 325 ล้านบาท ปริมาณขายลดลง 19.8% เหลือ 8,065.5 ล้านชิ้น แต่อัตรากำไรขั้นต้นขึ้นเป็น 12.2% จาก 7.2% ไตรมาส 1/2569 กำไร 384.1 ล้านบาท โดยมีรายได้อื่น 326 ล้านบาท ซึ่งรวมเงินชดเชยประกันน้ำท่วม",
+  "sources": [
+    {
+      "title": "STGT Management Discussion and Analysis FY2025 (SGX)",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/ZC05QAFQR48KPNGV/875409_E%20STGT%20YE.25%20MDA.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "STGT Records THB108 Million of Net Loss, Announcing THB0.50 Dividend (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577415",
+      "date": "2026-02"
+    },
+    {
+      "title": "STGT 1Q2026 MD&A (SGX)",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/2J0DIYMQ2Q3SKFDN/888167_E%20STGT%20Q1.26%20MDA.pdf",
+      "date": "2026-05"
+    },
+    {
+      "title": "STGT 1Q2026 financial statements (SGX)",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/2J0DIYMQ2Q3SKFDN/888166_E%20STGT%20Q1.26%20FS.pdf",
+      "date": "2026-05"
+    },
+    {
+      "title": "STGT Stages Strong Turnaround in 3Q26 With THB325 Million Profit (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/594343",
+      "date": "2026-11"
+    },
+    {
+      "title": "SET Listed Company Snapshot STGT 3M2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/3M/STGT-3M68-ListedCompanySnapshot-EN.html",
+      "date": "2025-05"
+    },
+    {
+      "title": "SET factsheet STGT",
+      "url": "https://www.set.or.th/en/market/product/stock/quote/STGT/factsheet",
+      "date": "2026-04"
+    },
+    {
+      "title": "Sri Trang Gloves Dividend Policy",
+      "url": "https://www.sritranggloves.com/en/investor-relations/shareholder-information/dividend-policy-and-payment",
+      "date": "2026"
+    }
+  ],
+  "confidence": "low",
+  "gaps": "ไม่พบรายได้แยกตามภูมิภาคหรือประเทศ และไม่พบการแยกรายได้ถุงมือยางธรรมชาติกับไนไตรล์ใน MD&A ปี 2568 ต้องดูจาก 56-1 One Report 2568 ไม่พบตัวเลข 9M2569 รวม และไม่ทราบว่าปี 2569 มีการจ่ายปันผลระหว่างกาลหรือไม่"
+}

@@ -1,0 +1,180 @@
+{
+  "symbol": "HANA",
+  "name_th": "บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน)",
+  "name_en": "Hana Microelectronics Public Company Limited",
+  "set_industry": "Technology",
+  "set_sector": "Electronic Components",
+  "business_th": "ฮานารับจ้างผลิตชิ้นส่วนอิเล็กทรอนิกส์ให้ลูกค้าต่างประเทศ ธุรกิจหลักคือประกอบแผงวงจร (PCBA) ที่โรงงานลำพูน เจียซิงในจีน และกัมพูชา กับงานประกอบและทดสอบไอซีที่อยุธยาและเจียซิง นอกจากนี้มี Hana Technologies ในสหรัฐ และ PMS ในเกาหลีใต้ รายได้เป็นดอลลาร์ ลูกค้ารายใหญ่อยู่ในสหรัฐ มาเลเซีย สิงคโปร์ และจีน",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ประกอบแผงวงจร (PCBA)",
+        "name_en": "Printed circuit board assembly",
+        "value": 14240.0,
+        "share_pct": 67.1
+      },
+      {
+        "name_th": "วงจรรวม (IC)",
+        "name_en": "Integrated circuits",
+        "value": 8720.0,
+        "share_pct": 41.1
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 2160.0,
+        "share_pct": 10.2
+      },
+      {
+        "name_th": "รายการตัดระหว่างกัน",
+        "name_en": "Eliminations",
+        "value": -4560.0,
+        "share_pct": -21.5
+      },
+      {
+        "name_th": "รายได้อื่นที่ไม่ได้ปันส่วน",
+        "name_en": "Unallocated other income",
+        "value": 668.0,
+        "share_pct": 3.1
+      }
+    ],
+    "note_th": "จาก stockanalysis.com (ข้อมูล S&P Global) รายได้ตามส่วนงานก่อนตัดรายการระหว่างกัน จึงมีรายการตัดติดลบ รายได้รวม 21,230 ล้านบาท"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "PCBA ลำพูน",
+        "name_en": "Lamphun PCBA",
+        "value": 3830.0,
+        "share_pct": 52.5
+      },
+      {
+        "name_th": "IC อยุธยา",
+        "name_en": "Ayutthaya IC",
+        "value": 1750.0,
+        "share_pct": 24.0
+      },
+      {
+        "name_th": "PCBA เจียซิง",
+        "name_en": "Jiaxing PCBA",
+        "value": 695.0,
+        "share_pct": 9.5
+      },
+      {
+        "name_th": "Hana Technologies (สหรัฐ)",
+        "name_en": "HTI (US)",
+        "value": 531.0,
+        "share_pct": 7.3
+      },
+      {
+        "name_th": "PCBA กัมพูชา",
+        "name_en": "Cambodia PCBA",
+        "value": 232.0,
+        "share_pct": 3.2
+      },
+      {
+        "name_th": "IC เจียซิง",
+        "name_en": "Jiaxing IC",
+        "value": 139.0,
+        "share_pct": 1.9
+      },
+      {
+        "name_th": "PMS (เกาหลีใต้)",
+        "name_en": "PMS (Korea)",
+        "value": 119.0,
+        "share_pct": 1.6
+      }
+    ],
+    "note_th": "รายได้รายโรงงานไตรมาส 3 ปี 2569 ตามข่าวผลประกอบการ คิดสัดส่วนเทียบยอดขายรวม 7,300 ล้านบาท ตัวเลขรายโรงงานอาจยังไม่ได้ตัดรายการระหว่างกัน"
+  },
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "สหรัฐอเมริกา",
+        "name_en": "United States",
+        "value": 3670.0,
+        "share_pct": 17.8
+      },
+      {
+        "name_th": "มาเลเซีย",
+        "name_en": "Malaysia",
+        "value": 3140.0,
+        "share_pct": 15.3
+      },
+      {
+        "name_th": "สิงคโปร์",
+        "name_en": "Singapore",
+        "value": 2740.0,
+        "share_pct": 13.3
+      },
+      {
+        "name_th": "จีน",
+        "name_en": "China",
+        "value": 2490.0,
+        "share_pct": 12.1
+      },
+      {
+        "name_th": "บัลแกเรีย",
+        "name_en": "Bulgaria",
+        "value": 893.0,
+        "share_pct": 4.3
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 7640.0,
+        "share_pct": 37.2
+      }
+    ],
+    "note_th": "จาก stockanalysis.com รายได้จากการขายตามประเทศของลูกค้า ยอดรวม 20,563 ล้านบาท ไม่รวมรายได้อื่น"
+  },
+  "revenue_drivers_th": "ยอดขายขึ้นกับคำสั่งซื้อของลูกค้าในอุตสาหกรรมอิเล็กทรอนิกส์และเซมิคอนดักเตอร์ ซึ่งขึ้นลงตามรอบสต็อกสินค้า อัตรากำไรบางและไวต่อค่าเงินมาก ผู้บริหารประเมินว่าค่าเงินบาทและหยวนเทียบดอลลาร์ที่ขยับ 10% ทำให้กำไรจากการดำเนินงานเปลี่ยนราว 200 ล้านบาทต่อไตรมาส อัตราการใช้กำลังผลิตก็มีผลกับมาร์จิ้นมาก เห็นได้จากอัตรากำไรขั้นต้นที่ขึ้นจาก 6.0% เป็น 12.2% เมื่อยอดขายฟื้น",
+  "dividend_policy_th": "ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลขจากแหล่งที่เข้าถึงได้ในรอบนี้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "จ่ายปีละสองครั้ง คือปันผลระหว่างกาลหลังผลงาน 9 เดือนในเดือนธันวาคม และปันผลงวดสุดท้ายในเดือนพฤษภาคม ผลงานปี 2568 จ่ายรวม 1.00 บาทต่อหุ้น (0.25 บาทและ 0.75 บาท) ปี 2569 จ่ายระหว่างกาลแล้ว 0.25 บาท เมื่อ 11 ธันวาคม 2569 จากกำไรส่วนที่ได้รับส่งเสริมการลงทุน (BOI)",
+  "analysis_th": "ฐานะการเงินแข็งแรง มีเงินสดและเงินลงทุนสุทธิ 10,600 ล้านบาทเมื่อสิ้นไตรมาส 3 ปี 2569 และอัตราส่วนสภาพคล่องเกิน 3 เท่า แต่กำไรบางและผันผวน ปี 2568 ยอดขายลดลง 17% เหลือ 20,563 ล้านบาท และกำไรสุทธิ 670 ล้านบาท ต่อมาไตรมาส 3 ปี 2569 ยอดขายฟื้นแรงจากงาน PCBA ที่ลำพูน ข้อควรระวังคือกำไรไตรมาสนี้มีกำไรจากค่าเงินช่วยด้วย และ IC เจียซิงยังหดตัว สิ่งที่ควรติดตามคือยอดสั่งซื้อจะยืนได้หรือไม่ และทิศทางค่าเงินบาท",
+  "recent_th": "ไตรมาส 3 ปี 2569 ยอดขาย 7,300 ล้านบาท โต 38% กำไรสุทธิ 693 ล้านบาท เทียบกับ 15 ล้านบาทปีก่อน กำไรปกติ 536 ล้านบาท อัตรากำไรขั้นต้น 12.2% ยอดขาย PCBA ลำพูนโต 54% IC อยุธยาโต 26% ส่วน IC เจียซิงลดลง 55%",
+  "sources": [
+    {
+      "title": "stockanalysis.com HANA segment and geography revenue",
+      "url": "https://stockanalysis.com/quote/bkk/HANA/financials/metrics",
+      "date": "2026-11"
+    },
+    {
+      "title": "stockanalysis.com HANA income statement",
+      "url": "https://stockanalysis.com/quote/bkk/HANA/financials/income-statement/",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: HANA 3Q26 profit surges on PCBA demand",
+      "url": "https://kaohooninternational.com/markets/594451",
+      "date": "2026-11"
+    },
+    {
+      "title": "Share2Trade: HANA interim dividend 0.25 baht (11 Nov 2026)",
+      "url": "https://www.share2trade.com/news/61059/hana-%E0%B8%9B%E0%B8%B1%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A5-025-%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%AB%E0%B8%B8%E0%B9%89%E0%B8%99",
+      "date": "2026-11"
+    },
+    {
+      "title": "Panphol: HANA dividend history",
+      "url": "https://aio.panphol.com/stock/HANA/dividend",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: HANA 3Q25 results",
+      "url": "https://www.kaohooninternational.com/?p=570045",
+      "date": "2025-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลข ไม่พบการแบ่งรายได้ตามตลาดปลายทาง เช่น ยานยนต์ อุตสาหกรรม หรือการแพทย์ ไม่พบตัวเลข 9M2026 รายส่วนงาน ตัวเลขปี 2568 ยังไม่ได้เทียบกับ 56-1 ฉบับเต็ม"
+}

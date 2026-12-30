@@ -1,0 +1,802 @@
+[
+ {
+  "symbol": "STA",
+  "name_th": "บริษัท ศรีตรังแอโกรอินดัสทรี จำกัด (มหาชน)",
+  "name_en": "Sri Trang Agro-Industry Public Company Limited",
+  "sector": "Agribusiness",
+  "sector_th": "ธุรกิจการเกษตร",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "BBL",
+  "name_th": "ธนาคารกรุงเทพ จำกัด (มหาชน)",
+  "name_en": "Bangkok Bank Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "KBANK",
+  "name_th": "ธนาคารกสิกรไทย จำกัด (มหาชน)",
+  "name_en": "Kasikornbank Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "KKP",
+  "name_th": "ธนาคารเกียรตินาคินภัทร จำกัด (มหาชน)",
+  "name_en": "Kiatnakin Phatra Bank Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "KTB",
+  "name_th": "ธนาคารกรุงไทย จำกัด (มหาชน)",
+  "name_en": "Krung Thai Bank Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "SCB",
+  "name_th": "บริษัท เอสซีบี เอกซ์ จำกัด (มหาชน)",
+  "name_en": "SCB X Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "TCAP",
+  "name_th": "บริษัท ทุนธนชาต จำกัด (มหาชน)",
+  "name_en": "Thanachart Capital Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "TISCO",
+  "name_th": "บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน)",
+  "name_en": "TISCO Financial Group Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "TTB",
+  "name_th": "ธนาคารทหารไทยธนชาต จำกัด (มหาชน)",
+  "name_en": "TMBThanachart Bank Public Company Limited",
+  "sector": "Banking",
+  "sector_th": "ธนาคาร",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "BJC",
+  "name_th": "บริษัท เบอร์ลี่ ยุคเกอร์ จำกัด (มหาชน)",
+  "name_en": "Berli Jucker Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "COM7",
+  "name_th": "บริษัท คอมเซเว่น จำกัด (มหาชน)",
+  "name_en": "Com7 Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "CPALL",
+  "name_th": "บริษัท ซีพี ออลล์ จำกัด (มหาชน)",
+  "name_en": "CP ALL Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "CRC",
+  "name_th": "บริษัท เซ็นทรัล รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "Central Retail Corporation Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "DOHOME",
+  "name_th": "บริษัท ดูโฮม จำกัด (มหาชน)",
+  "name_en": "Dohome Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "GLOBAL",
+  "name_th": "บริษัท สยามโกลบอลเฮ้าส์ จำกัด (มหาชน)",
+  "name_en": "Siam Global House Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "HMPRO",
+  "name_th": "บริษัท โฮม โปรดักส์ เซ็นเตอร์ จำกัด (มหาชน)",
+  "name_en": "Home Product Center Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "MEGA",
+  "name_th": "บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)",
+  "name_en": "Mega Lifesciences Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "MRDIYT",
+  "name_th": "บริษัท มิสเตอร์ ดี.ไอ.วาย. โฮลดิ้ง (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "MR. D.I.Y. Holding (Thailand) Public Company Limited",
+  "sector": "Commerce",
+  "sector_th": "พาณิชย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "SCC",
+  "name_th": "บริษัท ปูนซิเมนต์ไทย จำกัด (มหาชน)",
+  "name_en": "The Siam Cement Public Company Limited",
+  "sector": "Construction Materials",
+  "sector_th": "วัสดุก่อสร้าง",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "TASCO",
+  "name_th": "บริษัท ทิปโก้แอสฟัลท์ จำกัด (มหาชน)",
+  "name_en": "Tipco Asphalt Public Company Limited",
+  "sector": "Construction Materials",
+  "sector_th": "วัสดุก่อสร้าง",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "TOA",
+  "name_th": "บริษัท ทีโอเอ เพ้นท์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "TOA Paint (Thailand) Public Company Limited",
+  "sector": "Construction Materials",
+  "sector_th": "วัสดุก่อสร้าง",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "CK",
+  "name_th": "บริษัท ช.การช่าง จำกัด (มหาชน)",
+  "name_en": "CH. Karnchang Public Company Limited",
+  "sector": "Construction Services",
+  "sector_th": "บริการรับเหมาก่อสร้าง",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "STECON",
+  "name_th": "บริษัท สเตคอน กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "STECON Group Public Company Limited",
+  "sector": "Construction Services",
+  "sector_th": "บริการรับเหมาก่อสร้าง",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "STPI",
+  "name_th": "บริษัท เอสทีพี แอนด์ ไอ จำกัด (มหาชน)",
+  "name_en": "STP&I Public Company Limited",
+  "sector": "Construction Services",
+  "sector_th": "บริการรับเหมาก่อสร้าง",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "CCET",
+  "name_th": "บริษัท แคล-คอมพ์ อีเล็คโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "Cal-Comp Electronics (Thailand) Public Company Limited",
+  "sector": "Electronic Components",
+  "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "DELTA",
+  "name_th": "บริษัท เดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "Delta Electronics (Thailand) Public Company Limited",
+  "sector": "Electronic Components",
+  "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "HANA",
+  "name_th": "บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน)",
+  "name_en": "Hana Microelectronics Public Company Limited",
+  "sector": "Electronic Components",
+  "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "KCE",
+  "name_th": "บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน)",
+  "name_en": "KCE Electronics Public Company Limited",
+  "sector": "Electronic Components",
+  "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "BANPU",
+  "name_th": "บริษัท บ้านปู จำกัด (มหาชน)",
+  "name_en": "Banpu Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "BCP",
+  "name_th": "บริษัท บางจาก คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "Bangchak Corporation Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "BCPG",
+  "name_th": "บริษัท บีซีพีจี จำกัด (มหาชน)",
+  "name_en": "BCPG Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "BGRIM",
+  "name_th": "บริษัท บี.กริม เพาเวอร์ จำกัด (มหาชน)",
+  "name_en": "B.Grimm Power Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "EA",
+  "name_th": "บริษัท พลังงานบริสุทธิ์ จำกัด (มหาชน)",
+  "name_en": "Energy Absolute Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "EGCO",
+  "name_th": "บริษัท ผลิตไฟฟ้า จำกัด (มหาชน)",
+  "name_en": "Electricity Generating Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "GPSC",
+  "name_th": "บริษัท โกลบอล เพาเวอร์ ซินเนอร์ยี่ จำกัด (มหาชน)",
+  "name_en": "Global Power Synergy Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "GULF",
+  "name_th": "บริษัท กัลฟ์ ดีเวลลอปเมนท์ จำกัด (มหาชน)",
+  "name_en": "Gulf Development Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "GUNKUL",
+  "name_th": "บริษัท กันกุลเอ็นจิเนียริ่ง จำกัด (มหาชน)",
+  "name_en": "Gunkul Engineering Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "IRPC",
+  "name_th": "บริษัท ไออาร์พีซี จำกัด (มหาชน)",
+  "name_en": "IRPC Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "OR",
+  "name_th": "บริษัท ปตท. น้ำมันและการค้าปลีก จำกัด (มหาชน)",
+  "name_en": "PTT Oil and Retail Business Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "PTG",
+  "name_th": "บริษัท พีทีจี เอ็นเนอยี จำกัด (มหาชน)",
+  "name_en": "PTG Energy Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "PTT",
+  "name_th": "บริษัท ปตท. จำกัด (มหาชน)",
+  "name_en": "PTT Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "PTTEP",
+  "name_th": "บริษัท ปตท. สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+  "name_en": "PTT Exploration and Production Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "RATCH",
+  "name_th": "บริษัท ราช กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "RATCH Group Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "SPRC",
+  "name_th": "บริษัท สตาร์ ปิโตรเลียม รีไฟน์นิ่ง จำกัด (มหาชน)",
+  "name_en": "Star Petroleum Refining Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "TOP",
+  "name_th": "บริษัท ไทยออยล์ จำกัด (มหาชน)",
+  "name_en": "Thai Oil Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "TTW",
+  "name_th": "บริษัท ทีทีดับบลิว จำกัด (มหาชน)",
+  "name_en": "TTW Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "WHAUP",
+  "name_th": "บริษัท ดับบลิวเอชเอ ยูทิลิตี้ส์ แอนด์ พาวเวอร์ จำกัด (มหาชน)",
+  "name_en": "WHA Utilities and Power Public Company Limited",
+  "sector": "Energy & Utilities",
+  "sector_th": "พลังงานและสาธารณูปโภค",
+  "industry": "Resources"
+ },
+ {
+  "symbol": "AURA",
+  "name_th": "บริษัท ออโรร่า ดีไซน์ จำกัด (มหาชน)",
+  "name_en": "Aurora Design Public Company Limited",
+  "sector": "Fashion",
+  "sector_th": "แฟชั่น",
+  "industry": "Consumer Products"
+ },
+ {
+  "symbol": "AEONTS",
+  "name_th": "บริษัท อิออน ธนสินทรัพย์ (ไทยแลนด์) จำกัด (มหาชน)",
+  "name_en": "AEON Thana Sinsap (Thailand) Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "BAM",
+  "name_th": "บริษัท บริหารสินทรัพย์ กรุงเทพพาณิชย์ จำกัด (มหาชน)",
+  "name_en": "Bangkok Commercial Asset Management Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "JMT",
+  "name_th": "บริษัท เจ เอ็ม ที เน็ทเวอร์ค เซอร์วิสเซ็ส จำกัด (มหาชน)",
+  "name_en": "JMT Network Services Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "KTC",
+  "name_th": "บริษัท บัตรกรุงไทย จำกัด (มหาชน)",
+  "name_en": "Krungthai Card Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "MTC",
+  "name_th": "บริษัท เมืองไทย แคปปิตอล จำกัด (มหาชน)",
+  "name_en": "Muangthai Capital Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "SAWAD",
+  "name_th": "บริษัท ศรีสวัสดิ์ คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "Srisawad Corporation Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "TIDLOR",
+  "name_th": "บริษัท ติดล้อ โฮลดิ้งส์ จำกัด (มหาชน)",
+  "name_en": "Tidlor Holdings Public Company Limited",
+  "sector": "Finance & Securities",
+  "sector_th": "เงินทุนและหลักทรัพย์",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "BTG",
+  "name_th": "บริษัท เบทาโกร จำกัด (มหาชน)",
+  "name_en": "Betagro Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "CBG",
+  "name_th": "บริษัท คาราบาวกรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Carabao Group Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "CPF",
+  "name_th": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+  "name_en": "Charoen Pokphand Foods Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "ICHI",
+  "name_th": "บริษัท อิชิตัน กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Ichitan Group Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "M",
+  "name_th": "บริษัท เอ็มเค เรสโตรองต์ กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "MK Restaurant Group Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "OSP",
+  "name_th": "บริษัท โอสถสภา จำกัด (มหาชน)",
+  "name_en": "Osotspa Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "TFG",
+  "name_th": "บริษัท ไทยฟู้ดส์ กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Thaifoods Group Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "TU",
+  "name_th": "บริษัท ไทยยูเนี่ยน กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Thai Union Group Public Company Limited",
+  "sector": "Food & Beverage",
+  "sector_th": "อาหารและเครื่องดื่ม",
+  "industry": "Agro & Food Industry"
+ },
+ {
+  "symbol": "BCH",
+  "name_th": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+  "name_en": "Bangkok Chain Hospital Public Company Limited",
+  "sector": "Health Care Services",
+  "sector_th": "การแพทย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "BDMS",
+  "name_th": "บริษัท กรุงเทพดุสิตเวชการ จำกัด (มหาชน)",
+  "name_en": "Bangkok Dusit Medical Services Public Company Limited",
+  "sector": "Health Care Services",
+  "sector_th": "การแพทย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "BH",
+  "name_th": "บริษัท โรงพยาบาลบำรุงราษฎร์ จำกัด (มหาชน)",
+  "name_en": "Bumrungrad Hospital Public Company Limited",
+  "sector": "Health Care Services",
+  "sector_th": "การแพทย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "CHG",
+  "name_th": "บริษัท โรงพยาบาลจุฬารัตน์ จำกัด (มหาชน)",
+  "name_en": "Chularat Hospital Public Company Limited",
+  "sector": "Health Care Services",
+  "sector_th": "การแพทย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "PR9",
+  "name_th": "บริษัท โรงพยาบาลพระรามเก้า จำกัด (มหาชน)",
+  "name_en": "Praram 9 Hospital Public Company Limited",
+  "sector": "Health Care Services",
+  "sector_th": "การแพทย์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "ADVANC",
+  "name_th": "บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน)",
+  "name_en": "Advanced Info Service Public Company Limited",
+  "sector": "Information & Communication Technology",
+  "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "GST",
+  "name_th": "บริษัท กัลฟ์ สเปซ เทคโนโลยี จำกัด (มหาชน) (เดิมชื่อ บริษัท ไทยคม จำกัด (มหาชน))",
+  "name_en": "Gulf Space Technology Public Company Limited (formerly Thaicom Public Company Limited)",
+  "sector": "Information & Communication Technology",
+  "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "JMART",
+  "name_th": "บริษัท เจมาร์ท กรุ๊ป โฮลดิ้งส์ จำกัด (มหาชน)",
+  "name_en": "Jaymart Group Holdings Public Company Limited",
+  "sector": "Information & Communication Technology",
+  "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "TRUE",
+  "name_th": "บริษัท ทรู คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "True Corporation Public Company Limited",
+  "sector": "Information & Communication Technology",
+  "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+  "industry": "Technology"
+ },
+ {
+  "symbol": "BLA",
+  "name_th": "บริษัท กรุงเทพประกันชีวิต จำกัด (มหาชน)",
+  "name_en": "Bangkok Life Assurance Public Company Limited",
+  "sector": "Insurance",
+  "sector_th": "ประกันภัยและประกันชีวิต",
+  "industry": "Financials"
+ },
+ {
+  "symbol": "PLANB",
+  "name_th": "บริษัท แพลน บี มีเดีย จำกัด (มหาชน)",
+  "name_en": "Plan B Media Public Company Limited",
+  "sector": "Media & Publishing",
+  "sector_th": "สื่อและสิ่งพิมพ์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "VGI",
+  "name_th": "บริษัท วีจีไอ จำกัด (มหาชน)",
+  "name_en": "VGI Public Company Limited",
+  "sector": "Media & Publishing",
+  "sector_th": "สื่อและสิ่งพิมพ์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "SCGP",
+  "name_th": "บริษัท เอสซีจี แพคเกจจิ้ง จำกัด (มหาชน)",
+  "name_en": "SCG Packaging Public Company Limited",
+  "sector": "Packaging",
+  "sector_th": "บรรจุภัณฑ์",
+  "industry": "Industrials"
+ },
+ {
+  "symbol": "STGT",
+  "name_th": "บริษัท ศรีตรังโกลฟส์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "Sri Trang Gloves (Thailand) Public Company Limited",
+  "sector": "Personal Products & Pharmaceuticals",
+  "sector_th": "ของใช้ส่วนตัวและเวชภัณฑ์",
+  "industry": "Consumer Products"
+ },
+ {
+  "symbol": "IVL",
+  "name_th": "บริษัท อินโดรามา เวนเจอร์ส จำกัด (มหาชน)",
+  "name_en": "Indorama Ventures Public Company Limited",
+  "sector": "Petrochemicals & Chemicals",
+  "sector_th": "ปิโตรเคมีและเคมีภัณฑ์",
+  "industry": "Industrials"
+ },
+ {
+  "symbol": "PTTGC",
+  "name_th": "บริษัท พีทีที โกลบอล เคมิคอล จำกัด (มหาชน)",
+  "name_en": "PTT Global Chemical Public Company Limited",
+  "sector": "Petrochemicals & Chemicals",
+  "sector_th": "ปิโตรเคมีและเคมีภัณฑ์",
+  "industry": "Industrials"
+ },
+ {
+  "symbol": "AMATA",
+  "name_th": "บริษัท อมตะ คอร์ปอเรชัน จำกัด (มหาชน)",
+  "name_en": "Amata Corporation Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "AP",
+  "name_th": "บริษัท เอพี (ไทยแลนด์) จำกัด (มหาชน)",
+  "name_en": "AP (Thailand) Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "AWC",
+  "name_th": "บริษัท แอสเสท เวิรด์ คอร์ป จำกัด (มหาชน)",
+  "name_en": "Asset World Corp Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "CPN",
+  "name_th": "บริษัท เซ็นทรัลพัฒนา จำกัด (มหาชน)",
+  "name_en": "Central Pattana Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "LH",
+  "name_th": "บริษัท แลนด์แอนด์เฮ้าส์ จำกัด (มหาชน)",
+  "name_en": "Land and Houses Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "MBK",
+  "name_th": "บริษัท เอ็ม บี เค จำกัด (มหาชน)",
+  "name_en": "MBK Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "SIRI",
+  "name_th": "บริษัท แสนสิริ จำกัด (มหาชน)",
+  "name_en": "Sansiri Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "SPALI",
+  "name_th": "บริษัท ศุภาลัย จำกัด (มหาชน)",
+  "name_en": "Supalai Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "WHA",
+  "name_th": "บริษัท ดับบลิวเอชเอ คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "WHA Corporation Public Company Limited",
+  "sector": "Property Development",
+  "sector_th": "พัฒนาอสังหาริมทรัพย์",
+  "industry": "Property & Construction"
+ },
+ {
+  "symbol": "CENTEL",
+  "name_th": "บริษัท โรงแรมเซ็นทรัลพลาซา จำกัด (มหาชน)",
+  "name_en": "Central Plaza Hotel Public Company Limited",
+  "sector": "Tourism & Leisure",
+  "sector_th": "การท่องเที่ยวและสันทนาการ",
+  "industry": "Services"
+ },
+ {
+  "symbol": "ERW",
+  "name_th": "บริษัท ดิ เอราวัณ กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "The Erawan Group Public Company Limited",
+  "sector": "Tourism & Leisure",
+  "sector_th": "การท่องเที่ยวและสันทนาการ",
+  "industry": "Services"
+ },
+ {
+  "symbol": "MINT",
+  "name_th": "บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน)",
+  "name_en": "Minor International Public Company Limited",
+  "sector": "Tourism & Leisure",
+  "sector_th": "การท่องเที่ยวและสันทนาการ",
+  "industry": "Services"
+ },
+ {
+  "symbol": "AAV",
+  "name_th": "บริษัท เอเชีย เอวิเอชั่น จำกัด (มหาชน)",
+  "name_en": "Asia Aviation Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "AOT",
+  "name_th": "บริษัท ท่าอากาศยานไทย จำกัด (มหาชน)",
+  "name_en": "Airports of Thailand Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "BA",
+  "name_th": "บริษัท การบินกรุงเทพ จำกัด (มหาชน)",
+  "name_en": "Bangkok Airways Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "BEM",
+  "name_th": "บริษัท ทางด่วนและรถไฟฟ้ากรุงเทพ จำกัด (มหาชน)",
+  "name_en": "Bangkok Expressway and Metro Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "BTS",
+  "name_th": "บริษัท บีทีเอส กรุ๊ป โฮลดิ้งส์ จำกัด (มหาชน)",
+  "name_en": "BTS Group Holdings Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "PRM",
+  "name_th": "บริษัท พริมา มารีน จำกัด (มหาชน)",
+  "name_en": "Prima Marine Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "PSL",
+  "name_th": "บริษัท พรีเชียส ชิพปิ้ง จำกัด (มหาชน)",
+  "name_en": "Precious Shipping Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "RCL",
+  "name_th": "บริษัท อาร์ ซี แอล จำกัด (มหาชน)",
+  "name_en": "Regional Container Lines Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ },
+ {
+  "symbol": "THAI",
+  "name_th": "บริษัท การบินไทย จำกัด (มหาชน)",
+  "name_en": "Thai Airways International Public Company Limited",
+  "sector": "Transportation & Logistics",
+  "sector_th": "ขนส่งและโลจิสติกส์",
+  "industry": "Services"
+ }
+]

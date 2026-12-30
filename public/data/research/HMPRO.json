@@ -1,0 +1,91 @@
+{
+  "symbol": "HMPRO",
+  "name_th": "บริษัท โฮม โปรดักส์ เซ็นเตอร์ จำกัด (มหาชน)",
+  "name_en": "Home Product Center Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Commerce",
+  "business_th": "โฮมโปรขายสินค้าเกี่ยวกับบ้านแบบครบในที่เดียว ใช้ชื่อโฮมโปรสำหรับเจ้าของบ้าน และเมกาโฮมสำหรับช่างและผู้รับเหมา ปลายปี 2568 มี 133 สาขา รวม 7 สาขาในมาเลเซีย รายได้หลักคือการขายสินค้าและบริการช่างโฮมโปร บวกค่าเช่าพื้นที่ในสาขา",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ขายสินค้าและบริการช่าง (Home Service)",
+        "name_en": "Sales of goods and home services",
+        "value": 65955.18,
+        "share_pct": 93.5
+      },
+      {
+        "name_th": "ค่าเช่าและบริการพื้นที่",
+        "name_en": "Rental income",
+        "value": 1932.41,
+        "share_pct": 2.7
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Other income",
+        "value": 2682.18,
+        "share_pct": 3.8
+      }
+    ],
+    "note_th": "ตัวเลขจาก SET Listed Company Snapshot ปี 2568 รวม 70,569.77 ล้านบาท แต่ตารางงบกำไรขาดทุนในหน้าเดียวกันแสดงรายได้รวม 70,609.53 ล้านบาท ต่างกันเล็กน้อย บริษัทไม่ได้แยกรายได้โฮมโปรกับเมกาโฮมในแหล่งนี้"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับยอดขายสาขาเดิม ซึ่งไตรมาส 4/2568 ติดลบ 7.8% ในโฮมโปร และ 6.9% ในเมกาโฮม ตามกำลังซื้อที่อ่อนและตลาดอสังหาริมทรัพย์ที่ซบ มาร์จิ้นมาจากสัดส่วนสินค้าแบรนด์ตัวเอง ซึ่งตั้งเป้าราว 22% ของยอดขายในปี 2569 และจากบริการช่าง บริษัทกำลังเปลี่ยนสาขาเดี่ยวเป็น Hybrid Store ที่รวมโฮมโปรกับเมกาโฮมไว้ด้วยกันเพื่อลดต้นทุน",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายปันผลในแหล่งที่ตรวจรอบนี้ ในทางปฏิบัติบริษัทจ่ายปันผลสูงเมื่อเทียบกับกำไร ข้อมูลรวบรวมของ MarketScreener แสดงอัตราจ่ายราว 77 ถึง 100% ในปี 2563 ถึง 2567",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "จากผลงานปี 2568 จ่ายปันผลระหว่างกาล 0.16 บาท (XD 10 ก.ย. 2568) และงวดครึ่งปีหลัง 0.22 บาท (XD 22 เม.ย. 2569 จ่าย 7 พ.ค. 2569) รวม 0.38 บาท ลดจาก 0.43 บาทของปี 2567 ตามกำไรที่ลดลง บริษัทยังมีโครงการซื้อหุ้นคืนไม่เกิน 394.5 ล้านหุ้น วงเงินไม่เกิน 3,000 ล้านบาท ระหว่าง มี.ค. ถึง ส.ค. 2569",
+  "analysis_th": "โฮมโปรยังทำ ROE ได้ 22.73% ในปี 2568 และมีฐานะเป็นผู้นำค้าปลีกของใช้ในบ้าน แต่กำไรสุทธิลดลง 7.57% เหลือ 6,011 ล้านบาท เพราะยอดขายสาขาเดิมหดตัวและน้ำท่วมภาคใต้ทำให้ต้องปิดสาขาชั่วคราว บริษัทรักษากำไรด้วยการเพิ่มสินค้ามาร์จิ้นสูงและคุมดอกเบี้ย ความเสี่ยงคือกำลังซื้อที่ยังอ่อนและการแข่งขันจากร้านออนไลน์และผู้เล่นอย่าง GLOBAL และ MR. D.I.Y. สิ่งที่ควรติดตามคือ SSSG ว่าจะกลับมาเป็นบวกเมื่อไร",
+  "recent_th": "ไตรมาส 1/2569 รายได้ลดลง 8.1% และกำไรลดลง 17.8% ไตรมาส 3/2569 รายได้รวม 16,772.55 ล้านบาท โต 0.34% กำไรสุทธิ 1,321.43 ล้านบาท โต 1.37% อัตรากำไรขั้นต้นขึ้นเป็น 27.44% สิ้นไตรมาส 3/2569 มี 134 สาขา โดยปรับเมกาโฮม มีนบุรี เป็น Hybrid Store",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot HMPRO YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/HMPRO-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: HMPRO's Profit Slumps 7% in 2025",
+      "url": "https://www.kaohooninternational.com/?p=577788",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: KGI Maintains Outperform on HMPRO",
+      "url": "https://www.kaohooninternational.com/?p=578401",
+      "date": "2026-03"
+    },
+    {
+      "title": "InnovestX Café Invest: HMPRO earnings",
+      "url": "https://www.innovestx.co.th/cafeinvest/research/company-analysis/earnings/hmpro-earnings-20260226",
+      "date": "2026-02"
+    },
+    {
+      "title": "ไทยโพสต์: โฮมโปร กำไรปี 68 แตะ 6,011 ล้านบาท ROE 22.73%",
+      "url": "https://www.thaipost.net/economy-news/955181/",
+      "date": "2026-02"
+    },
+    {
+      "title": "กรุงเทพธุรกิจ: HMPRO ผลงานไตรมาส 3/2569",
+      "url": "https://www.bangkokbiznews.com/finance/stock/1258241",
+      "date": "2026-10"
+    },
+    {
+      "title": "โพสต์ทูเดย์: เปรียบเทียบ HMPRO GLOBAL DOHOME ไตรมาส 1/2569",
+      "url": "https://www.posttoday.com/business/stockholder/742382",
+      "date": "2026-05"
+    },
+    {
+      "title": "Panphol: ประวัติเงินปันผล HMPRO",
+      "url": "https://aio.panphol.com/stock/HMPRO/dividend",
+      "date": "2026"
+    },
+    {
+      "title": "MarketScreener: HMPRO dividend",
+      "url": "https://www.marketscreener.com/quote/stock/HOME-PRODUCT-CENTER-6495734/valuation-dividend/",
+      "date": "2026"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบรายได้แยกโฮมโปร เมกาโฮม และมาเลเซีย ไม่พบถ้อยคำนโยบายปันผลอย่างเป็นทางการ SSSG ทั้งปี 2568 มีเพียงตัวเลขจากสรุป Opp Day ที่ระบุว่าลดลงราว 6% ซึ่งเป็นแหล่งสรุปโดย AI จึงไม่ได้ใช้"
+}

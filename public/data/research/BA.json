@@ -1,0 +1,110 @@
+{
+  "symbol": "BA",
+  "name_th": "บริษัท การบินกรุงเทพ จำกัด (มหาชน)",
+  "name_en": "Bangkok Airways Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Transportation & Logistics",
+  "business_th": "บางกอกแอร์เวย์สทำสามธุรกิจที่ต่อกัน คือสายการบิน สนามบิน และธุรกิจเกี่ยวเนื่องกับสนามบิน บริษัทเป็นเจ้าของสนามบินสมุย ตราด และสุโขทัย และมีบริษัทบริการภาคพื้น (BFS Ground) คลังสินค้า (WFS-PG Cargo) และครัวการบิน (Bangkok Air Catering) เส้นทางสมุยเป็นหัวใจของสายการบิน ปี 2568 ผู้โดยสารในประเทศคิดเป็น 88.7% ของทั้งหมด มีเครื่องบิน 22 ลำ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ค่าโดยสาร",
+        "name_en": "Passenger revenue",
+        "value": 17596.0,
+        "share_pct": 67.5
+      },
+      {
+        "name_th": "รายได้อื่น (ธุรกิจสนามบิน ธุรกิจเกี่ยวเนื่องสนามบิน เงินปันผลรับ และอื่น ๆ)",
+        "name_en": "Airport, airport-related, dividend and other income",
+        "value": 8471.2,
+        "share_pct": 32.5
+      }
+    ],
+    "note_th": "รายได้รวมปี 2568 คือ 26,067.2 ล้านบาท รายการที่สองคำนวณจากผลต่าง แหล่งข่าวไม่ได้ให้ตัวเลขแยกธุรกิจสนามบินและธุรกิจเกี่ยวเนื่องรายปี บอกเพียงว่ารายได้ธุรกิจสนามบินเพิ่ม 11.6% และธุรกิจเกี่ยวเนื่องเพิ่ม 10.9%"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ค่าโดยสาร",
+        "name_en": "Passenger revenue",
+        "value": 4901.8,
+        "share_pct": 68.3
+      },
+      {
+        "name_th": "ธุรกิจเกี่ยวเนื่องกับสนามบิน",
+        "name_en": "Airport-related businesses",
+        "value": 1453.9,
+        "share_pct": 20.2
+      },
+      {
+        "name_th": "รายได้อื่นทั้งหมด",
+        "name_en": "All other revenue",
+        "value": 826.1,
+        "share_pct": 11.5
+      }
+    ],
+    "note_th": "รายได้รวมไตรมาส 3 ปี 2569 คือ 7,181.8 ล้านบาท รายการสุดท้ายคำนวณจากผลต่าง ครอบคลุมรายได้ธุรกิจสนามบิน เงินปันผลรับ และรายได้อื่น"
+  },
+  "geography": null,
+  "revenue_drivers_th": "ตัวแปรหลักคือจำนวนผู้โดยสารเส้นทางสมุย ซึ่งปี 2568 คิดเป็นราว 66% ของผู้โดยสารและมีอัตราขนส่ง 87% สูงกว่าค่าเฉลี่ยบริษัท ค่าโดยสารเฉลี่ยไตรมาส 3 ปี 2569 อยู่ที่ 4,479.1 บาท ธุรกิจครัวการบินและบริการภาคพื้นช่วยเสริมเมื่อสายการบินต่างชาติบินเข้าไทยมากขึ้น ต้นทุนน้ำมันเป็นแรงกดดันหลัก บริษัทจึงใช้เครื่อง ATR ใบพัดที่กินน้ำมันน้อยกว่าในเส้นทางหลัก รายได้เงินปันผลรับจาก BAREIT และ WFS-PG Cargo ก็มีผลต่อกำไร",
+  "dividend_policy_th": "ไม่พบเอกสารนโยบายปันผลอย่างเป็นทางการในแหล่งที่ตรวจสอบรอบนี้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ปันผลจากผลประกอบการปี 2568 งวดสุดท้าย 0.70 บาทต่อหุ้น ขึ้น XD 11 มี.ค. 2569 จ่าย 22 เม.ย. 2569 สรุปจาก Quartr ระบุว่ามีปันผลระหว่างกาล 0.50 บาทต่อหุ้นในปี 2568 ด้วย แต่ตัวเลขรวมทั้งปีในแหล่งนั้นยังขัดกันเอง จึงควรตรวจกับประกาศ SET",
+  "analysis_th": "บางกอกแอร์เวย์สได้เปรียบตรงที่เป็นเจ้าของสนามบินสมุย ทำให้คุมเส้นทางที่ทำกำไรดีที่สุดได้เกือบเบ็ดเสร็จ และมีธุรกิจบริการภาคพื้นกับครัวการบินที่กำไรดีกว่าการบิน ไตรมาส 3 ปี 2569 กำไรสุทธิ 1,335.1 ล้านบาท โต 27.5% แม้น้ำมันแพง ข้อควรระวังคือการพึ่งพาสมุยมาก ความผันผวนของนักท่องเที่ยวยุโรป เส้นทางต่างประเทศที่ถูกกระทบจากความตึงเครียดชายแดนไทยกัมพูชา และงบลงทุนปรับปรุงสนามบินสมุยกับการรับ ATR72-600 ลำใหม่ 10 ถึง 12 ลำ",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้เพิ่ม 5.5% กำไรสุทธิ 3,753 ล้านบาท โต 20% ผู้โดยสาร 3.2 ล้านคน บริษัทเพิ่มเที่ยวบินในประเทศ 6.3% และลดเที่ยวบินต่างประเทศ 13.3% เริ่มรับ ATR72-600 ลำใหม่ตั้งแต่ไตรมาส 4 ปี 2569 และเริ่มโครงการขยายสนามบินสมุยให้รองรับ 6 ล้านคน เสร็จปี 2573",
+  "sources": [
+    {
+      "title": "Kaohoon International: Bangkok Airways Delivers Strong 3Q26 Results",
+      "url": "https://kaohooninternational.com/markets/594270",
+      "date": "2026-11"
+    },
+    {
+      "title": "TTR Weekly: Bangkok Airways sets out 2026 vision",
+      "url": "https://www.ttrweekly.com/site/2026/03/bangkok-airways-sets-out-2026-vision",
+      "date": "2026-03"
+    },
+    {
+      "title": "ไทยรัฐ: บางกอกแอร์เวย์ส รายงานผลประกอบการประจำปี 2568",
+      "url": "https://www.thairath.co.th/money/business_marketing/business_strategy/2916932",
+      "date": "2026-02"
+    },
+    {
+      "title": "TTR Weekly: PG reports 2025 performance",
+      "url": "https://www.ttrweekly.com/site/2026/03/pg-reports-2025-performance",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: FSSIA on BA 4Q25 and 2025 dividend",
+      "url": "https://www.kaohooninternational.com/markets/578096",
+      "date": "2026-02"
+    },
+    {
+      "title": "The Nation: Bangkok Airways resilient performance, Samui 66% of passengers",
+      "url": "https://www.nationthailand.com/business/corporate/40058946",
+      "date": "2025-11"
+    },
+    {
+      "title": "The Nation: Major Thai hotel groups recover as higher fuel costs weigh on airlines",
+      "url": "https://www.nationthailand.com/news/tourism/40073870",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: Bangkok Airways fleet modernization",
+      "url": "https://www.kaohooninternational.com/markets/595260",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: Bangkok Airways Q3 2025 earnings summary",
+      "url": "https://quartr.com/events/bangkok-airways-public-company-limited-ba-q3-2025_FtJFfBjn",
+      "date": "2025-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่ได้ตัวเลขรายปีแยกธุรกิจสนามบินและธุรกิจเกี่ยวเนื่อง (ต้องเปิด 56-1 One Report 2568 หรือ MD&A) ไม่พบนโยบายปันผลอย่างเป็นทางการ ยอดปันผลรวมปี 2568 ยังไม่ยืนยัน ข่าวระบุกำไรปี 2568 สองตัวเลข 3,549.2 (ส่วนของผู้ถือหุ้นบริษัท) และ 3,580.3 ล้านบาท"
+}

@@ -1,0 +1,70 @@
+{
+  "symbol": "BCPG",
+  "name_th": "บริษัท บีซีพีจี จำกัด (มหาชน)",
+  "name_en": "BCPG Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "บีซีพีจีลงทุนในโรงไฟฟ้าหลายประเทศ ทั้งโซลาร์ในไทย เขื่อนพลังน้ำและฟาร์มลม Monsoon ในลาว โรงไฟฟ้าก๊าซในสหรัฐฯ และธุรกิจคลังน้ำมันกับท่าเรือ รายได้ที่รวมงบมาจากโซลาร์ไทย พลังน้ำในลาว และคลังน้ำมัน แต่กำไรก้อนใหญ่มาจากส่วนแบ่งกำไรโรงไฟฟ้าก๊าซในสหรัฐฯ และโครงการลมในลาวที่ไม่ได้รวมงบ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "consolidated revenue vs share of profit from associates (not a business-line split)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้รวมในงบ",
+        "name_en": "Total consolidated revenue",
+        "value": 3554.7,
+        "share_pct": 58.65
+      },
+      {
+        "name_th": "ส่วนแบ่งกำไรจากบริษัทร่วม (โรงไฟฟ้าก๊าซสหรัฐฯ ลมลาว และอื่น ๆ)",
+        "name_en": "Share of profit from associates (US gas, Lao wind, others)",
+        "value": 2505.8,
+        "share_pct": 41.35
+      }
+    ],
+    "note_th": "ไม่พบตารางรายได้แยกตามธุรกิจหรือประเทศ ตารางนี้วางรายได้รวม 3,554.7 ล้านบาทเทียบกับส่วนแบ่งกำไร 2,505.8 ล้านบาท เพื่อให้เห็นว่ากำไรพึ่งบริษัทร่วมมากแค่ไหน สองตัวเลขนี้ไม่ใช่ฐานเดียวกัน ส่วนแบ่งกำไรเป็นกำไรหลังหักต้นทุนแล้ว"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ในงบลดลงเพราะ Adder ของโซลาร์ไทยหมดอายุ การขายโซลาร์ในญี่ปุ่น และการหยุดรับรู้รายได้ลมในฟิลิปปินส์ ส่วนกำไรขึ้นกับราคาค่าความพร้อมจ่าย (capacity price) ในตลาด PJM ของสหรัฐฯ ซึ่งขึ้นเป็น 269.9 ดอลลาร์ต่อเมกะวัตต์ต่อวันในครึ่งหลังปี 2568 และ 329 ดอลลาร์ในงวดปี 2569 อีกตัวคือปริมาณน้ำในเขื่อนลาวและความเร็วลมของ Monsoon",
+  "dividend_policy_th": "จ่ายปันผลไม่น้อยกว่าร้อยละ 40 ของกำไรสุทธิ โดยพิจารณาสภาพเศรษฐกิจ กระแสเงินสด และแผนลงทุนของกลุ่ม",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวมหุ้นละ 0.35 บาท เป็นปันผลระหว่างกาลครึ่งแรก 0.10 บาท และงวดครึ่งหลัง 0.25 บาท จ่ายวันที่ 23 เมษายน 2569",
+  "analysis_th": "ปี 2568 กำไรปกติโต 61% เป็น 1,807 ล้านบาท แต่กำไรสุทธิลดลง 53% เหลือ 855.5 ล้านบาท เพราะรายการพิเศษ 952 ล้านบาท ซึ่งรวมการด้อยค่าเงินลงทุนในฟิลิปปินส์ 560.6 ล้านบาท ต้นทุนการเงินลดลง 22.1% จุดแข็งคือรายได้จากสหรัฐฯ ที่ได้ประโยชน์จากราคาค่าความพร้อมจ่ายที่สูงขึ้น แต่ราคานี้กำหนดผ่านการประมูลในตลาด PJM จึงเปลี่ยนได้ทุกปี ความเสี่ยงอีกด้านคือรายได้ในไทยที่หดลงเมื่อ Adder หมด สิ่งที่ต้องติดตามคือเงินจากการขาย Hamilton จะถูกใช้คืนหนี้ ลงทุนใหม่ หรือจ่ายปันผล",
+  "recent_th": "ไตรมาส 3/2569 กำไรปกติ 1,287.8 ล้านบาท โต 81% สูงสุดเป็นประวัติการณ์ 9 เดือนแรกกำไรปกติ 2,098.2 ล้านบาท โต 101.6% EBITDA 4,538 ล้านบาท ปลายเดือนตุลาคม 2569 บริษัทขายหุ้นโรงไฟฟ้าก๊าซ Hamilton ในสหรัฐฯ เสร็จ และจะรับรู้เงินกับกำไรในไตรมาส 4/2569",
+  "sources": [
+    {
+      "title": "Kaohoon International: BCPG's Core Profit Surges 61% in 2025",
+      "url": "https://www.kaohooninternational.com/?p=576900",
+      "date": "2026-02"
+    },
+    {
+      "title": "BCPG news: core profit 2025 THB 1,807 million",
+      "url": "https://www.bcpggroup.com/en/newsroom/news/644",
+      "date": "2026-02"
+    },
+    {
+      "title": "BCPG news: interim dividend for 2H2025",
+      "url": "https://www.bcpggroup.com/en/newsroom/news/646",
+      "date": "2026-02"
+    },
+    {
+      "title": "BCPG Dividend Policy and Payments",
+      "url": "https://bcpggroup.com/en/investor-relations/shareholder-information/dividend-policy-and-payments",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: BCPG Hits New High With Core Profit of THB1.29 Billion in 3Q26",
+      "url": "https://www.kaohooninternational.com/markets/593924",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Cafe Invest: BCPG earnings 2026-02-18 (PJM capacity price, 2026 capex)",
+      "url": "https://www.innovestx.co.th/cafeinvest/research/company-analysis/earnings/bcpg-earnings-20260218",
+      "date": "2026-02"
+    }
+  ],
+  "confidence": "low",
+  "gaps": "ไม่พบรายได้ปี 2568 แยกตามธุรกิจหรือประเทศ (โซลาร์ไทย พลังน้ำลาว คลังน้ำมัน) และไม่พบตาราง 9M2026 ควรดึงจาก MD&A หรือหมายเหตุส่วนงานใน 56-1 One Report 2568 ไม่พบราคาขาย Hamilton"
+}

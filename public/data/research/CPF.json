@@ -1,0 +1,149 @@
+{
+  "symbol": "CPF",
+  "name_th": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+  "name_en": "Charoen Pokphand Foods Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "ซีพีเอฟทำธุรกิจเกษตรอุตสาหกรรมและอาหารครบวงจร ตั้งแต่อาหารสัตว์ ฟาร์มเลี้ยงหมู ไก่ เป็ด กุ้งและปลา ไปจนถึงเนื้อสัตว์แปรรูปและอาหารพร้อมรับประทาน รายได้หลักมาจากการขายสินค้าเกษตรและอาหารใน 13 ประเทศ โดยธุรกิจต่างประเทศมีสัดส่วนราว 62% ของยอดขาย และยังมีส่วนแบ่งกำไรจากบริษัทร่วม เช่น ซีพี ออลล์ ที่ช่วยหนุนกำไรอีกทางหนึ่ง",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ปศุสัตว์ ประเทศไทย",
+        "name_en": "Thailand livestock",
+        "value": 194789,
+        "share_pct": 34.1
+      },
+      {
+        "name_th": "สัตว์น้ำ ประเทศไทย",
+        "name_en": "Thailand aquaculture",
+        "value": 23206,
+        "share_pct": 4.1
+      },
+      {
+        "name_th": "ปศุสัตว์ ต่างประเทศ",
+        "name_en": "Overseas livestock",
+        "value": 315406,
+        "share_pct": 55.2
+      },
+      {
+        "name_th": "สัตว์น้ำ ต่างประเทศ",
+        "name_en": "Overseas aquaculture",
+        "value": 37734,
+        "share_pct": 6.6
+      }
+    ],
+    "note_th": "ยอดขายรวม 571,135 ล้านบาท ลดลง 2% จากปีก่อนเพราะเงินบาทแข็งค่า รวมปศุสัตว์ 510,195 ล้านบาท (89%) และสัตว์น้ำ 60,940 ล้านบาท (11%) สัดส่วนคำนวณจากตัวเลขในเอกสารนำเสนอผลประกอบการของบริษัท"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "อาหารสัตว์",
+        "name_en": "Feed",
+        "value": 131058,
+        "share_pct": 22.9
+      },
+      {
+        "name_th": "ฟาร์มและแปรรูปเบื้องต้น",
+        "name_en": "Farm & processing",
+        "value": 308851,
+        "share_pct": 54.1
+      },
+      {
+        "name_th": "อาหารแปรรูปและอาหารพร้อมรับประทาน",
+        "name_en": "Food",
+        "value": 131226,
+        "share_pct": 23.0
+      }
+    ],
+    "note_th": "แยกตามประเภทผลิตภัณฑ์ จากเอกสารนำเสนอผลประกอบการปี 2568 ของบริษัท"
+  },
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ไทย ขายในประเทศ",
+        "name_en": "Thailand domestic",
+        "value": 186174,
+        "share_pct": 32.6
+      },
+      {
+        "name_th": "ไทย ส่งออก",
+        "name_en": "Thailand export",
+        "value": 31821,
+        "share_pct": 5.6
+      },
+      {
+        "name_th": "เวียดนาม",
+        "name_en": "Vietnam",
+        "value": 101341,
+        "share_pct": 17.7
+      },
+      {
+        "name_th": "จีน",
+        "name_en": "China",
+        "value": 43959,
+        "share_pct": 7.7
+      },
+      {
+        "name_th": "ประเทศอื่น",
+        "name_en": "Others",
+        "value": 207840,
+        "share_pct": 36.4
+      }
+    ],
+    "note_th": "ประเทศอื่นรวมไต้หวัน รัสเซีย สหรัฐฯ ฟิลิปปินส์ กัมพูชา มาเลเซีย สหราชอาณาจักร อินเดีย ตุรกี ลาว เบลเยียม ศรีลังกา ซึ่งแต่ละประเทศมีสัดส่วนราว 1% ถึง 5% ของยอดขาย"
+  },
+  "revenue_drivers_th": "รายได้และกำไรของซีพีเอฟผูกกับราคาหมูและไก่ในไทย เวียดนามและจีนเป็นหลัก เมื่อราคาหมูขึ้น กำไรขั้นต้นขยายตัวเร็ว ส่วนต้นทุนวัตถุดิบอาหารสัตว์อย่างข้าวโพดและกากถั่วเหลืองกำหนดฝั่งต้นทุน ค่าเงินบาทมีผลมากเพราะยอดขายเกือบสองในสามมาจากต่างประเทศ ปี 2568 ยอดขายในรูปเงินบาทลดลง 2% แต่ถ้าคิดเป็นสกุลเงินท้องถิ่นจะโต 3%",
+  "dividend_policy_th": "จ่ายปีละสองครั้ง ไม่ต่ำกว่าร้อยละ 30 ของกำไรสุทธิตามงบการเงินรวม",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลประกอบการปี 2568 จ่ายระหว่างกาล 1.00 บาทต่อหุ้นในเดือนกันยายน 2568 และงวดที่สอง 0.25 บาท รวม 1.25 บาทต่อหุ้น บริษัทระบุว่าเป็นอัตราสูงสุดเป็นประวัติการณ์ บริษัทยังมีโครงการซื้อหุ้นคืนวงเงินไม่เกิน 8,000 ล้านบาท",
+  "analysis_th": "จุดแข็งคือขนาดธุรกิจและการกระจายตัวใน 13 ประเทศ ทำให้ไม่พึ่งตลาดเดียว ปี 2568 กำไรสุทธิ 25,197 ล้านบาท โต 29% จากราคาหมูที่ดีในครึ่งแรกของปี แต่ในปี 2569 ราคาหมูในจีนและเวียดนามอ่อนตัว กำไรขั้นต้นไตรมาส 3 ลดเหลือ 13.0% จาก 17.0% และโบรกเกอร์ชี้ว่ากำไรปกติไตรมาส 3 ลดลงแรงเมื่อเทียบปีก่อน กำไรสุทธิที่ยังทรงตัวได้มาจากกำไรพิเศษราว 4,200 ล้านบาทจากการปรับโครงสร้างฟาร์มหมูในจีน สิ่งที่ควรติดตามคือวัฏจักรราคาหมู โรคระบาดในสัตว์ ค่าเงินบาท และภาระหนี้ที่ยังสูง",
+  "recent_th": "ไตรมาส 3/2569 ยอดขาย 149,120 ล้านบาท โต 8% กำไรสุทธิ 5,227 ล้านบาท ใกล้เคียงปีก่อน โดยเวียดนามโต 21% เป็น 27,656 ล้านบาท และจีนโต 12% เป็น 12,010 ล้านบาท ธุรกิจต่างประเทศมีสัดส่วน 67% ของยอดขายในไตรมาสนี้ ไตรมาส 1/2569 กำไร 4,875 ล้านบาท ลดลงราว 43% จากปีก่อนเพราะเนื้อหมูล้นตลาดในหลายประเทศ",
+  "sources": [
+    {
+      "title": "CPF FY2025 Results Presentation (analyst meeting)",
+      "url": "https://www.cpfworldwide.com/storage/public_present/pdf_en_CPF_FY2025_Results%20Final_1772705279.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "CPF Posts 29% Rise in 2025 Net Profit, Dividend at Record Bt1.25 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/578018",
+      "date": "2026-02"
+    },
+    {
+      "title": "CPF Tops 3Q26 Earnings Expectations as China Asset Gains Offset Cost Pressures (Kaohoon International)",
+      "url": "https://kaohooninternational.com/markets/594586",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Keeps CPF at Outperform as Weak Pig Prices in China Remain in Focus (Kaohoon International)",
+      "url": "https://kaohooninternational.com/markets/594669",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX: CPF 3Q26 earnings note",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/cpf-earnings-20261116",
+      "date": "2026-11"
+    },
+    {
+      "title": "CPF Reports Q1 2026 Net Profit of THB 4.875 Billion",
+      "url": "https://www.cpfworldwide.com/en/media-center/corporate-CPF-Reports-Q1-2026-Net-Profit",
+      "date": "2026-05"
+    },
+    {
+      "title": "SET Listed Company Snapshot CPF 9M2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/9M/CPF-9M68-ListedCompanySnapshot-EN.html",
+      "date": "2025-11"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบตารางยอดขายแยกตามธุรกิจหรือประเทศสำหรับงวด 9M2569 ฉบับเต็ม มีเพียงตัวเลขไตรมาส 3/2569 บางประเทศ (เวียดนาม จีน ไทยในประเทศ) สัดส่วนรายประเทศย่อยในกลุ่มประเทศอื่นจับคู่จากสไลด์ได้ไม่ชัดจึงไม่ได้ใส่"
+}

@@ -1,0 +1,134 @@
+{
+  "symbol": "IVL",
+  "name_th": "บริษัท อินโดรามา เวนเจอร์ส จำกัด (มหาชน)",
+  "name_en": "Indorama Ventures Public Company Limited",
+  "set_industry": "Industrials",
+  "set_sector": "Petrochemicals & Chemicals",
+  "business_th": "อินโดรามาเป็นผู้ผลิตเคมีภัณฑ์ที่มีโรงงานทั่วโลก ธุรกิจใหญ่ที่สุดคือ Combined PET ซึ่งผลิตเม็ดพลาสติก PET สำหรับขวดเครื่องดื่ม และวัตถุดิบตั้งต้นอย่าง PTA และ PX ตามด้วย Fibers คือเส้นใยโพลีเอสเตอร์และไนลอนรวมถึงเส้นใยสำหรับรถยนต์ Indovinya คือเคมีภัณฑ์พิเศษที่ต่อยอดจากธุรกิจ Integrated Oxides & Derivatives เดิม และ Indovida คือธุรกิจบรรจุภัณฑ์ รายได้ราวครึ่งหนึ่งมาจากทวีปอเมริกา",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "Combined PET (ไม่รวม Indovida)",
+        "name_en": "Combined PET (excl. Indovida)",
+        "value": 275960.0,
+        "share_pct": 60.9
+      },
+      {
+        "name_th": "Fibers (เส้นใย)",
+        "name_en": "Fibers",
+        "value": 100160.0,
+        "share_pct": 22.1
+      },
+      {
+        "name_th": "Indovinya (เคมีภัณฑ์พิเศษ เดิมคือ IOD)",
+        "name_en": "Indovinya (formerly Integrated Oxides & Derivatives)",
+        "value": 80150.0,
+        "share_pct": 17.7
+      },
+      {
+        "name_th": "Indovida (บรรจุภัณฑ์)",
+        "name_en": "Indovida (packaging)",
+        "value": 14450.0,
+        "share_pct": 3.2
+      },
+      {
+        "name_th": "รายการตัดระหว่างกันและไม่ได้ปันส่วน",
+        "name_en": "Unallocated and eliminations",
+        "value": -17320.0,
+        "share_pct": -3.8
+      }
+    ],
+    "note_th": "จาก stockanalysis.com ยอดรวมตามส่วนงาน 453,400 ล้านบาท สูงกว่ารายได้รวมในงบ 447,240 ล้านบาทเล็กน้อย Combined PET รวม PET แบบครบวงจรและเคมีภัณฑ์ตั้งต้น"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "สหรัฐอเมริกา",
+        "name_en": "United States",
+        "value": 145390.0,
+        "share_pct": 32.5
+      },
+      {
+        "name_th": "บราซิล",
+        "name_en": "Brazil",
+        "value": 46020.0,
+        "share_pct": 10.3
+      },
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": 16050.0,
+        "share_pct": 3.6
+      },
+      {
+        "name_th": "ประเทศอื่น",
+        "name_en": "Rest of the world",
+        "value": 239770.0,
+        "share_pct": 53.6
+      }
+    ],
+    "note_th": "จาก stockanalysis.com รายงานความยั่งยืนปี 2568 ของบริษัทระบุภาพรวมว่ารายได้ราว 50% มาจากทวีปอเมริกา และราว 20% มาจากเอเชีย"
+  },
+  "revenue_drivers_th": "รายได้และกำไรขึ้นกับส่วนต่างราคาระหว่างผลิตภัณฑ์กับวัตถุดิบ โดยเฉพาะสเปรด PET และ PTA ซึ่งถูกกดจากกำลังผลิตส่วนเกินของอุตสาหกรรมในช่วงปี 2567 ถึง 2568 ปริมาณขายและต้นทุนพลังงาน โดยเฉพาะในยุโรป ก็มีผลมาก ฝั่งบวกคือโรงงานในสหรัฐได้เปรียบวัตถุดิบจากก๊าซหินดินดาน และมาตรการภาษีนำเข้า PET ของสหรัฐและบราซิลช่วยราคาในประเทศ รายได้เกือบทั้งหมดเป็นเงินตราต่างประเทศ ตัวเลขเงินบาทจึงขยับตามค่าเงินด้วย",
+  "dividend_policy_th": "จ่ายปันผลรวมไม่น้อยกว่าร้อยละ 30 ของกำไรสุทธิหลังหักภาษีและทุนสำรองตามกฎหมาย คณะกรรมการอาจงดหรือปรับได้ เช่น เพื่อกันเงินไว้ชำระหนี้",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "ปี 2568 ขาดทุนสุทธิราว 7,300 ล้านบาท แต่ยังประกาศปันผล 0.175 บาทต่อหุ้น ในช่วงที่ผลงานอ่อน บริษัทจ่ายลดลงและไม่สม่ำเสมอ จึงไม่ควรใช้ปันผลอดีตคาดปีถัดไป",
+  "analysis_th": "อินโดรามาผ่านช่วงขาลงยาวของอุตสาหกรรมโพลีเอสเตอร์มาแล้ว ตั้งแต่ปี 2566 ปิดหรือปรับโครงสร้างโรงงานที่แข่งขันไม่ได้ 10 แห่ง รวมกำลังผลิตราว 3.5 ล้านตัน และลดต้นทุนคงที่ ผลคือปี 2569 EBITDA ฟื้นชัด แต่ผู้บริหารยอมรับว่าสภาพตลาดที่เอื้อเป็นปัจจัยสำคัญด้วย หนี้ยังสูง หนี้สุทธิต่อ EBITDA อยู่ที่ 4.69 เท่า ขณะที่เป้าคือ 3 เท่าหรือต่ำกว่าภายในปี 2571 สิ่งที่ควรติดตามคือสเปรดจะยืนได้หรือไม่เมื่อภาวะพิเศษในไตรมาส 2 หมดไป ภาษีนำเข้าในสหรัฐ และรายการด้อยค่าที่ยังเกิดเป็นระยะ",
+  "recent_th": "9 เดือนแรกปี 2569 EBITDA 43,500 ล้านบาท โต 63% กำไรก่อนรายการด้อยค่าและรายการพิเศษ 9,800 ล้านบาท เทียบกับขาดทุน 2,600 ล้านบาทปีก่อน ไตรมาส 3 รายได้ 133,350 ล้านบาท โต 22% EBITDA 13,700 ล้านบาท ลดลง 37% จากไตรมาส 2 ที่ตลาดดีเป็นพิเศษ บริษัทให้กรอบ EBITDA ปี 2569 ที่ 54,000 ถึง 56,000 ล้านบาท",
+  "sources": [
+    {
+      "title": "stockanalysis.com IVL segment and geography revenue",
+      "url": "https://stockanalysis.com/quote/bkk/IVL/financials/metrics",
+      "date": "2026-12"
+    },
+    {
+      "title": "IVL Sustainability Report Executive Summary 2025",
+      "url": "https://sustainability.indoramaventures.com/storage/content/sustainability-report/en/executive-summary-2025/doc.pdf",
+      "date": "2026"
+    },
+    {
+      "title": "IVL 56-1 One Report 2025",
+      "url": "https://hub.optiwise.io/storage/5/annual-report/2025/ivl-or2025-en.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: IVL 2025 net loss, THB0.175 dividend",
+      "url": "https://www.kaohooninternational.com/?p=578180",
+      "date": "2026-02"
+    },
+    {
+      "title": "Indorama Ventures: Corporate governance policies (dividend policy)",
+      "url": "https://www.indoramaventures.com/en/our-company/governance/policies",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: IVL 9M26 EBITDA +63%",
+      "url": "https://www.kaohooninternational.com/markets/594291",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: IVL 3Q26 profit THB2.17bn",
+      "url": "https://kaohooninternational.com/markets/594136",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: IVL Q3 2026 earnings summary",
+      "url": "https://quartr.com/events/indorama-ventures-public-company-limited-ivl-q3-2026_FP2QtPDR",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: IVL 3Q25 and tariff outlook",
+      "url": "https://www.kaohooninternational.com/markets/569857",
+      "date": "2025-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "กำไรสุทธิ 9M2026 ไม่ตรงกันระหว่างแหล่ง ข่าวหุ้นรายงาน 5,300 ล้านบาท ขณะที่ Quartr สรุปไว้ 6,660 ล้านบาท กำไรไตรมาส 3 ก็ต่างกัน (2,170 กับ 2,550 ล้านบาท) จึงไม่ได้ใส่ตัวเลขกำไรสุทธิรายงานใน recent ไม่พบรายได้ตามส่วนงานงวด 9M2026 ยังไม่ได้ยืนยันว่า 0.175 บาทเป็นปันผลทั้งปีหรือเฉพาะงวดสุดท้าย"
+}

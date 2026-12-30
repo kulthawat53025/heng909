@@ -1,0 +1,107 @@
+{
+  "symbol": "JMART",
+  "name_th": "บริษัท เจมาร์ท กรุ๊ป โฮลดิ้งส์ จำกัด (มหาชน)",
+  "name_en": "Jaymart Group Holdings Public Company Limited",
+  "set_industry": "Technology",
+  "set_sector": "Information & Communication Technology",
+  "business_th": "JMART เป็นบริษัทโฮลดิ้งที่วางตัวเป็นกลุ่ม Commerce Tech และ FinTech ธุรกิจหลักที่รวมงบคือร้านมือถือเจมาร์ท โมบาย ซึ่งมีราว 300 สาขาและดีลเลอร์ 1,637 ราย กับ JMT ที่ซื้อและบริหารหนี้เสีย นอกจากนั้นรับรู้ส่วนแบ่งกำไรจาก SINGER และ SGC ซึ่งปล่อยสินเชื่อแบบ Lock Phone จาก KB J Capital และจากสุกี้ตี๋น้อยที่ถือหุ้น 30% และมีธุรกิจพื้นที่เช่าผ่านบริษัท J",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "เจมาร์ท โมบาย (ค้าปลีกมือถือ)",
+        "name_en": "Jaymart Mobile (phone retail)",
+        "value": 10364.0,
+        "share_pct": null
+      },
+      {
+        "name_th": "JMT (บริหารหนี้)",
+        "name_en": "JMT (debt management)",
+        "value": 4801.7,
+        "share_pct": null
+      },
+      {
+        "name_th": "J (พื้นที่เช่าและอสังหาฯ)",
+        "name_en": "J (rental property)",
+        "value": 687.0,
+        "share_pct": null
+      }
+    ],
+    "note_th": "เป็นรายได้ของแต่ละบริษัทย่อยตามที่ข่าวรายงาน ก่อนตัดรายการระหว่างกัน จึงไม่ได้คำนวณสัดส่วน รายได้รวมจากการขายและบริการของกลุ่มปี 2568 อยู่ที่ 15,402.6 ล้านบาท SINGER SGC KB J และสุกี้ตี๋น้อยไม่อยู่ในรายได้รวม เพราะรับรู้เป็นส่วนแบ่งกำไร"
+  },
+  "segments_extra": {
+    "period": "FY2024",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ขายสินค้า",
+        "name_en": "Trading",
+        "value": 8540.0,
+        "share_pct": 61.5
+      },
+      {
+        "name_th": "ติดตามและบริหารหนี้",
+        "name_en": "Debt collection",
+        "value": 4600.0,
+        "share_pct": 33.1
+      },
+      {
+        "name_th": "ค่าเช่า",
+        "name_en": "Rental",
+        "value": 378.0,
+        "share_pct": 2.7
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Other",
+        "value": 359.0,
+        "share_pct": 2.6
+      }
+    ],
+    "note_th": "รายได้ตามประเภทของปี 2567 จาก stockanalysis.com ใช้ดูโครงสร้างรายได้ เพราะไม่พบตารางแบบเดียวกันของปี 2568"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขายมือถือขึ้นกับรอบเปิดตัวเครื่องใหม่และการขายพ่วงสินเชื่อผ่อนมือถือ ส่วน JMT ขึ้นกับเงินที่เก็บได้จากพอร์ตหนี้เสียเทียบกับเป้า ถ้าเก็บได้ต่ำกว่าคาดต้องตั้งสำรอง ECL เพิ่ม ซึ่งเป็นเหตุหลักที่กำไรปี 2568 หายไป กำไรอีกส่วนมาจากบริษัทร่วม โดยเฉพาะสินเชื่อ Lock Phone ของ SGC และจำนวนสาขาสุกี้ตี๋น้อย",
+  "dividend_policy_th": "ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลขจากแหล่งที่เข้าถึงได้ในรอบนี้",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "แม้ปี 2568 ขาดทุนสุทธิ 161.8 ล้านบาท บริษัทยังจ่ายปันผลรวม 0.67 บาทต่อหุ้น ส่วนที่จ่ายระหว่างกาลแล้ว 0.24 บาท ที่เหลือ 0.43 บาท จ่ายวันที่ 6 พฤษภาคม 2569 หลังไตรมาส 3 ปี 2569 ประกาศปันผลระหว่างกาลอีก 0.21 บาท บริษัทจ่ายปันผลระหว่างกาลหลายครั้งต่อปี ไม่ได้จ่ายตามรอบที่แน่นอน",
+  "analysis_th": "ธุรกิจมือถือยังเติบโต ปี 2568 รายได้กลุ่มโต 9% และกำไรเจมาร์ท โมบายเพิ่มกว่า 50% แต่กำไรรวมผันผวนตามรายการทางบัญชีที่ไม่กระทบเงินสด ทั้งการปรับมูลค่าอสังหาฯ การวัดมูลค่าเงินลงทุน และสำรองหนี้ของ JMT โครงสร้างกลุ่มซับซ้อน กำไรจำนวนมากมาจากบริษัทร่วมที่ไม่รวมงบ ผู้อ่านงบจึงต้องดูทีละบริษัท หนี้สินต่อทุน 0.72 เท่ายังอยู่ในระดับที่จัดการได้ สิ่งที่ควรติดตามคือคุณภาพสินเชื่อ Lock Phone เมื่อพอร์ตโตเร็ว การเก็บหนี้ของ JMT และแผนนำสุกี้ตี๋น้อย KB J Capital และ J Ventures เข้าตลาดตั้งแต่ปี 2570",
+  "recent_th": "9 เดือนแรกปี 2569 กำไรสุทธิ 566.9 ล้านบาท เพิ่ม 69.8% ไตรมาส 3 กำไร 191.2 ล้านบาท เพิ่ม 131.7% กำไรเจมาร์ท โมบายในไตรมาสนี้โต 160% จากสินเชื่อ Lock Phone และ JMT ตั้งสำรอง ECL ลดลง สุกี้ตี๋น้อยมี 144 สาขาเมื่อสิ้นกันยายน 2569",
+  "sources": [
+    {
+      "title": "InfoQuest: JMART FY2025 results and 2026 plans",
+      "url": "https://www.infoquest.co.th/?p=568740",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thairath: JMART FY2025 net loss",
+      "url": "https://www.thairath.co.th/money/investment/stocks/2913750",
+      "date": "2026-02"
+    },
+    {
+      "title": "stockanalysis.com JMART revenue by type",
+      "url": "https://stockanalysis.com/quote/bkk/JMART/financials/metrics",
+      "date": "2026"
+    },
+    {
+      "title": "Share2Trade: JMART 3Q/2569 profit and 0.21 interim dividend",
+      "url": "https://www.share2trade.com/news/61041/jmart-%E0%B8%81%E0%B8%B3%E0%B9%84%E0%B8%A3-q3-69-%E0%B8%9E%E0%B8%B8%E0%B9%88%E0%B8%87-132-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9E%E0%B8%A5%E0%B8%B1%E0%B8%87-mobile-lock-phone-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%88%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B1%E0%B8%99%E0%B8%9C%E0%B8%A5-021-%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%AB%E0%B8%B8%E0%B9%89%E0%B8%99",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon: JMART 3Q/2569 associates and Suki Teenoi",
+      "url": "https://www.kaohoon.com/news/879771",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: JMART 3Q25 results",
+      "url": "https://www.kaohooninternational.com/markets/569963",
+      "date": "2025-11"
+    }
+  ],
+  "confidence": "low",
+  "gaps": "ไม่พบตารางรายได้ตามส่วนงานปี 2568 หลังตัดรายการระหว่างกันจาก 56-1 หรือ MD&A ไม่พบนโยบายปันผลที่ระบุเป็นตัวเลข ไม่พบข้อมูลของ Kashjoy ในแหล่งที่ค้นได้ ธุรกิจสินเชื่อที่พบคือ SGC, SINGER และ KB J Capital ซึ่งเป็นบริษัทร่วม"
+}

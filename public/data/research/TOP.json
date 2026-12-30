@@ -1,0 +1,139 @@
+{
+  "symbol": "TOP",
+  "name_th": "บริษัท ไทยออยล์ จำกัด (มหาชน)",
+  "name_en": "Thai Oil Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "ไทยออยล์เป็นโรงกลั่นน้ำมันที่ใหญ่ที่สุดในไทยที่ศรีราชา กำลังกลั่น 275,000 บาร์เรลต่อวัน คิดเป็นราว 22% ของกำลังกลั่นทั้งประเทศ นอกจากขายน้ำมันสำเร็จรูปให้ ปตท. และผู้ค้ารายอื่นแล้ว ยังมีธุรกิจอะโรเมติกส์และ LAB น้ำมันหล่อลื่นพื้นฐาน ตัวทำละลาย ไฟฟ้า เอทานอล และเรือขนส่ง ปตท. ถือหุ้นใหญ่ราวครึ่งหนึ่ง",
+  "segments": {
+    "period": "FY2024",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงกลั่นน้ำมัน",
+        "name_en": "Oil refinery",
+        "value": 388100.0,
+        "share_pct": 85.1
+      },
+      {
+        "name_th": "อะโรเมติกส์และ LAB",
+        "name_en": "Aromatics and LAB",
+        "value": 24240.0,
+        "share_pct": 5.3
+      },
+      {
+        "name_th": "ตัวทำละลาย",
+        "name_en": "Solvent",
+        "value": 19570.0,
+        "share_pct": 4.3
+      },
+      {
+        "name_th": "น้ำมันหล่อลื่นพื้นฐาน",
+        "name_en": "Lube base oil",
+        "value": 18530.0,
+        "share_pct": 4.1
+      },
+      {
+        "name_th": "ผลิตไฟฟ้า",
+        "name_en": "Power generation",
+        "value": 4480.0,
+        "share_pct": 1.0
+      },
+      {
+        "name_th": "เอทานอล",
+        "name_en": "Ethanol",
+        "value": 940.0,
+        "share_pct": 0.2
+      }
+    ],
+    "note_th": "เป็นข้อมูลปี 2567 เพราะยังไม่พบตารางรายได้รายธุรกิจปี 2568 จากแหล่งที่เข้าถึงได้ ตัวเลขจาก StockAnalysis (S&P Global) สัดส่วนคิดจากผลรวมของหกกลุ่มนี้ ไม่รวมธุรกิจเรือขนส่ง ปิโตรเคมีอื่น และรายการปรับปรุง"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2024",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ประเทศไทย",
+        "name_en": "Thailand",
+        "value": 437160.0,
+        "share_pct": 93.7
+      },
+      {
+        "name_th": "ต่างประเทศอื่น ๆ",
+        "name_en": "Other countries",
+        "value": 25540.0,
+        "share_pct": 5.5
+      },
+      {
+        "name_th": "อินโดนีเซีย",
+        "name_en": "Indonesia",
+        "value": 4070.0,
+        "share_pct": 0.9
+      }
+    ],
+    "note_th": "ข้อมูลปี 2567 จาก StockAnalysis (S&P Global) สัดส่วนคิดจากผลรวมสามรายการ"
+  },
+  "revenue_drivers_th": "ตัวแปรหลักคือค่าการกลั่น (Market GRM) ซึ่งมาจากส่วนต่างราคาดีเซล เบนซิน และน้ำมันเครื่องบินเทียบน้ำมันดิบดูไบ รวมกับส่วนต่างราคาพาราไซลีน LAB และน้ำมันหล่อลื่นพื้นฐาน ที่รวมกันเป็นค่า GIM อัตราการใช้กำลังกลั่นที่สูงกว่า 110% ช่วยเพิ่มปริมาณ ส่วนกำไรบัญชีเหวี่ยงแรงตามกำไรขาดทุนสต็อกน้ำมันเมื่อราคาดิบขึ้นลงเร็ว",
+  "dividend_policy_th": "จ่ายปันผลไม่ต่ำกว่าร้อยละ 25 ของกำไรสุทธิตามงบการเงินรวม หลังหักเงินสำรองทุกประเภท โดยพิจารณากระแสเงินสดและแผนลงทุนของบริษัทและบริษัทย่อย",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายรวม 1.80 บาทต่อหุ้น (ระหว่างกาล 0.80 บาท งวดหลัง 1.00 บาท) รวมราว 4,021 ล้านบาท คิดเป็นราว 28% ของกำไรสุทธิ ใกล้ระดับนโยบายขั้นต่ำ เพราะบริษัทยังเก็บเงินไว้ลดหนี้และลงทุนโครงการพลังงานสะอาด (CFP)",
+  "analysis_th": "ไทยออยล์ได้ประโยชน์เต็มที่จากค่าการกลั่นที่พุ่งขึ้นในปี 2569 ไตรมาส 2 GIM ไม่รวมสต็อกสูงถึง 23.9 ดอลลาร์ต่อบาร์เรล จาก 14.8 ดอลลาร์ในไตรมาสแรก ปี 2568 บริษัทลดหนี้ได้ราว 933 ล้านดอลลาร์ และทำ Sale and Leaseback สินทรัพย์ได้เงิน 18,230 ล้านบาท แต่ภาระหนี้จากโครงการ CFP ยังสูง และกำไรผันผวนตามกำไรขาดทุนสต็อกน้ำมัน ปิโตรเคมีสายอะโรเมติกส์ยังโดนกดดันจากกำลังผลิตใหม่ในภูมิภาค สิ่งที่ต้องติดตามคือกำหนดเปิดเดินเครื่อง CFP และระดับค่าการกลั่นเมื่อวิกฤตคลี่คลาย",
+  "recent_th": "ไตรมาสแรกปี 2569 กำไรสุทธิ 19,481 ล้านบาท โดยมีกำไรสต็อกน้ำมันก้อนใหญ่ ไตรมาส 3 กำไรสุทธิราว 18,000 ล้านบาท บริษัทเปลี่ยนแหล่งซื้อน้ำมันดิบออกจากตะวันออกกลางบางส่วน และออกหุ้นกู้ด้อยสิทธิ์ 600 ล้านดอลลาร์เมื่อ ม.ค. 2569 ปตท. ยังศึกษาขายหุ้นส่วนน้อยในสินทรัพย์โรงกลั่นตามแผน Project Genesis",
+  "sources": [
+    {
+      "title": "Thai Oil IR FAQ: dividend policy",
+      "url": "https://investor.thaioilgroup.com/faq.html",
+      "date": "2022"
+    },
+    {
+      "title": "TOP AGM 2026 minutes: 2025 dividend 1.80, payout 28%",
+      "url": "https://investor.thaioilgroup.com/storage/download/shareholders-meeting/agm2026/20260422-top-agm2026-minutes-en.pdf",
+      "date": "2026-04"
+    },
+    {
+      "title": "Khaosod: TOP 2025 net profit 14,584 MB",
+      "url": "https://www.khaosod.co.th/economics/news_10135956",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: TOP Q1 2026 earnings summary",
+      "url": "https://quartr.com/events/thai-oil-public-company-limited-top-q1-2026_F6zyc3Q7",
+      "date": "2026-05"
+    },
+    {
+      "title": "Kaohoon International: TOP 2Q26 GIM 23.9 $/bbl",
+      "url": "https://www.kaohooninternational.com/markets/588448",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kaohoon International: TOP 3Q26 net profit 18 bn",
+      "url": "https://www.kaohooninternational.com/markets/594513",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: brokers on TOP, perpetual bond US$600m",
+      "url": "https://www.kaohooninternational.com/markets/574944",
+      "date": "2026-01"
+    },
+    {
+      "title": "Quartr: TOP investor presentation (22% capacity share)",
+      "url": "https://quartr.com/events/thai-oil-public-company-limited-top-investor-presentation_F6zyc6li",
+      "date": "2026"
+    },
+    {
+      "title": "StockAnalysis.com (ข้อมูล S&P Global Market Intelligence): TOP revenue by product and geography",
+      "url": "https://stockanalysis.com/quote/bkk/TOP/financials/metrics",
+      "date": "2025"
+    },
+    {
+      "title": "SET factsheet TOP",
+      "url": "https://www.set.or.th/th/market/product/stock/quote/TOP/factsheet",
+      "date": "2026-12"
+    }
+  ],
+  "confidence": "low",
+  "gaps": "ไม่พบรายได้รายธุรกิจปี 2568 และ 9M2569 จากแหล่งที่เข้าถึงได้ ตารางที่ใช้เป็นปี 2567 จาก StockAnalysis ไม่พบรายได้รวมและ EBITDA ทั้งปี 2568 ในข่าวที่อ่าน ตัวเลขกำไรไตรมาส 3 ปี 2569 ใช้ตัวเลขปัดจากพาดหัวข่าว"
+}

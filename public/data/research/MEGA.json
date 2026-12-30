@@ -1,0 +1,100 @@
+{
+  "symbol": "MEGA",
+  "name_th": "บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)",
+  "name_en": "Mega Lifesciences Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Commerce",
+  "business_th": "เมก้า ไลฟ์ไซแอ็นซ์ผลิตและขายอาหารเสริม ยาสามัญ และยา OTC ภายใต้แบรนด์ Mega We Care ซึ่งขายใน 34 ประเทศ อีกขาหนึ่งคือธุรกิจจัดจำหน่าย Maxxcare ที่กระจายสินค้าของบริษัทอื่นในเมียนมา เวียดนาม และกัมพูชา และยังรับจ้างผลิต (OEM) บ้างเล็กน้อย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "แบรนด์ของบริษัท (Mega We Care)",
+        "name_en": "Mega We Care branded products",
+        "value": 8728.0,
+        "share_pct": 62.0
+      },
+      {
+        "name_th": "ธุรกิจจัดจำหน่าย (Maxxcare)",
+        "name_en": "Maxxcare distribution",
+        "value": 5107.0,
+        "share_pct": 36.0
+      },
+      {
+        "name_th": "รับจ้างผลิต (OEM)",
+        "name_en": "OEM",
+        "value": 312.0,
+        "share_pct": 2.0
+      }
+    ],
+    "note_th": "ตัวเลขจากแบบ 56-1 One Report 2025 รวมเป็นรายได้จากการดำเนินงาน 14,147 ล้านบาท"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "เอเชียตะวันออกเฉียงใต้",
+        "name_en": "Southeast Asia",
+        "value": null,
+        "share_pct": 84.0
+      },
+      {
+        "name_th": "ภูมิภาคอื่น (รวมแอฟริกา)",
+        "name_en": "Rest of world",
+        "value": null,
+        "share_pct": 16.0
+      }
+    ],
+    "note_th": "ตาม One Report 2025 รายได้แบรนด์ Mega We Care มาจากอาเซียน 77% แอฟริกา 12% และอื่น ๆ 11% ส่วน Maxxcare มาจากอาเซียนทั้งหมด ไม่พบตัวเลขแยกรายประเทศ"
+  },
+  "revenue_drivers_th": "กำไรส่วนใหญ่มาจากธุรกิจแบรนด์ซึ่งมีอัตรากำไรขั้นต้นราว 65% ส่วนธุรกิจจัดจำหน่ายมีมาร์จิ้นราว 23 ถึง 29% แต่เป็นตัวกำหนดว่ารายได้รวมจะขึ้นหรือลง เพราะผูกกับเมียนมามาก ค่าเงินจ๊าต การควบคุมการนำเข้าและเงินตราต่างประเทศในเมียนมา จึงเป็นตัวแปรสำคัญ",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายปันผลในแหล่งที่ตรวจรอบนี้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ปี 2568 จ่ายปันผลรวม 1.60 บาทต่อหุ้น แบ่งเป็นระหว่างกาล 0.80 บาท (XD ส.ค. 2568) และงวดสุดท้าย 0.80 บาท (XD มี.ค. 2569) ปันผลระหว่างกาลปี 2569 อยู่ที่ 0.85 บาท XD วันที่ 26 ส.ค. 2569 ข้อมูลนี้มาจากเว็บรวบรวมข้อมูลปันผล",
+  "analysis_th": "ปี 2568 รายได้ลดลง 7.8% เพราะธุรกิจจัดจำหน่ายในเมียนมาหดตัวแรง แต่ธุรกิจแบรนด์ยังโต 4.3% และ EBITDA ยังโต 2.6% เพราะสัดส่วนสินค้ามาร์จิ้นสูงเพิ่มขึ้น บริษัทมีเงินสดสุทธิ ความเสี่ยงหลักยังเป็นเมียนมาและค่าเงินในตลาดเกิดใหม่ ซึ่งทำให้ตัวเลขที่รายงานเป็นบาทผันผวน ควรติดตามแผนลงทุนโรงงานราว 2,600 ล้านบาทในเวียดนาม อินโดนีเซีย และเมียนมาช่วงปี 2569 ถึง 2571",
+  "recent_th": "ไตรมาส 1/2569 รายได้ 3,400 ล้านบาท โต 14.4% กำไรสุทธิ 604.5 ล้านบาท โต 34% ครึ่งแรกปี 2569 รายได้ Maxxcare โต 11.3% จากสถานการณ์ในเมียนมาที่ดีขึ้น ผู้บริหารให้เป้ารายได้ปี 2569 โต 8 ถึง 12%",
+  "sources": [
+    {
+      "title": "Mega Lifesciences: Form 56-1 One Report 2025",
+      "url": "https://investor.megawecare.com/en/document/viewer/stream/187392/form-56-1-one-report-2025",
+      "date": "2026-03"
+    },
+    {
+      "title": "Quartr: Mega Lifesciences Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/mega-lifesciences-pcl-mega-q4-2025_F9VJ83N1",
+      "date": "2026-03"
+    },
+    {
+      "title": "StockAnalysis: MEGA earnings call transcripts",
+      "url": "https://stockanalysis.com/quote/bkk/MEGA/transcripts/",
+      "date": "2026"
+    },
+    {
+      "title": "Quartr: Mega Lifesciences Q1 2026 earnings summary",
+      "url": "https://quartr.com/events/mega-lifesciences-pcl-mega-q1-2026_F9VJ8DfZ",
+      "date": "2026-05"
+    },
+    {
+      "title": "Quartr: Mega Lifesciences Q2 2026 earnings summary",
+      "url": "https://quartr.com/events/mega-lifesciences-pcl-mega-q2-2026_F9VJ8XLO",
+      "date": "2026-08"
+    },
+    {
+      "title": "MarketScreener: Mega Lifesciences past dividends",
+      "url": "https://ca.marketscreener.com/quote/stock/MEGA-LIFESCIENCES-16085324/graphics-total-return/",
+      "date": "2026"
+    },
+    {
+      "title": "StockEvents: MEGA.BK dividends",
+      "url": "https://stockevents.app/en/stock/MEGA.BK/dividends",
+      "date": "2026"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบถ้อยคำนโยบายปันผล (อยู่ในส่วนหลังของ One Report ที่ยังไม่ได้อ่าน) ไม่พบตัวเลขรายกลุ่มของงวด 9M2569 และผลไตรมาส 3/2569 แบบละเอียด"
+}

@@ -1,0 +1,176 @@
+{
+  "symbol": "DELTA",
+  "name_th": "บริษัท เดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "Delta Electronics (Thailand) Public Company Limited",
+  "set_industry": "Technology",
+  "set_sector": "Electronic Components",
+  "business_th": "เดลต้า ประเทศไทย ผลิตอุปกรณ์จ่ายไฟและระบบระบายความร้อน ขายให้ลูกค้าทั่วโลก แบ่งเป็นสี่กลุ่ม กลุ่ม Power Electronics คือพาวเวอร์ซัพพลาย พัดลม และชิ้นส่วนสำหรับเซิร์ฟเวอร์และคอมพิวเตอร์ กลุ่ม Mobility คือระบบขับเคลื่อนรถยนต์ไฟฟ้า กลุ่ม Infrastructure คือระบบไฟสำหรับดาต้าเซ็นเตอร์ โทรคมนาคม และสถานีชาร์จ และกลุ่ม Automation โรงงานหลักอยู่ในไทย อินเดีย และสโลวาเกีย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "Power Electronics (พาวเวอร์ซัพพลายและระบบระบายความร้อน)",
+        "name_en": "Power Electronics",
+        "value": 125830.0,
+        "share_pct": 63.5
+      },
+      {
+        "name_th": "Mobility (ชิ้นส่วนรถยนต์ไฟฟ้า)",
+        "name_en": "Mobility (EV)",
+        "value": 33380.0,
+        "share_pct": 16.8
+      },
+      {
+        "name_th": "Infrastructure (ดาต้าเซ็นเตอร์ โทรคมนาคม พลังงาน)",
+        "name_en": "Infrastructure",
+        "value": 33430.0,
+        "share_pct": 16.9
+      },
+      {
+        "name_th": "Automation",
+        "name_en": "Automation",
+        "value": 5020.0,
+        "share_pct": 2.5
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 488.0,
+        "share_pct": 0.2
+      }
+    ],
+    "note_th": "จาก stockanalysis.com ซึ่งรวบรวมจากข้อมูลส่วนงานในงบบริษัท ยอดรวม 198,148 ล้านบาท"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "สหรัฐอเมริกา",
+        "name_en": "United States",
+        "value": 68110.0,
+        "share_pct": 34.4
+      },
+      {
+        "name_th": "สิงคโปร์",
+        "name_en": "Singapore",
+        "value": 30730.0,
+        "share_pct": 15.5
+      },
+      {
+        "name_th": "เยอรมนี",
+        "name_en": "Germany",
+        "value": 23100.0,
+        "share_pct": 11.7
+      },
+      {
+        "name_th": "ไต้หวัน",
+        "name_en": "Taiwan",
+        "value": 12060.0,
+        "share_pct": 6.1
+      },
+      {
+        "name_th": "อินเดีย",
+        "name_en": "India",
+        "value": 11600.0,
+        "share_pct": 5.9
+      },
+      {
+        "name_th": "เนเธอร์แลนด์",
+        "name_en": "Netherlands",
+        "value": 11400.0,
+        "share_pct": 5.8
+      },
+      {
+        "name_th": "จีน",
+        "name_en": "China",
+        "value": 11010.0,
+        "share_pct": 5.6
+      },
+      {
+        "name_th": "ไทย",
+        "name_en": "Thailand",
+        "value": 4390.0,
+        "share_pct": 2.2
+      },
+      {
+        "name_th": "ฮังการี",
+        "name_en": "Hungary",
+        "value": 3680.0,
+        "share_pct": 1.9
+      },
+      {
+        "name_th": "มาเลเซีย",
+        "name_en": "Malaysia",
+        "value": 3670.0,
+        "share_pct": 1.9
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 18400.0,
+        "share_pct": 9.3
+      }
+    ],
+    "note_th": "จาก stockanalysis.com รายได้แยกตามประเทศของลูกค้า สิงคโปร์และไต้หวันส่วนหนึ่งน่าจะเป็นศูนย์จัดซื้อของลูกค้า ไม่ใช่ที่ใช้งานจริง"
+  },
+  "revenue_drivers_th": "ตัวขับเคลื่อนหลักตอนนี้คือการลงทุนดาต้าเซ็นเตอร์ AI ของผู้ให้บริการคลาวด์ ซึ่งดันยอดขายพาวเวอร์ซัพพลายเซิร์ฟเวอร์และระบบระบายความร้อนด้วยของเหลว ปี 2568 รายได้ Power Electronics โตจาก 89,450 เป็น 125,830 ล้านบาท ขณะที่กลุ่มรถยนต์ไฟฟ้าลดลงตามดีมานด์ในยุโรปและสหรัฐที่อ่อนตัว และขาดทุนเล็กน้อย รายได้เป็นดอลลาร์ ค่าเงินบาทจึงมีผลต่อตัวเลขในงบ ปัจจัยกดกำไรที่เห็นชัดคือภาษีส่วนเพิ่มตามกฎภาษีขั้นต่ำโลก 3,438 ล้านบาทในปี 2568 และการตั้งสำรองสินค้าคงเหลือ",
+  "dividend_policy_th": "จ่ายปันผลอย่างน้อยร้อยละ 30 ของกำไรสุทธิ",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่าย 0.60 บาทต่อหุ้น รวม 7,484 ล้านบาท คิดเป็น 30.2% ของกำไรสุทธิงบรวม จ่ายปีละครั้งหลังประชุมผู้ถือหุ้น สองปีล่าสุดจ่ายใกล้ขั้นต่ำของนโยบาย ปี 2567 อยู่ที่ 30.3%",
+  "analysis_th": "เดลต้าได้ประโยชน์โดยตรงจากรอบลงทุนดาต้าเซ็นเตอร์ AI ปี 2568 กำไรสุทธิ 24,814 ล้านบาท โต 31% และลูกค้าไม่กระจุกตัวกับรายใดรายหนึ่ง แต่รายได้พึ่งพากลุ่ม Power Electronics ถึงราว 64% กำไรจึงผูกกับวงจรลงทุนของผู้ให้บริการคลาวด์ ไตรมาส 3 ปี 2569 ยอดขายโต 42% แต่กำไรโตเพียง 4% เพราะต้นทุนและสำรองสินค้าสูงขึ้น ต้องติดตามอัตรากำไรขั้นต้นเมื่อโรงงานใหม่เริ่มเดินเครื่อง กลุ่มรถยนต์ไฟฟ้าที่ยังขาดทุน ค่าเงินบาท และภาษีขั้นต่ำโลก",
+  "recent_th": "ไตรมาส 1 ปี 2569 กำไรสุทธิ 9,081 ล้านบาท โต 65.5% ไตรมาส 2 รายได้ 2,011 ล้านดอลลาร์ โต 50.7% ไตรมาส 3 ยอดขาย 75,801 ล้านบาท โต 42.4% กำไร 7,757 ล้านบาท ต่ำกว่าที่ตลาดคาด มีการตั้งสำรองสินค้าคงเหลือเพิ่ม 1,900 ล้านบาท บริษัทวางงบลงทุนปี 2569 ราว 550 ล้านดอลลาร์สำหรับโรงงานใหม่และระบบอัตโนมัติ",
+  "sources": [
+    {
+      "title": "stockanalysis.com DELTA segment and geography revenue",
+      "url": "https://stockanalysis.com/quote/bkk/DELTA/financials/metrics",
+      "date": "2026-11"
+    },
+    {
+      "title": "Delta Thailand 2026 AGM notice (dividend policy, FY2025 dividend)",
+      "url": "https://www.deltathailand.com/imgadmins/investor/shareholders_pdf/DELTA_shareholders_en2026-03-11_14-14-35.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Delta Thailand AGM 2026 notice",
+      "url": "https://www.deltathailand.com/imgadmins/investor/shareholders_pdf/DELTA_shareholders_en2026-05-29_14-42-36.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: Delta Thailand 2025 earnings up 31%",
+      "url": "https://www.kaohooninternational.com/?p=576994",
+      "date": "2026-02"
+    },
+    {
+      "title": "Delta Thailand 56-1 One Report 2025",
+      "url": "https://www.deltathailand.com/en/pdf/ir/annual-report-2025.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Thailand Business News: Delta Thailand Q3 2026",
+      "url": "https://www.thailand-business-news.com/business/336934-delta-thailand-q3-sales-surge-42-4-on-ai-demand-profit-misses-estimates",
+      "date": "2026-10"
+    },
+    {
+      "title": "Kaohoon International: Bualuang on DELTA 3Q26",
+      "url": "https://www.kaohooninternational.com/markets/593338",
+      "date": "2026-10"
+    },
+    {
+      "title": "Quartr: DELTA H1 2026 and Q1 2026 summaries",
+      "url": "https://quartr.com/events/delta-electronics-thailand-public-company-limited-delta-h1-2026_FTkxDWfl",
+      "date": "2026-08"
+    },
+    {
+      "title": "stockanalysis.com DELTA earnings call summaries",
+      "url": "https://stockanalysis.com/quote/bkk/DELTA/transcripts/",
+      "date": "2026"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตัวเลขรายส่วนงานจาก stockanalysis.com ยังไม่ได้เทียบกับหมายเหตุงบใน 56-1 ฉบับเต็ม ไม่พบรายได้แยกส่วนงานงวด 9M2026 เป็นเงินบาท พบเพียงอัตราเติบโตรายไตรมาส"
+}

@@ -1,0 +1,95 @@
+{
+  "symbol": "CPALL",
+  "name_th": "บริษัท ซีพี ออลล์ จำกัด (มหาชน)",
+  "name_en": "CP ALL Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Commerce",
+  "business_th": "ซีพี ออลล์ทำร้านสะดวกซื้อ 7-Eleven ในไทย ปลายปี 2568 มี 15,945 สาขา และมีร้านในกัมพูชากับลาวอีก 138 สาขา บริษัทยังถือหุ้นใหญ่ใน CP Axtra (CPAXT) ซึ่งทำค้าส่งแม็คโคร ไฮเปอร์มาร์เก็ตโลตัส และศูนย์การค้า รายได้หลักจึงมาจากการขายสินค้าหน้าร้าน บวกรายได้ค่าเช่าและค่าบริการ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ร้านสะดวกซื้อ (7-Eleven และธุรกิจสนับสนุน)",
+        "name_en": "Convenience stores",
+        "value": 462854.0,
+        "share_pct": 46.0
+      },
+      {
+        "name_th": "ค้าส่ง (แม็คโคร ในกลุ่ม CPAXT)",
+        "name_en": "Wholesale",
+        "value": null,
+        "share_pct": 48.0
+      },
+      {
+        "name_th": "ค้าปลีกและศูนย์การค้า",
+        "name_en": "Retail and mall",
+        "value": null,
+        "share_pct": 6.0
+      }
+    ],
+    "note_th": "สัดส่วนร้อยละมาจาก SET Listed Company Snapshot ปี 2568 ซึ่งไม่ให้ตัวเลขบาทรายกลุ่ม มูลค่ารายได้ร้านสะดวกซื้อ 462,854 ล้านบาทมาจากข่าวผลประกอบการ รายได้รวมทั้งกลุ่มหลังตัดรายการระหว่างกัน 1,022,143 ล้านบาท สัดส่วนน่าจะคิดก่อนตัดรายการระหว่างกัน ส่วน CPAXT ทั้งบริษัทรายงานรายได้รวม 520,706 ล้านบาทในปี 2568"
+  },
+  "segments_extra": {
+    "period": "9M2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ร้านสะดวกซื้อและธุรกิจสนับสนุน",
+        "name_en": "Convenience stores and supporting businesses",
+        "value": null,
+        "share_pct": 53.0
+      },
+      {
+        "name_th": "ค้าส่ง ค้าปลีก ศูนย์การค้า และอื่น ๆ",
+        "name_en": "Wholesale, retail, mall and others",
+        "value": null,
+        "share_pct": 47.0
+      }
+    ],
+    "note_th": "ข่าวผลประกอบการ 3Q2569 ระบุว่างวด 9 เดือนแรก ร้านสะดวกซื้อคิดเป็น 53% ของรายได้ก่อนตัดรายการระหว่างกัน และ 81% ของกำไรจากการดำเนินงาน ส่วนที่เหลือ 47% คำนวณจากผลต่าง"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับจำนวนสาขา 7-Eleven ที่เปิดเพิ่มปีละราว 700 สาขา และยอดขายสาขาเดิม (SSSG) ซึ่งไตรมาส 3/2569 โต 2.5% อัตรากำไรขั้นต้นได้แรงหนุนจากสัดส่วนอาหารพร้อมทานและเครื่องดื่มที่สูงขึ้น ไตรมาส 3/2569 อยู่ที่ 23.1% ช่องทาง O2O อย่าง 7Delivery และ ALL Online คิดเป็นราว 11% ของยอดขาย",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายปันผลในแหล่งที่ตรวจรอบนี้",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "จากผลงานปี 2568 ที่ประชุมผู้ถือหุ้นวันที่ 24 เม.ย. 2569 อนุมัติปันผล 1.65 บาทต่อหุ้น รวมกว่า 1.47 หมื่นล้านบาท จ่ายวันที่ 22 พ.ค. 2569 ปีก่อนหน้าจ่าย 1.35 บาท บริษัทยังมีโครงการซื้อหุ้นคืนวงเงินไม่เกิน 7,500 ล้านบาท",
+  "analysis_th": "จุดแข็งคือเครือข่ายร้านเกือบ 16,000 สาขาที่ทำกำไรส่วนใหญ่ของกลุ่ม ปี 2568 กำไรสุทธิโต 11.3% แม้รายได้โตเพียง 3.5% ร้านสะดวกซื้อทำรายได้ราวครึ่งหนึ่งแต่ทำกำไรจากการดำเนินงานถึง 81% ในงวด 9 เดือนแรกของปี 2569 ด้านความเสี่ยงคือ CPAXT ที่กำไรปี 2568 ลดลง 11.5% และต้องตั้งค่าใช้จ่ายปิดสาขาโลตัสในปี 2569 หนี้สินรวมของกลุ่มยังสูง ปลายไตรมาส 3/2569 หนี้สุทธิต่อทุนอยู่ที่ 0.84 เท่า ต่ำกว่าเงื่อนไขหุ้นกู้ 2.0 เท่า สิ่งที่ควรติดตามคือ SSSG ของ 7-Eleven และผลของแผนปรับพอร์ตสาขาใน CPAXT",
+  "recent_th": "ไตรมาส 3/2569 รายได้รวม 262,011 ล้านบาท โต 4.5% กำไรสุทธิ 6,162 ล้านบาท ลดลง 6.6% เพราะค่าใช้จ่ายปิดสาขาตามแผนปรับปรุงของ CPAXT ถ้าไม่รวมรายการนี้ กำไรปรับปรุงอยู่ที่ 7,070 ล้านบาท โต 7.2% งบลงทุนปี 2569 ตั้งไว้ 12,000 ถึง 13,600 ล้านบาท",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot CPALL YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/CPALL-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: CPALL Surpasses THB1 Trillion in Revenue (FY2025)",
+      "url": "https://www.kaohooninternational.com/markets/577899",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: CPALL Adjusted Net Profit Rises 7% in 3Q26",
+      "url": "https://kaohooninternational.com/markets/594474",
+      "date": "2026-11"
+    },
+    {
+      "title": "ประชาชาติธุรกิจ: CPALL ผู้ถือหุ้นไฟเขียวจ่ายปันผล 1.65 บาท",
+      "url": "https://www.prachachat.net/finance/news-1997822",
+      "date": "2026-04"
+    },
+    {
+      "title": "Thairath: CPAXT 2025 results",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2915852",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: CP ALL Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/cp-all-public-company-limited-cpall-q4-2025_FYasU29K",
+      "date": "2026-03"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบมูลค่าบาทของกลุ่มค้าส่งและค้าปลีกปี 2568 ไม่พบถ้อยคำนโยบายปันผลอย่างเป็นทางการ และยังไม่ได้ยืนยันว่าแม็คโครกับโลตัสถูกจัดอยู่กลุ่มใดในงบของ CPALL (สัดส่วน 48/6 จาก SET Snapshot) ไม่พบ SSSG ทั้งปี 2568"
+}

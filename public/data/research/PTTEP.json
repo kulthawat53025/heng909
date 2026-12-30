@@ -1,0 +1,105 @@
+{
+  "symbol": "PTTEP",
+  "name_th": "บริษัท ปตท. สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+  "name_en": "PTT Exploration and Production Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "ปตท.สผ. สำรวจและผลิตก๊าซธรรมชาติ น้ำมันดิบ และคอนเดนเสท ทั้งในอ่าวไทยและต่างประเทศ เช่น มาเลเซีย ตะวันออกกลาง และแอฟริกา รายได้หลักคือการขายก๊าซให้ ปตท. ตามสัญญาระยะยาวที่ผูกราคากับน้ำมัน ปี 2568 ปริมาณขายเฉลี่ยทำสถิติ 509,906 บาร์เรลเทียบเท่าน้ำมันดิบต่อวัน",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "USD million",
+    "items": [
+      {
+        "name_th": "ประเทศไทย",
+        "name_en": "Southeast Asia: Thailand",
+        "value": 5390.0,
+        "share_pct": 60.5
+      },
+      {
+        "name_th": "เอเชียตะวันออกเฉียงใต้อื่น ๆ",
+        "name_en": "Other Southeast Asia",
+        "value": 2080.0,
+        "share_pct": 23.4
+      },
+      {
+        "name_th": "ตะวันออกกลาง",
+        "name_en": "Middle East",
+        "value": 1070.0,
+        "share_pct": 12.0
+      },
+      {
+        "name_th": "แอฟริกา",
+        "name_en": "Africa",
+        "value": 250.0,
+        "share_pct": 2.8
+      },
+      {
+        "name_th": "ภูมิภาคอื่น",
+        "name_en": "Other E&P",
+        "value": 56.0,
+        "share_pct": 0.6
+      },
+      {
+        "name_th": "ธุรกิจอื่นและส่วนกลาง",
+        "name_en": "Other businesses and corporate",
+        "value": 56.0,
+        "share_pct": 0.6
+      },
+      {
+        "name_th": "ตัดรายการระหว่างกัน",
+        "name_en": "Elimination",
+        "value": -340.0,
+        "share_pct": null
+      }
+    ],
+    "note_th": "ปตท.สผ. รายงานส่วนงานตามพื้นที่ปฏิบัติการ ตารางนี้จึงเป็นทั้งรายกลุ่มธุรกิจและรายภูมิศาสตร์ ตัวเลขจาก StockAnalysis (S&P Global) หน่วยล้านดอลลาร์ รวมหลังตัดรายการ 8,560 ล้านดอลลาร์ สัดส่วนคิดจากผลรวมก่อนตัดรายการ ข่าวประชาสัมพันธ์บริษัทระบุรายได้รวม 294,849 ล้านบาท (ราว 8,970 ล้านดอลลาร์) ซึ่งน่าจะรวมรายได้อื่นด้วย"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้เท่ากับปริมาณขายคูณราคาขายเฉลี่ย ราคาก๊าซในอ่าวไทยอ้างอิงราคาน้ำมันย้อนหลังหลายเดือน ราคาขายจึงตามราคาดูไบช้ากว่าตลาด ต้นทุนต่อหน่วยราว 29 ถึง 30 ดอลลาร์ต่อบาร์เรลเทียบเท่า ทำให้อัตรากำไร EBITDA อยู่ราว 70% กำไรสุทธิยังโดนผลขาดทุนจากสัญญาป้องกันความเสี่ยงราคาน้ำมันและการด้อยค่าสินทรัพย์เป็นระยะ",
+  "dividend_policy_th": "จ่ายปันผลไม่ต่ำกว่าร้อยละ 30 ของกำไรสุทธิหลังหักภาษี ในสถานการณ์ปกติ และคณะกรรมการอาจจ่ายปันผลระหว่างกาลได้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายรวม 8.75 บาทต่อหุ้น (ระหว่างกาล 4.10 บาท และงวดหลัง 4.65 บาท) คิดเป็นอัตราจ่าย 59% ของกำไรสุทธิ สูงกว่านโยบายขั้นต่ำมาก งวดครึ่งแรกปี 2569 จ่าย 4.50 บาทต่อหุ้น เมื่อ 28 ส.ค. 2569",
+  "analysis_th": "จุดแข็งของ ปตท.สผ. คือต้นทุนต่ำและปริมาณขายที่โตต่อเนื่องจากแหล่งในอ่าวไทยและโครงการที่ซื้อเพิ่มในปี 2568 เช่น MTJDA A-18 แหล่ง Touat ในแอลจีเรีย และ SK408 ในมาเลเซีย ปัจจุบันผลิตก๊าซในประเทศราว 2,680 ล้านลูกบาศก์ฟุตต่อวัน สูงกว่าปริมาณตามสัญญา ความเสี่ยงคือรายได้พึ่งพา ปตท. เป็นลูกค้าหลัก ราคาน้ำมันที่อาจย่อตัวหลังวิกฤต และขาดทุนจากการป้องกันความเสี่ยงที่กินกำไรในช่วงราคาพุ่ง สิ่งที่ต้องติดตามคือความคืบหน้าโครงการ Ghasha ใน UAE และ Mozambique LNG",
+  "recent_th": "9 เดือนแรกปี 2569 ปริมาณขายเฉลี่ย 549,020 บาร์เรลเทียบเท่าต่อวัน เพิ่มขึ้น 10% ไตรมาส 3 กำไรสุทธิ 443 ล้านดอลลาร์ แม้มีการด้อยค่าสินทรัพย์และหยุดซ่อมบำรุงตามแผน บริษัทปรับเป้าปริมาณขายทั้งปีเป็นราว 550,000 บาร์เรลต่อวัน และร่วมมือกับ Eni ในอาบูดาบีผ่าน PTTEP MENA",
+  "sources": [
+    {
+      "title": "PTTEP press release: 2025 operational performance",
+      "url": "https://www.pttep.com/en/newsroom/press-releases/1147/pttep-announces-2025-operational-performance",
+      "date": "2026-02"
+    },
+    {
+      "title": "PTTEP: Dividend Policy and Payments",
+      "url": "https://www.pttep.com/en/investor-relations/shareholder-information/dividend-policy-and-payments",
+      "date": "2026-08"
+    },
+    {
+      "title": "PTTEP press release: 1H2026 and interim dividend 4.50",
+      "url": "https://www.pttep.com/en/newsroom/press-releases/1192/pttep-announces-first-half-performance-of-2026-and-interim-dividend-payment-at-thb-450-per-share",
+      "date": "2026-07"
+    },
+    {
+      "title": "Quartr: PTTEP Q3 2026 earnings summary and guidance",
+      "url": "https://quartr.com/events/ptt-exploration-and-production-public-company-limited-pttep-q3-2026_FseYRVj0",
+      "date": "2026-10"
+    },
+    {
+      "title": "Mitihoon: PTTEP 9M2026 sales volume",
+      "url": "https://www.mitihoon.com/2026/10/30/691092/",
+      "date": "2026-10"
+    },
+    {
+      "title": "Pattaya Mail: domestic gas output 2.68 bcf/d",
+      "url": "https://www.pattayamail.com/?p=559700",
+      "date": "2026-08"
+    },
+    {
+      "title": "StockAnalysis.com (ข้อมูล S&P Global Market Intelligence): PTTEP revenue by segment/region",
+      "url": "https://stockanalysis.com/quote/bkk/PTTEP/financials/metrics",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตารางรายได้ตามพื้นที่มาจาก StockAnalysis (S&P Global) ไม่ได้ตรวจกับงบการเงินโดยตรง ไม่พบสัดส่วนรายได้ก๊าซเทียบของเหลว และไม่พบตารางรายพื้นที่ของ 9M2569"
+}

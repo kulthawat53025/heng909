@@ -1,0 +1,80 @@
+{
+  "symbol": "ICHI",
+  "name_th": "บริษัท อิชิตัน กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Ichitan Group Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "อิชิตันผลิตและขายชาเขียวพร้อมดื่มและเครื่องดื่มอื่น เช่น ชาเขียวอิชิตัน ชิซึโอกะ เย็นเย็น และน้ำด่างอิชิตัน pH Plus มีรายได้จากรับจ้างผลิต (OEM) และส่งออก โดยขายผ่านตัวแทนจัดจำหน่ายหลักคือ DKSH ซึ่งคิดเป็น 78.1% ของรายได้ และมีบริษัทร่วมทุนในอินโดนีเซีย",
+  "segments": null,
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ในประเทศ",
+        "name_en": "Domestic",
+        "value": 7399.6,
+        "share_pct": 91.51
+      },
+      {
+        "name_th": "ส่งออก",
+        "name_en": "Export",
+        "value": 686.6,
+        "share_pct": 8.49
+      }
+    ],
+    "note_th": "ยอดขายรวม 8,086.2 ล้านบาท ตามหน้าภาพรวมธุรกิจบนเว็บไซต์บริษัท"
+  },
+  "revenue_drivers_th": "รายได้ขึ้นกับยอดขายชาเขียวในประเทศ ซึ่งผันตามอากาศร้อน กำลังซื้อ และแคมเปญการตลาด กลุ่ม Non-Tea โดยเฉพาะน้ำด่างโตเร็วและคาดว่าจะทำรายได้ราว 1,100 ล้านบาทในปี 2569 ต้นทุนหลักคือขวด PET น้ำตาลและบรรจุภัณฑ์ งาน OEM เพื่อส่งออกช่วยเพิ่มยอดในช่วงที่ตลาดในประเทศชะลอ",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่น้อยกว่าร้อยละ 40 ของกำไรสุทธิหลังหักภาษีและทุนสำรองตามกฎหมาย",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลประกอบการปี 2568 จ่ายระหว่างกาลครึ่งปีแรก 0.55 บาท ส่วนงวดครึ่งปีหลังคณะกรรมการเสนอครั้งแรก 0.60 บาท แล้วแก้ไขลดเหลือ 0.55 บาทในเดือนมีนาคม 2569 ที่ประชุมผู้ถือหุ้นอนุมัติ 0.55 บาท จ่ายวันที่ 21 พฤษภาคม 2569 รวมทั้งปี 1.10 บาทต่อหุ้น อัตราการจ่ายสูงกว่านโยบายขั้นต่ำมาก",
+  "analysis_th": "อิชิตันทำกำไรได้สม่ำเสมอแม้ยอดขายปี 2568 ลดลง 5.9% เหลือ 8,086 ล้านบาท กำไรสุทธิยังโต 1.6% เป็น 1,327.6 ล้านบาท จากการคุมต้นทุนและส่วนแบ่งกำไรจากบริษัทร่วมทุนที่เพิ่มขึ้น จุดแข็งคือหนี้ต่ำและจ่ายปันผลสูง ความเสี่ยงคือการพึ่งตลาดชาเขียวในประเทศและตัวแทนจำหน่ายรายเดียวที่คิดเป็นเกือบ 80% ของรายได้ รวมถึงการแข่งขันในตลาดเครื่องดื่มพร้อมดื่ม ควรติดตามโรงงานใหม่ร่วมกับฮอนชวนและธุรกิจปุ๋ยที่เพิ่งเริ่ม",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 2,201.2 ล้านบาท โต 3.1% กำไรสุทธิ 374.6 ล้านบาท โต 4.5% อัตรากำไรขั้นต้น 24.6% สูงสุดของปี โรงงานร่วมทุนกับฮอนชวนสร้างเสร็จและเริ่มเดินเครื่องเดือนพฤศจิกายน 2569 และตั้งบริษัทร่วมทุนขายปุ๋ยพรีเมียมแบรนด์แรมปาเทค คาดเริ่มขายพฤษภาคม 2570 เป้ารายได้ปี 2569 ตั้งไว้โต 12%",
+  "sources": [
+    {
+      "title": "Ichitan Business Policy and Overview",
+      "url": "https://www.ichitangroup.com/en/businesses/business-overview",
+      "date": "2026"
+    },
+    {
+      "title": "ICHI Achieves THB 1.32 Billion Profit and Proposes THB 0.60 Dividend (Ichitan newsroom)",
+      "url": "https://www.ichitangroup.com/en/newsroom/corporate-movements/209/ichi-achieves-thb-132-billion-profit-and-proposes-thb-060-dividend-targets-record-growth-and-245-margin-for-2026",
+      "date": "2026-02"
+    },
+    {
+      "title": "Ichitan SET announcements (dividend rate reduction, March 2026)",
+      "url": "https://www.ichitangroup.com/en/investor-relations/newsroom/set-announcements?page=1",
+      "date": "2026-03"
+    },
+    {
+      "title": "Ichitan Approves THB0.55 Dividend (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/581567",
+      "date": "2026-04"
+    },
+    {
+      "title": "ICHITAN interim dividend 0.55 baht for 1H2025 (Ichitan newsroom)",
+      "url": "https://www.ichitangroup.com/en/newsroom/corporate-movements/200/ichitan-group-pledges-a-bumper-interim-dividend-of-055-baht-per-share-announces-q2-2025-profit",
+      "date": "2025-08"
+    },
+    {
+      "title": "Ichitan Records Strong Quarterly Growth as Sales in Indonesia Expands (Kaohoon International)",
+      "url": "https://kaohooninternational.com/markets/594595",
+      "date": "2026-11"
+    },
+    {
+      "title": "Ichitan Targets Double-Digit Revenue Growth in 2026 (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/578942",
+      "date": "2026-03"
+    },
+    {
+      "title": "Ichitan Dividend Policy and Payments",
+      "url": "https://www.ichitangroup.com/en/investor-relations/shareholder-info/dividend-policy-and-payments",
+      "date": "2026"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกชาเขียวกับ Non-Tea หรือแยกตามแบรนด์เป็นตัวเลข (บนเว็บไซต์เป็นรูปกราฟ) จึงใส่ segments เป็น null มีเพียงแยกในประเทศกับส่งออก ไม่พบตัวเลข 9M2569 รวม"
+}

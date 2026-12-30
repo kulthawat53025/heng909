@@ -1,0 +1,106 @@
+{
+  "symbol": "ERW",
+  "name_th": "บริษัท ดิ เอราวัณ กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "The Erawan Group Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Tourism & Leisure",
+  "business_th": "เอราวัณกรุ๊ปเป็นเจ้าของและบริหารโรงแรมหลายระดับ ตั้งแต่ลักชัวรีที่ให้ Hyatt และ Marriott บริหาร ไปจนถึงมิดสเกล อีโคโนมี และโรงแรมราคาประหยัดแบรนด์ของตัวเอง HOP INN ในไทย ฟิลิปปินส์ ญี่ปุ่น และเกาหลีใต้ รายได้หลักคือค่าห้องพักและอาหาร บวกรายได้ค่าเช่าจากอาคารให้เช่า",
+  "segments": {
+    "period": "6M2025",
+    "basis": "revenue share by hotel tier",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ลักชัวรีและอื่นๆ",
+        "name_en": "Luxury and others",
+        "value": null,
+        "share_pct": 35.0
+      },
+      {
+        "name_th": "มิดสเกล",
+        "name_en": "Midscale",
+        "value": null,
+        "share_pct": 27.0
+      },
+      {
+        "name_th": "อีโคโนมี",
+        "name_en": "Economy",
+        "value": null,
+        "share_pct": 13.0
+      },
+      {
+        "name_th": "บัดเจ็ต (HOP INN)",
+        "name_en": "Budget (HOP INN)",
+        "value": null,
+        "share_pct": 25.0
+      }
+    ],
+    "note_th": "สัดส่วนจาก SET Listed Company Snapshot งวด 6 เดือนปี 2568 ปีเต็ม 2568 รายได้รวม 7,940 ล้านบาท แต่ไม่พบตัวเลขแยกระดับโรงแรมทั้งปี"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ลักชัวรี มิดสเกล และอีโคโนมี",
+        "name_en": "Luxury, Midscale and Economy",
+        "value": 1471.0,
+        "share_pct": 73.5
+      },
+      {
+        "name_th": "บัดเจ็ต (HOP INN)",
+        "name_en": "Budget (HOP INN)",
+        "value": 530.0,
+        "share_pct": 26.5
+      }
+    ],
+    "note_th": "รายได้รวมไตรมาส 3/2569 2,001 ล้านบาท ผลรวมสองกลุ่มตรงกับรายได้รวม"
+  },
+  "geography": null,
+  "revenue_drivers_th": "โรงแรมกลุ่มบนขึ้นกับนักท่องเที่ยวต่างชาติและการตั้งราคาห้อง ไตรมาส 3/2569 RevPAR ลักชัวรีอยู่ที่ 4,769 บาท เพิ่ม 10% ค่าห้องเฉลี่ย 6,668 บาท ส่วน HOP INN โตจากการเปิดสาขาใหม่และนักเดินทางในประเทศ ปลายไตรมาส 3/2569 มี HOP INN 108 แห่ง 12,719 ห้อง ต้นทุนการเงินที่ลดลงจากการรีไฟแนนซ์ก็ช่วยกำไรชัดเจน",
+  "dividend_policy_th": "จ่ายปีละครั้งในอัตราประมาณร้อยละ 40 ของกำไรสุทธิตามงบการเงินรวม หลังหักสำรองตามกฎหมาย",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "งวดปี 2568 จ่าย 0.07 บาทต่อหุ้น ขึ้น XD 10 มี.ค. 2569 จ่าย 27 พ.ค. 2569 ลดลงจาก 0.09 บาทของงวดปี 2567 ตามกำไรที่ลดลง",
+  "analysis_th": "ERW กระจายความเสี่ยงได้ดีกว่าเดิมเพราะ HOP INN ซึ่งมีมาร์จิ้น EBITDA ราว 40% ขึ้นมาเป็นราวหนึ่งในสี่ของรายได้ และขยายไปต่างประเทศ แต่โรงแรมกลุ่มบนยังพึ่งนักท่องเที่ยวต่างชาติ ปี 2568 กำไร 838 ล้านบาท ลด 8% จากนักท่องเที่ยวจีนที่หายไป หนี้สินต่อทุนราว 1.3 เท่า ยังต่ำกว่าเงื่อนไขเงินกู้ 2.5 เท่า สิ่งที่ต้องติดตามคือจำนวนนักท่องเที่ยวต่างชาติ ผลของ HOP INN นอกประเทศที่ถูกกดจากค่าเงิน และโครงการใหม่อีก 16 แห่ง",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 2,001 ล้านบาท เพิ่ม 12% กำไรสุทธิ 192 ล้านบาท เพิ่ม 237% ส่วนหนึ่งมาจากเงินชดเชยประกันแผ่นดินไหวปี 2568 แม้นักท่องเที่ยวต่างชาติเข้าไทยลด 5% บริษัทเปิด HOP INN แห่งแรกในเกาหลีใต้ย่านเมียงดงเมื่อมีนาคม 2569 และปรับเป้ารายได้ทั้งปี 2569 เป็นโต 6% จากเดิม 9%",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot: ERW 6M2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/6M/ERW-6M68-ListedCompanySnapshot-EN.html",
+      "date": "2025-08"
+    },
+    {
+      "title": "Quartr: ERW Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/the-erawan-group-public-company-limited-erw-q4-2025_FtvaDloI",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: ERW triples 3Q26 profit",
+      "url": "https://kaohooninternational.com/markets/594590",
+      "date": "2026-11"
+    },
+    {
+      "title": "SET Listed Company Snapshot: ERW 3M2026",
+      "url": "https://lssmedia.setlink.set.or.th/2026/3M/ERW-3M69-ListedCompanySnapshot-EN.html",
+      "date": "2026-05"
+    },
+    {
+      "title": "Erawan Group: Business overview",
+      "url": "https://www.theerawan.com/en/businesses/business-overview",
+      "date": "2026"
+    },
+    {
+      "title": "Erawan Group: Dividend policy",
+      "url": "https://www.theerawan.com/storage/document/corporate-compliance-policy/erw-dividend-policy-en.pdf",
+      "date": "2026"
+    },
+    {
+      "title": "Simply Wall St: ERW dividend announcement 2026",
+      "url": "https://simplywall.st/ja/stocks/th/consumer-services/set-erw-r/erawan-group-shares/dividend",
+      "date": "2026-02"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้ปี 2568 แยกระดับโรงแรมเป็นบาท และรายได้ 9 เดือนปี 2569 แยกกลุ่ม"
+}

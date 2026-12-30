@@ -1,0 +1,82 @@
+{
+  "symbol": "TU",
+  "name_th": "บริษัท ไทยยูเนี่ยน กรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Thai Union Group Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "ไทยยูเนี่ยนเป็นผู้ผลิตอาหารทะเลรายใหญ่ของโลก ขายทูน่ากระป๋องและอาหารทะเลบรรจุกระป๋องภายใต้แบรนด์อย่าง Chicken of the Sea, John West และ Petit Navire รวมถึงงานรับจ้างผลิตให้ห้าง ยังมีธุรกิจกุ้งและอาหารทะเลแช่แข็ง อาหารกุ้ง อาหารสัตว์เลี้ยง และสินค้ามูลค่าเพิ่ม ลูกค้าส่วนใหญ่อยู่ในสหรัฐฯ และยุโรป",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "อาหารทะเลบรรจุกระป๋อง (Ambient)",
+        "name_en": "Ambient seafood",
+        "value": 79380,
+        "share_pct": 47.8
+      },
+      {
+        "name_th": "อาหารทะเลแช่แข็ง แช่เย็น และธุรกิจเกี่ยวเนื่อง (รวมอาหารกุ้ง)",
+        "name_en": "Frozen & chilled seafood and related",
+        "value": 45750,
+        "share_pct": 27.6
+      },
+      {
+        "name_th": "อาหารสัตว์เลี้ยง (PetCare)",
+        "name_en": "PetCare",
+        "value": 23420,
+        "share_pct": 14.1
+      },
+      {
+        "name_th": "สินค้ามูลค่าเพิ่มและอื่น ๆ",
+        "name_en": "Value-added & others",
+        "value": 17400,
+        "share_pct": 10.5
+      }
+    ],
+    "note_th": "เป็นรายได้ตามหมายเหตุส่วนงานก่อนตัดรายการระหว่างกัน (รวม 165,950 ล้านบาท) หลังตัดรายการระหว่างกัน 33,230 ล้านบาท ยอดขายรวมเท่ากับ 132,720 ล้านบาท สัดส่วนคิดจากยอดก่อนตัดรายการระหว่างกัน ตัวเลขนำมาจาก stockanalysis ซึ่งสรุปจากงบการเงิน ยังไม่ได้เทียบกับหมายเหตุงบฉบับจริง"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ยอดขายขึ้นกับปริมาณขายและราคาขายที่ปรับตามต้นทุนปลาทูน่าและกุ้ง ค่าเงินบาทเทียบดอลลาร์และยูโรมีผลมากเพราะรายได้ส่วนใหญ่มาจากต่างประเทศ ปี 2568 ยอดขายลดลง 4.1% ส่วนใหญ่จากค่าเงิน ภาษีนำเข้าของสหรัฐฯ กดดันฝั่งทูน่ากระป๋อง ส่วนอาหารสัตว์เลี้ยงมีอัตรากำไรขั้นต้นสูงสุดในกลุ่ม ราว 25% ถึง 26%",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าร้อยละ 50 ของกำไรสุทธิ บริษัทยืนยันนโยบายนี้อีกครั้งตอนประกาศผลปี 2568",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลประกอบการปี 2568 จ่ายครึ่งปีแรก 0.35 บาทและครึ่งปีหลัง 0.35 บาท รวม 0.70 บาทต่อหุ้น เพิ่มขึ้น 6% จากปีก่อน คิดเป็นอัตราการจ่าย 57.7% ของกำไร และยังซื้อหุ้นคืนต่อเนื่อง",
+  "analysis_th": "ปี 2568 อัตรากำไรขั้นต้นทำสถิติใหม่ที่ 18.9% แม้ยอดขายจะลดลงเหลือ 132,719 ล้านบาท กำไรต่อหุ้นโต 7.2% จากการซื้อหุ้นคืนและการลดต้นทุน จุดแข็งคือแบรนด์ในยุโรปและธุรกิจอาหารสัตว์เลี้ยงที่โตและมีมาร์จิ้นดี ความเสี่ยงหลักคือภาษีนำเข้าสหรัฐฯ ความต้องการกุ้งในสหรัฐฯ ที่อ่อนตัว และค่าเงินบาทแข็ง ควรติดตามว่าอัตรากำไรขั้นต้นจะรักษาระดับเกิน 20% ได้หรือไม่",
+  "recent_th": "ไตรมาส 3/2569 ยอดขาย 35,700 ล้านบาท โต 3.4% เป็นการเติบโตไตรมาสที่สามติดกัน และอัตรากำไรขั้นต้นสูงกว่า 20% สองไตรมาสติด ทูน่ากระป๋องขาย 17,900 ล้านบาท โต 3.9% มาร์จิ้นขึ้นเป็น 21.9% ขณะที่อาหารแช่แข็งลดลงเพราะความต้องการกุ้งในสหรัฐฯ อ่อน เป้าปี 2569 คือยอดขายโต 3% ถึง 4% อัตรากำไรขั้นต้น 19% ถึง 20% และโครงการลดต้นทุน 60 ล้านดอลลาร์",
+  "sources": [
+    {
+      "title": "Thai Union's gross profit margin for FY2025 reaches all-time high of 18.9% (Thai Union newsroom)",
+      "url": "https://thaiunion.com/newsroom/business-and-finance-news/thai-unions-gross-profit-margin-for-fy2025-reaches-all-time-high-of-189-with-earnings-per-share-grow",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thai Union Nets Record Margins amid Global Headwinds (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577269",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thai Union Group PCL revenue by segment (stockanalysis.com)",
+      "url": "https://stockanalysis.com/quote/bkk/TU/financials/metrics",
+      "date": "2026-03"
+    },
+    {
+      "title": "Thai Union's Q4 2025 profitability dips under tariff pressure (SeafoodSource)",
+      "url": "https://www.seafoodsource.com/news/business-finance/thai-union-s-q4-2025-profitability-dips-under-tariff-pressure",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thai Union posts record Q3 sales despite weaker frozen seafood demand (SeafoodSource)",
+      "url": "https://www.seafoodsource.com/news/business-finance/thai-union-posts-record-q3-sales-despite-weaker-frozen-seafood-demand",
+      "date": "2026-11"
+    },
+    {
+      "title": "Thai Union 3Q26 results (Mitihoon)",
+      "url": "https://www.mitihoon.com/2026/11/02/691708/",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตารางรายได้ตามส่วนงานมาจาก stockanalysis (ข้อมูลรวบรวม) ไม่ได้อ่านหมายเหตุงบหรือ 56-1 ของบริษัทโดยตรง ไม่พบรายได้แยกตามภูมิภาค (สหรัฐฯ ยุโรป ญี่ปุ่น ไทย) และตาราง 9M2569 แยกตามหมวด หน้า SeafoodSource ไตรมาส 3/2569 เปิดไม่ได้ ตัวเลขไตรมาส 3 ใช้จากผลค้นหาของหน้านั้นและ Mitihoon"
+}

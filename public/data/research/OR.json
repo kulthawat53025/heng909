@@ -1,0 +1,101 @@
+{
+  "symbol": "OR",
+  "name_th": "บริษัท ปตท. น้ำมันและการค้าปลีก จำกัด (มหาชน)",
+  "name_en": "PTT Oil and Retail Business Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "OR เป็นผู้ค้าปลีกน้ำมันรายใหญ่ที่สุดของไทยผ่านสถานีบริการ PTT Station และขายน้ำมันให้ลูกค้าอุตสาหกรรม สายการบิน และ LPG รวมเรียกว่ากลุ่ม Mobility นอกจากนี้มีกลุ่ม Lifestyle ที่มี Café Amazon เป็นหัวหอก และกลุ่ม Global ที่ทำธุรกิจในต่างประเทศ เช่น กัมพูชา ฟิลิปปินส์ และ สปป.ลาว รายได้ส่วนใหญ่มาจากน้ำมัน แต่กำไรราวหนึ่งในสามมาจากร้านกาแฟและค้าปลีก",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "Mobility (น้ำมันและสถานีบริการ)",
+        "name_en": "Mobility",
+        "value": 597451.0,
+        "share_pct": 90.7
+      },
+      {
+        "name_th": "Lifestyle (Café Amazon และค้าปลีก)",
+        "name_en": "Lifestyle",
+        "value": 25092.0,
+        "share_pct": 3.8
+      },
+      {
+        "name_th": "Global และอื่น ๆ หลังตัดรายการระหว่างกัน",
+        "name_en": "Global, others and eliminations (residual)",
+        "value": 36180.0,
+        "share_pct": 5.5
+      }
+    ],
+    "note_th": "รายได้ Mobility และ Lifestyle มาจากข่าวผลประกอบการปี 2568 ส่วนบรรทัดสุดท้ายคำนวณจากรายได้รวม 658,723 ล้านบาท หักสองกลุ่มแรก จึงรวม Global กลุ่มอื่น และรายการตัดระหว่างกันไว้ด้วยกัน ไม่ใช่ตัวเลขรายได้ Global ที่บริษัทเปิดเผย สัดส่วนคิดจากรายได้รวม"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "EBITDA",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "Mobility",
+        "name_en": "Mobility",
+        "value": 12509.0,
+        "share_pct": 61.4
+      },
+      {
+        "name_th": "Lifestyle",
+        "name_en": "Lifestyle",
+        "value": 7024.0,
+        "share_pct": 34.5
+      },
+      {
+        "name_th": "Global",
+        "name_en": "Global",
+        "value": 1279.0,
+        "share_pct": 6.3
+      }
+    ],
+    "note_th": "EBITDA รายกลุ่มจากข่าวผลประกอบการปี 2568 EBITDA รวมทั้งบริษัท 20,357 ล้านบาท ผลรวมสามกลุ่มสูงกว่ายอดรวมราว 455 ล้านบาท ซึ่งเป็นกลุ่มนวัตกรรม ส่วนกลาง และรายการตัดระหว่างกัน สัดส่วนคิดจาก EBITDA รวม"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นลงตามราคาขายปลีกน้ำมันและปริมาณขาย แต่กำไรขึ้นกับค่าการตลาดหรือกำไรขั้นต้นต่อลิตรของดีเซล เบนซิน และน้ำมันเครื่องบิน ซึ่งภาครัฐมักเข้ามาดูแลผ่านกองทุนน้ำมันเมื่อราคาแพง กลุ่ม Lifestyle มีอัตรากำไรสูงกว่ามาก โตตามจำนวนสาขาและยอดขายแก้ว Café Amazon ที่ปี 2568 ขายได้ 429 ล้านแก้ว",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายจ่ายปันผลอย่างเป็นทางการจากแหล่งที่ค้นได้ในรอบนี้ ในทางปฏิบัติบริษัทจ่ายปันผลปีละสองครั้ง",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายระหว่างกาล 0.30 บาทเมื่อ ก.ย. 2568 และงวดหลัง 0.30 บาทเมื่อ 29 เม.ย. 2569 รวม 0.60 บาทต่อหุ้น เทียบกับกำไรต่อหุ้น 0.94 บาท",
+  "analysis_th": "ปี 2568 OR ทำกำไรสุทธิ 11,304 ล้านบาท เพิ่มขึ้น 47.8% แม้รายได้ลดลง 9% เพราะค่าการตลาดดีขึ้นและเลิกธุรกิจที่ขาดทุนในปี 2567 จุดแข็งคือเครือข่ายสถานีและ Café Amazon กว่า 5,000 สาขาที่สร้างกระแสเงินสดมั่นคง แต่กำไรยังเหวี่ยงแรงตามนโยบายคุมราคาน้ำมัน ไตรมาส 2 ปี 2569 กลุ่ม Mobility มี EBITDA ติดลบจากค่าการตลาดที่ถูกบีบ สิ่งที่ต้องติดตามคือสัดส่วนกำไรจาก Lifestyle และ EV Station PluZ ว่าชดเชยปริมาณน้ำมันที่ลดลงในระยะยาวได้แค่ไหน",
+  "recent_th": "ไตรมาส 3 ปี 2569 กำไรสุทธิ 5,138 ล้านบาท เพิ่มขึ้น 96.5% จากปีก่อน หลังค่าการตลาดดีเซลและเบนซินฟื้น แต่ 9 เดือนแรก EBITDA ยังลดลง 7.9% เหลือ 14,661 ล้านบาท จากไตรมาส 2 ที่อ่อนแอ บริษัทเปิด Café Amazon สาขาแรกในบังกลาเทศ และจับมือ Minor Food ขยายร้านอาหาร",
+  "sources": [
+    {
+      "title": "Kaohoon International: OR 2025 results by segment",
+      "url": "https://www.kaohooninternational.com/markets/576670",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: OR 2025 revenue and EBITDA",
+      "url": "https://www.kaohooninternational.com/markets/577238",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thaipublica: OR 3Q2026 and 9M2026 results",
+      "url": "https://thaipublica.org/2026/11/or-reports-strong-growth-in-3q-2026/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: OR 3Q26 net profit 5,138 MB",
+      "url": "https://www.kaohooninternational.com/markets/594039",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: OR Q2 2026 earnings summary (Mobility negative EBITDA)",
+      "url": "https://quartr.com/events/ptt-oil-and-retail-business-public-company-limited-or-q2-2026_F4NFKNKf",
+      "date": "2026-08"
+    },
+    {
+      "title": "MarketLog: OR dividend payments 2025-2026",
+      "url": "https://www.marketlog.com/symbol/or-xbkk/dividends",
+      "date": "2026-06"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้กลุ่ม Global ปี 2568 แยกออกมา จึงใส่เป็นค่าคงเหลือ ไม่พบข้อความนโยบายปันผลอย่างเป็นทางการ ไม่พบตัวเลขรายได้และ EBITDA รายกลุ่มของ 9M2569 (มีเพียงอัตราการเติบโต) และยังไม่ยืนยันว่ามีการจ่ายปันผลระหว่างกาลงวดครึ่งแรกปี 2569 หรือไม่"
+}

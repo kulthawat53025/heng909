@@ -1,0 +1,123 @@
+{
+  "symbol": "GULF",
+  "name_th": "บริษัท กัลฟ์ ดีเวลลอปเมนท์ จำกัด (มหาชน)",
+  "name_en": "Gulf Development Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "กัลฟ์ ดีเวลลอปเมนท์ คือบริษัทใหม่ที่เกิดจากการควบรวม GULF เดิมกับ INTUCH เมื่อ 1 เมษายน 2568 ธุรกิจหลักยังเป็นโรงไฟฟ้าก๊าซแบบ IPP และ SPP ที่ขายไฟให้ กฟผ. และลูกค้าอุตสาหกรรม เสริมด้วยโซลาร์ฟาร์มและระบบกักเก็บพลังงานในไทย โรงไฟฟ้าในต่างประเทศ ธุรกิจนำเข้า LNG มอเตอร์เวย์ และดาต้าเซ็นเตอร์ รายได้ในงบรวมมาจากการขายไฟ ไอน้ำ และก๊าซ แต่กำไรก้อนใหญ่อีกก้อนมาจากส่วนแบ่งกำไรบริษัทร่วม โดยเฉพาะ AIS ซึ่งบริษัทใหม่ถือราวร้อยละ 40.44",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจจัดหาและจำหน่ายก๊าซธรรมชาติ (LNG)",
+        "name_en": "Natural gas / LNG procurement",
+        "value": 13890.0,
+        "share_pct": 10.24
+      },
+      {
+        "name_th": "ไฟฟ้า ไอน้ำ พลังงานหมุนเวียน โครงสร้างพื้นฐาน ดิจิทัล และอื่น ๆ (ส่วนที่เหลือ)",
+        "name_en": "Power, steam, renewables, infrastructure, digital and others (remainder)",
+        "value": 121706.0,
+        "share_pct": 89.76
+      }
+    ],
+    "note_th": "รายได้รวมปี 2568 เท่ากับ 135,596 ล้านบาท เพิ่มขึ้นร้อยละ 8.8 เมื่อเทียบกับงบเสมือนปี 2567 ข่าวผลประกอบการให้ตัวเลขเป็นเงินเฉพาะธุรกิจก๊าซ (13,890 ล้านบาท ปีแรกที่นำเข้า LNG) ส่วนที่เหลือได้จากการหักลบ ธุรกิจอื่นบอกแค่ทิศทาง คือรายได้พลังงานหมุนเวียนโตร้อยละ 49.6 และโรงไฟฟ้าก๊าซลดลงร้อยละ 5.1 ส่วนแบ่งกำไรปกติจากบริษัทร่วมและการร่วมค้า 21,474 ล้านบาท ไม่ได้อยู่ในรายได้ก้อนนี้"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "share of core profit from associates and JVs (only items named in the press release)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "AIS (ADVANC)",
+        "name_en": "AIS (ADVANC)",
+        "value": 4443.0,
+        "share_pct": 65.43
+      },
+      {
+        "name_th": "Jackson Generation สหรัฐฯ",
+        "name_en": "Jackson Generation (US)",
+        "value": 932.0,
+        "share_pct": 13.73
+      },
+      {
+        "name_th": "กลุ่ม GJP",
+        "name_en": "GJP group",
+        "value": 562.0,
+        "share_pct": 8.28
+      },
+      {
+        "name_th": "หินกองเพาเวอร์ (HKP)",
+        "name_en": "Hin Kong Power (HKP)",
+        "value": 350.0,
+        "share_pct": 5.15
+      },
+      {
+        "name_th": "โครงการลมกัลฟ์ กันกุล",
+        "name_en": "Gulf Gunkul wind",
+        "value": 319.0,
+        "share_pct": 4.7
+      },
+      {
+        "name_th": "PTT NGD",
+        "name_en": "PTT NGD",
+        "value": 184.0,
+        "share_pct": 2.71
+      }
+    ],
+    "note_th": "ตัวเลขไตรมาส 3/2569 จากข่าวผลประกอบการ รวมได้ 6,790 ล้านบาท สัดส่วนคิดจากยอดรวมของรายการที่ข่าวระบุเท่านั้น ไม่ใช่ส่วนแบ่งกำไรทั้งหมดของบริษัท นอกจากนี้ยังมีเงินปันผลรับ 474 ล้านบาท ส่วนใหญ่มาจากหุ้น KBANK ตารางนี้ช่วยให้เห็นว่า AIS ตัวเดียวคิดเป็นราวสองในสามของกำไรจากบริษัทร่วมที่ระบุชื่อ"
+  },
+  "geography": null,
+  "revenue_drivers_th": "โรงไฟฟ้าก๊าซมีรายได้จากค่าความพร้อมจ่ายและค่าพลังงานตามที่ กฟผ. สั่งเดินเครื่อง ไตรมาส 3/2569 อัตราการเดินเครื่องของ GPD ขึ้นจากร้อยละ 45 เป็น 72 ส่วน SPP ถูกกดด้วยราคาก๊าซที่สูงขึ้นและค่า Ft ที่ลดลง โซลาร์และโซลาร์ร่วม BESS ในไทยเพิ่มเป็น 14 โครงการ 1,379 เมกะวัตต์ ธุรกิจ LNG นำเข้าแล้ว 56 ลำ ราว 3.7 ล้านตันใน 9 เดือนแรกปี 2569 กำไรจาก AIS ขยับตาม ARPU และต้นทุนที่ลดลง",
+  "dividend_policy_th": "แหล่งที่ตรวจสอบไม่ได้ระบุตัวเลขนโยบายปันผล บริษัทแจ้งเพียงว่าปันผลงวดล่าสุดคิดเป็นร้อยละ 72.36 ของกำไรสุทธิงบเฉพาะกิจการและเป็นไปตามนโยบาย ปลายปี 2568 CFO ให้ข่าวว่ากำลังพิจารณาจ่ายปันผลปีละสองครั้ง",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "ที่ประชุมผู้ถือหุ้นวันที่ 10 เมษายน 2569 อนุมัติปันผลงวด 1 เมษายน ถึง 31 ธันวาคม 2568 หุ้นละ 3.25 บาท แบ่งเป็นปันผลปกติ 1.05 บาทและปันผลพิเศษ 2.20 บาท รวมราว 48,550 ล้านบาท จ่ายวันที่ 7 พฤษภาคม 2569 ก่อนควบรวม GULF เดิมจ่ายปันผลระหว่างกาล 1.01 บาทในเดือนมีนาคม 2568",
+  "analysis_th": "จุดแข็งคือฐานรายได้กว้าง มีทั้งโรงไฟฟ้าที่มีสัญญาระยะยาวและกำไรจาก AIS ที่ค่อนข้างนิ่ง กำไรปกติปี 2568 อยู่ที่ 28,776 ล้านบาท โต 33.4% แต่กำไรสุทธิ 86,562 ล้านบาทรวมกำไรพิเศษจากการควบรวม 56,120 ล้านบาท การเทียบกำไรสุทธิปีต่อปีจึงต้องระวัง ภาระหนี้ยังสูง ณ 30 กันยายน 2569 หนี้สินที่มีภาระดอกเบี้ยสุทธิต่อทุนอยู่ที่ 1.02 เท่า และต้นทุนการเงินปี 2568 เพิ่มขึ้น 17.8% สิ่งที่ต้องติดตามคือราคาก๊าซกับค่า Ft และโครงการที่จะ COD ในปี 2570 ได้แก่ มอเตอร์เวย์ M6 ดาต้าเซ็นเตอร์ GSA02 และ GEDC01",
+  "recent_th": "ไตรมาส 2/2569 กำไรปกติทำสถิติ 12,332 ล้านบาท ไตรมาส 3/2569 รายได้ 52,809 ล้านบาท โต 75% กำไรปกติ 9,045 ล้านบาท โต 24% รายได้ 9 เดือนรวม 133,200 ล้านบาท กำไรสุทธิ 9 เดือน 34,400 ล้านบาท ต่ำกว่าปีก่อนที่มีกำไรควบรวม ดาต้าเซ็นเตอร์ GSA01 เปิดเต็มรูปแบบในเดือนมิถุนายน 2569 และบริษัทคาดรายได้กับ EBITDA ปี 2569 โตราว 12 ถึง 15%",
+  "sources": [
+    {
+      "title": "Kaohoon International: GULF Announces Strong Profit Growth in 2025 with Long-Awaited Special Dividend",
+      "url": "https://www.kaohooninternational.com/markets/577162",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: GULF Projects Double-Digit Revenue Growth in 2026 (AGM dividend approval)",
+      "url": "https://www.kaohooninternational.com/markets/581000",
+      "date": "2026-04"
+    },
+    {
+      "title": "Kaohoon International: GULF Eyes Biannual Dividend Payouts",
+      "url": "https://www.kaohooninternational.com/markets/573713",
+      "date": "2025-12"
+    },
+    {
+      "title": "Mitihoon: GULF reports net profit of THB 9,289 million in Q3/2026",
+      "url": "https://www.mitihoon.com/2026/11/05/693011/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: Gulf Development Q3 2026 earnings summary",
+      "url": "https://quartr.com/events/gulf-development-public-company-limited-gulf-q3-2026_FYt8ToFq",
+      "date": "2026-11"
+    },
+    {
+      "title": "Quartr: Gulf Development Q1 2025 earnings summary (interim dividend, amalgamation)",
+      "url": "https://quartr.com/events/gulf-development-public-company-limited-gulf-q1-2025_FYt84j52",
+      "date": "2025-06"
+    },
+    {
+      "title": "Matichon: GULF Q2/2569 core profit record",
+      "url": "https://matichon.co.th/economy/news_5836704",
+      "date": "2026-08"
+    },
+    {
+      "title": "Daily News: GULF 1Q2569 results (AIS 40.44% pro forma)",
+      "url": "https://www.dailynews.co.th/news/5844466/",
+      "date": "2026-05"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบตารางรายได้แยกธุรกิจเป็นตัวเงินครบทุกสาย (ไฟฟ้าก๊าซ พลังงานหมุนเวียน โครงสร้างพื้นฐาน ดิจิทัล) ทั้งปี 2568 และ 9M2026 ควรดึงจาก MD&A หรือหมายเหตุข้อมูลตามส่วนงานใน 56-1 One Report 2568 ไม่พบข้อความนโยบายปันผลที่เป็นตัวเลข และยังไม่ยืนยันว่ามีการจ่ายปันผลระหว่างกาลจากผลงานครึ่งแรกปี 2569 หรือไม่"
+}

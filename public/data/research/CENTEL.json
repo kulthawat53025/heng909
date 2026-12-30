@@ -1,0 +1,109 @@
+{
+  "symbol": "CENTEL",
+  "name_th": "บริษัท โรงแรมเซ็นทรัลพลาซา จำกัด (มหาชน)",
+  "name_en": "Central Plaza Hotel Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Tourism & Leisure",
+  "business_th": "CENTEL ในเครือเซ็นทรัลทำสองธุรกิจที่ขนาดใกล้กัน คือโรงแรมและรีสอร์ทเซ็นทารา ในไทย มัลดีฟส์ ญี่ปุ่น และดูไบ กับธุรกิจร้านอาหารที่ถือแฟรนไชส์อย่าง KFC และ Auntie Anne's พร้อมแบรนด์อื่นอย่างสุกี้ Lucky Suki และ Café Amazon ในเวียดนาม รายได้โรงแรมขึ้นกับนักท่องเที่ยว ส่วนร้านอาหารขึ้นกับการใช้จ่ายของคนไทย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "core revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจโรงแรม",
+        "name_en": "Hotel business",
+        "value": 12020.0,
+        "share_pct": 48.1
+      },
+      {
+        "name_th": "ธุรกิจอาหาร",
+        "name_en": "Food business",
+        "value": 12980.0,
+        "share_pct": 51.9
+      }
+    ],
+    "note_th": "ตัวเลขรายได้ปกติ (core) ตามที่รายงานเป็นหลักพันล้านบาท 12.02 และ 12.98 พันล้านบาท ผลรวมตรงกับรายได้รวม 25,008 ล้านบาทในข้อมูลสรุปของบริษัท"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจโรงแรม",
+        "name_en": "Hotel business",
+        "value": 2822.0,
+        "share_pct": 45.4
+      },
+      {
+        "name_th": "ธุรกิจอาหาร",
+        "name_en": "Food business",
+        "value": null,
+        "share_pct": null
+      }
+    ],
+    "note_th": "รายได้รวมไตรมาส 3/2569 6,213 ล้านบาท ธุรกิจอาหารรายงานเพียงราว 3.3 พันล้านบาท (เพิ่ม 5%) จึงไม่ใส่ตัวเลขละเอียด"
+  },
+  "geography": null,
+  "revenue_drivers_th": "ฝั่งโรงแรมขึ้นกับ RevPAR ซึ่งปี 2568 อยู่ที่ 4,281 บาท อัตราเข้าพัก 72% ไตรมาส 3/2569 RevPAR 3,622 บาท โดยไทยเพิ่ม 13% และมัลดีฟส์ราว 20% ขณะที่ญี่ปุ่นลด ฝั่งอาหารขึ้นกับยอดขายสาขาเดิม (SSS) และการเปิดสาขาใหม่ ไตรมาส 4/2568 SSS ลด 3% แต่ยอดขายรวมทั้งระบบโต 4% ไตรมาส 3/2569 SSS ทรงตัว",
+  "dividend_policy_th": "จ่ายไม่น้อยกว่าร้อยละ 60 ของกำไรสุทธิตามงบการเงินเฉพาะกิจการ",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "จ่ายปีละครั้ง งวดปี 2568 จ่าย 0.67 บาทต่อหุ้น ขึ้น XD 6 พ.ค. 2569 จ่าย 21 พ.ค. 2569 เพิ่มจาก 0.59 บาทของงวดปี 2567",
+  "analysis_th": "ข้อดีของ CENTEL คือมีสองขาที่ถ่วงกัน ปี 2568 ธุรกิจอาหารกำไรปกติโต 29% ช่วยชดเชยโรงแรมที่กำไรลด 10% จากการปิดปรับปรุงรีสอร์ทกระบี่และต้นทุนเปิดโรงแรมใหม่ในมัลดีฟส์ แต่ธุรกิจอาหารเจอการแข่งขันและกำลังซื้อที่อ่อน ส่วนการลงทุนต่างประเทศทำให้มีความเสี่ยงค่าเงินและหนี้ที่สูงขึ้น หนี้สุทธิต่อทุนอยู่ราว 0.8 เท่า สิ่งที่ต้องติดตามคือการ ramp up โรงแรมที่ปรับปรุงเสร็จ ผลงานในญี่ปุ่นและมัลดีฟส์ และ SSS ของร้านอาหาร",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 6,213 ล้านบาท เพิ่ม 7% กำไรสุทธิ 399 ล้านบาท เพิ่ม 149% และโรงแรมพลิกเป็นกำไรปกติ 148 ล้านบาท 9 เดือนแรกกำไรสุทธิ 2,708 ล้านบาท ซึ่งรวมกำไรพิเศษจากการขายสินทรัพย์ในกิจการร่วมค้าที่ญี่ปุ่น 1,076 ล้านบาท บริษัทซื้อแบรนด์ Lucky Suki 60 สาขา และวางงบลงทุนปี 2569 ราว 7.5 พันล้านบาท รวมโรงแรมแห่งที่สองในโอซาก้าและโรงแรมราคาประหยัดร่วมกับ OR",
+  "sources": [
+    {
+      "title": "Kaohoon International: CENTEL 2025 net profit +14%, THB0.67 dividend",
+      "url": "https://www.kaohooninternational.com/markets/577797",
+      "date": "2026-02"
+    },
+    {
+      "title": "CENTEL IR: Financial highlights yearly",
+      "url": "https://investor.centarahotelsresorts.com/en/investor-relations/financial-results-and-downloads/financial-highlights-yearly",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: CENTEL 2026 targets",
+      "url": "https://www.kaohooninternational.com/markets/578067",
+      "date": "2026-02"
+    },
+    {
+      "title": "CENTEL press release: food business key statistics Q4/2025",
+      "url": "https://investor.centarahotelsresorts.com/storage/updates/press-releases/2026/01/20260128-centel-news1-en.pdf",
+      "date": "2026-01"
+    },
+    {
+      "title": "Kaohoon International: CENTEL 3Q26",
+      "url": "https://www.kaohooninternational.com/markets/594614",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: KGI on CENTEL 3Q26",
+      "url": "https://kaohooninternational.com/markets/594700",
+      "date": "2026-11"
+    },
+    {
+      "title": "ข่าวหุ้น: CENTEL กำไร Q3/69",
+      "url": "https://www.kaohoon.com/news/880632",
+      "date": "2026-11"
+    },
+    {
+      "title": "ฐานเศรษฐกิจ: CENTEL ทุ่มงบ 7.5 พันล้าน",
+      "url": "https://www.thansettakij.com/business/tourism/652317",
+      "date": "2026-02"
+    },
+    {
+      "title": "CENTEL IR: FAQ (dividend policy)",
+      "url": "https://investor.centarahotelsresorts.com/en/information-inquiry/faq",
+      "date": "2026"
+    },
+    {
+      "title": "มิติหุ้น: CENTEL ปันผล 0.67 บาท",
+      "url": "https://www.mitihoon.com/2026/02/24/619920/",
+      "date": "2026-02"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกตามประเทศของโรงแรม และรายได้ 9 เดือนปี 2569 แยกธุรกิจ เป้ารายได้ 35,000 ล้านบาทที่ประกาศต้นปีต่างจากแนวทางหลังไตรมาส 3 ที่ให้รายได้โรงแรมโตเพียง 1% ถึง 2% จึงไม่ได้ใช้เป็นตัวเลขหลัก"
+}

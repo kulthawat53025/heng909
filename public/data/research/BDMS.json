@@ -1,0 +1,104 @@
+{
+  "symbol": "BDMS",
+  "name_th": "บริษัท กรุงเทพดุสิตเวชการ จำกัด (มหาชน)",
+  "name_en": "Bangkok Dusit Medical Services Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Health Care Services",
+  "business_th": "BDMS คือเครือโรงพยาบาลเอกชนที่ใหญ่ที่สุดของไทย มีโรงพยาบาลหลายแบรนด์ เช่น โรงพยาบาลกรุงเทพและสมิติเวช กระจายทั้งในกรุงเทพฯ ต่างจังหวัด และกัมพูชา รายได้เกือบทั้งหมดมาจากค่ารักษาพยาบาล ส่วนที่เหลือมาจากการขายยาและสินค้า ห้องแล็บ และธุรกิจเสริมอย่างรีสอร์ทสุขภาพ Mövenpick BDMS Wellness",
+  "segments": {
+    "period": "FY2025",
+    "basis": "operating income (รายได้จากการดำเนินงาน)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ค่ารักษาพยาบาล",
+        "name_en": "Revenue from hospital operations",
+        "value": 107514.0,
+        "share_pct": 95.0
+      },
+      {
+        "name_th": "รายได้จากการขายสินค้าและรายได้อื่น",
+        "name_en": "Sales of goods and other operating income",
+        "value": 5692.0,
+        "share_pct": 5.0
+      }
+    ],
+    "note_th": "รายได้จากการดำเนินงานรวม 113,206 ล้านบาท ส่วนรายได้อื่นคำนวณจากผลต่างระหว่างรายได้จากการดำเนินงานรวมกับรายได้ค่ารักษาพยาบาล บริษัทไม่ได้เปิดเผยมูลค่ารายได้ผู้ป่วยไทยและต่างชาติแยกในแหล่งที่ค้นได้"
+  },
+  "segments_extra": {
+    "period": "1H2025",
+    "basis": "hospital revenue by patient nationality",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ผู้ป่วยชาวไทย",
+        "name_en": "Thai patients",
+        "value": null,
+        "share_pct": 71.0
+      },
+      {
+        "name_th": "ผู้ป่วยชาวต่างชาติ",
+        "name_en": "International patients",
+        "value": null,
+        "share_pct": 29.0
+      }
+    ],
+    "note_th": "สัดส่วนจากเอกสารนำเสนอผลงานไตรมาส 2/2568 ใช้แทนตัวเลขทั้งปีซึ่งหาไม่พบ ไตรมาส 1/2568 สัดส่วนอยู่ที่ 69:31"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับจำนวนผู้ป่วยและค่ารักษาต่อครั้ง (revenue intensity) โดยเฉพาะเคสซับซ้อนในศูนย์ความเป็นเลิศ (Center of Excellence) ซึ่งทำ EBITDA ราว 54% ของโรงพยาบาลในปี 2568 ผู้ป่วยต่างชาติมีสัดส่วนราว 3 ใน 10 ของรายได้ กลุ่มที่โตเร็วในปี 2568 คือเมียนมา (+31%) กาตาร์ (+36%) และสหรัฐฯ (+19%) ส่วนผู้ป่วยกัมพูชาหายไปมากหลังปัญหาชายแดน อัตราการครองเตียงไตรมาส 3/2568 อยู่ที่ 66% และกรกฎาคม 2569 อยู่ที่ราว 65%",
+  "dividend_policy_th": "จ่ายไม่ต่ำกว่าร้อยละ 50 ของกำไรสุทธิตามงบการเงินรวม ขึ้นกับแผนขยายธุรกิจและความต้องการเงินทุนในแต่ละปี",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "จ่ายปีละสองครั้ง คือปันผลระหว่างกาลกับปันผลงวดท้ายปี สำหรับงวดปี 2568 บอร์ดเสนอปันผลปกติ 0.40 บาทบวกปันผลพิเศษ 0.25 บาท รวม 0.65 บาท ขึ้น XD 10 มี.ค. 2569 จ่าย 24 เม.ย. 2569",
+  "analysis_th": "จุดแข็งของ BDMS คือขนาดเครือข่ายที่ใหญ่ที่สุดในประเทศ ฐานผู้ป่วยกระจายทั้งไทยและต่างชาติ และ EBITDA margin ปรับปรุงแล้วราว 24% ในปี 2568 แต่การเติบโตช้าลงชัดเจน รายได้ค่ารักษาปี 2568 โตเพียง 4% และ 9 เดือนแรกปี 2569 โต 3% เพราะผู้ป่วยกัมพูชาและตะวันออกกลางลดลงพร้อมกัน ขณะที่ค่าเสื่อมราคาจากโรงพยาบาลใหม่กดกำไร สิ่งที่ต้องติดตามคือการกลับมาของผู้ป่วยตะวันออกกลาง กำลังซื้อคนไทยที่ยังทรงตัว และการใช้เตียงใหม่ตามเป้าราว 9,600 เตียงภายในปี 2570",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้จากการดำเนินงาน 86,638 ล้านบาท เพิ่ม 3% กำไรสุทธิ 11,843 ล้านบาท ลด 3% หากไม่รวมผลกระทบจากผู้ป่วยกัมพูชาและตะวันออกกลาง รายได้ผู้ป่วยต่างชาติจะโตราว 11% ไตรมาส 3/2569 กำไร 4,536 ล้านบาท เพิ่ม 5% และฝ่ายบริหารเห็นผู้ป่วยตะวันออกกลางเริ่มฟื้นตั้งแต่กลางปี",
+  "sources": [
+    {
+      "title": "Kaohoon International: BDMS 2025 Profit Remains Stable, THB0.65 Dividend",
+      "url": "https://www.kaohooninternational.com/markets/577916",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: BDMS Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/bangkok-dusit-medical-services-pcl-bdms-q4-2025_FYgLzri3",
+      "date": "2026-02"
+    },
+    {
+      "title": "Investing.com: BDMS Q2 2025 presentation",
+      "url": "https://ng.investing.com/news/company-news/bdms-q2-2025-presentation-revenue-up-4-net-profit-rises-5-amid-international-growth-93CH-2066266",
+      "date": "2025-08"
+    },
+    {
+      "title": "Kaohoon International: BDMS 1Q25",
+      "url": "https://www.kaohooninternational.com/markets/557744",
+      "date": "2025-05"
+    },
+    {
+      "title": "Kaohoon International: Analysts on BDMS 3Q25",
+      "url": "https://www.kaohooninternational.com/?p=570139",
+      "date": "2025-11"
+    },
+    {
+      "title": "Quartr: BDMS Q2 2026 earnings summary",
+      "url": "https://quartr.com/events/bangkok-dusit-medical-services-pcl-bdms-q2-2026_FYgLjWdt",
+      "date": "2026-08"
+    },
+    {
+      "title": "PPTV: BDMS กำไรไตรมาส 3/69",
+      "url": "https://www.pptvhd36.com/news/Wealth/287203",
+      "date": "2026-11"
+    },
+    {
+      "title": "BDMS IR: Funding policy / dividend policy",
+      "url": "https://investor.bangkokhospital.com/en/funding-bonds/funding-policy",
+      "date": "2026"
+    },
+    {
+      "title": "โพสต์ทูเดย์: ผ่างบ 5 หุ้นกลุ่ม รพ. ไตรมาส 3 และ 9 เดือนแรกปี 69",
+      "url": "https://www.posttoday.com/business/stockholder/752128",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบมูลค่ารายได้ผู้ป่วยไทยและต่างชาติทั้งปี 2568 สัดส่วนผู้ป่วยนอกและผู้ป่วยใน สัดส่วนตามผู้จ่ายเงิน และรายได้แยกตามแบรนด์โรงพยาบาล (เอกสาร financial highlights 4Q2025 เปิดไม่ได้) ไม่ได้ยืนยันยอดปันผลระหว่างกาลปี 2568"
+}

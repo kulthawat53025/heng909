@@ -1,0 +1,114 @@
+{
+  "symbol": "MINT",
+  "name_th": "บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน)",
+  "name_en": "Minor International Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Tourism & Leisure",
+  "business_th": "ไมเนอร์มีสองธุรกิจหลัก Minor Hotels เป็นเจ้าของและบริหารโรงแรมกว่า 660 แห่งทั้งที่เปิดแล้วและอยู่ระหว่างพัฒนา ภายใต้แบรนด์ Anantara, Avani, Oaks, Tivoli, NH และ NH Collection โดยรายได้ก้อนใหญ่มาจากยุโรปและละตินอเมริกาผ่าน Minor Hotels Europe & Americas (เดิมคือ NH Hotel Group) Minor Food ทำร้านอาหารทั้งที่ลงทุนเองและให้แฟรนไชส์ เช่น Bonchon, GAGA และ Dairy Queen ในไทย จีน ออสเตรเลีย สิงคโปร์ อินโดนีเซีย และเริ่มเข้าอินเดีย",
+  "segments": {
+    "period": "FY2025",
+    "basis": "core revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจโรงแรมและมิกซ์ยูส (Minor Hotels)",
+        "name_en": "Hotels & mixed-use (Minor Hotels)",
+        "value": 133200.0,
+        "share_pct": 80.0
+      },
+      {
+        "name_th": "ธุรกิจอาหาร (Minor Food)",
+        "name_en": "Food (Minor Food)",
+        "value": null,
+        "share_pct": 20.0
+      }
+    ],
+    "note_th": "รายได้ปกติรวม 165,513 ล้านบาท สัดส่วน 80:20 ตามสรุปผลงานไตรมาส 4/2568 ตัวเลข Minor Hotels 133.2 พันล้านบาทมาจากข่าวของ Minor Hotels ไม่พบตัวเลข Minor Food ทั้งปีเป็นบาท"
+  },
+  "segments_extra": {
+    "period": "9M2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจโรงแรมและมิกซ์ยูส",
+        "name_en": "Hotels & mixed-use",
+        "value": 101358.0,
+        "share_pct": 79.7
+      },
+      {
+        "name_th": "ธุรกิจอาหาร",
+        "name_en": "Food",
+        "value": 25749.0,
+        "share_pct": 20.3
+      }
+    ],
+    "note_th": "ผลรวมสองธุรกิจเท่ากับรายได้ที่รายงาน 127,107 ล้านบาท รายได้ปกติรวม 127,274 ล้านบาท โรงแรมทำกำไรปกติ 70% ของกลุ่ม"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้โรงแรมขึ้นกับ RevPAR ในยุโรป ไทย และมัลดีฟส์ ไตรมาส 3/2569 RevPAR ทั้งพอร์ตเพิ่ม 5% อัตราเข้าพัก 71% ยุโรปและอเมริกาเพิ่ม 7% นำโดยมาดริด (+11%) และบาร์เซโลนา (+8%) ขณะที่ตะวันออกกลางลดลง ค่าเงินบาทแข็งกดรายได้ที่แปลงกลับเป็นบาท ปี 2568 ถ้าไม่นับผลค่าเงิน รายได้จะโต 3% ฝั่งอาหารขึ้นกับ SSS ซึ่งแบรนด์ไทยไตรมาส 3/2569 โต 4.3% และจีนบวกต่อเนื่องห้าไตรมาส",
+  "dividend_policy_th": "จ่ายไม่ต่ำกว่าร้อยละ 30 ของกำไรสุทธิปกติตามงบการเงินรวม หลังหักสำรองตามกฎหมายและสำรองอื่น (นโยบายใหม่ตั้งแต่ปลายปี 2565)",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายรวม 0.70 บาทต่อหุ้น แบ่งเป็นปันผลระหว่างกาล 0.30 บาท จ่าย ก.ย. 2568 และงวดท้ายปี 0.40 บาท จ่าย 22 พ.ค. 2569 ฝ่ายบริหารส่งสัญญาณว่าจะเพิ่มอัตราจ่ายและพิจารณาซื้อหุ้นคืน",
+  "analysis_th": "จุดแข็งของ MINT คือพอร์ตที่กระจายหลายประเทศ ทำให้ตลาดหนึ่งอ่อนแล้วอีกตลาดช่วยถัว เช่นปี 2569 ยุโรปและไทยชดเชยตะวันออกกลาง และกำไรปกติปี 2568 โต 16% เป็น 9,700 ล้านบาทจากดอกเบี้ยที่ลดลง แต่หนี้ยังสูง หนี้สุทธิต่อทุน 0.86 เท่า และหนี้สุทธิต่อ EBITDA 4.6 เท่า ณ สิ้นปี 2568 ผลงานยังอ่อนไหวต่อค่าเงินยูโรและบาท สิ่งที่ต้องติดตามคือการลดหนี้ การขยายแบบ asset-light ผ่านสัญญาบริหารโรงแรมและแฟรนไชส์ และแผนตั้ง REIT โรงแรม",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้ 127,107 ล้านบาท เพิ่ม 4% กำไรปกติ 6,537 ล้านบาท เพิ่ม 5% ไตรมาส 3/2569 กำไรสุทธิ 2.6 พันล้านบาท ระหว่างปีเซ็นสัญญาบริหารโรงแรมใหม่เกือบ 40 แห่ง เปิด NH Collection Dubai Ibn Battuta และโรงแรมที่ถือเองสองแห่งแรกในญี่ปุ่น ฝั่งอาหารขยายแฟรนไชส์ผ่านข้อตกลงกับ CP AXTRA และได้สิทธิแบรนด์ Bonchon ระดับสากล",
+  "sources": [
+    {
+      "title": "Kaohoon International: Minor delivers double-digit profit surge in 2025",
+      "url": "https://www.kaohooninternational.com/markets/576957",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: MINT Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/minor-international-public-company-limited-mint-q4-2025_FtJ6emCz",
+      "date": "2026-02"
+    },
+    {
+      "title": "Minor Hotels: 32% profit growth in 2025",
+      "url": "https://media.minorhotels.com/en-GLO/261504-minor-hotels-delivers-32-profit-growth-in-2025/",
+      "date": "2026-02"
+    },
+    {
+      "title": "ThaiPR: MINT 4Q25 (leverage)",
+      "url": "https://www.thaipr.net/en/business_en/3693269",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: MINT Q3 2026 earnings summary",
+      "url": "https://quartr.com/events/minor-international-public-company-limited-mint-q3-2026_FtJ6emCa",
+      "date": "2026-11"
+    },
+    {
+      "title": "มิติหุ้น: MINT 3Q26",
+      "url": "https://www.mitihoon.com/?p=695298",
+      "date": "2026-11"
+    },
+    {
+      "title": "Hospitality ON: Minor Hotels Q3 2026",
+      "url": "https://hospitality-on.com/en/hospitality/minor-hotels-spain-and-thailand-lead-third-quarter-middle-east-declines",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX: MINT 3Q26",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/mint-earnings-20261113",
+      "date": "2026-11"
+    },
+    {
+      "title": "MINT AGM 2026 invitation (dividend policy, FY2025 dividend)",
+      "url": "https://www.minor.com/storage/download/shareholder-meeting/agm/2026/20260326-mint-agm2026-invitation-en.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon International: MINT 4Q25 Minor Food franchise",
+      "url": "https://www.kaohooninternational.com/markets/577479",
+      "date": "2026-02"
+    },
+    {
+      "title": "StockAnalysis: MINT dividend history",
+      "url": "https://stockanalysis.com/quote/bkk/MINT/dividend",
+      "date": "2026-03"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้ Minor Food ทั้งปี 2568 เป็นบาท และรายได้แยกตามประเทศหรือภูมิภาค (ยุโรป ไทย มัลดีฟส์) ข้อความในหนังสือเชิญประชุมไม่ได้แยกปันผลระหว่างกาลกับงวดท้ายปีอย่างชัดเจน"
+}

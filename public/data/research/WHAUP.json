@@ -1,0 +1,82 @@
+{
+  "symbol": "WHAUP",
+  "name_th": "บริษัท ดับบลิวเอชเอ ยูทิลิตี้ส์ แอนด์ พาวเวอร์ จำกัด (มหาชน)",
+  "name_en": "WHA Utilities and Power Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "WHAUP ทำธุรกิจสาธารณูปโภคในนิคมอุตสาหกรรมของกลุ่ม WHA ขายน้ำดิบ น้ำเพื่ออุตสาหกรรม และบริการบำบัดน้ำเสีย และลงทุนธุรกิจน้ำในเวียดนาม อีกขาหนึ่งคือไฟฟ้า ซึ่งส่วนใหญ่เป็นการถือหุ้นโรงไฟฟ้าที่รับรู้เป็นส่วนแบ่งกำไร บวกโซลาร์รูฟท็อปที่ขายไฟให้โรงงานโดยตรง ณ สิ้นไตรมาส 3/2569 พอร์ตไฟฟ้ามีกำลังผลิตรวม 1,079 เมกะวัตต์",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue and normalized share of profit",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจสาธารณูปโภค (น้ำ)",
+        "name_en": "Water utilities revenue",
+        "value": 2647.0,
+        "share_pct": 63.74
+      },
+      {
+        "name_th": "ส่วนแบ่งกำไรปกติจากธุรกิจไฟฟ้า",
+        "name_en": "Normalized share of profit, power business",
+        "value": 762.0,
+        "share_pct": 18.35
+      },
+      {
+        "name_th": "รายได้โซลาร์รูฟท็อป (Private PPA)",
+        "name_en": "Solar private PPA revenue",
+        "value": 507.0,
+        "share_pct": 12.21
+      },
+      {
+        "name_th": "ส่วนที่เหลือ (รายได้และส่วนแบ่งกำไรอื่น)",
+        "name_en": "Remainder (other revenue and share of profit)",
+        "value": 237.0,
+        "share_pct": 5.71
+      }
+    ],
+    "note_th": "บริษัทรายงานรายได้รวมกับส่วนแบ่งกำไรปกติรวมกันเป็น 4,153 ล้านบาท ข่าวให้ตัวเลขสามรายการแรก ส่วนที่เหลือได้จากการหักลบ ส่วนแบ่งกำไรจากโครงการน้ำ Duong River ในเวียดนาม 92 ล้านบาท ไม่ชัดว่ารวมอยู่ในรายได้ธุรกิจน้ำหรือในส่วนที่เหลือ ส่วนแบ่งกำไรเป็นตัวเลขหลังหักต้นทุน จึงไม่ใช่ฐานเดียวกับรายได้"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ธุรกิจน้ำขึ้นกับปริมาณการใช้น้ำของโรงงานในนิคม โดยเฉพาะปิโตรเคมีและโรงไฟฟ้า และรายได้ค่าธรรมเนียมการใช้น้ำ (capacity charge) จากลูกค้าดาต้าเซ็นเตอร์ที่เริ่มรับรู้ก่อนการซื้อน้ำจริง ปี 2569 ตั้งเป้าขายและบริหารน้ำ 170 ล้านลูกบาศก์เมตร ฝั่งไฟฟ้า ส่วนแบ่งกำไรจากโรงไฟฟ้า SPP ขึ้นลงตามต้นทุนก๊าซ ปี 2568 ลดลง 11% ส่วนโซลาร์รูฟท็อปโตตามกำลังผลิตที่ COD เพิ่ม",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายปันผลในแหล่งที่ตรวจสอบรอบนี้",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวมหุ้นละ 0.2525 บาท เป็นปันผลระหว่างกาล 0.060 บาทและงวดสุดท้าย 0.1925 บาท จ่าย 18 พฤษภาคม 2569 ผลงาน 9 เดือนปี 2569 ประกาศปันผลระหว่างกาล 0.060 บาท ขึ้น XD 25 พฤศจิกายน และจ่าย 11 ธันวาคม 2569",
+  "analysis_th": "ธุรกิจน้ำเป็นรายได้ที่ค่อนข้างมั่นคงเพราะผูกกับนิคมของกลุ่มและลูกค้าดาต้าเซ็นเตอร์ที่กำลังเข้ามา ปี 2568 รายได้น้ำโต 9% และกำไรปกติโต 5% เป็น 1,173 ล้านบาท แต่กำไรสุทธิที่รวมผลอัตราแลกเปลี่ยนลดลง 9% เหลือ 1,016 ล้านบาท ความเสี่ยงคือส่วนแบ่งกำไรจากโรงไฟฟ้าก๊าซที่แกว่งตามต้นทุนก๊าซ และการพึ่งการเติบโตของนิคมในกลุ่ม WHA สิ่งที่ต้องติดตามคือจังหวะที่ดาต้าเซ็นเตอร์เปิดใช้งานจริงและเริ่มซื้อน้ำ รวมถึงโอกาสจาก Direct PPA",
+  "recent_th": "ไตรมาส 3/2569 กำไรปกติ 393 ล้านบาท ลดลง 21% แต่รวม 9 เดือนกำไรปกติ 1,096 ล้านบาท โต 14% รายได้และส่วนแบ่งกำไรปกติ 3,381 ล้านบาท โต 6% และกำไรสุทธิ 1,255 ล้านบาท โต 47% บริษัทเริ่มสร้างโซลาร์ฟาร์ม FiT โครงการแรก 9.9 เมกะวัตต์ที่นครราชสีมา",
+  "sources": [
+    {
+      "title": "Kaohoon International: WHAUP Achieves Strong 2025 Performance",
+      "url": "https://www.kaohooninternational.com/?p=578004",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: WHAUP invests THB 2.9 billion, additional dividend THB 0.1925",
+      "url": "https://www.kaohooninternational.com/markets/579274",
+      "date": "2026-03"
+    },
+    {
+      "title": "Kaohoon: WHAUP 9M2569 profit and 0.060 baht interim dividend",
+      "url": "https://www.kaohoon.com/news/880610",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon: WHAUP expands water and clean energy portfolio (1,079 MW, FiT project)",
+      "url": "https://www.kaohoon.com/news/885884",
+      "date": "2026-12"
+    },
+    {
+      "title": "Wealthy Thai: WHAUP 9M2569 results and interim dividend dates",
+      "url": "https://www.wealthythai.com/en/updates/news-highlight/53912",
+      "date": "2026-11"
+    },
+    {
+      "title": "Thansettakij: WHAUP Q2/2569 water sales growth",
+      "url": "https://www.thansettakij.com/finance/666114",
+      "date": "2026-08"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบนโยบายปันผลที่เป็นข้อความ ไม่พบรายได้ปี 2568 แยกตามผลิตภัณฑ์น้ำ (น้ำดิบ น้ำอุตสาหกรรม น้ำเสีย) และไม่พบตาราง 9M2026 แยกธุรกิจ ไม่ชัดว่าส่วนแบ่งกำไรจากเวียดนามอยู่ในหมวดใด"
+}

@@ -1,0 +1,110 @@
+{
+  "symbol": "WHA",
+  "name_th": "บริษัท ดับบลิวเอชเอ คอร์ปอเรชั่น จำกัด (มหาชน)",
+  "name_en": "WHA Corporation Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Property Development",
+  "business_th": "WHA ทำธุรกิจ 5 กลุ่ม คือคลังสินค้าและโรงงานให้เช่า นิคมอุตสาหกรรม 17 แห่งในไทยและเวียดนาม สาธารณูปโภค (น้ำ) และไฟฟ้าผ่านบริษัทลูก WHAUP ดิจิทัล และโมบิลิตี้ บริษัทพัฒนาคลังสินค้าแล้วขายเข้ากองทรัสต์ในเครือ เช่น WHART และ WHAIR เพื่อนำเงินกลับมาลงทุนต่อ และได้ค่าบริหารกับส่วนแบ่งกำไรจากกองทรัสต์และบริษัทร่วมทุน",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue and share of profit (normalized)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ขายที่ดินนิคมฯ และส่วนแบ่งกำไรร่วมทุน",
+        "name_en": "Land business incl. share of profit",
+        "value": 8909.9,
+        "share_pct": 49.2
+      },
+      {
+        "name_th": "สาธารณูปโภค (น้ำ) และส่วนแบ่งกำไร",
+        "name_en": "Utilities (water) incl. share of profit",
+        "value": 3357.8,
+        "share_pct": 18.5
+      },
+      {
+        "name_th": "ค่าเช่าคลังสินค้า บริหารทรัพย์สิน และส่วนแบ่งกำไร",
+        "name_en": "Rental property & management incl. share of profit",
+        "value": 2178.2,
+        "share_pct": 12.0
+      },
+      {
+        "name_th": "ขายอสังหาฯ เพื่อการลงทุนเข้ากองทรัสต์",
+        "name_en": "Sales of investment properties to REITs",
+        "value": 1602.0,
+        "share_pct": 8.8
+      },
+      {
+        "name_th": "ไฟฟ้า และส่วนแบ่งกำไรโรงไฟฟ้า",
+        "name_en": "Power incl. share of profit",
+        "value": 1385.7,
+        "share_pct": 7.7
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Other income",
+        "value": 612.8,
+        "share_pct": 3.4
+      },
+      {
+        "name_th": "โมบิลิตี้",
+        "name_en": "Mobility",
+        "value": 61.2,
+        "share_pct": 0.3
+      }
+    ],
+    "note_th": "จาก MD&A ปี 2568 ของบริษัท ใช้ฐานรายได้รวมและส่วนแบ่งกำไรแบบปกติ (normalized) 18,107.7 ล้านบาท ซึ่งรวมส่วนแบ่งกำไรจากบริษัทร่วมและกองทรัสต์ด้วย ไม่ใช่รายได้ตามงบการเงินรวมซึ่งอยู่ที่ราว 15,200 ล้านบาท ไม่มีตัวเลขธุรกิจดิจิทัลแยก"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "ตัวแปรใหญ่สุดคือจำนวนไร่ที่โอนในนิคมฯ ปี 2568 ขายได้ 1,340 ไร่ โอน 2,074 ไร่ ไตรมาส 4 ไตรมาสเดียวโอนถึง 711 ไร่ รวมร่วมทุน รายได้ประจำมาจากพื้นที่คลังสินค้ากว่า 3.2 ล้านตารางเมตร ปริมาณน้ำที่ขายและบริหาร 160 ล้านลูกบาศก์เมตร และกำลังผลิตไฟฟ้าตามสัดส่วนถือหุ้น 1,026 เมกะวัตต์ ลูกค้าศูนย์ข้อมูลช่วยทั้งยอดขายที่ดินและค่าน้ำส่วนเกิน",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าร้อยละ 40 ของกำไรสุทธิตามงบการเงินเฉพาะกิจการ หลังหักภาษีเงินได้นิติบุคคลและทุนสำรองตามกฎหมาย",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ปันผลรวมสำหรับผลงานปี 2568 อยู่ที่ 0.2107 บาทต่อหุ้น เพิ่มขึ้น 10.5% งวดสุดท้ายจ่าย 28 พฤษภาคม 2569 ปี 2569 ประกาศปันผลระหว่างกาล 0.0669 บาท ขึ้น XD 26 พฤศจิกายน 2569",
+  "analysis_th": "WHA มีโมเดลที่หมุนเงินได้ดี สร้างคลังสินค้าแล้วขายเข้ากองทรัสต์ และมีรายได้ประจำจากน้ำ ไฟ และค่าเช่ารองรับ กำไรปกติปี 2568 อยู่ที่ 5,261 ล้านบาท เพิ่มขึ้น 16% และสูงสุดเป็นปีที่ 4 ข้อควรระวังคือกำไรรายไตรมาสผันผวนมากตามการโอนที่ดินและจังหวะขายทรัพย์สินเข้ากองทรัสต์ หนี้สุทธิต่อทุนตั้งเป้าไว้ต่ำกว่า 1.2 เท่าขณะที่งบลงทุนปี 2569 สูงถึง 16,500 ล้านบาท สิ่งที่ต้องติดตามคือการโอนที่ดินช่วงปลายปีให้ถึงเป้าขาย 2,500 ไร่ และการโอนครั้งแรกที่นิคม WHA ESIE5",
+  "recent_th": "ไตรมาส 2/2569 กำไรสุทธิ 659 ล้านบาท ลดลง 33% เพราะโอนที่ดินเพียง 208 ไร่ ครึ่งปีแรกขายที่ดินได้ราว 504 ไร่ หรือ 20% ของเป้า และมี backlog ราว 1,470 ไร่ ไตรมาส 3 กำไรสุทธิ 755.7 ล้านบาท เพิ่มขึ้น 19.1% กำไรปกติ 734 ล้านบาท เพิ่มขึ้น 15% บริษัทยังยืนเป้ารายได้และส่วนแบ่งกำไร 20,000 ล้านบาทสำหรับปี 2569",
+  "sources": [
+    {
+      "title": "WHA MD&A FY2025 (26 Feb 2026)",
+      "url": "https://core.shareinvestor.app/storage/downloads/wha/mdna/1107NWS260220260801344260E.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: WHA record high profit for fourth year",
+      "url": "https://www.kaohooninternational.com/markets/577987",
+      "date": "2026-02"
+    },
+    {
+      "title": "InnovestX: WHA 4Q25 earnings",
+      "url": "https://www.innovestx.co.th/cafeinvest/research/company-analysis/earnings/wha-earnings-20260227",
+      "date": "2026-02"
+    },
+    {
+      "title": "WHA FAQ: dividend policy",
+      "url": "https://wha.listedcompany.com/faq.html",
+      "date": "2026"
+    },
+    {
+      "title": "SET company profile WHA",
+      "url": "https://www.set.or.th/en/market/product/stock/quote/WHA/company-profile/information",
+      "date": "2026"
+    },
+    {
+      "title": "Kaohoon International: WHA 2Q26 analyst note",
+      "url": "https://www.kaohooninternational.com/?p=590700",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kaohoon International: WHA 3Q26 profit +19%",
+      "url": "https://kaohooninternational.com/markets/594637",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: WHA maintains 2026 targets",
+      "url": "https://www.kaohooninternational.com/?p=595903",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบตารางรายได้แยกธุรกิจงวด 9M2026 และไม่พบจำนวนไร่ขายและโอนงวด 9 เดือน หน้าข้อมูลของตลาดหลักทรัพย์ฯ ยืนยันนโยบายปันผลแบบอิงงบเฉพาะกิจการ ส่วนหน้า FAQ บนเว็บ wha-group ระบุนโยบายของบริษัทย่อยไม่ต่ำกว่าร้อยละ 20"
+}

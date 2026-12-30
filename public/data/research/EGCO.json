@@ -1,0 +1,93 @@
+{
+  "symbol": "EGCO",
+  "name_th": "บริษัท ผลิตไฟฟ้า จำกัด (มหาชน)",
+  "name_en": "Electricity Generating Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "เอ็กโก กรุ๊ป เป็นบริษัทโฮลดิ้งที่ลงทุนในโรงไฟฟ้า IPP SPP และ VSPP ทั้งในไทยและต่างประเทศ มีโครงการใน 7 ประเทศ ได้แก่ ไทย ลาว ฟิลิปปินส์ อินโดนีเซีย เกาหลีใต้ ไต้หวัน และสหรัฐฯ อีกขาหนึ่งคืองานเดินเครื่องและบำรุงรักษาผ่าน ESCO ธุรกิจโครงสร้างพื้นฐานและสาธารณูปโภค CDI ในอินโดนีเซีย ท่อส่งน้ำมัน TPN และนิคมอุตสาหกรรม ERIE โรงไฟฟ้าหลายแห่งเป็นการร่วมทุน กำไรจึงพึ่งส่วนแบ่งกำไรจากบริษัทร่วมค่อนข้างมาก",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงไฟฟ้าขนาดใหญ่ (IPP)",
+        "name_en": "IPP",
+        "value": null,
+        "share_pct": 35.0
+      },
+      {
+        "name_th": "โรงไฟฟ้าต่างประเทศ",
+        "name_en": "Overseas power producers",
+        "value": null,
+        "share_pct": 28.0
+      },
+      {
+        "name_th": "โรงไฟฟ้าขนาดเล็ก (SPP)",
+        "name_en": "SPP",
+        "value": null,
+        "share_pct": 26.0
+      },
+      {
+        "name_th": "ธุรกิจอื่น",
+        "name_en": "Other businesses",
+        "value": null,
+        "share_pct": 9.0
+      },
+      {
+        "name_th": "โรงไฟฟ้าขนาดเล็กมาก (VSPP)",
+        "name_en": "VSPP",
+        "value": null,
+        "share_pct": 2.0
+      }
+    ],
+    "note_th": "สัดส่วนจาก SET Listed Company Snapshot งวดสิ้นปี 2568 ไม่มีตัวเลขเป็นเงิน รายได้รวมที่บริษัทแถลงคือ 37,905 ล้านบาท ส่วน snapshot แสดงรายได้ 35,243.79 ล้านบาท ต่างกันตามนิยามรายได้ที่ใช้ ตัวเลขนี้เป็นรายได้ในงบรวม ไม่รวมกำไรของโรงไฟฟ้าร่วมทุนที่รับรู้เป็นส่วนแบ่งกำไร"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้และกำไรขึ้นกับอัตราค่าไฟตามสัญญาของแต่ละโรง ปี 2568 กำไรจากการดำเนินงานลดลง 52% เพราะ Quezon ในฟิลิปปินส์เริ่มสัญญาใหม่ 400 เมกะวัตต์ที่ราคาต่อหน่วยต่ำกว่าเดิม Paju ES และ BLCP ได้ค่าไฟต่ำลง และเหมือง MME ขายถ่านหินได้น้อยลง ด้านบวกมาจากเขื่อนไซยะบุรีที่ขายไฟได้มากขึ้นตามปริมาณน้ำ CDI ในอินโดนีเซีย และโรงไฟฟ้าในสหรัฐฯ อีกตัวแปรสำคัญคือการขายสินทรัพย์ ซึ่งให้กำไรพิเศษเป็นระยะ",
+  "dividend_policy_th": "หากไม่มีเหตุจำเป็น บริษัทมีนโยบายจ่ายปันผลประมาณร้อยละ 40 ของกำไรสุทธิหลังหักภาษีจากงบการเงินรวม หรือเพิ่มจำนวนเงินปันผลอย่างสม่ำเสมอ และกำหนดให้บริษัทย่อยที่ควบคุมจ่ายปันผลร้อยละ 100 ของกำไรสุทธิ",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวมหุ้นละ 6.50 บาท แบ่งเป็นปันผลระหว่างกาล 3.25 บาทจากครึ่งปีแรกและ 3.25 บาทจากครึ่งปีหลัง จ่ายวันที่ 28 เมษายน 2569 บริษัทคงอัตรา 6.50 บาทมาหลายปี รวมถึงปี 2566 ที่ขาดทุนสุทธิ 8,384 ล้านบาท",
+  "analysis_th": "จุดเด่นคือการจ่ายปันผลสม่ำเสมอและสภาพคล่องดี ณ กลางปี 2569 มีเงินสดราว 31,000 ล้านบาท แต่กำไรจากธุรกิจหลักอ่อนลง ปี 2568 กำไรจากการดำเนินงานอยู่ที่ 4,439 ล้านบาท ลดลง 52% กำไรสุทธิ 4,727 ล้านบาทได้แรงหนุนจากการขายสินทรัพย์ราว 2,643 ล้านบาท ซึ่งคำนวณจากกำไรรวมรายการขาย 7,082 ล้านบาทหักกำไรจากการดำเนินงาน การจ่าย 6.50 บาทจึงพึ่งกระแสเงินสดและการหมุนสินทรัพย์มากกว่ากำไรปกติ สิ่งที่ต้องติดตามคือการฟื้นตัวของ Quezon และผลตอบแทนจากการลงทุนในสหรัฐฯ",
+  "recent_th": "ไตรมาส 1/2569 กำไรสุทธิ 875 ล้านบาท ครึ่งปีแรกรายได้ 19,179 ล้านบาท กำไรสุทธิ 1,538 ล้านบาท ไตรมาส 3/2569 กำไรสุทธิพุ่งเป็น 5,995 ล้านบาท จากกำไร 1,667 ล้านบาทจากการขายหุ้น 49% ใน BPU และ KLU กำไรจากมูลค่ายุติธรรม 1,787 ล้านบาท และกำไรอัตราแลกเปลี่ยน 605 ล้านบาท ส่วนกำไรจากการดำเนินงานไตรมาสนี้ 1,620 ล้านบาท โต 92%",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot EGCO YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/EGCO-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-03"
+    },
+    {
+      "title": "EGCO press release: 2025 performance and THB 6.50 dividend",
+      "url": "https://www.egco.com/en/newsroom/press-releases/555/egco-group-reports-robust-2025-performance-with-profits-over-thb-7-billion-propelling-sustainable-growth-with-a-strong-dividend-payout-of-thb-650-per-share",
+      "date": "2026-02"
+    },
+    {
+      "title": "EGCO Dividend Policy and Payments",
+      "url": "https://www.egco.com/en/investor-relations/shareholder-information/dividend-policy-and-payments",
+      "date": "2026-12"
+    },
+    {
+      "title": "EGCO press release: 1H2026 results",
+      "url": "https://www.egco.com/en/newsroom/press-releases/593/egco-group-reports-first-half-revenue-of-19-billion-baht-and-net-profit-of-15-billion-baht-underscoring-financial-discipline-with-31-billion-baht-in-cash-reinforcing-financial-strength-and-stable-dividends",
+      "date": "2026-08"
+    },
+    {
+      "title": "EGCO press release: Q1/2026 net profit THB 875 million",
+      "url": "https://www.egco.com/en/newsroom/press-releases/566/egco-group-reports-q1-2026-net-profit-surge-of-349-to-thb-875-million-boosted-by-earnings-from-us-and-south-korean-power-plants",
+      "date": "2026-05"
+    },
+    {
+      "title": "Kaohoon International: EGCO Delivers THB6 Billion Net Profit in 3Q26",
+      "url": "https://kaohooninternational.com/markets/594768",
+      "date": "2026-11"
+    },
+    {
+      "title": "Wealthy Thai: EGCO dividend history and payout policy",
+      "url": "https://www.wealthythai.com/en/updates/stock-of-the-day/36771",
+      "date": "2025"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "สัดส่วนรายได้ตามประเภทโรงไฟฟ้ามีเฉพาะร้อยละจาก SET snapshot ไม่มีตัวเงิน ไม่พบตารางรายได้ตามประเทศและตาราง 9M2026 ส่วนแบ่งกำไรจากบริษัทร่วมทั้งปี 2568 ไม่พบในแหล่งที่ตรวจสอบ ไม่พบตัวเลข 9 เดือนปี 2569 แบบรวม"
+}

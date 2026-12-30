@@ -1,0 +1,105 @@
+{
+  "symbol": "CBG",
+  "name_th": "บริษัท คาราบาวกรุ๊ป จำกัด (มหาชน)",
+  "name_en": "Carabao Group Public Company Limited",
+  "set_industry": "Agro & Food Industry",
+  "set_sector": "Food & Beverage",
+  "business_th": "คาราบาวกรุ๊ปเป็นบริษัทโฮลดิ้งที่ผลิตและขายเครื่องดื่มชูกำลังคาราบาวแดงและเครื่องดื่มอื่นของตัวเอง มีโรงงานขวดแก้วและกระป๋องอะลูมิเนียมในกลุ่ม และใช้เครือข่ายกระจายสินค้า DDC รับจัดจำหน่ายสินค้าของบริษัทอื่น โดยเฉพาะสุราและเบียร์ ตลาดต่างประเทศหลักคือกลุ่ม CLMV",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "เครื่องดื่มแบรนด์ของกลุ่ม (ในและต่างประเทศ)",
+        "name_en": "Own-brand drinks",
+        "value": 11850,
+        "share_pct": 53.8
+      },
+      {
+        "name_th": "จัดจำหน่ายสินค้าบุคคลภายนอก (DDC)",
+        "name_en": "Distribution of third-party products",
+        "value": 8950,
+        "share_pct": 40.6
+      },
+      {
+        "name_th": "สินค้า OEM ภายใต้แบรนด์ของกลุ่ม",
+        "name_en": "OEM products under group trademarks",
+        "value": 245,
+        "share_pct": 1.1
+      }
+    ],
+    "note_th": "ยอดขายรวม 22,040 ล้านบาท สามรายการรวมกันได้ราว 95.5% ส่วนที่เหลือเป็นรายได้อื่นที่ไม่ได้แยกในแหล่งข้อมูล ตัวเลขรายส่วนงานจาก stockanalysis ซึ่งตรงกับข่าวที่ว่ารายได้จัดจำหน่ายโต 17% เป็น 8,940 ล้านบาท"
+  },
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ในประเทศ",
+        "name_en": "Domestic",
+        "value": 17890,
+        "share_pct": 81.2
+      },
+      {
+        "name_th": "ต่างประเทศ",
+        "name_en": "Overseas",
+        "value": 4140,
+        "share_pct": 18.8
+      }
+    ],
+    "note_th": "จากข่าวผลประกอบการปี 2568 รายได้ในประเทศโต 17% ส่วนต่างประเทศลดลง 26% จากปัญหาชายแดนกัมพูชา"
+  },
+  "revenue_drivers_th": "ตัวขับหลักคือยอดขายคาราบาวแดงในประเทศที่ราคา 10 บาท และส่วนแบ่งตลาดเครื่องดื่มชูกำลัง ซึ่งขึ้นไปถึง 28.2% ในปี 2568 ต้นทุนสำคัญคือน้ำตาล กระป๋องอะลูมิเนียม ขวดแก้วและก๊าซ ธุรกิจจัดจำหน่ายโตเร็วแต่มาร์จิ้นต่ำกว่า เมื่อสัดส่วนเพิ่มขึ้นจึงกดอัตรากำไรรวม ส่วนตลาดต่างประเทศขึ้นกับสถานการณ์ในกัมพูชาและเมียนมา",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่น้อยกว่าร้อยละ 40 ของกำไรสุทธิหลังหักภาษีเงินได้นิติบุคคล",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลประกอบการปี 2568 จ่ายระหว่างกาลครึ่งปีแรก 0.70 บาท และงวดครึ่งปีหลัง 0.60 บาท (จ่ายพฤษภาคม 2569) รวม 1.30 บาทต่อหุ้น",
+  "analysis_th": "ธุรกิจในประเทศแข็งแรง ส่วนแบ่งตลาดเพิ่มต่อเนื่องและรายได้ในประเทศโต 17% ในปี 2568 แต่ตลาดต่างประเทศหดลง 26% จากความขัดแย้งชายแดนกัมพูชา ปี 2568 มีการตั้งด้อยค่าค่าความนิยมในสหราชอาณาจักรและฮ่องกง 518 ล้านบาท กำไรสุทธิจึงเหลือ 2,320 ล้านบาท ขณะที่กำไรปกติ 2,830 ล้านบาท ใกล้เคียงปีก่อน อัตรากำไรขั้นต้นถูกกดจากสัดส่วนธุรกิจจัดจำหน่ายที่สูงขึ้นและต้นทุนอะลูมิเนียม ควรติดตามโรงงานใหม่ในเมียนมา การฟื้นตัวของ CLMV และราคาวัตถุดิบบรรจุภัณฑ์",
+  "recent_th": "ไตรมาส 3/2569 ยอดขาย 6,009 ล้านบาท โต 9% กำไรสุทธิ 692 ล้านบาท โต 12% แต่อัตรากำไรขั้นต้นลดเป็น 24.2% จาก 25.6% เพราะต้นทุนอะลูมิเนียมและก๊าซ ไตรมาส 2/2569 รายได้จัดจำหน่ายสุราทำสถิติ 2,600 ล้านบาท และเครื่องดื่ม OEM อย่าง Loveza หนุนการเติบโต น้ำท่วมช่วงปลายปีทำให้การส่งสินค้าล่าช้า 3 ถึง 5 วัน",
+  "sources": [
+    {
+      "title": "Carabao Maintains Normalized Profit at THB2.83 Billion, Announcing THB0.60 Dividend (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/577534",
+      "date": "2026-02"
+    },
+    {
+      "title": "Carabao Group PCL revenue by segment (stockanalysis.com)",
+      "url": "https://stockanalysis.com/quote/bkk/CBG/financials/metrics/",
+      "date": "2026-02"
+    },
+    {
+      "title": "InnovestX CBG earnings note 2025",
+      "url": "https://www.innovestx.co.th/cafeinvest/research/company-analysis/earnings/cbg-earnings-20260304",
+      "date": "2026-03"
+    },
+    {
+      "title": "Carabao Group 3Q26 Profit Surges 12% (Kaohoon International)",
+      "url": "https://kaohooninternational.com/markets/594736",
+      "date": "2026-11"
+    },
+    {
+      "title": "CBG Rises 3% on Robust 2Q26 Performance (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/?p=588741",
+      "date": "2026-08"
+    },
+    {
+      "title": "KGI Foresees Resilient 2026 Outlook for Carabao Group (Kaohoon International)",
+      "url": "https://www.kaohooninternational.com/markets/592871",
+      "date": "2026-11"
+    },
+    {
+      "title": "CBG company profile, dividend policy (Settrade)",
+      "url": "https://www.settrade.com/th/equities/quote/CBG/company-profile/profile",
+      "date": "2026-08"
+    },
+    {
+      "title": "CBG dividend history (Panphol)",
+      "url": "https://aio.panphol.com/stock/CBG/dividend",
+      "date": "2026"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตัวเลขรายส่วนงานมาจาก stockanalysis ไม่ได้อ่าน 56-1 ฉบับจริง ไม่พบยอดขายแบรนด์ของกลุ่มในประเทศแยกจากต่างประเทศเป็นตัวเลขปี 2568 และไม่พบตาราง 9M2569 แยกส่วนงาน ข้อความนโยบายปันผลจาก Settrade ถูกตัดท้าย เงื่อนไขเพิ่มเติมจึงอาจไม่ครบ"
+}

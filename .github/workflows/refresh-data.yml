@@ -1,0 +1,44 @@
+name: Refresh SET100 data
+
+# ดึงราคา งบการเงิน และปันผลใหม่จาก Yahoo Finance ทุกวันทำการ หลังตลาดปิด
+# ถ้ามีอะไรเปลี่ยน จะ commit ไฟล์ใน public/data แล้ว Cloudflare Pages จะ deploy ใหม่เอง
+on:
+  schedule:
+    - cron: "23 11 * * 1-5"   # 18:23 น. เวลาไทย จันทร์ถึงศุกร์
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Fetch data
+        run: python scripts/fetch_financials.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "set100-bot"
+          git config user.email "set100-bot@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data: refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi

@@ -1,0 +1,87 @@
+{
+  "symbol": "AMATA",
+  "name_th": "บริษัท อมตะ คอร์ปอเรชัน จำกัด (มหาชน)",
+  "name_en": "Amata Corporation Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Property Development",
+  "business_th": "อมตะพัฒนาและขายที่ดินในนิคมอุตสาหกรรม หลัก ๆ คืออมตะซิตี้ ชลบุรี และอมตะซิตี้ ระยอง ในพื้นที่ EEC พร้อมโครงการในเวียดนามและลาว นอกจากขายที่ดินแล้ว บริษัทลูกยังขายน้ำ ไฟฟ้า ก๊าซ และบริการสาธารณูปโภคให้โรงงานในนิคม และมีโรงงานสำเร็จรูปให้เช่า จึงมีทั้งรายได้ครั้งเดียวจากการโอนที่ดินและรายได้ประจำ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ขายที่ดินในนิคม (อสังหาฯ)",
+        "name_en": "Real estate sales",
+        "value": 8703.0,
+        "share_pct": 59.9
+      },
+      {
+        "name_th": "สาธารณูปโภค (น้ำ ไฟฟ้า ก๊าซ)",
+        "name_en": "Utility services",
+        "value": 4545.0,
+        "share_pct": 31.3
+      },
+      {
+        "name_th": "ให้เช่าโรงงาน",
+        "name_en": "Rental",
+        "value": 1034.0,
+        "share_pct": 7.1
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Others",
+        "value": 242.0,
+        "share_pct": 1.7
+      }
+    ],
+    "note_th": "สามรายการแรกจาก MD&A ปี 2568 และงบการเงินที่ตรวจสอบแล้ว รายได้รวม 14,524 ล้านบาท รายได้อื่น 242 ล้านบาทคำนวณเป็นส่วนต่าง ส่วนแบ่งกำไรจากบริษัทร่วมไม่รวมในตารางนี้"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขายที่ดินขึ้นกับจำนวนไร่ที่โอนในแต่ละไตรมาส ซึ่งผันผวนตามจังหวะลูกค้าและมี backlog รองรับ ปี 2568 โอน 1,645 ไร่ และ backlog ณ สิ้นปีอยู่ที่ 21,131 ล้านบาท ความต้องการที่ดินมาจาก FDI โดยเฉพาะผู้ผลิตจากเอเชีย อิเล็กทรอนิกส์ และศูนย์ข้อมูล ส่วนรายได้สาธารณูปโภคขึ้นกับปริมาณใช้น้ำไฟของโรงงาน ราคาก๊าซ และค่าเงินด่องในเวียดนาม",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าร้อยละ 40 ของกำไรสุทธิตามงบการเงินรวม หลังหักภาษีและทุนสำรอง (ปรับนโยบายตามมติคณะกรรมการครั้งที่ 2/2567 วันที่ 28 กุมภาพันธ์ 2567)",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "สำหรับผลงานปี 2568 จ่ายรวม 1.10 บาทต่อหุ้น แบ่งเป็นปันผลระหว่างกาล 0.35 บาทจากกำไรสะสม จ่ายกันยายน 2568 และงวดสุดท้าย 0.75 บาทจากกิจการที่ไม่ได้รับ BOI",
+  "analysis_th": "อมตะมีที่ดินพร้อมขายและที่ดินรอพัฒนาในไทยรวมกว่า 2.1 หมื่นไร่ ณ 30 กันยายน 2569 และมีธุรกิจสาธารณูปโภคที่ให้กระแสเงินสดสม่ำเสมอ กำไรปี 2568 ทำสถิติ 3,149 ล้านบาท เพิ่มขึ้น 28% แม้รายได้ลดลง 3% จุดอ่อนคือกำไรแกว่งตามจังหวะการโอนที่ดิน ยอดขายที่ดินขึ้นกับนโยบายการค้าโลกและภาษีสหรัฐฯ ส่วนธุรกิจในเวียดนามมีความเสี่ยงค่าเงิน สิ่งที่ต้องติดตามคือความชัดเจนของกฎเกณฑ์ศูนย์ข้อมูลที่ลูกค้าบางรายรออยู่ และการเริ่มรับรู้รายได้ที่นิคมในลาว",
+  "recent_th": "ไตรมาส 1/2569 กำไร 1,370 ล้านบาท เพิ่มขึ้น 67% และที่ดินที่ขายได้ทั้งหมดในไตรมาสนั้นเป็นลูกค้าศูนย์ข้อมูล รายได้ขายที่ดิน 9 เดือนแรก 6,940 ล้านบาท เพิ่มขึ้น 19.7% จากการโอน 851 ไร่ แต่ยอดขายที่ดินใหม่ 9 เดือนมีเพียงราว 605 ไร่ หรือ 22% ของเป้า 2,800 ไร่ ไตรมาส 3 กำไรเพิ่มขึ้น 12.2%",
+  "sources": [
+    {
+      "title": "AMATA MD&A FY2025 (Ref. AC 26/011)",
+      "url": "https://core.shareinvestor.app/storage/downloads/amata/mdna/0617NWS020320262153211400E.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "AMATA audited financial statements 2025",
+      "url": "https://investor.amata.com/storage/updates/electronic-publication/2026/20260518-amata-fs-2025-en.pdf",
+      "date": "2026"
+    },
+    {
+      "title": "Amata press release: record 3.1bn-baht profit for 2025",
+      "url": "https://amata.com/news/51-press-releases/1407-amata-posts-record-3-1bn-baht-profit-for-2025-as-investment-surge-continues",
+      "date": "2026-03"
+    },
+    {
+      "title": "AMATA dividend information",
+      "url": "https://investor.amata.com/en/shareholder-info/dividend-information",
+      "date": "2026"
+    },
+    {
+      "title": "Amata Q1 Net Profit Jumps 67%",
+      "url": "https://amata.com/news/51-press-releases/1467-amata-q1-net-profit-jumps-67-on-strong-land-transfers-tech-boom",
+      "date": "2026-05"
+    },
+    {
+      "title": "ThaiPR: Amata Q3 net profit rises 12.2%",
+      "url": "https://www.thaipr.net/?p=3781741",
+      "date": "2026-11"
+    },
+    {
+      "title": "InnovestX Café Invest: AMATA 3Q26 earnings",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/amata-earnings-20261117",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบรายได้แยกธุรกิจงวด 9M2026 ครบทุกส่วน มีเพียงรายได้ขายที่ดิน 9 เดือน ไม่ได้แยกรายได้ไทยกับเวียดนาม"
+}

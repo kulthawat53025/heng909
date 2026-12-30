@@ -1,0 +1,100 @@
+{
+  "symbol": "PR9",
+  "name_th": "บริษัท โรงพยาบาลพระรามเก้า จำกัด (มหาชน)",
+  "name_en": "Praram 9 Hospital Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Health Care Services",
+  "business_th": "พระรามเก้าเป็นโรงพยาบาลเอกชนทั่วไปแห่งเดียวย่านถนนพระราม 9 มีศูนย์การแพทย์เฉพาะทาง 32 ศูนย์ รายได้เกือบทั้งหมดมาจากค่ารักษาพยาบาล ช่วงสองปีหลังบริษัทหันมาเน้นเคสความซับซ้อนสูงและผู้ป่วยต่างชาติที่บินมารักษา โดยเฉพาะจากตะวันออกกลางและกลุ่ม CLMV",
+  "segments": {
+    "period": "FY2025",
+    "basis": "medical revenue by patient nationality",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ผู้ป่วยชาวไทย",
+        "name_en": "Thai patients",
+        "value": 3916.3,
+        "share_pct": 74.0
+      },
+      {
+        "name_th": "ผู้ป่วยชาวต่างชาติ",
+        "name_en": "International patients",
+        "value": 1360.3,
+        "share_pct": 26.0
+      }
+    ],
+    "note_th": "รายได้ค่ารักษาพยาบาล 5,276.6 ล้านบาท จากรายได้รวม 5,341.4 ล้านบาท (รายได้ค่าเช่าและอื่นๆ 64.8 ล้านบาท)"
+  },
+  "segments_extra": {
+    "period": "FY2025",
+    "basis": "medical revenue by payor",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ผู้ป่วยจ่ายเงินเอง",
+        "name_en": "Self-pay",
+        "value": 3196.2,
+        "share_pct": 61.0
+      },
+      {
+        "name_th": "ประกันสุขภาพ",
+        "name_en": "Insurance",
+        "value": 1272.7,
+        "share_pct": 24.0
+      },
+      {
+        "name_th": "คู่สัญญาองค์กร",
+        "name_en": "Corporate contract",
+        "value": 807.7,
+        "share_pct": 15.0
+      }
+    ],
+    "note_th": "ตาม MD&A ปี 2568 ผู้ป่วยนอก 2,862.0 ล้านบาท (ราว 54%) ผู้ป่วยใน 2,414.6 ล้านบาท (ราว 46%) คู่สัญญาองค์กรโต 141.8% เอกสารไม่ได้แยกประกันสังคมออกมา"
+  },
+  "geography": null,
+  "revenue_drivers_th": "ตัวขับเคลื่อนหลักคือผู้ป่วยต่างชาติ รายได้กลุ่มนี้โต 73% ในปี 2568 และสัดส่วนขึ้นจาก 17% เป็น 26% จากผู้ป่วยตะวันออกกลางที่มารักษาโรคซับซ้อน ผู้ป่วยในโต 26.8% เทียบกับผู้ป่วยนอก 4.8% ทำให้ค่ารักษาต่อรายสูงขึ้น ไตรมาส 1/2569 ผู้ป่วยต่างชาติยังโต 9.5% แต่ค่าใช้จ่ายลงทุนด้านคนและพื้นที่ทำให้มาร์จิ้นแคบลง",
+  "dividend_policy_th": "จ่ายไม่ต่ำกว่าร้อยละ 40 ของกำไรสุทธิหลังหักภาษีเงินได้นิติบุคคลและเงินสำรองตามกฎหมายและข้อบังคับ",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ช่วงหลังจ่ายปีละสองครั้ง งวดท้ายปี 2568 จ่าย 0.30 บาท ขึ้น XD 30 เม.ย. 2569 จ่าย 22 พ.ค. 2569 และมีปันผลระหว่างกาลขึ้น XD 24 ส.ค. 2569",
+  "analysis_th": "PR9 เปลี่ยนโฉมเร็วจากโรงพยาบาลที่พึ่งคนไทยเป็นหลัก มาเป็นโรงพยาบาลที่มีรายได้ต่างชาติราวหนึ่งในสี่ กำไรปี 2568 โต 15.4% เป็น 822.7 ล้านบาท และไม่มีหนี้มาก แต่การโตแบบนี้ทำให้ต้องเจอความผันผวนของตลาดตะวันออกกลางแบบเดียวกับ BH และ BDMS ขณะที่ฐานผู้ป่วยไทยโตเพียง 1.7% ประกันสุขภาพราว 24% ของรายได้ ทำให้ต้องติดตามผลจากระบบ co-payment ของบริษัทประกัน รวมถึงแผนเพิ่มเตียงรองรับผู้ป่วยต่างชาติ",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้ 4,072 ล้านบาท กำไรสุทธิ 606 ล้านบาท ไตรมาส 3/2569 รายได้ 1,440 ล้านบาท กำไร 237 ล้านบาท นักวิเคราะห์คาดไตรมาส 4 ได้แรงหนุนจากผู้ป่วยตะวันออกกลางที่กลับมาและกลุ่ม CLMV",
+  "sources": [
+    {
+      "title": "PR9 MD&A FY2025",
+      "url": "https://pr9.listedcompany.com/misc/mdna/20260218-pr9-mdna-fy2025-en.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: PR9 2025 earnings",
+      "url": "https://www.kaohooninternational.com/markets/577195",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: PR9 1Q26",
+      "url": "https://www.kaohooninternational.com/markets/582650",
+      "date": "2026-05"
+    },
+    {
+      "title": "Kaohoon International: PR9 4Q25 preview (insurance 24%)",
+      "url": "https://www.kaohooninternational.com/markets/577112",
+      "date": "2026-02"
+    },
+    {
+      "title": "PR9 IR: Dividend policy and payment",
+      "url": "https://investor.praram9.com/en/shareholder-information/dividend-policy-and-payment",
+      "date": "2026"
+    },
+    {
+      "title": "Google Finance: PR9",
+      "url": "https://www.google.com/finance/beta/quote/PR9:BKK",
+      "date": "2026-09"
+    },
+    {
+      "title": "โพสต์ทูเดย์: ผ่างบ 5 หุ้นกลุ่ม รพ. ไตรมาส 3 และ 9 เดือนแรกปี 69",
+      "url": "https://www.posttoday.com/business/stockholder/752128",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบจำนวนเตียงและอัตราครองเตียง และรายได้แยกประเภทผู้ป่วยของ 9 เดือนปี 2569"
+}

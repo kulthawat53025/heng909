@@ -1,0 +1,92 @@
+{
+  "symbol": "THAI",
+  "name_th": "บริษัท การบินไทย จำกัด (มหาชน)",
+  "name_en": "Thai Airways International Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Transportation & Logistics",
+  "business_th": "การบินไทยเป็นสายการบินแห่งชาติแบบบริการเต็มรูปแบบ บินทั้งเส้นทางในประเทศ ภูมิภาคเอเชีย ยุโรป และออสเตรเลีย ณ 30 ก.ย. 2569 มีเครื่องบิน 91 ลำ รายได้ส่วนใหญ่มาจากค่าโดยสาร รองลงมาคือค่าขนส่งสินค้าและไปรษณียภัณฑ์ และธุรกิจเกี่ยวเนื่อง เช่น บริการภาคพื้น ครัวการบิน คลังสินค้า และซ่อมบำรุงอากาศยาน บริษัทออกจากแผนฟื้นฟูกิจการเมื่อ 16 มิ.ย. 2568 และหุ้นกลับมาซื้อขายในตลาดหลักทรัพย์เมื่อ 4 ส.ค. 2568",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue (ไม่รวมรายการที่เกิดขึ้นครั้งเดียว)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ค่าโดยสารและค่าน้ำหนักสัมภาระเกินพิกัด",
+        "name_en": "Passenger and excess baggage",
+        "value": 155710.0,
+        "share_pct": 81.8
+      },
+      {
+        "name_th": "ค่าขนส่งสินค้าและไปรษณียภัณฑ์",
+        "name_en": "Freight and mail",
+        "value": 17250.0,
+        "share_pct": 9.1
+      },
+      {
+        "name_th": "กิจกรรมอื่นที่เกี่ยวเนื่อง (บริการภาคพื้น ครัวการบิน คลังสินค้า ซ่อมบำรุง)",
+        "name_en": "Other activities",
+        "value": 11450.0,
+        "share_pct": 6.0
+      },
+      {
+        "name_th": "รายได้อื่น",
+        "name_en": "Other income",
+        "value": 5867.0,
+        "share_pct": 3.1
+      }
+    ],
+    "note_th": "ฐานคือรายได้รวมไม่รวมรายการที่เกิดขึ้นครั้งเดียว 190,277 ล้านบาท สามรายการแรกปัดเศษจากข่าวผลประกอบการ (155.71, 17.25 และ 11.45 พันล้านบาท) รายการรายได้อื่นคำนวณจากผลต่าง ไม่ได้ระบุไว้ตรง ๆ ในแหล่งข่าว"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับปริมาณการผลิต (ASK) อัตราขนส่งผู้โดยสาร (cabin factor) และรายได้ต่อหน่วย (yield) ซึ่งรวมค่าธรรมเนียมน้ำมัน ต้นทุนใหญ่ที่สุดคือน้ำมันเครื่องบิน ปี 2568 อยู่ที่ 47,380 ล้านบาท ค่าเงินบาทมีผลทั้งฝั่งรายได้และต้นทุน ปี 2569 ราคาน้ำมันเฉลี่ยในไตรมาส 3 สูงขึ้น 59.8% บริษัทจึงปรับค่าธรรมเนียมน้ำมันขึ้น ทำให้ yield ในไตรมาส 2 สูงขึ้น 20.3% แต่ปริมาณผู้โดยสารลดลงจากความไม่สงบในตะวันออกกลาง",
+  "dividend_policy_th": "นโยบายจ่ายปันผลไม่น้อยกว่าร้อยละ 25 ของกำไรสุทธิ ตามที่ผู้บริหารให้สัมภาษณ์ ปันผลปี 2568 จ่ายต่ำกว่านโยบาย เพราะต้องเก็บเงินไว้ลงทุนปรับปรุงเครื่องบินลำตัวกว้างและจ่ายเงินมัดจำเครื่องบินใหม่",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "ปี 2568 จ่าย 0.21 บาทต่อหุ้น คิดเป็นราว 20% ของกำไรสุทธิหลังหักกำไรจากอัตราแลกเปลี่ยน เป็นการจ่ายปันผลครั้งแรกนับตั้งแต่ปี 2555 ขึ้น XD 24 เม.ย. 2569 จ่ายเงิน 18 พ.ค. 2569",
+  "analysis_th": "หลังออกจากแผนฟื้นฟู การบินไทยมีกระแสเงินสดดี ณ 30 ก.ย. 2569 มีเงินสดและสินทรัพย์ทางการเงินหมุนเวียน 135,487 ล้านบาท และปี 2568 มีกำไรสุทธิ 30,940 ล้านบาท แต่ปี 2569 ต้นทุนน้ำมันกดกำไรชัดเจน 9 เดือนแรกค่าใช้จ่ายเพิ่ม 19.3% ขณะที่รายได้เพิ่ม 6.3% EBIT ลดลง 35.8% และไตรมาส 3 ขาดทุนสุทธิ 418 ล้านบาท ภาระดอกเบี้ย 9 เดือนยังสูงถึง 9,514 ล้านบาท ส่วนทุนมีเพียง 82,575 ล้านบาท เทียบหนี้สิน 272,590 ล้านบาท สิ่งที่ควรติดตามคือราคาน้ำมันเครื่องบิน ความสามารถส่งต่อต้นทุนผ่านค่าตั๋ว และแผนรับเครื่องบินใหม่",
+  "recent_th": "9 เดือนแรกปี 2569 รายได้ไม่รวมรายการครั้งเดียว 149,779 ล้านบาท กำไรสุทธิ 11,226 ล้านบาท ลดลงจาก 26,394 ล้านบาทในช่วงเดียวกันปีก่อน ผู้โดยสาร 11.81 ล้านคน ลดลง 3.1% cabin factor 77.1% ไตรมาส 3 พลิกเป็นขาดทุนสุทธิ 418 ล้านบาท จากราคาน้ำมันและผลกระทบน้ำท่วม",
+  "sources": [
+    {
+      "title": "THAI Reports Operational Performance Results for the Year Ended 31 December 2025",
+      "url": "https://www.thaiairways.com/en-th/content/news-and-announcements/thai-reports-operational-performance-results-for-the-year-ended/",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: Thai Airways net profit reaches THB30 billion (revenue breakdown)",
+      "url": "https://www.kaohooninternational.com/markets/577914",
+      "date": "2026-02"
+    },
+    {
+      "title": "THAI MD&A FY2025 (EN)",
+      "url": "https://ir.thaiairways.com/wp-content/uploads/2026/02/20260226_thai-mda-y2025-EN.pdf",
+      "date": "2026-02"
+    },
+    {
+      "title": "THAI Reports Third Quarter of 2026 Operating Results",
+      "url": "https://www.thaiairways.com/en-th/content/news-and-announcements/thai-reports-third-quarter-of-2026-operating-results/",
+      "date": "2026-11"
+    },
+    {
+      "title": "THAI Reports Operational Performance Results for the Second Quarter of 2026",
+      "url": "https://www.thaiairways.com/en-th/content/news-and-announcements/thai-reports-operational-performance-results-q2-2026/",
+      "date": "2026-08"
+    },
+    {
+      "title": "Prachachat: THAI เสนอจ่ายปันผลปี 2568 หุ้นละ 0.21 บาท",
+      "url": "https://www.prachachat.net/hilight-prachachat/news-1970522",
+      "date": "2026-02"
+    },
+    {
+      "title": "ฐานเศรษฐกิจ: การบินไทยจ่ายปันผลครั้งแรกนับตั้งแต่ปี 2555",
+      "url": "https://www.thansettakij.com/business/tourism/652428",
+      "date": "2026-02"
+    },
+    {
+      "title": "The Nation: AirAsia parent posts THB3.85bn nine-month loss as Thai Airways profit falls",
+      "url": "https://www.nationthailand.com/business/corporate/40073446",
+      "date": "2026-11"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตัวเลขแยกประเภทรายได้ปี 2568 มาจากข่าวที่อ้างงบบริษัท ปัดเศษหลักสิบล้าน ไม่ได้แยกรายได้ตามภูมิภาคเส้นทางบิน ไม่ได้แยกรายได้ 9M2569 ตามประเภท"
+}

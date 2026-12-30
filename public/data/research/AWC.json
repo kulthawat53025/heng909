@@ -1,0 +1,94 @@
+{
+  "symbol": "AWC",
+  "name_th": "บริษัท แอสเสท เวิรด์ คอร์ป จำกัด (มหาชน)",
+  "name_en": "Asset World Corp Public Company Limited",
+  "set_industry": "Property & Construction",
+  "set_sector": "Property Development",
+  "business_th": "AWC เป็นบริษัทอสังหาริมทรัพย์ในกลุ่ม TCC ที่ถือและบริหารโรงแรมจำนวนมากภายใต้แบรนด์เครือโรงแรมระดับโลก และกลุ่มอาคารพาณิชย์ เช่น เอเชียทีค เดอะ ริเวอร์ฟร้อนท์ ศูนย์ค้าส่ง และอาคารสำนักงานอย่าง The Empire รายได้มาจากค่าห้องพักและอาหารเครื่องดื่มในโรงแรม กับค่าเช่าพื้นที่ค้าปลีกและสำนักงาน",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจโรงแรมและบริการ",
+        "name_en": "Hospitality",
+        "value": 12813.0,
+        "share_pct": 55.0
+      },
+      {
+        "name_th": "ธุรกิจอาคารพาณิชย์ (ค้าปลีก ค้าส่ง สำนักงาน)",
+        "name_en": "Commercial (retail, wholesale, office)",
+        "value": 9602.0,
+        "share_pct": 45.0
+      }
+    ],
+    "note_th": "มูลค่าและสัดส่วนจาก Listed Company Snapshot ของตลาดหลักทรัพย์ฯ สองกลุ่มรวมกัน 22,415 ล้านบาท ต่ำกว่ารายได้รวม 23,065 ล้านบาท ส่วนต่างราว 650 ล้านบาทน่าจะเป็นรายได้อื่น ซึ่งแหล่งข้อมูลไม่ได้แจกแจง"
+  },
+  "segments_extra": {
+    "period": "3Q2026",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ธุรกิจโรงแรมและบริการ",
+        "name_en": "Hospitality",
+        "value": 3312.0,
+        "share_pct": 60.3
+      },
+      {
+        "name_th": "ธุรกิจอาคารพาณิชย์",
+        "name_en": "Commercial",
+        "value": 2184.0,
+        "share_pct": 39.7
+      }
+    ],
+    "note_th": "ไตรมาส 3/2569 ไตรมาสเดียว รายได้รวมทั้งบริษัท 5,578 ล้านบาท สัดส่วนคำนวณจากผลรวมสองกลุ่ม"
+  },
+  "geography": null,
+  "revenue_drivers_th": "รายได้โรงแรมขึ้นกับจำนวนนักท่องเที่ยวต่างชาติ อัตราเข้าพัก และราคาห้องเฉลี่ย ซึ่งสรุปเป็น RevPAR ไตรมาส 3/2569 RevPAR ทั้งพอร์ตอยู่ที่ 4,014 บาทต่อคืน เพิ่มขึ้น 25.4% ส่วนธุรกิจพาณิชย์ขึ้นกับอัตราเช่าและค่าเช่า โดยเอเชียทีคได้แรงหนุนจาก Jurassic World: The Experience และเครื่องเล่น SkyFlyers ที่ช่วยดึงคนเข้าโครงการ",
+  "dividend_policy_th": "จ่ายเงินปันผลไม่ต่ำกว่าร้อยละ 40 ของกำไรสุทธิจากการดำเนินงานปกติตามงบการเงินรวม หลังหักภาษีและทุนสำรองตามกฎหมาย และต้องไม่เกินกำไรสะสมในงบเฉพาะกิจการ",
+  "dividend_frequency": "annual",
+  "dividend_notes_th": "สำหรับผลงานปี 2568 ประกาศจ่าย 0.08 บาทต่อหุ้น ขึ้น XD 7 พฤษภาคม 2569 จ่าย 28 พฤษภาคม 2569 Snapshot ของตลาดฯ ระบุว่าเพิ่มขึ้น 6.7% จากปีก่อน แต่ตารางของ Panphol แสดงปีก่อนเป็น 0.08 บาทเท่ากัน จึงอาจเป็นผลจากการปัดเศษ",
+  "analysis_th": "AWC มีพอร์ตโรงแรมในทำเลท่องเที่ยวหลักและอาคารพาณิชย์ที่สร้างรายได้ประจำ ปี 2568 รายได้รวม 23,065 ล้านบาท เพิ่มขึ้น 9.8% และกำไรสุทธิ 6,388 ล้านบาท ทำสถิติสูงสุด หนี้ที่มีภาระดอกเบี้ยต่อทุนอยู่ที่ 0.89 เท่า ข้อควรระวังคือรายได้ผูกกับการท่องเที่ยวต่างชาติ และกำไรบางไตรมาสมีรายการปรับมูลค่ายุติธรรมของอสังหาฯ เพื่อการลงทุนเข้ามาด้วย ควรดูกำไรปกติควบคู่กัน แผนลงทุนราว 1 แสนล้านบาทใน 5 ปีจะเพิ่มภาระหนี้ จึงต้องติดตามการขายทรัพย์สินเข้ากองทรัสต์ควบคู่",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 5,578 ล้านบาท เพิ่มขึ้น 7.4% กำไรสุทธิ 1,332 ล้านบาท เพิ่มขึ้น 16% กำไร 9 เดือนรวม 4,786 ล้านบาท เปิดแฟร์มอนท์ กรุงเทพ สุขุมวิท ในเดือนสิงหาคม และกำลังเตรียมจัดตั้งกองทรัสต์ AWR REIT โดยเริ่มจากทรัพย์สิน 5 แห่ง",
+  "sources": [
+    {
+      "title": "SET Listed Company Snapshot AWC YE2025",
+      "url": "https://lssmedia.setlink.set.or.th/2025/YE/AWC-YE68-ListedCompanySnapshot-EN.html",
+      "date": "2026-03"
+    },
+    {
+      "title": "AWC newsroom: record-breaking growth in 2025",
+      "url": "https://www.assetworldcorp-th.com/en/newsroom/news-activities/1042/awc-achieves-record-breaking-growth-in-2025-with-total-revenue-of-thb-23065-million-and-net-profit-of-thb-6388-million-with-an-asset-portfolio-of-thb-218740-million-while-advancing-exceptional-experiences-to-support-thailand-as-a-global-sustainable-tourism-destination",
+      "date": "2026-02"
+    },
+    {
+      "title": "AWC Dividend Policy and Payment",
+      "url": "https://www.assetworldcorp-th.com/en/investor-relations/shareholder-information/dividend-policy-and-payment",
+      "date": "2026"
+    },
+    {
+      "title": "Posttoday: AWC 9 เดือนแรกปี 69",
+      "url": "https://www.posttoday.com/smart-city/751969",
+      "date": "2026-11"
+    },
+    {
+      "title": "Nation Thailand: AWC Q3 net profit +16%",
+      "url": "https://www.nationthailand.com/business/property/40073436",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: AWC 2Q26 Profit Climbs 5%",
+      "url": "https://www.kaohooninternational.com/markets/588692",
+      "date": "2026-08"
+    },
+    {
+      "title": "Panphol: AWC dividend table",
+      "url": "https://aio.panphol.com/stock/AWC/dividend",
+      "date": "2026-10"
+    }
+  ],
+  "confidence": "high",
+  "gaps": "ไม่พบรายได้แยกกลุ่มงวด 9M2026 และไม่พบการแยกรายได้ค้าปลีก ค้าส่ง และสำนักงานออกจากกัน ตัวเลขปันผลปีก่อนสองแหล่งไม่ตรงกันเล็กน้อย"
+}

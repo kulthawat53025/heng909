@@ -1,0 +1,80 @@
+{
+  "symbol": "MRDIYT",
+  "name_th": "บริษัท มิสเตอร์ ดี.ไอ.วาย. โฮลดิ้ง (ประเทศไทย) จำกัด (มหาชน)",
+  "name_en": "MR. D.I.Y. Holding (Thailand) Public Company Limited",
+  "set_industry": "Services",
+  "set_sector": "Commerce",
+  "business_th": "บริษัทถือหุ้นในธุรกิจร้านค้าปลีกของใช้ในบ้านและไลฟ์สไตล์ราคาประหยัดแบรนด์ MR. D.I.Y. ในไทย ขายเครื่องมือช่าง ของใช้ในบ้าน เครื่องเขียน ของเล่น และอุปกรณ์ไฟฟ้า ทั้งในร้านเดี่ยวและในศูนย์การค้า ปลายไตรมาส 3/2569 มี 1,300 สาขาทั่วประเทศ เข้าตลาดหลักทรัพย์เมื่อ 5 พ.ย. 2568 และเข้า SET50 กับ SET100 ตั้งแต่ 1 ก.ค. 2569",
+  "segments": {
+    "period": "4Q2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ร้านแบบ Standalone",
+        "name_en": "Standalone stores",
+        "value": null,
+        "share_pct": 70.4
+      },
+      {
+        "name_th": "ร้านรูปแบบอื่น (เช่น ในศูนย์การค้า)",
+        "name_en": "Other store formats",
+        "value": null,
+        "share_pct": 29.6
+      }
+    ],
+    "note_th": "ข่าวผลประกอบการระบุว่าร้าน Standalone คิดเป็น 70.4% ของยอดขายไตรมาส 4/2568 ส่วนที่เหลือคำนวณจากผลต่าง ปี 2568 รายได้รวม 20,077.9 ล้านบาท"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "การเติบโตมาจากการเปิดสาขาใหม่เป็นหลัก ปี 2568 เปิด 200 สาขา และตั้งเป้าเปิด 210 สาขาในปี 2569 ยอดขายสาขาเดิมโตช้า ไตรมาส 3/2569 SSSG อยู่ที่ 0.7% อัตรากำไรขั้นต้นสูงราว 52% เพราะสินค้าราคาต่อชิ้นต่ำแต่มาร์จิ้นสูง",
+  "dividend_policy_th": "จ่ายไม่ต่ำกว่าร้อยละ 40 ของกำไรสุทธิ",
+  "dividend_frequency": "quarterly",
+  "dividend_notes_th": "จ่ายปันผลทุกไตรมาส จากไตรมาส 4/2568 จ่าย 0.06 บาท (42.5% ของกำไรไตรมาส) ไตรมาส 2/2569 จ่าย 0.065 บาท ไตรมาส 3/2569 จ่าย 0.06 บาท (55.7%) XD 23 พ.ย. 2569 รวม 9 เดือนแรกของปี 2569 จ่าย 0.19 บาทต่อหุ้น หรือ 53.4% ของกำไร",
+  "analysis_th": "MRDIYT เป็นหุ้นค้าปลีกที่โตเร็วที่สุดในกลุ่มนี้ ปี 2568 รายได้โต 24.4% และกำไรโต 47.8% เป็น 2,631.4 ล้านบาท จุดแข็งคือมาร์จิ้นขั้นต้นสูงและระบบจากบริษัทแม่ในมาเลเซีย ความเสี่ยงคือการเติบโตพึ่งสาขาใหม่มากขณะที่ SSSG ต่ำ และในไตรมาส 3/2569 มาร์จิ้นขั้นต้นถูกกดดันจนกำไรโตเพียง 7.1% แม้รายได้โต 20.2% สิ่งที่ควรติดตามคือยอดขายต่อสาขาเมื่อจำนวนร้านเกิน 1,500 สาขาตามเป้าปี 2570",
+  "recent_th": "ไตรมาส 3/2569 รายได้ 5,920.4 ล้านบาท โต 20.2% กำไรสุทธิ 648.1 ล้านบาท โต 7.1% งวด 9 เดือนกำไรโต 17% เปิดสาขาใหม่ 180 แห่งใน 9 เดือน บริษัทตั้งงบลงทุนปี 2569 ราว 4,000 ล้านบาท และซื้อที่ดินสร้างคลังสินค้าอัตโนมัติแล้ว",
+  "sources": [
+    {
+      "title": "Kaohoon International: MRDIYT's 2025 Net Profit Surges by 48%",
+      "url": "https://www.kaohooninternational.com/markets/578037",
+      "date": "2026-02"
+    },
+    {
+      "title": "ThaiPR: MR. D.I.Y. FY2025 Performance",
+      "url": "https://www.thaipr.net/?p=3697974",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thailand4: MR. D.I.Y. FY2025 highlights",
+      "url": "https://thailand4.com/en/1622791",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: MRDIYT Targets Double-Digit Revenue Growth in 2026",
+      "url": "https://www.kaohooninternational.com/markets/578872",
+      "date": "2026-03"
+    },
+    {
+      "title": "Telecomlover: MR.D.I.Y. ไตรมาส 2/2569",
+      "url": "https://www.telecomlover.com/?p=92445",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kaohoon International: MRDIYT Reports 17% Net Profit Growth for 9M26",
+      "url": "https://kaohooninternational.com/markets/594401",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: MRDIYT Records THB648 Million Net Profit in 3Q26",
+      "url": "https://www.kaohooninternational.com/?p=594336",
+      "date": "2026-11"
+    },
+    {
+      "title": "Bernama: MR D.I.Y. Thailand earns spot in key SET indices",
+      "url": "https://www.bernama.com/lite/news.php?id=2570026",
+      "date": "2026-06"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่พบรายได้แยกตามหมวดสินค้า ไม่พบตัวเลขบาทตามรูปแบบร้าน ไม่พบปันผลไตรมาส 1/2569 จากแหล่งข่าวโดยตรง (Google Finance แสดง 0.04 บาท XD 21 พ.ค. 2569 แต่ยังไม่ได้ยืนยัน)"
+}

@@ -1,0 +1,116 @@
+{
+  "symbol": "PTT",
+  "name_th": "บริษัท ปตท. จำกัด (มหาชน)",
+  "name_en": "PTT Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "ปตท. เป็นบริษัทพลังงานแห่งชาติที่กระทรวงการคลังถือหุ้นใหญ่ ตัวบริษัทแม่ทำธุรกิจก๊าซธรรมชาติตั้งแต่จัดหา ส่งผ่านท่อ แยกก๊าซ ไปจนถึงขายส่ง และค้าน้ำมันระหว่างประเทศ ส่วนรายได้ที่เหลือมาจากบริษัทลูกที่จดทะเบียนในตลาด เช่น PTTEP ฝั่งสำรวจและผลิต OR ฝั่งค้าปลีกน้ำมัน และ TOP IRPC GC ฝั่งโรงกลั่นกับปิโตรเคมี งบรวมจึงสะท้อนวงจรพลังงานเกือบทั้งระบบของประเทศ",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ค้าน้ำมันระหว่างประเทศ",
+        "name_en": "International Trading",
+        "value": 1530000.0,
+        "share_pct": 36.3
+      },
+      {
+        "name_th": "ปิโตรเคมีและการกลั่น",
+        "name_en": "Petrochemicals and Refining",
+        "value": 1150000.0,
+        "share_pct": 27.3
+      },
+      {
+        "name_th": "น้ำมันและค้าปลีก (OR)",
+        "name_en": "Oil and Retail",
+        "value": 659490.0,
+        "share_pct": 15.7
+      },
+      {
+        "name_th": "ก๊าซธรรมชาติ",
+        "name_en": "Natural Gas",
+        "value": 469530.0,
+        "share_pct": 11.2
+      },
+      {
+        "name_th": "สำรวจและผลิตปิโตรเลียม (PTTEP)",
+        "name_en": "Petroleum Exploration and Production",
+        "value": 281450.0,
+        "share_pct": 6.7
+      },
+      {
+        "name_th": "ธุรกิจใหม่และความยั่งยืน",
+        "name_en": "New Business and Sustainability",
+        "value": 105640.0,
+        "share_pct": 2.5
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 12990.0,
+        "share_pct": 0.3
+      },
+      {
+        "name_th": "ตัดรายการระหว่างกัน",
+        "name_en": "Elimination",
+        "value": -1550000.0,
+        "share_pct": null
+      }
+    ],
+    "note_th": "ตัวเลขรายได้รายกลุ่มก่อนตัดรายการระหว่างกัน ดึงจาก StockAnalysis (S&P Global) ซึ่งปัดตัวเลขสองกลุ่มใหญ่เป็นหลักแสนล้าน (1.53 และ 1.15 ล้านล้านบาท) สัดส่วนคิดจากผลรวมก่อนตัดรายการ เมื่อตัดรายการระหว่างกันแล้วรายได้รวมอยู่ที่ราว 2,662,145 ล้านบาท กลุ่มค้าน้ำมันระหว่างประเทศซื้อขายกับบริษัทในเครือมาก สัดส่วนรายได้จึงสูงกว่าส่วนแบ่งกำไรจริงหลายเท่า"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ของ ปตท. ขยับตามราคาน้ำมันดิบดูไบ ราคาก๊าซในพูล และค่าเงินบาท เพราะสินค้าเกือบทั้งหมดอ้างอิงราคาดอลลาร์ ฝั่งกำไรขึ้นกับค่าการกลั่น (GRM) ของบริษัทลูก ราคาขายของ PTTEP ส่วนต่างราคาปิโตรเคมี และผลกำไรขาดทุนจากสต็อกน้ำมัน ธุรกิจก๊าซยังถูกกำกับโดยภาครัฐ เช่น โครงสร้างราคาก๊าซใหม่และค่าบริการส่งก๊าซ (Tc) ที่ปรับลดตั้งแต่ 1 ก.พ. 2569",
+  "dividend_policy_th": "เอกสารประชุมผู้ถือหุ้นปี 2564 ระบุนโยบายจ่ายปันผลไม่ต่ำกว่าร้อยละ 25 ของกำไรสุทธิ ปี 2569 บริษัทประกาศภายใต้โครงการ JUMP+ ของตลาดหลักทรัพย์ว่าจะคืนผลตอบแทนให้ผู้ถือหุ้นรวมไม่ต่ำกว่าร้อยละ 57 ในสามปีข้างหน้า ผ่านปันผล การบริหารทุน และการเติบโต",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "งวดปี 2568 จ่ายรวม 2.30 บาทต่อหุ้น แบ่งเป็นปันผลปกติ 2.10 บาท และปันผลพิเศษ 0.20 บาท ซึ่งเป็นปันผลพิเศษครั้งแรกของบริษัท งวดครึ่งแรกปี 2569 จ่ายระหว่างกาล 1.40 บาทต่อหุ้น และยกเลิกหุ้นซื้อคืน 238.7 ล้านหุ้น",
+  "analysis_th": "จุดแข็งของ ปตท. คือธุรกิจกระจายตัวตั้งแต่ต้นน้ำถึงปลายน้ำ ปี 2568 กำไรสุทธิทรงตัวที่ 90,166 ล้านบาท ทั้งที่ EBITDA ลดลง 16% เพราะ PTTEP และโครงการเพิ่มกำไร (Profit Enhancement) ช่วยพยุง ฐานะการเงินดีขึ้น หนี้สุทธิต่อ EBITDA ลดเหลือ 1.65 เท่า แต่ความเสี่ยงหลักคือการเป็นกลไกรัฐ ปีนี้ ปตท. รับภาระตรึงราคาพลังงานสะสมกว่า 26,000 ล้านบาท และธุรกิจก๊าซต้องเจอการปรับโครงสร้างราคาจากภาครัฐ สิ่งที่ควรติดตามคือความคืบหน้าการขายหุ้นส่วนน้อยในสินทรัพย์ปลายน้ำ (Project Genesis) การรวมธุรกิจโอเลฟินส์ระหว่าง GC กับ SCGC และทิศทางค่าการกลั่นหลังวิกฤตตะวันออกกลางคลี่คลาย",
+  "recent_th": "9 เดือนแรกปี 2569 กำไรสุทธิ 118,816 ล้านบาท เพิ่มขึ้น 83.8% จากค่าการกลั่นที่พุ่งขึ้นและกำไรสต็อกน้ำมันช่วงวิกฤตตะวันออกกลาง ไตรมาส 3 กำไร 40,553 ล้านบาท โดยกลุ่มปิโตรเคมีและการกลั่นมี EBITDA 58,613 ล้านบาท บริษัทถอนตัวจากธุรกิจผลิตรถ EV และธุรกิจที่ไม่ใช่แกนหลักตามแผน Smart Exit พร้อมตั้งเป้าพอร์ต LNG 10 ล้านตันต่อปีภายในปี 2573",
+  "sources": [
+    {
+      "title": "Thairath Online: PTT 2025 results, EBITDA 332,849 MB, dividend 2.30",
+      "url": "https://en.thairath.co.th/money/investment/stocks/2915360",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: PTT profit enhancement and JUMP+, special dividend",
+      "url": "https://www.kaohooninternational.com/markets/578106",
+      "date": "2026-02"
+    },
+    {
+      "title": "Quartr: PTT Q4 2025 earnings summary (net debt/EBITDA)",
+      "url": "https://quartr.com/events/ptt-public-company-limited-ptt-q4-2025_F63ZNb5t",
+      "date": "2026-05"
+    },
+    {
+      "title": "StockAnalysis.com (ข้อมูล S&P Global Market Intelligence): PTT revenue by segment",
+      "url": "https://stockanalysis.com/quote/bkk/PTT/financials/metrics",
+      "date": "2026-08"
+    },
+    {
+      "title": "Nation Thailand: PTT 1Q2026, gas price restructuring and Tc cut",
+      "url": "https://www.nationthailand.com/business/banking-finance/40066233",
+      "date": "2026-05"
+    },
+    {
+      "title": "Kaohoon International: PTT 9M2026, 57% shareholder return, interim dividend 1.40",
+      "url": "https://www.kaohooninternational.com/?p=595020",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: PTT 3Q26 segment EBITDA",
+      "url": "https://www.kaohooninternational.com/?p=594598",
+      "date": "2026-11"
+    },
+    {
+      "title": "PTT AGM 2021 minutes (dividend policy at least 25%)",
+      "url": "https://investor.pttplc.com/storage/content/downloads/shareholders-meeting/agm2021/20210527-ptt-agm-2021-minutes-en.pdf",
+      "date": "2021-04"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตารางรายได้รายกลุ่มมาจาก StockAnalysis ซึ่งอ้างอิง S&P Global ไม่ได้อ่านจาก 56-1 One Report โดยตรง และสองกลุ่มใหญ่ถูกปัดเลข ไม่พบตาราง EBITDA รายกลุ่มเต็มปี 2568 หรือ 9M2569 ครบทุกกลุ่ม นโยบายปันผลร้อยละ 25 มาจากเอกสารปี 2564 อาจมีการปรับปรุงใน One Report ฉบับล่าสุด"
+}

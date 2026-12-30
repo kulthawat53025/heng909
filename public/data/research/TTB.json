@@ -1,0 +1,85 @@
+{
+  "symbol": "TTB",
+  "name_th": "ธนาคารทหารไทยธนชาต จำกัด (มหาชน)",
+  "name_en": "TMBThanachart Bank Public Company Limited",
+  "set_industry": "Financials",
+  "set_sector": "Banking",
+  "business_th": "ทีทีบีเกิดจากการรวมธนาคารทหารไทยกับธนาคารธนชาต เน้นลูกค้ารายย่อยโดยเฉพาะสินเชื่อเช่าซื้อรถยนต์ สินเชื่อบ้าน และเงินฝาก รายได้หลักเป็นดอกเบี้ยสุทธิ เสริมด้วยค่าธรรมเนียมกองทุนรวม ประกันผ่านธนาคาร และ wealth ผ่าน ttb wealth securities ผู้ถือหุ้นใหญ่รายหนึ่งคือทุนธนชาต (TCAP) ซึ่งถือราว 24.93%",
+  "segments": {
+    "period": "FY2025",
+    "basis": "net interest income + fees (รายการที่เปิดเผย)",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "รายได้ดอกเบี้ยสุทธิ",
+        "name_en": "Net interest income",
+        "value": 50637.0,
+        "share_pct": null
+      },
+      {
+        "name_th": "รายได้ค่าธรรมเนียมและบริการสุทธิ",
+        "name_en": "Net fees and service income",
+        "value": 10209.0,
+        "share_pct": null
+      }
+    ],
+    "note_th": "จากงบการเงินรวมปี 2568 รายได้ดอกเบี้ยสุทธิ 50,636.8 ล้านบาท ค่าธรรมเนียมสุทธิ 10,208.8 ล้านบาท ไม่ได้ตัวเลขรายได้ที่มิใช่ดอกเบี้ยรวม จึงไม่ได้คำนวณสัดส่วน รายได้ที่มิใช่ดอกเบี้ยรวมเติบโต 16.2%"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ขึ้นกับ NIM ของสินเชื่อรายย่อยผลตอบแทนสูง โดยเฉพาะเช่าซื้อรถ NIM ลดจาก 3.26% เป็น 3.04% ในปี 2568 จากดอกเบี้ยขาลงและการลดดอกเบี้ยให้ลูกหนี้ตามโครงการช่วยเหลือ แล้วฟื้นเป็น 3.09% ในไตรมาส 3 ปี 2569 จากการคุมต้นทุนเงินฝาก สินเชื่อหดตัวต่อเนื่องเพราะคัดลูกค้าเข้ม ค่าธรรมเนียมจากกองทุนและประกันจึงสำคัญมากขึ้น",
+  "dividend_policy_th": "ไม่พบถ้อยคำนโยบายขั้นต่ำเป็นร้อยละในแหล่งที่ตรวจ ธนาคารคืนเงินผู้ถือหุ้นผ่านทั้งปันผลและโครงการซื้อหุ้นคืน และจ่ายปันผลที่อัตรา 60% ของกำไรสำหรับผลงานปี 2568",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายระหว่างกาล 0.066 บาท และเสนองวดสุดท้ายในช่วง 0.068 ถึง 0.071 บาท ที่ payout 60% เมื่อซื้อหุ้นคืนจำนวนหุ้นลดลง ปันผลต่อหุ้นจึงเพิ่มแม้ payout เท่าเดิม ครึ่งแรกปี 2569 จ่ายระหว่างกาล 0.081 บาท คิดเป็น payout ราว 74%",
+  "analysis_th": "จุดเด่นคือการคืนทุนให้ผู้ถือหุ้นแบบจริงจัง ทั้งปันผลและซื้อหุ้นคืนที่ขยายงบเป็น 35,000 ล้านบาทถึงปี 2571 และคุมต้นทุนได้ดี กำไร 9 เดือนปี 2569 จึงยังโต 4.8% แม้สินเชื่อหด ข้อควรระวังคือสินเชื่อลดลงต่อเนื่อง 1.5% จากต้นปี และกำไรส่วนหนึ่งได้สิทธิประโยชน์ทางภาษีที่เหลือราว 2,000 ล้านบาท ซึ่งโบรกเกอร์คาดว่าจะใช้หมดภายในไตรมาส 1 ปี 2570 กำไรหลังจากนั้นอาจลดลงหากรายได้ไม่โตตาม",
+  "recent_th": "9 เดือนปี 2569 กำไรสุทธิ 16,139 ล้านบาท เพิ่มขึ้น 4.8% NPL 2.88% CAR 18.8% ต้นปีเร่งซื้อหุ้นคืนรอบสองเสร็จ 6,283 ล้านบาท ที่ราคา 2.03 บาท และประกาศรอบสามงบ 9,614 ล้านบาท ในไตรมาส 3 จับมือ DBS และ Schroders ขยายธุรกิจ wealth",
+  "sources": [
+    {
+      "title": "ttb announced 4Q25 and 12M25 financial performance",
+      "url": "https://www.ttbbank.com/en/ir/set-and-investor-news/investor-news/ttb-announced-4q25-and-12m25-financial-performance",
+      "date": "2026-01"
+    },
+    {
+      "title": "Quartr: TTB Q4 2025 earnings summary",
+      "url": "https://quartr.com/events/tmbthanachart-bank-public-company-limited-ttb-q4-2025_F6zuUCGf",
+      "date": "2026-01"
+    },
+    {
+      "title": "Kaohoon International: TTB 2025 net profit",
+      "url": "https://www.kaohooninternational.com/markets/574853",
+      "date": "2026-01"
+    },
+    {
+      "title": "ttb has completed 10 day second share buyback program",
+      "url": "https://www.ttbbank.com/en/ir/set-and-investor-news/investor-news/ttb-has-completed-10-day-second-share-buyback-program",
+      "date": "2026-02"
+    },
+    {
+      "title": "ttb announces the 3rd round of share buyback program",
+      "url": "https://www.ttbbank.com/en/ir/set-and-investor-news/investor-news/ttb-announces-the3rd-round-of-share-buyback-program-with-budget-of-thb9614million",
+      "date": "2026-02"
+    },
+    {
+      "title": "Kaohoon International: TTB Posts THB5.4 Billion Net Profit in 3Q26",
+      "url": "https://www.kaohooninternational.com/markets/592934",
+      "date": "2026-10"
+    },
+    {
+      "title": "InnovestX: TTB 3Q26 (สิทธิประโยชน์ทางภาษีคงเหลือ)",
+      "url": "https://www.innovestx.co.th/cafeinvest/th/articles/ttb-earnings-20261021",
+      "date": "2026-10"
+    },
+    {
+      "title": "ฐานเศรษฐกิจ: TTB Q3/69 NPL 2.88%",
+      "url": "https://www.thansettakij.com/finance/671831",
+      "date": "2026-10"
+    },
+    {
+      "title": "Phillip Securities: Bank sector, signs of higher payout ratios (ปันผลระหว่างกาล 1H26)",
+      "url": "https://www.poems.com.sg/stock-research/sector-report/bank-sector-signs-of-higher-payout-ratios/",
+      "date": "2026-08"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ไม่ได้ตัวเลขรายได้ที่มิใช่ดอกเบี้ยรวมปี 2568 จึงไม่มี share_pct ไม่พบพอร์ตสินเชื่อแยกกลุ่ม (เช่าซื้อ บ้าน SME) เป็นตัวเลข ไม่พบตัวเลขปันผลงวดสุดท้ายปี 2568 ที่อนุมัติจริง (ได้เพียงช่วง 0.068 ถึง 0.071 บาท) และไม่พบถ้อยคำนโยบายปันผลทางการ"
+}

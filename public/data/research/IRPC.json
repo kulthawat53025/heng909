@@ -1,0 +1,86 @@
+{
+  "symbol": "IRPC",
+  "name_th": "บริษัท ไออาร์พีซี จำกัด (มหาชน)",
+  "name_en": "IRPC Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "IRPC เป็นโรงกลั่นและปิโตรเคมีครบวงจรที่ระยอง อยู่ในกลุ่ม ปตท. รายได้มาจากธุรกิจปิโตรเลียม (น้ำมันเชื้อเพลิงและน้ำมันหล่อลื่นพื้นฐาน) ธุรกิจปิโตรเคมีกลุ่มโอเลฟินส์และสไตรีนิกส์ เช่น PP และ ABS และธุรกิจสาธารณูปโภคที่ขายไฟฟ้าและไอน้ำ รวมถึงท่าเรือและที่ดินนิคม",
+  "segments": null,
+  "segments_extra": null,
+  "geography": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "ประเทศไทย",
+        "name_en": "Thailand",
+        "value": 230900.0,
+        "share_pct": 82.6
+      },
+      {
+        "name_th": "สิงคโปร์",
+        "name_en": "Singapore",
+        "value": 19030.0,
+        "share_pct": 6.8
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 29640.0,
+        "share_pct": 10.6
+      }
+    ],
+    "note_th": "จาก StockAnalysis (S&P Global) รวม 279,570 ล้านบาท ตัวเลขนี้สูงกว่ารายได้จากการขายสุทธิ 232,671 ล้านบาทที่บริษัทแถลง น่าจะเป็นเพราะฐานรายได้ก่อนหักภาษีสรรพสามิตหรือรายการอื่น จึงควรดูเฉพาะสัดส่วน"
+  },
+  "revenue_drivers_th": "ตัวชี้วัดหลักคือ Market GIM ซึ่งรวมค่าการกลั่น (GRM) จากส่วนต่างดีเซลและน้ำมันหล่อลื่นพื้นฐานเทียบน้ำมันเตา กับส่วนต่างราคาผลิตภัณฑ์ปิโตรเคมีเทียบวัตถุดิบ (PTF) ปี 2568 Market GIM อยู่ที่ 8.82 ดอลลาร์ต่อบาร์เรล ธุรกิจปิโตรเคมียังถูกกดดันจากอุปทานส่วนเกินในเอเชีย และกำไรบัญชีเหวี่ยงตามกำไรขาดทุนสต็อกน้ำมัน",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายจ่ายปันผลอย่างเป็นทางการจากแหล่งที่ค้นได้ในรอบนี้",
+  "dividend_frequency": "irregular",
+  "dividend_notes_th": "หลายปีที่ผ่านมาจ่ายปันผลน้อยมาก เว็บรวบรวมข้อมูลระบุว่าจ่าย 0.01 บาทต่อหุ้นทั้งงวดปี 2567 และ 2568 ทั้งที่ปี 2568 ขาดทุนสุทธิ 3,571 ล้านบาท ตัวเลขนี้ควรตรวจกับประกาศบริษัทอีกครั้ง",
+  "analysis_th": "IRPC ขาดทุนต่อเนื่องในปี 2567 และ 2568 จากค่าการกลั่นที่ต่ำ ขาดทุนสต็อก และค่าเสื่อมราคาจากโครงการ UCF แต่ปี 2569 พลิกกลับเป็นกำไรชัดเจน 9 เดือนแรกกำไรสุทธิ 15,360 ล้านบาท เพราะส่วนต่างดีเซลกว้างขึ้นมาก จุดอ่อนคือธุรกิจปิโตรเคมีที่ส่วนต่าง PTF ไตรมาส 3 เหลือเพียง 1.87 ดอลลาร์ต่อบาร์เรล บริษัทพยายามหารายได้จากสินทรัพย์ที่มี เช่น ที่ดินและท่าเรือ ภายใต้กลยุทธ์ 4R สิ่งที่ต้องติดตามคือกำไรจะยืนได้หรือไม่เมื่อส่วนต่างดีเซลกลับสู่ระดับปกติ",
+  "recent_th": "ไตรมาส 3 ปี 2569 กำไรสุทธิ 4,550 ล้านบาท Market GRM 16.47 ดอลลาร์ต่อบาร์เรล และ Market GIM 19.29 ดอลลาร์ต่อบาร์เรล 9 เดือนแรกรายได้จากการขายสุทธิ 226,771 ล้านบาท EBITDA 28,944 ล้านบาท บริษัทขายหุ้น 40% ใน WHAIER ให้ WHAID มูลค่า 896 ล้านบาท เสร็จในไตรมาส 1 ปี 2569",
+  "sources": [
+    {
+      "title": "Naewna: IRPC 2025 results, net sales 232,671 MB, net loss 3,571 MB",
+      "url": "https://www.naewna.com/business/948110",
+      "date": "2026-02"
+    },
+    {
+      "title": "Khaosod: IRPC 2025 Market GIM 8.82 $/bbl",
+      "url": "https://www.khaosod.co.th/economics/news_10143744",
+      "date": "2026-02"
+    },
+    {
+      "title": "Thaipost: IRPC 4R strategy, WHAIER sale",
+      "url": "https://www.thaipost.net/economy-news/950136/",
+      "date": "2026-02"
+    },
+    {
+      "title": "PPTV: IRPC 9M2026 results",
+      "url": "https://www.pptvhd36.com/news/Wealth/286940",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: IRPC 3Q26 GRM, GIM, PTF",
+      "url": "https://www.kaohooninternational.com/markets/594222",
+      "date": "2026-11"
+    },
+    {
+      "title": "Thansettakij: IRPC 9M2025 depreciation from UCF",
+      "url": "https://www.thansettakij.com/social-biz/643318",
+      "date": "2025-11"
+    },
+    {
+      "title": "StockAnalysis.com (ข้อมูล S&P Global Market Intelligence): IRPC revenue by geography",
+      "url": "https://stockanalysis.com/quote/bkk/IRPC/financials/metrics",
+      "date": "2026"
+    },
+    {
+      "title": "Panphol: IRPC dividend table",
+      "url": "https://aio.panphol.com/stock/IRPC/dividend",
+      "date": "2026"
+    }
+  ],
+  "confidence": "low",
+  "gaps": "ไม่พบรายได้แยกธุรกิจปิโตรเลียม ปิโตรเคมี และสาธารณูปโภค ปี 2568 หรือ 9M2569 (StockAnalysis รายงานเป็นส่วนงานเดียว) จึงใส่ segments เป็น null ไม่พบนโยบายปันผลอย่างเป็นทางการ ข้อมูลปันผล 0.01 บาทมาจากเว็บรวบรวมข้อมูล ยังไม่ได้ยืนยันจากประกาศบริษัท"
+}

@@ -1,0 +1,86 @@
+{
+  "symbol": "GPSC",
+  "name_th": "บริษัท โกลบอล เพาเวอร์ ซินเนอร์ยี่ จำกัด (มหาชน)",
+  "name_en": "Global Power Synergy Public Company Limited",
+  "set_industry": "Resources",
+  "set_sector": "Energy & Utilities",
+  "business_th": "GPSC เป็นแกนนำธุรกิจไฟฟ้าของกลุ่ม ปตท. ผลิตและขายไฟฟ้า ไอน้ำ และน้ำเพื่ออุตสาหกรรม ลูกค้าคือ กฟผ. และโรงงานอุตสาหกรรม รายได้ส่วนใหญ่มาจากโรงไฟฟ้า SPP แบบผลิตไฟและไอน้ำร่วมกัน รองลงมาคือโรงไฟฟ้า IPP นอกจากนี้ยังรับส่วนแบ่งกำไรจากโรงไฟฟ้าที่ร่วมลงทุน เช่น เขื่อนไซยะบุรี (XPCL) ในลาว และโครงการลมนอกชายฝั่งในไต้หวัน",
+  "segments": {
+    "period": "FY2025",
+    "basis": "revenue",
+    "unit": "THB million",
+    "items": [
+      {
+        "name_th": "โรงไฟฟ้าขนาดเล็ก (SPP) ไฟฟ้าและไอน้ำ",
+        "name_en": "Small Power Producer (SPP)",
+        "value": 62380.0,
+        "share_pct": 73.46
+      },
+      {
+        "name_th": "โรงไฟฟ้าขนาดใหญ่ (IPP)",
+        "name_en": "Independent Power Producer (IPP)",
+        "value": 20980.0,
+        "share_pct": 24.71
+      },
+      {
+        "name_th": "อื่น ๆ",
+        "name_en": "Others",
+        "value": 1560.0,
+        "share_pct": 1.84
+      }
+    ],
+    "note_th": "ตัวเลขตามส่วนงานมาจากฐานข้อมูล S&P Global ที่ stockanalysis.com แสดงเป็นหน่วยพันล้านบาทแล้วแปลงเป็นล้านบาท รวม 84,920 ล้านบาท ใกล้กับรายได้รวมที่บริษัทรายงาน 84,916 ล้านบาท ไม่ได้แยกยอดไฟฟ้า ไอน้ำ และน้ำออกจากกัน ส่วนแบ่งกำไรจากบริษัทร่วมและการร่วมค้า 1,579 ล้านบาทไม่ได้อยู่ในตารางนี้"
+  },
+  "segments_extra": null,
+  "geography": null,
+  "revenue_drivers_th": "รายได้ SPP เคลื่อนตามค่า Ft และราคาขายไอน้ำที่ผูกกับราคาพลังงาน แต่กำไรขึ้นกับว่าราคาขายตามต้นทุนก๊าซทันหรือไม่ ไตรมาส 3/2569 ราคาก๊าซขึ้น 28% เป็น 396 บาทต่อล้านบีทียู กำไรขั้นต้น SPP จึงลดลง 20% ฝั่ง IPP ได้ค่าความพร้อมจ่ายเป็นหลัก กำไรขั้นต้น IPP ไตรมาสเดียวกันโต 26% จาก GHECO-One ปี 2568 รายได้ลดลงเพราะสัญญาซื้อขายไฟของ GSPP3 และ GSPP11 เฟส 1 หมดอายุ ส่วนแบ่งกำไรจาก XPCL ขึ้นกับปริมาณน้ำ",
+  "dividend_policy_th": "ไม่พบข้อความนโยบายปันผลที่เป็นตัวเลขในแหล่งที่ตรวจสอบ ในอดีตบริษัทแจ้งว่าปันผลปี 2561 และปี 2566 คิดเป็นราวร้อยละ 56 ของกำไรสุทธิงบการเงินรวม",
+  "dividend_frequency": "semiannual",
+  "dividend_notes_th": "ผลงานปี 2568 จ่ายรวมหุ้นละ 1.45 บาท แบ่งเป็นปันผลระหว่างกาล 0.50 บาท จ่ายเดือนกันยายน 2568 และงวดครึ่งปีหลัง 0.95 บาท จ่าย 22 เมษายน 2569 ผลงานครึ่งแรกปี 2569 ประกาศปันผลระหว่างกาล 0.55 บาท",
+  "analysis_th": "กำไรสุทธิปี 2568 โต 58% เป็น 6,399 ล้านบาท ทั้งที่รายได้ลดลง 6% เพราะมีกำไรจากการขายหุ้น AEPL 788 ล้านบาท กำไรทางบัญชีจากการซื้อหุ้น RPCL เพิ่ม 515 ล้านบาท และส่วนแบ่งกำไรบริษัทร่วมที่โต 220% กำไรส่วนหนึ่งจึงมาจากการบริหารพอร์ต ไม่ใช่ธุรกิจหลักล้วน ด้านบวกคือหนี้ลดลงต่อเนื่อง หนี้สุทธิต่อทุนเหลือ 0.69 เท่า ณ ไตรมาส 3/2569 ความเสี่ยงหลักคือมาร์จิ้น SPP เมื่อราคาก๊าซขึ้นเร็วกว่าค่า Ft สิ่งที่ต้องติดตามคือการลงทุนตามแผน PDP ฉบับใหม่และธุรกิจไฟฟ้าสำหรับดาต้าเซ็นเตอร์",
+  "recent_th": "ไตรมาส 1/2569 กำไร 1,720 ล้านบาท โต 51% ไตรมาส 2/2569 กำไร 1,819 ล้านบาท ไตรมาส 3/2569 กำไร 1,592 ล้านบาท ลดลง 9% เพราะต้นทุนก๊าซ รวม 9 เดือนกำไร 5,130 ล้านบาท โต 5% จากน้ำในเขื่อนไซยะบุรีและกังหันลม CFXD ที่พร้อมใช้งานมากขึ้น ไตรมาส 3 ยังมีกำไรก่อนภาษี 257 ล้านบาทจากการขายหุ้น 90% ใน Sheng Yang Energy ที่ไต้หวัน",
+  "sources": [
+    {
+      "title": "Kaohoon International: GPSC Reports 58% Surge in 2025 Earnings, Announcing THB0.95 Dividend",
+      "url": "https://www.kaohooninternational.com/markets/576791",
+      "date": "2026-02"
+    },
+    {
+      "title": "stockanalysis.com: GPSC revenue by segment (S&P Global data)",
+      "url": "https://stockanalysis.com/quote/bkk/GPSC/financials/metrics",
+      "date": "2026-04"
+    },
+    {
+      "title": "Kaohoon International: GPSC Records THB1.6 Billion of Profit in 3Q26",
+      "url": "https://www.kaohooninternational.com/markets/594030",
+      "date": "2026-11"
+    },
+    {
+      "title": "Mitihoon: GPSC 9M profit of THB 5,130 million",
+      "url": "https://www.mitihoon.com/?p=693056",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kaohoon International: GPSC 2Q26 net profit, THB0.55 interim dividend",
+      "url": "https://www.kaohooninternational.com/markets/588150",
+      "date": "2026-08"
+    },
+    {
+      "title": "Thansettakij: GPSC 2025 profit 6.39 billion, dividend 1.45 baht",
+      "url": "https://www.thansettakij.com/economy/energy/651499",
+      "date": "2026-02"
+    },
+    {
+      "title": "GuruFocus: GPSC dividend history",
+      "url": "https://www.gurufocus.com/stock/BKK:GPSC/dividend",
+      "date": "2026-07"
+    },
+    {
+      "title": "MarketScreener: GPSC proposes 2023 dividend (about 56% of consolidated net profit)",
+      "url": "https://ca.marketscreener.com/quote/stock/GLOBAL-POWER-SYNERGY-26287779/news/Global-Power-Synergy-Public-Company-Limited-Proposes-Dividend-Payment-for-the-Year-2023-Payable-on-45924083",
+      "date": "2024-02"
+    }
+  ],
+  "confidence": "medium",
+  "gaps": "ตารางรายได้แยก SPP/IPP มาจากฐานข้อมูลบุคคลที่สาม ยังไม่ได้เทียบกับหมายเหตุส่วนงานใน 56-1 One Report 2568 ไม่พบรายได้แยกไฟฟ้า ไอน้ำ และน้ำเพื่ออุตสาหกรรม และไม่พบตาราง 9M2026 ไม่พบข้อความนโยบายปันผลอย่างเป็นทางการ"
+}
