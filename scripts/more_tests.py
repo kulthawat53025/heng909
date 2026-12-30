@@ -58,7 +58,7 @@ def weekly(names, r, each, O, H, n, goal=None, luck=0):
         res["luck"] = float((z - 1 < res["ret"]).mean())
     return res, x
 
-def cheapest(data, r, worth, rate):
+def cheapest(data, r, worth, rate, years=None):
     """ทุกสัปดาห์ เรียงหุ้นที่ผ่านด่านงบจากถูกไปแพงตามสูตร ใช้ราคาปิดของสัปดาห์ก่อนกับงบปี ดอกเบี้ย และค่าเงินที่รู้แล้ว"""
     P = prices(data, next(iter(data.values()))[1], 1)
     A = {s: table(x["annual"]) for s, (_, x) in data.items()}
@@ -69,6 +69,7 @@ def cheapest(data, r, worth, rate):
         for s in ok:
             a, x = A[s], data[s][1]
             a = a[[c for c in a.columns if pd.Timestamp(c) + then.LAG <= d]]
+            a = a.iloc[:, -years:] if years else a
             i = fv.inputs(a, pd.DataFrame(), get(a, "Ordinary Shares Number"), then.rate(x, buy), dividends(x, d))
             v = i and worth(i["b"], i["e"], i["pay"], rate(buy))
             if v and v > 0:

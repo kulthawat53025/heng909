@@ -196,10 +196,11 @@ def choose(df):
             break
     return out
 
-def backtest(data, tdex, cost=0.0025):
+def backtest(data, tdex, cost=0.0025, start="2024-05-06", years=None):
     """เดินหน้าทีละสัปดาห์ ใช้ราคาปิดของสัปดาห์ก่อนกับงบปีที่ออกแล้ว (นับ 4 เดือนหลังสิ้นปี) เลือก 8 ตัว ซื้อที่ราคาเปิดต้นสัปดาห์ถัดไป แล้วเปลี่ยนชุดที่ราคาเปิดของสัปดาห์ต่อไป
     รวมปันผลที่ขึ้น XD ระหว่างถือ หักค่าซื้อขายตามจำนวนหุ้นที่เปลี่ยนจริง เทียบกับ TDEX และการถือทุกตัวเท่ากัน
     data มาจาก then.load() ใช้รายชื่อ SET100 และค่าเงินของสัปดาห์นั้น ไม่มีงบไตรมาสย้อนหลังพอ จึงใช้แค่งบปี
+    years จำกัดให้ใช้งบล่าสุดกี่ปี ไม่ใส่คือใช้ทุกปีที่มี
     คืน (ตารางผลรายสัปดาห์, ผลตอบแทนรายหุ้นของทุกตัวที่มีสิทธิ์ถูกเลือกในสัปดาห์นั้น)"""
     import then
     both = {s: x for s, (_, x) in data.items()} | {"TDEX": tdex}
@@ -208,7 +209,7 @@ def backtest(data, tdex, cost=0.0025):
     P.index, O.index = monday(P.index), monday(O.index)
     A = {s: (table(x["annual"]), c["sector"], x) for s, (c, x) in data.items()}
     xd = {s: [(pd.Timestamp(d["date"]), d["amount"]) for d in x["dividends"]] for s, x in both.items()}
-    days, res, each, held = P.index[P.index >= "2024-05-06"], [], {}, set()
+    days, res, each, held = P.index[P.index >= start], [], {}, set()
     none = pd.DataFrame()
     for i, d in enumerate(days[:-1]):
         buy, sell = days[i + 1], days[i + 2] if i + 2 < len(days) else None
@@ -219,6 +220,7 @@ def backtest(data, tdex, cost=0.0025):
             if s not in inside:
                 continue
             a = a[[c for c in a.columns if pd.Timestamp(c) + pd.Timedelta(days=120) <= d]] if not a.empty else a
+            a = a.iloc[:, -years:] if years else a
             px = P[s].loc[:d].dropna()
             sh = get(a, "Ordinary Shares Number") if a.shape[1] >= 2 else None
             if not sh or len(px) < 53 or px.index[-1] != d or "Net Income" not in a.index:
@@ -263,12 +265,12 @@ def summary(r, each, draws=5000):
             "years": {str(y): {k: round(total(g[k]), 4) for k in ("pick", "all", "tdex", "failed")} for y, g in r.groupby(r.index.year)},
             "list": [[str(d.date()), round(float(x["pick"]), 5), round(float(x["tdex"]), 5), round(float(x["all"]), 5), x["names"]] for d, x in r.iterrows()]}
 
-def fetch_tdex():
+def fetch_tdex(period="4y"):
     """กองทุน TDEX แทนตลาด ราคาเปิดและปิดรายสัปดาห์กับปันผล Yahoo บางครั้งส่งปันผลก้อนเดียวกันมาสองวัน จึงตัดตัวซ้ำ"""
     import yfinance as yf
     from fetch_financials import retry, weekly_bars
     def pull():
-        h = yf.Ticker("TDEX.BK").history(period="4y", interval="1wk", auto_adjust=False)
+        h = yf.Ticker("TDEX.BK").history(period=period, interval="1wk", auto_adjust=False)
         dv = yf.Ticker("TDEX.BK").dividends
         if h is None or h.empty:
             raise RuntimeError("ไม่มีราคา TDEX")
