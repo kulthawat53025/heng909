@@ -11,7 +11,7 @@ import math, os
 import numpy as np
 import pandas as pd
 import fair_value as fv
-from weekly_picks import ROOT, backtest, baht_rate, bars, dividends, fetch_tdex, get, load, save, table, testable, usdthb
+from weekly_picks import ROOT, backtest, baht_rate, bars, dividends, fetch_tdex, get, load, save, table, usdthb
 
 OUT = os.path.join(ROOT, "public", "data", "tests.json")
 COST, GOAL, TAX, MONTHLY = 0.0025, 0.01, 0.10, 10000
@@ -191,7 +191,7 @@ def saving(data, tdex, end):
     return out
 
 def main():
-    data, tdex = testable(load()), fetch_tdex()
+    data, tdex = load(), fetch_tdex()
     r, each = backtest(data, tdex, COST)
     O, H = prices(data, tdex, 2), prices(data, tdex, 3)
     end = pd.Timestamp(max(x["technical"]["date"] for _, x in data.values() if x.get("technical")))

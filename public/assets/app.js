@@ -335,7 +335,7 @@ async function company(sym) {
       ${r && r.dividend_notes_th ? `<p>${esc(r.dividend_notes_th)}</p>` : ''}
     </div><div>
       <h3>เงินปันผลต่อหุ้นที่จ่ายในแต่ละปี (บาท)</h3>
-      ${divYears.length ? '<svg class="chart" id="chDiv"></svg><p class="note">นับตามปีที่จ่ายเงินจริง ปันผลของผลงานปีหนึ่งมักจ่ายในเดือนเมษายนถึงพฤษภาคมของปีถัดไป ตัวเลขปรับตามการแตกพาร์และหุ้นปันผลแล้ว</p>' : '<p class="muted">ไม่พบประวัติการจ่ายปันผลใน Yahoo Finance</p>'}
+      ${divYears.length ? '<svg class="chart" id="chDiv"></svg><p class="note">นับตามปีที่จ่ายเงินจริง ปันผลของผลงานปีหนึ่งมักจ่ายในเดือนเมษายนถึงพฤษภาคมของปีถัดไป ตัวเลขปรับตามการแตกพาร์และหุ้นปันผลแล้ว</p>' + (c.since ? `<p class="note">แสดงเฉพาะปันผลหลังเริ่มซื้อขายเป็นบริษัทใหม่เมื่อ ${esc(thDate(c.since))}</p>` : '') : '<p class="muted">ไม่พบประวัติการจ่ายปันผลใน Yahoo Finance</p>'}
     </div></div>
     ${fin && fin.dividends.length ? `<details><summary>รายการจ่ายปันผล ${Math.min(fin.dividends.length, 20)} ครั้งล่าสุด</summary><div class="scroll"><table><thead><tr><th>วันขึ้นเครื่องหมาย XD</th><th>บาทต่อหุ้น</th></tr></thead><tbody>${fin.dividends.slice(-20).reverse().map(d => `<tr><td>${esc(d.date)}</td><td>${nf(d.amount, 4)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
   </div>
@@ -360,6 +360,7 @@ async function company(sym) {
     <p class="legend"><span><i class="cup"></i>ปิดสูงกว่าเปิด</span><span><i class="cdn"></i>ปิดต่ำกว่าเปิด</span><span><i style="background:var(--bar)"></i>ปริมาณซื้อขาย</span></p>
     <svg class="chart" id="chPx" role="img" aria-label="กราฟแท่งเทียนรายสัปดาห์ของ ${esc(sym)}"></svg>
     <h3>ตารางราคารายสัปดาห์</h3><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>เปิด</th><th>สูงสุด</th><th>ต่ำสุด</th><th>ปิด</th><th>เปลี่ยนแปลง</th><th>ปริมาณ (ล้านหุ้น)</th></tr></thead><tbody>${bars.slice(-12).reverse().map((b, i) => { const p = bars[bars.length - 2 - i], ch = p ? b[1] / p[1] - 1 : null; return `<tr><td>${esc(thDate(b[0]))}</td><td>${x2(b[2])}</td><td>${x2(b[3])}</td><td>${x2(b[4])}</td><td>${x2(b[1])}</td><td class="${sgn(ch)}">${pct(ch)}</td><td>${nf(b[5] / 1e6, 1)}</td></tr>`; }).join('')}</tbody></table></div>
+    ${c.since ? `<p class="note">หุ้นนี้เป็นบริษัทใหม่จากการควบรวม เริ่มซื้อขายวันที่ ${esc(thDate(c.since))} กราฟจึงเริ่มที่สัปดาห์นั้น แท่งที่ห่างกันหลายสัปดาห์คือช่วงที่ Yahoo Finance ไม่มีราคา</p>` : ''}
     <p class="note">หนึ่งแท่งคือหนึ่งสัปดาห์ แท่งล่าสุดอาจยังไม่จบสัปดาห์ ราคาเป็นบาทและยังไม่ปรับเงินปันผล ตารางแสดง 12 สัปดาห์ล่าสุด</p>` : '<p class="muted">ไม่มีข้อมูลราคาย้อนหลัง</p>'}</div>
 
   <div class="sec" id="s-an"><h2>อ่านธุรกิจนี้อย่างไร</h2>

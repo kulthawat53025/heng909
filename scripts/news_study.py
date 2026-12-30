@@ -83,6 +83,9 @@ def main(argv):
         return got
     heads = cached(0, lambda: collect(factors, dt.date.today()))
     px = cached(1, lambda: prices(sorted(sens)))
+    for c in w.read(os.path.join(w.ROOT, "data", "set100.json")):
+        if c.get("since") and c["symbol"] in px:       # ราคาก่อนจดทะเบียนใหม่เป็นของหุ้นอีกตัว
+            px.loc[:c["since"], c["symbol"]] = np.nan
     ret = np.log(px).diff().where(px.diff().ne(0) | (px.rolling(3).std() > 0))     # ช่วงหยุดซื้อขายราคานิ่ง ไม่นับ
     mkt = ret.pop("TDEX")
     ret, mkt = ret[mkt.notna()].iloc[-500:], mkt.dropna().iloc[-500:]

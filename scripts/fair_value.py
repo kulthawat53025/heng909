@@ -13,7 +13,7 @@ Francis, Olsson และ Oswald (Journal of Accounting Research 2000) พบว
 import datetime as dt, math, os, sys
 import numpy as np
 import pandas as pd
-from weekly_picks import BANKS, ROOT, audit, baht_rate, bars, dividends, get, load, read, save, table, testable, ttm, usdthb
+from weekly_picks import BANKS, ROOT, audit, baht_rate, bars, dividends, get, load, read, save, table, ttm, usdthb
 
 OUT = os.path.join(ROOT, "public", "data", "fair.json")
 RF, ERP, RATE_DATE = 0.0202, 0.0630, "2026-12-30"     # tradingeconomics.com 30 ธ.ค. 2026, Damodaran ม.ค. 2026 (Thailand Baa1)
@@ -195,7 +195,7 @@ def main():
                 "next": [{k: z[k] for k in ("symbol", "score", "part", "price", "fair", "gap", "yield", "steadyYield", "payout", "set50", "swing")} for z in c[:8]]}
     out = {"asOf": as_of, "rate": {"rf": RF, "erp": ERP, "r": R, "date": RATE_DATE}, "median": float(ratio.median()), "miss": float((ratio - 1).abs().median()), "cheap": int((ratio > 1).sum()), "count": len(ok),
            "rows": {s: {"v": round(r["v"], 2), "lo": round(r["lo"], 2), "hi": round(r["hi"], 2), "gap": r["gap"], "b": r["i"]["b"], "e": r["i"]["e"], "pay": r["i"]["pay"], "swing": r["i"]["swing"]} if r["v"] else {"v": None} for s, r in rows.items()},
-           "dividend": pick, "test": history_test(testable(data)) if "--test" in sys.argv else old.get("test")}
+           "dividend": pick, "test": history_test(data) if "--test" in sys.argv else old.get("test")}
     save(clean(out), OUT)
     print(as_of, "ประเมินได้", len(ok), "ถูกกว่าสูตร", out["cheap"], "ค่ากลาง", round(out["median"], 2), "หุ้นปันผล", pick and pick["symbol"], "ทดสอบ", out["test"])
 

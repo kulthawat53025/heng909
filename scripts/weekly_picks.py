@@ -279,11 +279,6 @@ def fetch_tdex():
             out.append({"date": d, "amount": float(v)})
     return {"priceWeekly": weekly_bars(h), "dividends": out}
 
-MERGED = {"BANPU"}      # บริษัทใหม่จากการควบกับ BPP เมื่อ ส.ค. 2026 ราคาก่อนหน้านั้นที่ Yahoo ให้ไม่ตรงกับ BANPU เดิม จึงไม่ใช้ในการทดสอบย้อนหลัง
-
-def testable(data):
-    return {s: v for s, v in data.items() if s not in MERGED}
-
 def load():
     return {c["symbol"]: (c, read("public", "data", "fin", c["symbol"] + ".json")) for c in read("data", "set100.json")}
 
@@ -395,7 +390,7 @@ def save(out, path=OUT):
 if __name__ == "__main__":
     data = load()
     if "--test" in sys.argv:
-        r, each = backtest(testable(data), fetch_tdex())
+        r, each = backtest(data, fetch_tdex())
         test = summary(r, each)
         print(json.dumps({k: v for k, v in test.items() if k != "list"}, ensure_ascii=False, indent=1), "turnover", round(r["turn"].mean(), 2), "IC", round(r["ic"].mean(), 3))
         save(test, TEST)

@@ -194,6 +194,28 @@ def weekly_bars(h):
             out.append([mon, round(c, 3), round(o, 3), round(hi, 3), round(lo, 3), v])
     return out
 
+def relisted(d, c, old=None):
+    """หุ้นที่เพิ่งจดทะเบียนใหม่หลังควบรวม Yahoo ต่อราคาและปันผลของหุ้นอีกตัวไว้ข้างหน้า ตัดทุกอย่างก่อนวันซื้อขายวันแรก (since ใน data/set100.json)
+    สัปดาห์แรกใช้ firstWeek เพราะแท่งจาก Yahoo ปนราคาหุ้นเก่า"""
+    if not c.get("since"):
+        return d
+    mon = c["firstWeek"][0]
+    bars = {p[0]: p for p in ((old or {}).get("priceWeekly") or []) + d["priceWeekly"] if p[0] > mon}      # สัปดาห์ที่ Yahoo ทำหายไปใช้ของเดิม
+    d["priceWeekly"] = [c["firstWeek"]] + [bars[k] for k in sorted(bars)]
+    d["dividends"] = [x for x in d["dividends"] if x["date"] >= c["since"]]
+    d["dividendsByYear"] = {}
+    for x in d["dividends"]:
+        d["dividendsByYear"][x["date"][:4]] = round(d["dividendsByYear"].get(x["date"][:4], 0) + x["amount"], 4)
+    q, year = d["quote"], pd.Timestamp.today() - pd.Timedelta(days=365)
+    q["dividend12m"] = round(sum(x["amount"] for x in d["dividends"] if pd.Timestamp(x["date"]) >= year), 4)
+    q["dividendYield"] = ratio(q["dividend12m"], q["price"]) if q["price"] else None
+    if pd.Timestamp(c["since"]) > year:
+        q["high52"] = q["low52"] = None      # ซื้อขายยังไม่ครบ 52 สัปดาห์
+    for r in d["ratios"]:
+        if r["period"][:4] <= c["since"][:4]:
+            r["dps"] = r["payout"] = None
+    return d
+
 def fetch_weekly(sym):
     def get():
         bars = weekly_bars(yf.Ticker(sym + ".BK").history(period="10y", interval="1wk", auto_adjust=False))
@@ -302,7 +324,7 @@ def main():
                     raise RuntimeError("empty")
                 if old and old.get("technical"):
                     new["technical"] = old["technical"]
-                d, in_row = new, 0
+                d, in_row = relisted(new, c, old), 0
                 ok.append(s)
                 if stale:
                     print(f"{s}: ใช้ข้อมูลเดิมของ {', '.join(stale)}")
@@ -316,7 +338,8 @@ def main():
             if d:
                 d["technical"] = block
                 if rsi_only:
-                    d["priceWeekly"] = fetch_weekly(s)
+                    before, d["priceWeekly"] = {"priceWeekly": d["priceWeekly"]}, fetch_weekly(s)
+                    relisted(d, c, before)
                 rsi_ok.append(s)
         except Exception as e:
             rsi_failed.append(f"{s}: {e}")

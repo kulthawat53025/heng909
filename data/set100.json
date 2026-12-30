@@ -247,7 +247,16 @@
   "sector": "Energy & Utilities",
   "sector_th": "พลังงานและสาธารณูปโภค",
   "industry": "Resources",
-  "set50": true
+  "set50": true,
+  "since": "2026-08-04",
+  "firstWeek": [
+   "2026-08-03",
+   15.0,
+   15.2,
+   15.3,
+   14.8,
+   60786200
+  ]
  },
  {
   "symbol": "BCP",
