@@ -3,7 +3,7 @@
 
 ใช้:  python scripts/fetch_financials.py            ดึงทุกตัว
       python scripts/fetch_financials.py PTT KBANK  ดึงเฉพาะบางตัว
-      python scripts/fetch_financials.py --rsi      ดึงเฉพาะราคารายวันเพื่อคำนวณ RSI (เร็วกว่า ใช้ร่วมกับชื่อหุ้นได้)
+      python scripts/fetch_financials.py --rsi      ดึงเฉพาะราคา เพื่อคำนวณ RSI และกราฟแท่งเทียน (เร็วกว่า ใช้ร่วมกับชื่อหุ้นได้)
 
 ไฟล์ที่ได้:
   public/data/fin/<SYMBOL>.json   ข้อมูลรายบริษัท (งบปี งบไตรมาส ปันผล ราคาย้อนหลัง อัตราส่วน)
@@ -176,6 +176,32 @@ def fetch_rsi(sym):
     return rsi_block([(pd.Timestamp(d).date(), num(r.get("High")), num(r.get("Close")), num(r.get("Volume")))
                       for d, r in h.iterrows()])
 
+def weekly_bars(h):
+    """แท่งรายสัปดาห์ [วันจันทร์, ปิด, เปิด, สูง, ต่ำ, ปริมาณ] ถ้า Yahoo ส่งวันล่าสุดแยกมาเป็นอีกแท่งให้รวมเข้าสัปดาห์เดียวกัน"""
+    out = []
+    for d, r in (h.iterrows() if h is not None else ()):
+        o, hi, lo, c = (num(r.get(k)) for k in ("Open", "High", "Low", "Close"))
+        if c is None:
+            continue
+        o, hi, lo = o or c, max(x for x in (o, hi, c) if x), min(x for x in (o, lo, c) if x)
+        day = pd.Timestamp(d).date()
+        mon = str(day - dt.timedelta(days=day.weekday()))
+        v = int(num(r.get("Volume")) or 0)
+        if out and out[-1][0] == mon:
+            p = out[-1]
+            out[-1] = [mon, round(c, 3), p[2], round(max(p[3], hi), 3), round(min(p[4], lo), 3), max(p[5], v)]
+        else:
+            out.append([mon, round(c, 3), round(o, 3), round(hi, 3), round(lo, 3), v])
+    return out
+
+def fetch_weekly(sym):
+    def get():
+        bars = weekly_bars(yf.Ticker(sym + ".BK").history(period="10y", interval="1wk", auto_adjust=False))
+        if not bars:
+            raise RuntimeError("ไม่มีราคารายสัปดาห์")
+        return bars[-520:]
+    return retry(get)
+
 def fetch(sym, old=None):
     """ดึงงบ ปันผล และราคารายสัปดาห์ ส่วนไหน Yahoo ส่งมาว่างใช้ของเดิมจาก old"""
     old = old or {}
@@ -192,12 +218,7 @@ def fetch(sym, old=None):
             stale.append(f"{group}.{part}")
             return prev
         return new
-    weekly = []
-    if hist is not None and not hist.empty:
-        for d, r in hist.iterrows():
-            c = num(r.get("Close"))
-            if c is not None:
-                weekly.append([str(pd.Timestamp(d).date()), round(c, 3)])
+    weekly = weekly_bars(hist)
     divs = [{"date": str(pd.Timestamp(d).date()), "amount": round(float(v), 4)} for d, v in dv.items()] if dv is not None else []
     if not weekly and old.get("priceWeekly"):
         stale.append("price")
@@ -290,6 +311,8 @@ def main():
             block = fetch_rsi(s)
             if d:
                 d["technical"] = block
+                if rsi_only:
+                    d["priceWeekly"] = fetch_weekly(s)
                 rsi_ok.append(s)
         except Exception as e:
             rsi_failed.append(f"{s}: {e}")

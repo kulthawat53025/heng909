@@ -1,0 +1,56 @@
+name: Watch news
+
+# ดึงข่าวทุกชั่วโมง 07:03 ถึง 22:03 น. เวลาไทย จับคู่กับปัจจัยและหุ้น แล้วส่งอีเมลแจ้งเตือน
+# รอบแรกหลัง 08:00 น. ของวันจะส่งสรุปเช้าด้วย GitHub อาจเริ่มช้ากว่าเวลาที่ตั้งได้หลายนาที
+on:
+  schedule:
+    - cron: "3 0-15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-news
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      ALERT_TO: ${{ secrets.ALERT_TO }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NEWS_MODEL: ${{ vars.NEWS_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install "anthropic>=2.25"; fi
+
+      - name: Watch news
+        run: python scripts/watch_news.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "set100-bot"
+          git config user.email "set100-bot@users.noreply.github.com"
+          git add public/data/news.json data/news_seen.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            # คำนำหน้านี้บอก Cloudflare Pages ไม่ต้อง build เพราะแผนฟรีได้ 500 ครั้งต่อเดือน
+            # หน้าข่าวอ่านไฟล์จาก GitHub โดยตรงอยู่แล้ว
+            git commit -m "[CF-Pages-Skip] news: $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+            exit 1
+          fi

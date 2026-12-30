@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isNum = v => typeof v === 'number' && isFinite(v);
-const nf = (v, d = 0) => isNum(v) ? v.toLocaleString('th-TH', {maximumFractionDigits: d, minimumFractionDigits: d}) : '–';
+const nf = (v, d = 0) => isNum(v) ? (Math.abs(v) < 0.5 / 10 ** d ? 0 : v).toLocaleString('th-TH', {maximumFractionDigits: d, minimumFractionDigits: d}) : '–';
 const mil = v => isNum(v) ? nf(v / 1e6, Math.abs(v) < 1e8 ? 1 : 0) : '–';
 const pct = (v, d = 1) => isNum(v) ? nf(v * 100, d) + '%' : '–';
 const sgn = v => isNum(v) ? (v > 0 ? 'up' : v < 0 ? 'down' : '') : '';
@@ -47,21 +47,21 @@ function barChart(svg, labels, series, unit) {
   if (!svg.dataset.h) { svg.dataset.h = 1; hoverTips(svg); }
   const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
 }
-function lineChart(svg, pts) {
+function lineChart(svg, pts, unit = 'บาท') {
   const draw = () => {
     const W = svg.clientWidth || 600, H = 220, L = 52, B = 26, T = 10;
     if (pts.length < 2) { svg.innerHTML = ''; return; }
-    const vs = pts.map(p => p[1]); const mx = Math.max(...vs), mn = Math.min(...vs) * 0.97;
+    const vs = pts.map(p => p[1]); const mx = Math.max(...vs), lo = Math.min(...vs), mn = lo > 0 ? lo * 0.97 : lo;
     const x = i => L + (W - L) * i / (pts.length - 1), y = v => T + (H - T - B) * (mx - v) / ((mx - mn) || 1);
     let g = '';
-    for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4; g += `<line class="ax" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(nf(v, v < 20 ? 2 : 0))}</text>`; }
-    let lastY = '';
-    pts.forEach((p, i) => { const yr = p[0].slice(0, 4); if (yr !== lastY && p[0].slice(5, 7) <= '01') { lastY = yr; g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(yr)}</text>`; } });
+    for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4; g += `<line class="ax" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(nf(v, mx < 20 ? 2 : mx < 200 ? 1 : 0))}</text>`; }
+    let lastY = '', lastX = -99;
+    pts.forEach((p, i) => { const yr = p[0].slice(0, 4); if (yr !== lastY && p[0].slice(5, 7) <= '01' && x(i) - lastX > 44) { lastY = yr; lastX = x(i); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(yr)}</text>`; } });
     g += `<polyline fill="none" stroke="var(--slate)" stroke-width="2" points="${pts.map((p, i) => x(i).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ')}"/>`;
-    const lp = pts[pts.length - 1]; g += `<circle cx="${x(pts.length - 1)}" cy="${y(lp[1])}" r="4" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><line id="cross" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>`;
+    const lp = pts[pts.length - 1]; g += `<circle cx="${x(pts.length - 1)}" cy="${y(lp[1])}" r="4" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><line class="cross" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
-    svg.onpointermove = e => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - b.left - L) / (W - L) * (pts.length - 1)))), c = svg.querySelector('#cross'); c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); c.setAttribute('visibility', 'visible'); showTip(thDate(pts[i][0]) + '  ' + x2(pts[i][1]) + ' บาท', b.left + x(i), b.top + y(pts[i][1])); };
-    svg.onpointerleave = () => { svg.querySelector('#cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
+    svg.onpointermove = e => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - b.left - L) / (W - L) * (pts.length - 1)))), c = svg.querySelector('.cross'); c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); c.setAttribute('visibility', 'visible'); showTip(thDate(pts[i][0]) + '  ' + x2(pts[i][1]) + ' ' + unit, b.left + x(i), b.top + y(pts[i][1])); };
+    svg.onpointerleave = () => { svg.querySelector('.cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
   };
   const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
 }
@@ -81,6 +81,30 @@ function rsiStrip(svg, items, on) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
   };
   if (!svg.dataset.h) { svg.dataset.h = 1; hoverTips(svg); }
+  const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
+}
+// แท่งเทียนรายสัปดาห์ แท่งโปร่งคือปิดสูงกว่าเปิด แท่งทึบคือปิดต่ำกว่าเปิด แถวล่างคือปริมาณซื้อขาย
+function candleChart(svg, bars) {
+  const draw = () => {
+    const W = svg.clientWidth || 600, H = W < 600 ? 300 : 380, L = 52, B = 26, T = 10, VH = 48, P = H - B - VH - 12;
+    const mx = Math.max(...bars.map(b => b[3])), mn = Math.min(...bars.map(b => b[4])), vm = Math.max(...bars.map(b => b[5]), 1);
+    const step = (W - L) / bars.length, w = Math.max(1, Math.min(14, step * 0.68)), x = i => L + step * (i + 0.5), y = v => T + (P - T) * (mx - v) / ((mx - mn) || 1);
+    let g = '', last = '', lx = -99;
+    for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4; g += `<line class="ax" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(nf(v, mx < 20 ? 2 : mx < 200 ? 1 : 0))}</text>`; }
+    const long = bars.length > 110;
+    bars.forEach((b, i) => {
+      const t = long ? b[0].slice(0, 4) : b[0].slice(0, 7);
+      if (t !== last) { if (last && x(i) - lx > 56 && x(i) < W - 24) { g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(long ? t : new Date(b[0] + 'T00:00:00').toLocaleDateString('th-TH', {month: 'short', year: '2-digit'}))}</text>`; lx = x(i); } last = t; }
+      const [, c, o, hi, lo, v] = b, up = c >= o, col = up ? 'var(--up)' : 'var(--down)', top = y(Math.max(o, c)), h = Math.max(1, Math.abs(y(o) - y(c)));
+      g += `<path d="M${x(i)} ${y(hi)}V${top}M${x(i)} ${top + h}V${y(lo)}" stroke="${col}"/><rect x="${x(i) - w / 2}" y="${top}" width="${w}" height="${h}" fill="${up && w > 3 ? 'var(--bg)' : col}" stroke="${col}"/><rect x="${x(i) - w / 2}" y="${H - B - VH * v / vm}" width="${w}" height="${VH * v / vm}" fill="var(--bar)" opacity=".6"/>`;
+    });
+    g += `<line class="cross" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
+    svg.onpointermove = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(bars.length - 1, Math.floor((e.clientX - r.left - L) / step))), b = bars[i], c = svg.querySelector('.cross');
+      c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); c.setAttribute('visibility', 'visible');
+      showTip(`${thDate(b[0])}  เปิด ${x2(b[2])}  สูง ${x2(b[3])}  ต่ำ ${x2(b[4])}  ปิด ${x2(b[1])}`, r.left + x(i), r.top + 40); };
+    svg.onpointerleave = () => { svg.querySelector('.cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
+  };
   const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
 }
 const rowsHTML = (items, fmt, hl) => { const mx = Math.max(...items.map(i => Math.abs(i.v || 0)), 1e-9); return `<div class="rows">${items.map((i, k) => `<div class="row"><span>${i.href ? `<a href="#${esc(i.href)}">${esc(i.label)}</a>` : esc(i.label)}</span><span class="track"><span class="fill${hl === k ? ' hl' : ''}" style="width:${(Math.max(i.v || 0, 0) / mx * 100).toFixed(1)}%;display:block"></span></span><span class="v">${esc(fmt(i.v, i))}</span></div>`).join('')}</div>`; };
@@ -233,6 +257,7 @@ async function company(sym) {
   const dby = fin ? fin.dividendsByYear : {};
   const divYears = Object.keys(dby).sort().slice(-12);
   const seg = r && r.segments;
+  const bars = (fin ? fin.priceWeekly : []).map(p => p.length > 2 ? p : [p[0], p[1], p[1], p[1], p[1], 0]);
   const rv = (t, i) => pickRow(t, 'Total Revenue', i) ?? pickRow(t, 'Operating Revenue', i);
   const ni = (t, i) => pickRow(t, 'Net Income Common Stockholders', i) ?? pickRow(t, 'Net Income', i);
   const sec = c.sector;
@@ -298,7 +323,11 @@ async function company(sym) {
     <p class="note">งบรวม ตัวเลขตามที่ Yahoo Finance จัดหมวดไว้ บางบรรทัดอาจรวมหรือแยกต่างจากงบที่บริษัทยื่นต่อตลาดหลักทรัพย์ ธนาคารและบริษัทการเงินจะไม่มีต้นทุนขายหรือกำไรขั้นต้น</p>
   </div>
 
-  <div class="sec" id="s-px"><h2>ราคาหุ้นรายสัปดาห์ 10 ปี</h2>${fin && fin.priceWeekly.length > 1 ? '<svg class="chart" id="chPx"></svg><p class="note">ราคาปิดที่ยังไม่ปรับปันผล</p>' : '<p class="muted">ไม่มีข้อมูลราคาย้อนหลัง</p>'}</div>
+  <div class="sec" id="s-px"><h2>กราฟแท่งเทียนรายสัปดาห์</h2>${bars.length > 1 ? `<div class="tabs" role="group" aria-label="ช่วงเวลา">${[['6 เดือน', 26], ['1 ปี', 52], ['3 ปี', 156], ['5 ปี', 260], ['10 ปี', 520]].filter(([, n], i, a) => !i || bars.length > a[i - 1][1]).map(([t, n]) => `<button data-w="${n}" aria-pressed="${n === 52}">${t}</button>`).join('')}</div>
+    <p class="legend"><span><i class="cup"></i>ปิดสูงกว่าเปิด</span><span><i class="cdn"></i>ปิดต่ำกว่าเปิด</span><span><i style="background:var(--bar)"></i>ปริมาณซื้อขาย</span></p>
+    <svg class="chart" id="chPx" role="img" aria-label="กราฟแท่งเทียนรายสัปดาห์ของ ${esc(sym)}"></svg>
+    <h3>ตารางราคารายสัปดาห์</h3><div class="scroll"><table><thead><tr><th>สัปดาห์ที่เริ่ม</th><th>เปิด</th><th>สูงสุด</th><th>ต่ำสุด</th><th>ปิด</th><th>เปลี่ยนแปลง</th><th>ปริมาณ (ล้านหุ้น)</th></tr></thead><tbody>${bars.slice(-12).reverse().map((b, i) => { const p = bars[bars.length - 2 - i], ch = p ? b[1] / p[1] - 1 : null; return `<tr><td>${esc(thDate(b[0]))}</td><td>${x2(b[2])}</td><td>${x2(b[3])}</td><td>${x2(b[4])}</td><td>${x2(b[1])}</td><td class="${sgn(ch)}">${pct(ch)}</td><td>${nf(b[5] / 1e6, 1)}</td></tr>`; }).join('')}</tbody></table></div>
+    <p class="note">หนึ่งแท่งคือหนึ่งสัปดาห์ แท่งล่าสุดอาจยังไม่จบสัปดาห์ ราคาเป็นบาทและยังไม่ปรับเงินปันผล ตารางแสดง 12 สัปดาห์ล่าสุด</p>` : '<p class="muted">ไม่มีข้อมูลราคาย้อนหลัง</p>'}</div>
 
   <div class="sec" id="s-an"><h2>อ่านธุรกิจนี้อย่างไร</h2>
     ${r ? `<p>${esc(r.analysis_th || '')}</p>${r.recent_th ? `<h3>ความเคลื่อนไหวปี 2569</h3><p>${esc(r.recent_th)}</p>` : ''}` : '<p class="muted">ยังไม่มีบทวิเคราะห์</p>'}
@@ -311,7 +340,10 @@ async function company(sym) {
   document.title = sym + ' ' + (c.name_th || '') + ' · SET100';
   app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.go)?.scrollIntoView({behavior: 'smooth'}); }));
   if (divYears.length) barChart($('#chDiv'), divYears, [{name: 'ปันผล', values: divYears.map(y => dby[y]), color: 'var(--bar)'}], 1);
-  if (fin && fin.priceWeekly.length > 1) lineChart($('#chPx'), fin.priceWeekly);
+  if (bars.length > 1) {
+    let ro = null; const show = n => { if (ro) observers.splice(observers.indexOf(ro), 1)[0].disconnect(); candleChart($('#chPx'), bars.slice(-n)); ro = observers[observers.length - 1]; app.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === n)); };
+    app.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => show(+b.dataset.w))); show(app.querySelector('[data-w="52"]') ? 52 : 26);
+  }
   // performance chart
   const perf = qtr => { const t = qtr ? Q.income : A.income; const per = [...(t.periods || [])].reverse(); const ix = per.map(p => t.periods.indexOf(p));
     $('#chPerf').innerHTML = ''; barChart($('#chPerf'), per.map(p => qtr ? qOf(p) : yearOf(p)), [{name: 'รายได้', values: ix.map(i => rv(t, i)), color: 'var(--bar)'}, {name: 'กำไรสุทธิ', values: ix.map(i => ni(t, i)), color: 'var(--gold)'}], 1e6);
@@ -338,8 +370,41 @@ function watchHTML(sym, d) {
       <p class="small muted">อ้างอิงข้อความ “${esc(p.source.quote)}” ในส่วน <a href="#${esc(sym)}" data-go="${id}">${name}</a></p></li>`; };
   return `<ul class="watch">${[...ps].sort((a, b) => b.certain - a.certain || byStrength(a, b)).map(row).join('')}</ul>`;
 }
+const SRC = {yahoo: ['Yahoo Finance', c => 'https://finance.yahoo.com/quote/' + encodeURIComponent(c)], crack: ['คำนวณจากราคาบน Yahoo Finance', () => 'https://finance.yahoo.com/quote/RB=F'], fred: ['FRED ธนาคารกลางสหรัฐ สาขาเซนต์หลุยส์', c => 'https://fred.stlouisfed.org/series/' + encodeURIComponent(c)], bis: ['ธนาคารเพื่อการชำระหนี้ระหว่างประเทศ (BIS)', () => 'https://data.bis.org/topics/CBPOL']};
+const FREQF = {week: 'รายสัปดาห์', month: 'รายเดือน', quarter: 'รายไตรมาส'};
+function factorChartHTML(f, s) {
+  if (!s || !f.chart) return `<p class="muted">ปัจจัยนี้ไม่มีตัวเลขย้อนหลังที่ดึงฟรีได้ จึงไม่มีกราฟ และติดตามจากข่าวแทน</p>`;
+  const [name, url] = SRC[s.source], last = s.points[s.points.length - 1];
+  return `<h3>${esc(f.chart.name_th)}</h3><p class="muted small">${esc(f.chart.unit_th)} ข้อมูล${FREQF[s.freq]} ล่าสุด ${x2(last[1])} ณ ${esc(thDate(last[0]))}</p>
+    <svg class="chart" id="chF" role="img" aria-label="กราฟ${esc(f.chart.name_th)}"></svg>
+    <p class="note">${f.chart.note_th ? esc(f.chart.note_th) + ' ' : ''}ที่มา <a href="${esc(url(s.code))}" target="_blank" rel="noopener">${name}</a></p>`;
+}
+const VERDICT = {follows: 'ราคาจริงขยับตามที่คาด', unclear: 'ราคาจริงยังไม่เห็นผลชัด', against: 'ราคาจริงเคยขยับสวนทาง'};
+const PER = {week: 'สัปดาห์', month: 'เดือน'};
+const proofHTML = (v, s) => v ? `<p class="small proof ${v.verdict}"><b>${VERDICT[v.verdict]}</b> ใน ${v.big} ${PER[s.freq]}ที่ปัจจัยขยับแรงที่สุด หุ้นไปทางที่คาด ${v.hit} ครั้ง</p>` : '';
+function studyHTML(d, hist) {
+  const all = Object.entries(hist.study).flatMap(([id, x]) => Object.entries(x).map(([sym, v]) => ({f: d.factors.find(y => y.id === id), sym, freq: hist.series[id].freq, ...v}))).filter(v => v.f);
+  if (!all.length) return '';
+  const n = k => all.filter(v => v.verdict === k).length;
+  const tbl = k => `<div class="scroll"><table><thead><tr><th>คู่ที่ทดสอบ</th><th>ไปทางที่คาด</th><th>ขนาดผลต่อหุ้น</th></tr></thead><tbody>${all.filter(v => v.verdict === k).sort((a, b) => Math.abs(b.t) - Math.abs(a.t)).slice(0, 12).map(v => `<tr><td class="name"><a href="${factorHref(v.f, true)}">${esc(v.f.name_th)}</a> กับ <a href="#${esc(v.sym)}">${esc(v.sym)}</a></td><td>${v.hit} จาก ${v.big} ${PER[v.freq]}</td><td class="${sgn(v.move)}">${v.move > 0 ? '+' : ''}${nf(v.move, 1)}%</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="sec" id="study"><h2>ราคาหุ้นขยับตามปัจจัยจริงไหม</h2>
+    <p>เราเอาราคาปัจจัยย้อนหลังมาเทียบกับราคาหุ้นจริง โดยหักส่วนที่หุ้นขยับตามตลาดรวมออกก่อน จาก ${all.length} คู่ที่มีข้อมูลพอ พบว่า ${n('follows')} คู่ขยับตามที่คาดอย่างชัดเจน ${n('unclear')} คู่ยังไม่เห็นผลชัด และ ${n('against')} คู่ขยับสวนทาง</p>
+    <div class="cols"><div><h3>คู่ที่ราคาจริงขยับตามชัดที่สุด</h3>${tbl('follows')}</div><div><h3>คู่ที่ราคาจริงขยับสวนทาง</h3>${n('against') ? tbl('against') : '<p class="muted">ไม่มี</p>'}</div></div>
+    <p class="note">ไปทางที่คาด นับเฉพาะช่วงที่ปัจจัยขยับแรงที่สุดราวหนึ่งในสิบของข้อมูล ขนาดผลคือหุ้นขยับกี่เปอร์เซ็นต์เทียบตลาด เมื่อปัจจัยขึ้นเท่ากับการแกว่งปกติของช่วงนั้น ถ้าดูแบบสุ่มล้วน ๆ ก็ยังมีราว ${Math.round(all.length * 0.023)} คู่ที่ดูเหมือนขยับตามได้โดยบังเอิญ ไม่เห็นผลชัดไม่ได้แปลว่าไม่มีผล อาจเป็นเพราะผลมาช้า บริษัทป้องกันความเสี่ยงไว้ หรือข้อมูลที่ใช้แทนยังไม่ตรงตัว และผลในอดีตไม่ได้รับรองอนาคต</p></div>`;
+}
+const sp = v => `<b class="${sgn(v)}">${v > 0 ? '+' : ''}${nf(v, 1)}%</b>`;
+const newsLine = r => `ในรอบปีที่ผ่านมามี ${r.days} วันที่ข่าวไปทางนี้ชัดเจน ในวันข่าว${r.gain.length && r.lose.length ? 'หุ้นที่คาดว่าได้ประโยชน์ทำได้ต่างจากหุ้นที่คาดว่าเสีย' : r.gain.length ? 'หุ้นที่คาดว่าได้ประโยชน์ทำได้ต่างจากตลาด' : 'ผลไปทางที่คาดเทียบกับตลาด'}เฉลี่ย ${sp(r.day.avg)} และเป็นไปตามคาด ${r.day.hit} จาก ${r.day.n} วัน ${r.day.t >= 2 ? 'ถือว่าขยับตามข่าวจริง' : r.day.t <= -2 ? 'ถือว่าสวนทางกับที่คาด' : 'ยังแยกจากความบังเอิญไม่ได้'}`;
+function newsStudyHTML(d, ns) {
+  if (!ns) return '';
+  const a = ns.all, name = r => { const f = d.factors.find(x => x.id === r.factor); return f && `<a href="${factorHref(f, r.dir === 'up')}">${esc(r.dir === 'up' ? f.up_th : f.down_th)}</a>`; };
+  const cell = x => `<td>${sp(x.avg)}<br><span class="small muted">${x.hit} จาก ${x.n} วัน</span></td>`;
+  return `<div class="sec" id="nstudy"><h2>พอมีข่าวแล้ว หุ้นขยับจริงไหม</h2>
+    <p>เราเก็บพาดหัวข่าวไทยย้อนหลังหนึ่งปี ${nf(ns.headlines, 0)} หัวข้อ แล้วดูราคาหุ้นรอบวันที่มีข่าวไปทางเดียวกันชัดเจน รวม ${ns.events} ครั้ง ในวันข่าวหุ้นขยับไปทางที่คาดเฉลี่ยเพียง ${sp(a.day.avg)} และถูกทาง ${a.day.hit} จาก ${a.day.n} ครั้ง ส่วนห้าวันทำการหลังข่าวเฉลี่ย ${sp(a.after.avg)} แปลว่าโดยรวมข่าวสะท้อนในราคาไปแล้วตั้งแต่วันนั้นหรือก่อนหน้า การซื้อตามข่าวจึงยังไม่เห็นหลักฐานว่าได้เปรียบ</p>
+    <div class="scroll"><table><thead><tr><th>ข่าวที่เกิดขึ้น</th><th>วันที่มีข่าว</th><th>5 วันก่อนข่าว</th><th>วันข่าว</th><th>5 วันหลังข่าว</th></tr></thead><tbody>${ns.rows.filter(name).map(r => `<tr><td class="name">${name(r)}</td><td>${r.days}</td>${cell(r.before)}${cell(r.day)}${cell(r.after)}</tr>`).join('')}</tbody></table></div>
+    <p class="note">ตัวเลขบวกแปลว่าหุ้นไปทางที่คาด โดยหักการขยับของตลาดรวมแล้ว บรรทัดเล็กคือจำนวนวันที่ไปถูกทาง พาดหัวมาจาก Google News ซึ่งเป็นเพียงบางส่วนของข่าวทั้งหมด ข้อมูล ${esc(thDate(ns.from))} ถึง ${esc(thDate(ns.to))} วันข่าวมักอยู่ติดกันเป็นช่วง จำนวนเหตุการณ์ที่เป็นอิสระจริงจึงน้อยกว่าที่เห็น และเมื่อทดสอบ ${ns.rows.length} แบบพร้อมกัน บางแบบอาจดูเด่นได้โดยบังเอิญ</p></div>`;
+}
 async function factorPage(h) {
-  const d = await getJSON('data/factors.json');
+  const [d, hist, ns] = await Promise.all([getJSON('data/factors.json'), getJSON('data/factor_history.json').catch(() => ({series: {}, study: {}})), getJSON('data/news_study.json').catch(() => null)]);
   const down = h.endsWith('-down'), id = h === 'factors' ? null : h.slice(7, down ? -5 : undefined);
   let f = d.factors.find(x => x.id === id), up = !down;
   if (id && !f) return notFound();
@@ -353,32 +418,84 @@ async function factorPage(h) {
     <div class="fpick">${cats.map(k => `<h2>${esc(k)}</h2><div class="opts">${d.factors.filter(x => x.category === k).map(x => `<button data-f="${esc(x.id)}">${esc(x.name_th)} <span>${count[x.id][0] + count[x.id][1]}</span></button>`).join('')}</div>`).join('')}</div>
     <p class="note">ตัวเลขท้ายชื่อคือจำนวนหุ้นที่จับคู่กับปัจจัยนั้น</p>
     <div class="sec" id="fsec"><h2 id="fname"></h2>
+      <div id="fchart"></div>
       <div class="tabs" role="group" aria-label="ทิศทางของปัจจัย"><button id="fup"></button><button id="fdn"></button></div>
       <div id="fbox"></div></div>
+    ${studyHTML(d, hist)}
+    ${newsStudyHTML(d, ns)}
     <div class="sec"><h2>ที่มาของการจับคู่</h2>
       <p>แต่ละบริษัทจับคู่กับปัจจัย 3 ถึง 6 ตัว โดยอ่านจากโครงสร้างรายได้และบทวิเคราะห์ในหน้าบริษัท ทุกคู่มีข้อความอ้างอิงให้ตรวจได้ในหน้านั้น คู่ที่ข้อมูลไม่ได้บอกชัดจะเขียนกำกับว่าไม่แน่ใจ</p>
       <p>เหตุผลทุกข้อเขียนจากมุมที่ปัจจัยขึ้น เมื่อเลือกทิศทางลง หน้านี้เพียงกลับฝั่งให้ ในชีวิตจริงผลขาขึ้นกับขาลงอาจไม่เท่ากัน และราคาหุ้นยังขึ้นกับเรื่องอื่นอีกมาก ข้อมูลนี้จึงไม่ใช่คำแนะนำการลงทุน</p></div>
   </div>`;
   const draw = () => {
     const all = hits(f.id).sort((a, b) => byStrength(a, b) || (b.marketCap || 0) - (a.marketCap || 0));
-    const li = p => `<li><p class="eff"><a href="#${esc(p.symbol)}"><b>${esc(p.symbol)}</b></a> <span class="muted">${esc(p.sector_th)}</span> <span class="str">${STR[p.strength][0]}</span></p><p>${esc(p.reason_th)}</p></li>`;
+    const li = p => `<li><p class="eff"><a href="#${esc(p.symbol)}"><b>${esc(p.symbol)}</b></a> <span class="muted">${esc(p.sector_th)}</span> <span class="str">${STR[p.strength][0]}</span></p><p>${esc(p.reason_th)}</p>${proofHTML((hist.study[f.id] || {})[p.symbol], hist.series[f.id])}</li>`;
     const side = (good, title) => { const a = all.filter(p => gains(p, up) === good), s = a.filter(p => p.certain), u = a.filter(p => !p.certain);
       return `<div><h3 class="side ${good ? 'up' : 'down'}">${title} ${a.length} ตัว</h3>${a.length ? '' : '<p class="muted">ยังไม่มีหุ้นที่จับคู่ไว้ในฝั่งนี้</p>'}${s.length ? `<ul class="watch">${s.map(li).join('')}</ul>` : ''}${u.length ? `<h3><span class="unsure">ไม่แน่ใจ</span> อีก ${u.length} ตัว</h3><ul class="watch">${u.map(li).join('')}</ul>` : ''}</div>`; };
     const chain = up ? f.leads_to.map(x => { const t = d.factors.find(y => y.id === x.factor); return `<a href="${factorHref(t, x.direction === 'up')}">${esc(x.direction === 'up' ? t.up_th : t.down_th)}</a>`; }) : [];
     $('#fsec').hidden = false; $('#fname').textContent = f.name_th;
     app.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f.id));
     [['#fup', f.up_th, up], ['#fdn', f.down_th, !up]].forEach(([q, t, on]) => { $(q).textContent = t; $(q).setAttribute('aria-pressed', on); });
-    $('#fbox').innerHTML = `${chain.length ? `<p>เรื่องนี้อาจพาให้เกิดผลต่อเนื่อง ดูต่อได้ที่ ${chain.join(', ')}</p>` : ''}<div class="cols">${side(true, 'มักได้ประโยชน์')}${side(false, 'มักเสียประโยชน์')}</div>`;
+    clearObs();
+    $('#fchart').innerHTML = factorChartHTML(f, hist.series[f.id]);
+    if (hist.series[f.id]) lineChart($('#chF'), hist.series[f.id].points, f.chart.unit_th);
+    const nr = ns && ns.rows.find(r => r.factor === f.id && r.dir === (up ? 'up' : 'down'));
+    $('#fbox').innerHTML = `${nr ? `<p>${newsLine(nr)} <a data-go="nstudy" href="#factors">ดูวิธีวัด</a></p>` : ''}${chain.length ? `<p>เรื่องนี้อาจพาให้เกิดผลต่อเนื่อง ดูต่อได้ที่ ${chain.join(', ')}</p>` : ''}<div class="cols">${side(true, 'มักได้ประโยชน์')}${side(false, 'มักเสียประโยชน์')}</div>`;
     history.replaceState(null, '', factorHref(f, up));
     document.title = 'ถ้า' + (up ? f.up_th : f.down_th) + ' หุ้นไหนได้หุ้นไหนเสีย · SET100';
   };
   const show = () => $('#fsec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   app.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { f = d.factors.find(x => x.id === b.dataset.f); up = true; draw(); show(); }));
+  $('#fbox').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); document.getElementById(a.dataset.go)?.scrollIntoView({behavior: 'smooth'}); } });
   $('#fup').addEventListener('click', () => { up = true; draw(); });
   $('#fdn').addEventListener('click', () => { up = false; draw(); });
   if (f) { draw(); return 'fsec'; }
   $('#fsec').hidden = true;
   document.title = 'มุมมองปัจจัย · SET100';
+}
+// ---------- ข่าว
+const RAW = 'https://raw.githubusercontent.com/kulthawat53025/heng909/main/public/data/news.json';
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t.replace('Z', ':00Z'))) / 6e4)); return m < 60 ? m + ' นาทีก่อน' : m < 1440 ? Math.floor(m / 60) + ' ชั่วโมงก่อน' : Math.floor(m / 1440) + ' วันก่อน'; };
+const safeURL = u => /^https?:\/\//.test(u) ? u : '#news';
+// ข่าวอัปเดตทุกชั่วโมงบน GitHub โดยไม่ build เว็บใหม่ จึงอ่านจากที่นั่นก่อน ถ้าไม่ได้ใช้ไฟล์ที่ติดมากับเว็บ
+async function loadNews() {
+  const get = u => fetch(u, {cache: 'no-cache', signal: AbortSignal.timeout(6000)}).then(r => { if (!r.ok) throw new Error('ข่าว ' + r.status); return r.json(); });
+  const [a, b] = await Promise.allSettled([get(RAW), get('data/news.json')]);
+  const ok = [a, b].filter(x => x.status === 'fulfilled').map(x => x.value).sort((x, y) => x.updatedAt < y.updatedAt ? 1 : -1);
+  if (!ok.length) throw new Error('ยังไม่มีไฟล์ข่าว');
+  return ok[0];
+}
+async function newsPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข่าว</p></div>';
+  const [n, d] = await Promise.all([loadNews(), getJSON('data/factors.json')]);
+  const F = Object.fromEntries(d.factors.map(f => [f.id, f])), known = s => s.factors.filter(x => F[x.id]);
+  const used = d.factors.filter(f => n.stories.some(s => s.factors.some(x => x.id === f.id)));
+  const label = x => esc(x.dir ? (x.dir === 'up' ? F[x.id].up_th : F[x.id].down_th) : F[x.id].name_th);
+  const list = a => a.slice(0, 10).map(s => `<a href="#${esc(s)}">${esc(s)}</a>`).join(', ') + (a.length > 10 ? ` และอีก ${a.length - 10} ตัว` : '');
+  const sides = x => { const [g, b] = (n.impact || {})[x.id + ':' + x.dir] || [[], []]; return (g.length ? `<p class="small"><b class="up">มักได้ประโยชน์</b> ${list(g)}</p>` : '') + (b.length ? `<p class="small"><b class="down">มักเสียประโยชน์</b> ${list(b)}</p>` : ''); };
+  const story = s => { const k = known(s), w = k.filter(x => x.dir);
+    return `<li><h3><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a></h3>
+      ${s.summary_th ? `<p>${esc(s.summary_th)}</p>` : ''}
+      <p class="small muted">${esc(s.source)}${s.also.length ? ` และอีก ${s.also.length} แหล่ง` : ''} ${esc(ago(s.time))}</p>
+      ${k.length ? `<p class="small tags">${k.map(x => `<a href="${factorHref(F[x.id], x.dir !== 'down')}">${label(x)}</a>`).join('')}</p>` : ''}
+      ${s.stocks.length ? `<p class="small">ข่าวพูดถึง ${list(s.stocks)}</p>` : ''}
+      ${w.slice(0, 2).map(x => (w.length > 1 ? `<p class="small muted">เมื่อ${label(x)}</p>` : '') + sides(x)).join('')}</li>`; };
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › ข่าว</p>
+    <h1>ข่าวล่าสุดที่กระทบหุ้น</h1>
+    <p>รวมข่าวไทยและอังกฤษจากหลายแหล่ง แล้วจับคู่กับปัจจัยและหุ้นใน SET100 ให้อัตโนมัติ อัปเดตล่าสุด ${esc(ago(n.updatedAt))}</p>
+    ${n.moves.length ? `<div class="sec"><h2>ราคาปัจจัยเทียบวันก่อน</h2><div class="moves">${n.moves.filter(m => F[m.id]).map(m => `<a href="${factorHref(F[m.id], m.pct >= 0)}"><span>${esc(F[m.id].name_th)}</span><b>${x2(m.price)}</b><span class="${sgn(m.pct)}">${m.pct > 0 ? '+' : ''}${nf(m.pct, 1)}%</span>${m.alert ? '<span class="unsure">ขยับแรงผิดปกติ</span>' : ''}</a>`).join('')}</div></div>` : ''}
+    <div class="sec"><h2>ข่าว</h2>
+      <p class="field"><label for="nf" class="small muted">แสดง</label><select id="nf"><option value="dir">ข่าวที่บอกทิศทางชัด</option><option value="">ข่าวทั้งหมด</option><option value="co">ข่าวที่พูดถึงบริษัทโดยตรง</option>${used.map(f => `<option value="${esc(f.id)}">${esc(f.name_th)}</option>`).join('')}</select></p>
+      <div id="nbox"></div>
+      <p class="note">ระบบอ่านจากพาดหัวข่าวเท่านั้น จึงอาจตีความผิดได้ รายชื่อหุ้นนับเฉพาะคู่ที่มั่นใจ และตัดคู่ที่ราคาจริงเคยขยับสวนทางออก หุ้นที่ราคาจริงเคยขยับตามอยู่หน้าสุด นี่เป็นการจับคู่อัตโนมัติ ไม่ใช่คำแนะนำการลงทุน</p>
+    </div></div>`;
+  let max = 30; const sel = $('#nf');
+  const draw = () => { const v = sel.value, a = n.stories.filter(s => !v || (v === 'dir' ? known(s).some(x => x.dir) : v === 'co' ? s.stocks.length : s.factors.some(x => x.id === v)));
+    $('#nbox').innerHTML = a.length ? `<ul class="watch news">${a.slice(0, max).map(story).join('')}</ul>${a.length > max ? `<button id="more">ดูเพิ่มอีก ${Math.min(30, a.length - max)} ข่าว</button>` : ''}` : '<p class="muted">ยังไม่มีข่าวในกลุ่มนี้</p>';
+    $('#more')?.addEventListener('click', () => { max += 30; draw(); }); };
+  sel.addEventListener('change', () => { max = 30; draw(); }); draw();
+  document.title = 'ข่าวล่าสุดที่กระทบหุ้น · SET100';
 }
 function notFound() { app.innerHTML = `<div class="wrap"><h1>ไม่พบหน้านี้</h1><p><a href="#">กลับหน้าแรก</a></p></div>`; }
 
@@ -390,6 +507,7 @@ async function route() {
     document.querySelectorAll('header.top nav a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'rsi') rsiPage();
+    else if (h === 'news') await newsPage();
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);
     else await company(h.toUpperCase());

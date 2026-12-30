@@ -135,6 +135,16 @@ h3.side{font-size:20px;margin-top:16px}
 [hidden]{display:none!important}
 @media(max-width:860px){.fpick{grid-template-columns:minmax(0,1fr);gap:0}.fpick h2{margin-top:12px}}
 
+.proof{color:var(--soft)}.proof b{color:var(--ink)}
+.proof.follows b::before,.proof.against b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--lo-mark)}
+.proof.against b::before{background:var(--hi-mark)}
+.cup,.cdn{border:1.5px solid var(--up)}.cdn{border-color:var(--down);background:var(--down)}
+.news li{max-width:80ch}.news h3{font-weight:500;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags a{background:var(--panel);border-radius:6px;padding:2px 8px}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 24px}
+.moves a{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.moves a:hover{background:var(--panel)}.moves a span:first-child{flex:1 0 100%;color:var(--soft);font-size:14px}
+
 /* กราฟ */
 svg.chart{width:100%;display:block;overflow:visible}
 svg.chart text{fill:var(--mute);font-size:12px;font-family:inherit}

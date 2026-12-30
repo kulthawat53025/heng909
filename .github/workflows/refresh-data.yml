@@ -35,6 +35,10 @@ jobs:
       - name: Fetch data
         run: python scripts/fetch_financials.py
 
+      - name: Factor charts
+        continue-on-error: true   # แหล่งราคาปัจจัยล่ม ราคาหุ้นยังต้องอัปเดตได้
+        run: python scripts/factor_history.py
+
       - name: Commit if changed
         run: |
           git config user.name "set100-bot"
@@ -44,5 +48,7 @@ jobs:
             echo "no changes"
           else
             git commit -m "data: refresh $(date -u +%Y-%m-%d)"
-            git push
+            # งานข่าวอาจ push แทรกระหว่างนี้ ดึงของใหม่มาต่อก่อนแล้วลองซ้ำ
+            for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+            exit 1
           fi
