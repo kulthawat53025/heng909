@@ -61,6 +61,12 @@ jobs:
         continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้จดย้อนให้เอง
         run: python scripts/dividend_basket.py
 
+      - name: AI tracker
+        continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้คิดย้อนให้เอง
+        run: |
+          pip install lightgbm==4.7.0
+          python scripts/ai_tracker.py
+
       - name: Commit if changed
         run: |
           git config user.name "set100-bot"

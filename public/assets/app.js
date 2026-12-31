@@ -882,6 +882,42 @@ async function dividendPage(h) {
   return h.startsWith('dividend-') ? h : null;
 }
 const SECT = {'Energy': 'พลังงาน', 'Financials': 'การเงิน', 'Real Estate': 'อสังหาริมทรัพย์', 'Materials': 'วัสดุ', 'Industrials': 'อุตสาหกรรมและขนส่ง', 'Consumer Discretionary': 'สินค้าและบริการ', 'Consumer Staples': 'อาหารและของใช้', 'Health Care': 'สุขภาพ', 'Information Technology': 'เทคโนโลยี', 'Communication Services': 'สื่อและสื่อสาร', 'Utilities': 'สาธารณูปโภค'};
+// ---------- โมเดล AI ที่ติดตามโดยไม่ใช้เงินจริง
+async function aiPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const A = await getJSON('data/ai.json');
+  const known = s => LIST.find(c => c.symbol === s), link = s => known(s) ? `<a href="#${esc(s)}">${esc(s)}</a>` : `<b>${esc(s)}</b>`;
+  const R = A.rounds[A.rounds.length - 1], N = A.next, end = A.curve[A.curve.length - 1], V = A.verdict, gain = i => end[i] / 1e5 - 1;
+  const list = (l, now) => `<div class="scroll"><table><thead><tr><th>หุ้น</th>${now ? '<th>กำไร</th>' : ''}<th>อันดับ</th><th>${now ? 'ราคาที่ซื้อ' : 'ราคาล่าสุด'}</th><th>หมวด</th></tr></thead><tbody>${l.map(p => `<tr><td class="name">${link(p.symbol)}<br><span class="small muted">${esc(known(p.symbol) ? known(p.symbol).name_th || p.name : p.name)}</span></td>${now ? `<td>${dp(now[p.symbol])}</td>` : ''}<td>${p.rank}</td><td>${x2(now ? p.open : p.price)}</td><td>${esc((known(p.symbol) || {}).sector_th || SECT[p.sector] || '–')}</td></tr>`).join('')}</tbody></table></div>`;
+  const says = {wait: 'ยังเร็วเกินไปที่จะสรุป', unsure: 'ยังสรุปไม่ได้', pass: 'ผ่านเกณฑ์กับข้อมูลใหม่', fail: 'ไม่ผ่านเกณฑ์กับข้อมูลใหม่'}[V.result];
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › ทดลอง AI</p>
+    <h1>AI เลือกหุ้น แบบไม่ใช้เงินจริง</h1>
+    <p>โมเดลชื่อ LambdaRank ดูราคาและปริมาณซื้อขายย้อนหลัง แล้วเลือก 20 ตัวจากหุ้นไทยที่ซื้อขายมากที่สุด 100 ตัว หน้านี้จดผลว่าถ้าซื้อตามจริงจะชนะตลาดไหม</p>
+    <div class="sec"><h2>โมเดลนี้ยังไม่ผ่านการทดสอบ อย่าซื้อตาม</h2>
+      <p>มันถูกเลือกมาจาก 80 โมเดล การลองมากขนาดนั้นย่อมเจอตัวที่ดูดีเพราะโชคได้ ค่าความน่าเชื่อถือ (ค่า t) ได้ 1.76 ต่ำกว่าเกณฑ์ 2 ที่ตั้งไว้ก่อนเห็นผล และข้อมูลที่ใช้ทดสอบไม่มีหุ้นที่ออกจากตลาดไปแล้ว ผลจริงจึงน่าจะแย่กว่าตัวเลขย้อนหลัง</p></div>
+    ${R ? `<div class="sec"><h2>ผลตั้งแต่เริ่ม ${esc(thDate(A.rounds[0].date))}</h2>
+      <div class="figs"><div><b>${dp(gain(1))}</b><span>AI เลือก 20 ตัว</span></div><div><b>${dp(gain(2))}</b><span>กองทุน TDEX</span></div><div><b>${dp(gain(3))}</b><span>ถือทั้ง 100 ตัวเท่ากัน</span></div><div><b>${says}</b><span>ผ่านมา ${V.months} เดือนเต็ม</span></div></div>
+      ${A.curve.length > 1 ? `<p class="legend"><span><i style="background:var(--gold)"></i>AI เลือก</span><span><i style="background:var(--slate)"></i>TDEX</span><span><i style="background:var(--bar)"></i>ถือทั้ง 100 ตัว</span></p><svg class="chart" id="chAi" role="img" aria-label="มูลค่าเงินสมมติ 100,000 บาทของ AI เทียบกับ TDEX และการถือทั้ง 100 ตัว"></svg>` : ''}
+      <p class="note">เงินสมมติเริ่มที่ 100,000 บาท ผลถึง ${esc(thDate(end[0]))} หักค่าซื้อขายและภาษีปันผลแล้ว ${V.result === 'wait' ? 'จะสรุปครั้งแรกเมื่อครบ 36 เดือน' : `ตรวจล่าสุดถึง ${esc(thDate(V.checked))}`}</p></div>
+    <div class="sec"><h2>หุ้นที่ AI ถืออยู่ในพอร์ตสมมติ</h2>
+      <p>ซื้อที่ราคาเปิดวันที่ ${esc(thDate(R.date))} จากข้อมูลถึง ${esc(thDate(R.signal))} ${N ? 'ถึงรอบเลือกใหม่แล้ว รายชื่ออยู่ด้านล่าง' : `จะเลือกใหม่ในอีก ${A.left} วันทำการ`}${R.out.length ? ` รอบนี้ขาย ${R.out.map(link).join(' ')}` : ''}${R.late ? ' รอบนี้คำนวณย้อนให้ทีหลัง เพราะงานอัตโนมัติไม่ได้รันในวันนั้น แต่ใช้ข้อมูลถึงวันเลือกเท่านั้น' : ''}</p>${list(R.picks, R.now)}<p class="note">กำไรนับตั้งแต่ซื้อรอบนี้ รวมปันผลหลังหักภาษี</p></div>` : ''}
+    ${N ? `<div class="sec"><h2>${R ? 'รายชื่อรอบถัดไป' : 'รายชื่อรอบแรก'}</h2><p>เลือกจากราคาปิดวันที่ ${esc(thDate(N.signal))} พอร์ตสมมติจะซื้อที่ราคาเปิดของ${R ? 'วันทำการถัดไป' : 'วันที่ ' + esc(thDate('2027-01-04')) + ' ผลจะเริ่มนับจากวันนั้น'}</p>${list(N.picks)}</div>` : ''}
+    <div class="sec"><h2>ผลย้อนหลังที่ทำให้เลือกโมเดลนี้</h2>
+      <p>ผลปี 2562 ถึง 2569 หลังหักค่าซื้อขาย เป็นช่วงที่ไม่ได้ใช้ตอนเลือกโมเดล</p>
+      <div class="scroll"><table><thead><tr><th>วิธี</th><th>ต่อปี</th><th>ลงหนักที่สุด</th></tr></thead><tbody><tr><td class="name">AI เลือก 20 ตัว</td><td>${dp(0.064)}</td><td>${dp(-0.41, 0)}</td></tr><tr><td class="name">กองทุน TDEX</td><td>${dp(0.02)}</td><td>–</td></tr><tr><td class="name">ถือทั้ง 100 ตัวเท่ากัน</td><td>${dp(-0.004)}</td><td>${dp(-0.54, 0)}</td></tr></tbody></table></div>
+      <p>ตัวเลข 6.4% เป็นค่าเฉลี่ยของการเริ่มซื้อต่างวันกันสี่แบบ แต่ละแบบได้ 5.3% ถึง 7.1% ต่อปี พอร์ตในหน้านี้มีแบบเดียวจึงแกว่งกว่านั้น</p></div>
+    <div class="sec"><h2>เมื่อไรถึงจะรู้ว่าใช้ได้</h2>
+      <p>เกณฑ์นี้เขียนไว้ก่อนมีข้อมูลใหม่ จะตรวจครั้งแรกเมื่อครบ 36 เดือนในสิ้นปี 2572 แล้วตรวจซ้ำทุกปีจนครบ 10 ปี ถือว่าผ่านเมื่อชนะทั้ง TDEX และการถือทั้ง 100 ตัว และค่า t ถึง 2 ถือว่าไม่ผ่านเมื่อแพ้การถือทั้ง 100 ตัว หรือเมื่อตามหลัง TDEX เกิน 30 จุดไม่ว่าเมื่อไร</p>
+      <p>ผลต่างจากกลุ่มแกว่งราว 12% ต่อปี สามปีแรกจึงบอกได้แค่ว่าพังหรือไม่พัง ถ้าฝีมือดีเท่าผลย้อนหลังจริง ก็ยังต้องรอราว 15 ปีกว่าจะแยกจากโชคได้ชัด</p></div>
+    <div class="sec"><h2>กติกาที่ล็อกไว้</h2>
+      <p>โมเดลหยุดเรียนรู้แล้วและกติกาล็อกเมื่อ ${esc(thDate(A.locked))} จะไม่แก้ย้อนหลัง ทุก 20 วันทำการโมเดลจัดอันดับหุ้นใหม่จากราคาปิด แล้วซื้อขายที่ราคาเปิดวันทำการถัดไป ถือ 20 ตัว เงินเท่ากัน ตัวเดิมอยู่ต่อถ้ายังติด 40 อันดับแรก กลุ่ม 100 ตัวคัดใหม่ทุกต้นมกราคมและกรกฎาคม</p>
+      <p>หักค่าซื้อขายข้างละ 0.17% บวกครึ่งช่องราคา และหักภาษีปันผล 10% ปันผลที่เหลือลงทุนต่อ TDEX และการถือทั้ง 100 ตัวคิดปันผลแบบเดียวกัน</p>
+      ${A.rounds.length > 1 ? `<details><summary>ดูผลทีละรอบ</summary><div class="scroll"><table><thead><tr><th>ซื้อ</th><th>AI เลือก</th><th>TDEX</th><th>ทั้ง 100 ตัว</th></tr></thead><tbody>${A.rounds.slice(0, -1).map((r, i) => { const a = i ? A.rounds[i - 1].end : {value: 1e5, tdex: 1e5, group: 1e5}; return `<tr><td>${esc(thDate(r.date))}</td><td>${dp(r.end.value / a.value - 1)}</td><td>${dp(r.end.tdex / a.tdex - 1)}</td><td>${dp(r.end.group / a.group - 1)}</td></tr>`; }).reverse().join('')}</tbody></table></div></details>` : ''}
+      <p class="note">หน้านี้เป็นการทดลอง ไม่ใช่คำแนะนำให้ซื้อหรือขาย และไม่เกี่ยวกับ<a href="#plan">แผนซื้อต้นเดือน</a></p></div></div>`;
+  if (R && A.curve.length > 1) multiLine($('#chAi'), A.curve.map(c => c[0]), [{name: 'ทั้ง 100 ตัว', values: A.curve.map(c => c[3]), color: 'var(--bar)'}, {name: 'TDEX', values: A.curve.map(c => c[2]), color: 'var(--slate)'}, {name: 'AI เลือก', values: A.curve.map(c => c[1]), color: 'var(--gold)', w: 3}], 'บาท');
+  document.title = 'ทดลอง AI · SET100';
+}
 async function basketPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
   const [B, T] = await Promise.all([getJSON('data/basket.json'), getJSON('data/basket_test.json').catch(() => null)]);
@@ -936,6 +972,7 @@ async function route() {
     else if (h === 'news') await newsPage();
     else if (h === 'picks') await picksPage();
     else if (h === 'basket') await basketPage();
+    else if (h === 'ai') await aiPage();
     else if (h === 'plan') await planPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);

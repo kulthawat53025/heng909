@@ -226,3 +226,4 @@ button.main{background:var(--ink);color:var(--bg);border-color:transparent}
  td.name.tick{min-width:9.5em;width:9.5em}td.tick .day{float:none;display:flex;margin:4px 0 0;gap:6px}td.tick .day .n{min-width:0;font-size:13px}td.tick br{display:none}td.tick br+.small{display:block;padding:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:10em}td.tick .star{margin-inline-start:-8px}
  .star{width:32px;min-height:36px}.ticks .px{display:none}.title .day{margin-inline-start:0}}
 label{white-space:nowrap}
+.scroll+p:not(.note){margin-top:20px}
