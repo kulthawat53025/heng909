@@ -1,0 +1,11 @@
+# ตัวปลุกงานอัปเดตเว็บ ทำงานทุก 10 นาที
+name = "set100-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[observability]
+enabled = true
