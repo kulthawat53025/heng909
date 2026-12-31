@@ -108,6 +108,19 @@ def ratios(inc, bal, cf, divs_by_year):
                     "payout": ratio(dps, eps) if dps is not None and eps and eps > 0 else None})
     return out
 
+def older(sym, d, keep=12):
+    """ไตรมาสเก่าที่ Yahoo ตัดออกแล้วแต่ยังอยู่ใน data/archive ใช้เทียบกำไรกับปีก่อนบนหน้าเว็บเท่านั้น"""
+    a = read_json(os.path.join(ROOT, "data", "archive", f"{sym}.json"), {})
+    out = {}
+    if (a.get("unit") == "USD") != (d["quote"].get("financialCurrency") == "USD"):
+        return out                       # หน่วยเงินไม่ตรงกัน เทียบกันไม่ได้
+    for part, names in (("income", INCOME), ("balance", BALANCE), ("cashflow", CASH)):
+        have, box = d["quarterly"][part]["periods"], a.get("quarterly", {}).get(part, {})
+        per = sorted((p for p in box if have and p < have[-1]), reverse=True)[:max(0, keep - len(have))]
+        if per:
+            out[part] = {"periods": per, "rows": [{"key": k, "th": th, "values": [box[p].get(k) for p in per]} for k, th in names if any(k in box[p] for p in per)]}
+    return out
+
 def retry(fn, tries=3):
     """เรียก fn ซ้ำเมื่อพลาด โดยรอนานขึ้นทุกครั้ง"""
     for k in range(tries):
@@ -365,6 +378,10 @@ def main():
             rsi_failed.append(f"{s}: {e}")
         time.sleep(0.7)
         if d:
+            old_q = older(s, d)
+            d.pop("quarterlyOlder", None)
+            if old_q:
+                d["quarterlyOlder"] = old_q
             write_json(path, d)
     # summary สร้างจากไฟล์ทั้งหมดที่มี (รวมตัวที่รอบนี้ดึงไม่ได้แต่มีไฟล์เก่า)
     rows = []

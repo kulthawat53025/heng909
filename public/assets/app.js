@@ -384,8 +384,31 @@ const stgHTML = k => STG[k] ? `<span class="stg s${k}"><b>${k}</b> ${STG[k][0]}<
 const stgCount = a => [1, 2, 3, 4].map(k => a.filter(r => r.stage === k).length);
 const STGWHY = {short: 'ราคาย้อนหลังไม่พอ', idle: 'ไม่มีการซื้อขายเกิน 30 วัน'};
 const stgBar = (name, a) => { const n = stgCount(a), all = n.reduce((x, y) => x + y, 0) || 1; return `<div class="mixrow"><p><b>${name}</b> <span class="small muted">${nf(all)} ตัว</span></p><div class="mixbar" role="img" aria-label="${name} ${n.map((v, i) => `stage ${i + 1} ${v} ตัว`).join(' ')}">${n.map((v, i) => v ? `<span class="s${i + 1}" style="flex-grow:${v}" data-tip="stage ${i + 1} ${STG[i + 1][0]}  ${v} ตัว  ${pct(v / all, 0)}">${v / all > 0.06 ? v : ''}</span>` : '').join('')}</div></div>`; };
+const stgLegend = `<p class="legend">${[1, 2, 3, 4].map(k => `<span><i class="s${k}"></i>${k} ${STG[k][0]}</span>`).join('')}<span><i class="ln"></i>ราคาปิดรายสัปดาห์</span><span><i class="ln avg"></i>ค่าเฉลี่ย 30 สัปดาห์</span></p>`;
+// แถบสีคือ stage ของแต่ละสัปดาห์ h คือข้อมูลของหุ้นหนึ่งตัวใน stage_chart.json สัปดาห์สุดท้ายคือ week แกนเวลายาวเท่ากันทุกตัว
+const STGN = 208;
+function stageChart(svg, h, week, H) {
+  const n = h.c.length, off = STGN - n, day = i => { const d = new Date(week + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 7 * (STGN - 1 - i)); return d.toISOString().slice(0, 10); };
+  const draw = () => {
+    const W = svg.clientWidth || 600, L = 46, B = 24, T = 4, vs = [...h.c, ...h.m].filter(isNum), hi = Math.max(...vs), lo = Math.min(...vs), pad = (hi - lo) * 0.06 || 1;
+    const raw = (hi - lo) / 3 || 1, p10 = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(m => m * p10 >= raw) * p10, dec = step >= 1 && step % 1 === 0 ? 0 : step * 10 % 1 < 1e-9 ? 1 : 2;
+    const s = (W - L) / STGN, x = i => L + s * (i + 0.5), y = v => T + (H - T - B) * (hi + pad - v) / (hi - lo + 2 * pad), f = v => v.toFixed(1);
+    let g = '';
+    for (let a = 0; a < n;) { let b = a; while (b < n && h.s[b] === h.s[a]) b++; const k = h.s[a], x0 = L + s * (a + off), w = s * (b - a); if (STG[k]) g += `<rect class="b${k}" x="${f(x0)}" y="${T}" width="${f(Math.max(w - 1, 0.5))}" height="${H - T - B}"/>${w > 18 ? `<text class="k" x="${f(x0 + w / 2)}" y="${T + 15}" text-anchor="middle">${k}</text>` : ''}`; a = b; }
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) g += `<line class="ax" x1="${L}" x2="${W}" y1="${f(y(v))}" y2="${f(y(v))}"/><text x="${L - 6}" y="${f(y(v) + 4)}" text-anchor="end">${nf(v, dec)}</text>`;
+    for (let i = 1; i < STGN; i++) if (day(i).slice(0, 4) !== day(i - 1).slice(0, 4) && x(i) < W - 16) g += `<text x="${f(x(i))}" y="${H - 6}" text-anchor="middle">${+day(i).slice(0, 4) + 543}</text>`;
+    const line = (a, c) => { let d = '', on = false; a.forEach((v, i) => { if (!isNum(v)) { on = false; return; } d += `${on ? 'L' : 'M'}${f(x(i + off))} ${f(y(v))}`; on = true; }); return `<path class="${c}" d="${d}"/>`; };
+    g += line(h.m, 'avg') + line(h.c, 'px') + `<line class="cross" y1="${T}" y2="${H - B}" stroke="var(--ink)" visibility="hidden"/>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
+    svg.onpointermove = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left - L) / s) - off)), c = svg.querySelector('.cross'), k = h.s[i]; c.setAttribute('x1', x(i + off)); c.setAttribute('x2', x(i + off)); c.setAttribute('visibility', 'visible');
+      showTip(`${thDate(day(i + off))}  ${x2(h.c[i])} บาท\n${STG[k] ? `stage ${k} ${STG[k][0]}` : 'ยังจัด stage ไม่ได้'}`, r.left + x(i + off), r.top + 8); };
+    svg.onpointerleave = () => { svg.querySelector('.cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
+}
+const stgAria = (s, r) => `กราฟราคา 4 ปีของ ${esc(s)} พร้อมแถบสี stage ตอนนี้ stage ${r.stage} ${STG[r.stage][0]}`;
 async function stagePage() {
-  const d = await getJSON('data/stages.json');
+  const [d, hist] = await Promise.all([getJSON('data/stages.json'), getJSON('data/stage_chart.json').catch(() => null)]);
   const all = Object.entries(d.rows).map(([s, r]) => { const c = LIST.find(c => c.symbol === s); return {s, ...r, set100: !!c, title: c ? c.name_th || c.name_en : r.name, sec: c ? c.sector_th : SECT[r.sector] || ''}; });
   const main = all.filter(r => r.set100), n = stgCount(all), done = n.reduce((a, b) => a + b, 0), top = n.indexOf(Math.max(...n)) + 1;
   const moved = main.filter(r => r.stage && r.prev && r.prev !== r.stage);
@@ -406,25 +429,33 @@ async function stagePage() {
       ${moved.length ? `<div class="scroll"><table class="stgmv"><thead><tr><th>หุ้น</th><th class="l">สัปดาห์ก่อน</th><th class="l">สัปดาห์นี้</th></tr></thead><tbody>${moved.sort((a, b) => a.stage - b.stage || a.s.localeCompare(b.s)).map(r => `<tr><td class="name"><a href="#${esc(r.s)}">${esc(r.s)}</a></td><td class="l">${stgHTML(r.prev)}</td><td class="l">${stgHTML(r.stage)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">สัปดาห์นี้ไม่มีหุ้นตัวไหนเปลี่ยน</p>'}
     </div>
     <div class="sec"><h2>หาหุ้นตาม stage</h2>
+      <div class="tabs" id="stgV" role="group" aria-label="รูปแบบ"${hist ? '' : ' hidden'}><button data-v="1" aria-pressed="true">กราฟ</button><button data-v="" aria-pressed="false">ตาราง</button></div>
       <div class="tabs" id="stgSet" role="group" aria-label="กลุ่มหุ้น"><button data-v="1" aria-pressed="true">SET100</button><button data-v="" aria-pressed="false">หุ้นไทยทั้งหมด</button></div>
       <div class="tabs" id="stgK" role="group" aria-label="เลือก stage"><button data-v="" aria-pressed="true">ทุก stage</button>${[1, 2, 3, 4].map(k => `<button data-v="${k}" aria-pressed="false">${k} ${STG[k][0]}</button>`).join('')}</div>
       <p class="field"><label for="stgQ" class="small muted">ค้นหา</label><input id="stgQ" type="search" placeholder="ชื่อหุ้นหรือชื่อบริษัท" autocomplete="off"></p>
       <p class="small muted" id="stgN" aria-live="polite"></p>
+      <div id="stgLg">${stgLegend}</div>
       <div id="stgBox"></div>
       <p class="note">คำว่าก้ำกึ่งแปลว่าถ้าใช้รอบ 26 หรือ 52 สัปดาห์แทน 39 สัปดาห์ stage จะเปลี่ยน ส่วนคำว่าชัดเจนคือราคาห่างจากเส้นเกินกว่าที่หุ้นตัวนั้นขยับตามปกติในหนึ่งสัปดาห์ ผลย้อนหลังยังไม่หักค่าซื้อขายและไม่รวมหุ้นที่ออกจากตลาดไปแล้ว ราคาในตารางเป็นราคาปิดของสัปดาห์นั้น จึงอาจไม่ตรงกับราคาล่าสุดในหน้าอื่น</p>
     </div></div>`;
   hoverTips($('#stgBars'));
-  const pick = {stgSet: '1', stgK: ''}; let show = 100;
+  const pick = {stgSet: '1', stgK: '', stgV: hist ? '1' : ''}, STEP = {1: 20, '': 100}, base = observers.length; let show = STEP[pick.stgV];
   const draw = () => {
-    const q = $('#stgQ').value.trim().toUpperCase();
-    const a = all.filter(r => (!pick.stgSet || r.set100) && (!pick.stgK || r.stage === +pick.stgK) && (!q || r.s.includes(q) || (r.title + ' ' + r.name).toUpperCase().includes(q)))
+    observers.splice(base).forEach(o => o.disconnect());
+    const q = $('#stgQ').value.trim().toUpperCase(), G = pick.stgV;
+    $('#stgSet').hidden = !!G; $('#stgLg').hidden = !G; $('#stgBox').className = G ? 'stgrid' : '';
+    const a = all.filter(r => (!(G || pick.stgSet) || r.set100) && (!pick.stgK || r.stage === +pick.stgK) && (!q || r.s.includes(q) || (r.title + ' ' + r.name).toUpperCase().includes(q)))
       .sort((x, y) => (x.stage || 9) - (y.stage || 9) || x.s.localeCompare(y.s));
     $('#stgN').textContent = a.length ? `พบ ${nf(a.length)} ตัว` : 'ไม่พบหุ้นที่ตรงกับที่เลือก';
-    $('#stgBox').innerHTML = a.length ? `<div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">Stage</th><th class="l">ความชัด</th><th>อยู่มาแล้ว</th><th>ราคาปิด</th><th>ค่าเฉลี่ย 30 สัปดาห์</th><th>ราคาห่างจากเส้น</th><th>ซื้อขายต่อวัน (ลบ.)</th></tr></thead><tbody>${a.slice(0, show).map(r => `<tr><td class="name">${r.set100 ? `<a href="#${esc(r.s)}">${esc(r.s)}</a>` : `<b>${esc(r.s)}</b>`}<br><span class="small muted">${esc(r.title)}</span></td><td class="l">${stgHTML(r.stage)}</td><td class="l">${r.stage ? (r.clear ? 'ชัด' : '<span class="muted">ก้ำกึ่ง</span>') : `<span class="small muted">${STGWHY[r.why] || ''}</span>`}</td><td>${r.stage ? nf(r.weeks) + ' สัปดาห์' : '–'}</td><td>${r.stage ? x2(r.close) : "–"}</td><td>${r.stage ? x2(r.ma) : "–"}</td><td>${r.stage ? dp(r.dist) : "–"}</td><td>${nf(r.value, 1)}</td></tr>`).join('')}</tbody></table></div>${a.length > show ? `<p><button type="button" id="stgMore">ดูเพิ่มอีก ${Math.min(100, a.length - show)} ตัว</button></p>` : ''}` : '';
-    if ($('#stgMore')) $('#stgMore').onclick = () => { show += 100; draw(); };
+    if (G) {
+      const b = a.slice(0, show);
+      $('#stgBox').innerHTML = b.map(r => `<div class="stgc"><p><a href="#${esc(r.s)}">${esc(r.s)}</a>${stgHTML(r.stage)}<span class="small muted">${r.stage ? `${nf(r.weeks)} สัปดาห์${r.clear ? '' : ' ก้ำกึ่ง'}` : STGWHY[r.why] || ''}</span></p>${hist.rows[r.s] ? `<svg class="chart stgch" data-s="${esc(r.s)}" role="img" aria-label="${stgAria(r.s, r)}"></svg>` : '<p class="small muted">ยังไม่มีกราฟ</p>'}</div>`).join('') + (a.length > show ? `<p class="more"><button id="stgMore">ดูเพิ่มอีก ${nf(Math.min(STEP[1], a.length - show))} ตัว</button></p>` : '');
+      $('#stgBox').querySelectorAll('svg[data-s]').forEach(v => stageChart(v, hist.rows[v.dataset.s], hist.week, 190));
+    } else $('#stgBox').innerHTML = a.length ? `<div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">Stage</th><th class="l">ความชัด</th><th>อยู่มาแล้ว</th><th>ราคาปิด</th><th>ค่าเฉลี่ย 30 สัปดาห์</th><th>ราคาห่างจากเส้น</th><th>ซื้อขายต่อวัน (ลบ.)</th></tr></thead><tbody>${a.slice(0, show).map(r => `<tr><td class="name">${r.set100 ? `<a href="#${esc(r.s)}">${esc(r.s)}</a>` : `<b>${esc(r.s)}</b>`}<br><span class="small muted">${esc(r.title)}</span></td><td class="l">${stgHTML(r.stage)}</td><td class="l">${r.stage ? (r.clear ? 'ชัด' : '<span class="muted">ก้ำกึ่ง</span>') : `<span class="small muted">${STGWHY[r.why] || ''}</span>`}</td><td>${r.stage ? nf(r.weeks) + ' สัปดาห์' : '–'}</td><td>${r.stage ? x2(r.close) : "–"}</td><td>${r.stage ? x2(r.ma) : "–"}</td><td>${r.stage ? dp(r.dist) : "–"}</td><td>${nf(r.value, 1)}</td></tr>`).join('')}</tbody></table></div>${a.length > show ? `<p><button type="button" id="stgMore">ดูเพิ่มอีก ${Math.min(100, a.length - show)} ตัว</button></p>` : ''}` : '';
+    if ($('#stgMore')) $('#stgMore').onclick = () => { show += STEP[pick.stgV]; draw(); };
   };
-  for (const id of ['stgSet', 'stgK']) $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick[id] = b.dataset.v; show = 100; $('#' + id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
-  $('#stgQ').addEventListener('input', () => { show = 100; draw(); });
+  for (const id of ['stgSet', 'stgK', 'stgV']) $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick[id] = b.dataset.v; show = STEP[pick.stgV]; $('#' + id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  $('#stgQ').addEventListener('input', () => { show = STEP[pick.stgV]; draw(); });
   draw();
   document.title = 'Stage ของหุ้นไทย · SET100';
 }
@@ -442,12 +473,29 @@ function fairHTML(s) {
 }
 const rangeHTML = q => { if (![q.low52, q.high52, q.price].every(isNum) || q.high52 <= q.low52) return ''; const p = Math.max(0, Math.min(1, (q.price - q.low52) / (q.high52 - q.low52))); return `<div class="range"><div class="ends"><span>ต่ำสุด 52 สัปดาห์</span><span>สูงสุด 52 สัปดาห์</span></div><div class="rail"><span class="pin" style="left:${(p * 100).toFixed(1)}%"></span></div><div class="ends"><b>${x2(q.low52)}</b><b>${x2(q.high52)}</b></div></div>`; };
 const pickRow = (t, k, i) => { const r = (t.rows || []).find(r => r.key === k); return r ? r.values[i] : null; };
-function stmtTable(t, quarterly, unit) {
+// ไตรมาสที่ออกหลังงบปีล่าสุด ไม่เกินสี่ไตรมาส ถ้ายังไม่มีให้ใช้ไตรมาสล่าสุด เรียงจากเก่าไปใหม่ คอลัมน์จึงเลื่อนเองเมื่องบใหม่ออก
+const newQ = (A, Q) => { const q = Q.income.periods || [], fy = (A.income.periods || [])[0] || '', a = q.filter(p => p > fy); return (a.length ? a.slice(0, 4) : q.slice(0, 1)).reverse(); };
+// ต่อไตรมาสเก่าที่ Yahoo ตัดออกแล้วแต่เราเก็บไว้
+function joinQ(q, old) {
+  const out = {};
+  for (const k of ['income', 'balance', 'cashflow']) {
+    const a = q[k] || {periods: [], rows: []}, b = old && old[k]; if (!b || !b.periods.length || !a.periods.length) { out[k] = a; continue; }
+    const more = b.periods.filter(p => p < a.periods[a.periods.length - 1]);
+    out[k] = {periods: [...a.periods, ...more], rows: a.rows.map(r => { const o = b.rows.find(x => x.key === r.key); return {...r, values: [...r.values, ...more.map(p => o ? o.values[b.periods.indexOf(p)] : null)]}; })};
+  }
+  return out;
+}
+const dayGap = (a, b) => (new Date(a) - new Date(b)) / 864e5;
+const qAgo = (per, p, d) => per.findIndex(x => Math.abs(dayGap(p, x) - d) < 16);   // งวดที่ห่างจาก p ราว d วัน
+const growHTML = (a, b) => !isNum(a) || !isNum(b) || !b ? '–' : b > 0 && a >= 0 ? dp(a / b - 1) : a > 0 ? '<span class="up">พลิกเป็นกำไร</span>' : b > 0 ? '<span class="down">พลิกเป็นขาดทุน</span>' : a > b ? '<span class="up">ขาดทุนลดลง</span>' : a < b ? '<span class="down">ขาดทุนเพิ่มขึ้น</span>' : 'เท่าเดิม';
+function stmtTable(t, quarterly, unit, ex) {   // ex คืองบไตรมาสที่ต่อท้ายตารางรายปี
   if (!t || !t.periods || !t.periods.length) return '<p class="muted">Yahoo Finance ไม่มีข้อมูลส่วนนี้ของบริษัทนี้</p>';
   const per = [...t.periods].reverse(); const idx = per.map(p => t.periods.indexOf(p));
+  const eq = ex ? ex.per.map(p => [p, (ex.t.periods || []).indexOf(p)]) : [];
   const isRaw = k => k === 'Basic EPS';
   const isShares = k => k === 'Ordinary Shares Number';
-  return `<div class="scroll"><table><thead><tr><th>รายการ (${unit})</th>${per.map(p => `<th>${quarterly ? qOf(p) : 'ปี ' + yearOf(p)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr><td class="name">${esc(r.th)}</td>${idx.map(i => { const v = r.values[i]; return `<td class="${v < 0 ? 'down' : ''}">${isRaw(r.key) ? x2(v) : isShares(r.key) ? (isNum(v) ? nf(v / 1e6, 0) + ' ล้านหุ้น' : '–') : mil(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const cell = (k, v, c = '') => `<td class="${v < 0 ? 'down' : ''}${c}">${isRaw(k) ? x2(v) : isShares(k) ? (isNum(v) ? nf(v / 1e6, 0) + ' ล้านหุ้น' : '–') : mil(v)}</td>`;
+  return `<div class="scroll"><table><thead><tr><th>รายการ (${unit})</th>${per.map(p => `<th>${quarterly ? qOf(p) : 'ปี ' + yearOf(p)}</th>`).join('')}${eq.map(([p], i) => `<th${i ? '' : ' class="qs"'}>${qOf(p)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr><td class="name">${esc(r.th)}</td>${idx.map(i => cell(r.key, r.values[i])).join('')}${eq.map(([, j], i) => cell(r.key, j < 0 ? null : pickRow(ex.t, r.key, j), i ? '' : ' qs')).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function segTable(s) {
   if (!s || !s.items || !s.items.length) return '';
@@ -460,10 +508,11 @@ async function company(sym) {
   const c = LIST.find(x => x.symbol === sym);
   if (!c) return notFound();
   app.innerHTML = `<div class="wrap"><p class="loading">กำลังโหลด ${esc(sym)}</p></div>`;
-  const [fin, r, fac, stg] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null)]);
+  const [fin, r, fac, stg, hist] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null), getJSON('data/stage_chart.json').catch(() => null)]);
+  const sh = hist && stg && stg.rows[sym] && hist.rows[sym];
   const q = fin ? fin.quote : {};
   const A = fin ? fin.annual : {income: {}, balance: {}, cashflow: {}};
-  const Q = fin ? fin.quarterly : {income: {}, balance: {}, cashflow: {}};
+  const Q = fin ? joinQ(fin.quarterly, fin.quarterlyOlder) : {income: {}, balance: {}, cashflow: {}};
   const ratios = fin ? fin.ratios : [];
   const dby = fin ? fin.dividendsByYear : {};
   const divYears = Object.keys(dby).sort().slice(-12);
@@ -493,7 +542,11 @@ async function company(sym) {
     ${seg ? segTable(seg) : `<p class="muted">ยังหาตัวเลขรายได้แยกธุรกิจที่เชื่อถือได้ไม่เจอ${r && r.gaps ? ' ' + esc(r.gaps) : ''}</p>`}
     <div class="d30" id="d30"></div>
   </div></div>
-  <div class="chips jump"><a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-fair">ราคาที่ควรเป็น</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
+  <div class="chips jump">${sh ? `<a href="#${esc(sym)}" data-go="s-stg">Stage</a>` : ''}<a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-fair">ราคาที่ควรเป็น</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
+
+  ${sh ? `<div class="sec" id="s-stg"><h2>Stage ย้อนหลัง 4 ปี</h2>${stgLegend}
+    <svg class="chart stgch" id="chStg" role="img" aria-label="${stgAria(sym, stg.rows[sym])}"></svg>
+    <p class="note">สีพื้นบอกว่าสัปดาห์นั้นหุ้นอยู่ stage ไหน ช่วงที่ไม่มีสีคือราคาย้อนหลังยังไม่พอหรือหุ้นหยุดซื้อขาย Stage บอกช่วงที่ผ่านมา ไม่ได้บอกว่าราคาจะไปทางไหนต่อ <a href="#stages">ดูวิธีจัด stage และหุ้นตัวอื่น</a></p></div>` : ''}
 
   <div class="sec" id="s-rev"><h2>โครงสร้างรายได้</h2>
     ${r ? `<p>${esc(r.revenue_drivers_th || '')}</p>` : ''}
@@ -526,10 +579,7 @@ async function company(sym) {
     <div class="tabs"><button id="pa" aria-pressed="true">รายปี</button><button id="pq" aria-pressed="false">รายไตรมาส</button></div>
     <p class="legend"><span><i style="background:var(--bar)"></i>รายได้</span><span><i style="background:var(--gold)"></i>กำไรสุทธิ</span><span class="muted">หน่วย${UNIT}</span></p>${FC !== 'THB' ? '<p class="note">บริษัทนี้รายงานงบการเงินเป็นสกุล ' + esc(FC) + ' ตัวเลขในงบจึงเป็นหน่วยล้าน ' + esc(FC) + ' ส่วนราคาหุ้นและปันผลเป็นบาท</p>' : ''}
     <svg class="chart" id="chPerf"></svg>
-    <h3>อัตราส่วนสำคัญรายปี</h3>
-    ${ratios.length ? `<div class="scroll"><table><thead><tr><th>อัตราส่วน</th>${[...ratios].reverse().map(x => `<th>ปี ${yearOf(x.period)}</th>`).join('')}</tr></thead><tbody>${[
-      ['รายได้โต', 'revenueGrowth', pct], ['กำไรโต', 'profitGrowth', pct], ['อัตรากำไรขั้นต้น', 'grossMargin', pct], ['อัตรากำไรจากการดำเนินงาน', 'operatingMargin', pct], ['อัตรากำไรสุทธิ', 'netMargin', pct], ['ROE', 'roe', pct], ['ROA', 'roa', pct], ['หนี้ที่มีดอกเบี้ยต่อทุน (เท่า)', 'debtToEquity', x2], ['หนี้สินรวมต่อทุน (เท่า)', 'liabilitiesToEquity', x2], ['สภาพคล่อง (เท่า)', 'currentRatio', x2], ['กำไรต่อหุ้น (' + (FC === 'THB' ? 'บาท' : FC) + ')', 'eps', x2], ['ปันผลที่จ่ายในปี (บาท)', 'dps', x2], ['ปันผลที่จ่ายในปีต่อกำไรปีเดียวกัน', 'payout', pct], ['กระแสเงินสดอิสระ (' + UNIT + ')', 'freeCashFlow', mil]
-    ].filter(([, k]) => ratios.some(x => isNum(x[k])) && !(FC !== 'THB' && k === 'payout')).map(([th, k, f]) => `<tr><td class="name">${th}</td>${[...ratios].reverse().map(x => `<td class="${k.includes('Growth') ? sgn(x[k]) : ''}">${f(x[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">ไม่มีข้อมูล</p>'}
+    <div id="perfBox"></div>
   </div>
 
   <div class="sec" id="s-fs"><h2>งบการเงิน</h2>
@@ -557,18 +607,42 @@ async function company(sym) {
   app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.go)?.scrollIntoView({behavior: 'smooth'}); }));
   if (divYears.length) barChart($('#chDiv'), divYears, [{name: 'ปันผล', values: divYears.map(y => dby[y]), color: 'var(--bar)'}], 1);
   daily30(sym);
+  if (sh) stageChart($('#chStg'), sh, hist.week, innerWidth < 600 ? 240 : 300);
   if (bars.length > 1) {
     let ro = null; const show = n => { if (ro) observers.splice(observers.indexOf(ro), 1)[0].disconnect(); candleChart($('#chPx'), bars.slice(-n)); ro = observers[observers.length - 1]; app.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === n)); };
     app.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => show(+b.dataset.w))); show(app.querySelector('[data-w="52"]') ? 52 : 26);
   }
+  // อัตราส่วนรายปีต่อด้วยไตรมาสล่าสุด และตารางการเติบโตรายไตรมาส
+  const nq = newQ(A, Q), qp = Q.income.periods || [], oddFY = A.income.periods && A.income.periods[0] && A.income.periods[0].slice(5, 7) !== '12';
+  const qRatio = p => {
+    const i = qp.indexOf(p), y = qAgo(qp, p, 365), at = (t, k) => { const j = (t.periods || []).indexOf(p); return j < 0 ? null : pickRow(t, k, j); }, div = (a, b) => isNum(a) && isNum(b) && b ? a / b : null;
+    const R = rv(Q.income, i), N = ni(Q.income, i), E = at(Q.balance, 'Stockholders Equity'), four = [0, 91, 182, 274].map(d => d ? qAgo(qp, p, d) : i), year = four.every(j => j >= 0 && isNum(ni(Q.income, j))) ? four.reduce((s, j) => s + ni(Q.income, j), 0) : null;
+    return {revenueGrowth: growHTML(R, y < 0 ? null : rv(Q.income, y)), profitGrowth: growHTML(N, y < 0 ? null : ni(Q.income, y)), grossMargin: div(at(Q.income, 'Gross Profit'), R), operatingMargin: div(at(Q.income, 'Operating Income'), R), netMargin: div(N, R), roe: div(year, E), roa: div(year, at(Q.balance, 'Total Assets')),
+      debtToEquity: div(at(Q.balance, 'Total Debt'), E), liabilitiesToEquity: div(at(Q.balance, 'Total Liabilities Net Minority Interest'), E), currentRatio: div(at(Q.balance, 'Current Assets'), at(Q.balance, 'Current Liabilities')), eps: at(Q.income, 'Basic EPS'), freeCashFlow: at(Q.cashflow, 'Free Cash Flow')};
+  };
+  const yearNote = oddFY ? ' ปีบัญชีของบริษัทนี้ไม่ได้จบเดือนธันวาคม ชื่อไตรมาสในตารางนับตามปฏิทิน' : '';
+  const RATIO = [['รายได้โต', 'revenueGrowth', pct], ['กำไรโต', 'profitGrowth', pct], ['อัตรากำไรขั้นต้น', 'grossMargin', pct], ['อัตรากำไรจากการดำเนินงาน', 'operatingMargin', pct], ['อัตรากำไรสุทธิ', 'netMargin', pct], ['ROE', 'roe', pct], ['ROA', 'roa', pct], ['หนี้ที่มีดอกเบี้ยต่อทุน (เท่า)', 'debtToEquity', x2], ['หนี้สินรวมต่อทุน (เท่า)', 'liabilitiesToEquity', x2], ['สภาพคล่อง (เท่า)', 'currentRatio', x2], ['กำไรต่อหุ้น (' + (FC === 'THB' ? 'บาท' : FC) + ')', 'eps', x2], ['ปันผลที่จ่ายในปี (บาท)', 'dps', x2], ['ปันผลที่จ่ายในปีต่อกำไรปีเดียวกัน', 'payout', pct], ['กระแสเงินสดอิสระ (' + UNIT + ')', 'freeCashFlow', mil]];
+  const yearTable = () => {
+    const col = nq.map(qRatio), yr = [...ratios].reverse();
+    return `<h3>อัตราส่วนสำคัญรายปีและไตรมาสล่าสุด</h3>${ratios.length ? `<div class="scroll"><table><thead><tr><th>อัตราส่วน</th>${yr.map(x => `<th>ปี ${yearOf(x.period)}</th>`).join('')}${nq.map((p, i) => `<th${i ? '' : ' class="qs"'}>${qOf(p)}</th>`).join('')}</tr></thead><tbody>${RATIO.filter(([, k]) => ratios.some(x => isNum(x[k])) && !(FC !== 'THB' && k === 'payout')).map(([th, k, f]) => `<tr><td class="name">${th}</td>${yr.map(x => `<td class="${k.includes('Growth') ? sgn(x[k]) : ''}">${f(x[k])}</td>`).join('')}${col.map((x, i) => `<td${i ? '' : ' class="qs"'}>${typeof x[k] === 'string' ? x[k] : f(x[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${nq.length ? `<p class="note">คอลัมน์ไตรมาสเทียบการเติบโตกับไตรมาสเดียวกันของปีก่อน ROE และ ROA ใช้กำไรสี่ไตรมาสล่าสุดรวมกัน ส่วนกำไรต่อหุ้นและกระแสเงินสดเป็นของไตรมาสนั้นไตรมาสเดียว${yearNote}</p>` : ''}` : '<p class="muted">ไม่มีข้อมูล</p>'}`;
+  };
+  const quarterTable = () => {
+    const per = [...qp].reverse(); if (!per.length) return '<p class="muted">Yahoo Finance ไม่มีงบรายไตรมาสของบริษัทนี้</p>';
+    const val = (fn, p, d) => { const j = d ? qAgo(qp, p, d) : qp.indexOf(p); return j < 0 ? null : fn(Q.income, j); }, g = (fn, p, d) => growHTML(val(fn, p, 0), val(fn, p, d)), L = [...per].reverse().find(p => isNum(val(ni, p, 0)));
+    const say = (d, t) => { const a = val(ni, L, 0), b = val(ni, L, d); return !isNum(b) || !b ? '' : b > 0 && a >= 0 ? `${a >= b ? 'เพิ่มขึ้น' : 'ลดลง'} ${pct(Math.abs(a / b - 1))} จาก${t}` : a > 0 ? `พลิกเป็นกำไรจากที่ขาดทุนใน${t}` : b > 0 ? `พลิกเป็นขาดทุนจากที่มีกำไรใน${t}` : `ขาดทุน${a > b ? 'ลดลง' : 'เพิ่มขึ้น'}จาก${t}`; }, s = L ? [say(365, 'ไตรมาสเดียวกันของปีก่อน'), say(91, 'ไตรมาสก่อนหน้า')].filter(Boolean) : [];
+    const rows = [['รายได้', p => mil(val(rv, p, 0))], ['รายได้เทียบไตรมาสก่อน', p => g(rv, p, 91)], ['รายได้เทียบปีก่อน', p => g(rv, p, 365)], ['กำไรสุทธิ', p => mil(val(ni, p, 0))], ['กำไรเทียบไตรมาสก่อน', p => g(ni, p, 91)], ['กำไรเทียบปีก่อน', p => g(ni, p, 365)], ['อัตรากำไรสุทธิ', p => { const a = val(ni, p, 0), b = val(rv, p, 0); return isNum(a) && b ? pct(a / b) : '–'; }], ['กำไรต่อหุ้น (บาท)', p => x2(pickRow(Q.income, 'Basic EPS', qp.indexOf(p)))]];
+    return `<h3>การเติบโตรายไตรมาส</h3>${L ? `<p>${qOf(L)} มี${val(ni, L, 0) < 0 ? 'ผลขาดทุน' : 'กำไรสุทธิ'} ${mil(Math.abs(val(ni, L, 0)))} ${UNIT} ${s.join(' และ')}</p>` : ''}<div class="scroll"><table><thead><tr><th>รายการ (${UNIT})</th>${per.map(p => `<th>${qOf(p)}</th>`).join('')}</tr></thead><tbody>${rows.map(([th, f]) => `<tr><td class="name">${th.includes('กำไรเทียบ') ? `<b>${th}</b>` : th}</td>${per.map(p => `<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">เทียบปีก่อนคือเทียบกับไตรมาสเดียวกันของปีก่อน เหมาะกับธุรกิจที่มีฤดูกาล Yahoo Finance ให้ย้อนหลังราวห้าไตรมาส ช่องแรก ๆ จึงยังไม่มีตัวเทียบ เราเก็บไตรมาสเก่าไว้ ตัวเทียบจึงจะเพิ่มขึ้นเมื่องบใหม่ออก${yearNote}</p>`;
+  };
+  const newest = q => { const b = $(q + ' .scroll'); if (b) b.scrollLeft = b.scrollWidth; };   // จอแคบให้เห็นงวดล่าสุดก่อน
   // performance chart
   const perf = qtr => { const t = qtr ? Q.income : A.income; const per = [...(t.periods || [])].reverse(); const ix = per.map(p => t.periods.indexOf(p));
     $('#chPerf').innerHTML = ''; barChart($('#chPerf'), per.map(p => qtr ? qOf(p) : yearOf(p)), [{name: 'รายได้', values: ix.map(i => rv(t, i)), color: 'var(--bar)'}, {name: 'กำไรสุทธิ', values: ix.map(i => ni(t, i)), color: 'var(--gold)'}], 1e6);
+    $('#perfBox').innerHTML = qtr ? quarterTable() : yearTable(); newest('#perfBox');
     $('#pa').setAttribute('aria-pressed', !qtr); $('#pq').setAttribute('aria-pressed', qtr); };
   $('#pa').addEventListener('click', () => perf(false)); $('#pq').addEventListener('click', () => perf(true)); perf(false);
   // statements
   let st = 'income', qtr = false;
-  const fs = () => { $('#fsBox').innerHTML = stmtTable((qtr ? Q : A)[st], qtr, UNIT); [['fi', 'income'], ['fb', 'balance'], ['fc', 'cashflow']].forEach(([id, k]) => $('#' + id).setAttribute('aria-pressed', st === k)); $('#fq').setAttribute('aria-pressed', qtr); $('#fq').textContent = qtr ? 'ดูรายปี' : 'ดูรายไตรมาส'; };
+  const fs = () => { $('#fsBox').innerHTML = stmtTable((qtr ? Q : A)[st], qtr, UNIT, qtr ? null : {t: Q[st], per: nq}); newest('#fsBox'); [['fi', 'income'], ['fb', 'balance'], ['fc', 'cashflow']].forEach(([id, k]) => $('#' + id).setAttribute('aria-pressed', st === k)); $('#fq').setAttribute('aria-pressed', qtr); $('#fq').textContent = qtr ? 'ดูรายปี' : 'ดูรายไตรมาส'; };
   $('#fi').addEventListener('click', () => { st = 'income'; fs(); }); $('#fb').addEventListener('click', () => { st = 'balance'; fs(); }); $('#fc').addEventListener('click', () => { st = 'cashflow'; fs(); }); $('#fq').addEventListener('click', () => { qtr = !qtr; fs(); }); fs();
 }
 // ---------- ปัจจัย

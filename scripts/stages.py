@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """จัดหุ้นไทยทุกตัวเป็น stage 1 ถึง 4 ตามแนวของ Stan Weinstein เขียน public/data/stages.json
+และเส้นราคาย้อนหลังของหุ้น SET100 สำหรับกราฟแถบสี เขียน public/data/stage_chart.json
 
 ใช้:  python scripts/stages.py                    งานรายวัน คิดใหม่เฉพาะเมื่อจบสัปดาห์ใหม่ (ปิดตลาดวันศุกร์) ราว 5 นาที
       python scripts/stages.py --force            คิดใหม่ทันทีแม้สัปดาห์นี้คิดไปแล้ว
@@ -19,9 +20,10 @@ from weekly_picks import ROOT, read, save
 from dividend_basket import download
 
 OUT = os.path.join(ROOT, "public", "data", "stages.json")
+CHART, SHOW = os.path.join(ROOT, "public", "data", "stage_chart.json"), 208      # กราฟย้อนหลัง 4 ปี
 START = "2018-01-01"      # stage ขึ้นกับอดีต จึงเริ่มจากวันเดิมทุกครั้ง
 WEEKS, BACK, BREAK, OTHER = 30, 5, 39, (26, 52)      # OTHER คือรอบที่ใช้ดูว่า stage ชัดหรือก้ำกึ่ง
-IDLE_DAYS, HOLE_DAYS, MAX_FAIL = 30, 45, 0.05
+IDLE_DAYS, HOLE_DAYS, STOP_DAYS, MAX_FAIL = 30, 45, 180, 0.05
 # บริษัทจริงที่ไม่มีใน data/thai_stocks.json ไม่เติมลงไฟล์นั้น เพราะพอร์ตปันผลที่ล็อกกติกาแล้วอ่านไฟล์เดียวกัน
 EXTRA = {"AOT": ["Airports of Thailand Public Company Limited", "Industrials"], "ATP30": ["ATP 30 Public Company Limited", "Industrials"],
          "B52": ["B-52 Capital Public Company Limited", "Real Estate"], "BEM": ["Bangkok Expressway and Metro Public Company Limited", "Industrials"],
@@ -48,6 +50,9 @@ def label(c, n=BREAK):
 
 def row(h, end, day):
     traded, h = h.index[h["Volume"] > 0], h[h["Close"] > 0]
+    for a, b in zip(traded, traded[1:]):      # พักซื้อขายเกินครึ่งปี เช่น THAI Yahoo ให้ราคาเดิมค้างไว้ ตัดทิ้งแล้วเริ่มนับใหม่
+        if (b - a).days > STOP_DAYS:
+            h = h[(h.index <= a) | (h.index >= b)]
     hole = np.flatnonzero(np.diff(h.index.values) > np.timedelta64(HOLE_DAYS, "D"))      # Yahoo ขาดราคาหลายเดือน เช่น BANPU เริ่มนับใหม่หลังช่วงนั้น
     h = h.iloc[hole[-1] + 1:] if len(hole) else h
     c = h["Close"].astype(float).resample("W-FRI").last().ffill()
@@ -63,7 +68,8 @@ def row(h, end, day):
         r.update(stage=0, why="idle")
     elif not now or h.index[-1] < day - pd.Timedelta(days=HOLE_DAYS):
         r.update(stage=0, why="short")
-    return r, st
+    hist = None if not r["stage"] else {"c": [num(v, 2) for v in c.iloc[-SHOW:]], "m": [num(v, 2) for v in ma.iloc[-SHOW:]], "s": "".join(map(str, st[-SHOW:]))}
+    return r, hist
 
 def main():
     now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)
@@ -83,10 +89,13 @@ def main():
     day = pd.Series([h.index[-1] for h in raw.values()]).mode()[0]      # วันทำการสุดท้ายของสัปดาห์
     if (end - day).days > 6:
         sys.exit(f"ยังไม่มีราคาของสัปดาห์ {end.date()} ใช้ผลเดิมไปก่อน")
-    rows = {}
+    rows, chart = {}, {}
     for s in sorted(raw):
-        r, _ = row(raw[s], end, day)
+        r, hist = row(raw[s], end, day)
+        if s in sets and hist:
+            chart[s] = hist
         rows[s] = {"name": names[s][0].replace(" Public Company Limited", ""), "sector": names[s][1], **r}
+    save({"week": str(end.date()), "date": str(day.date()), "rows": chart}, CHART)
     save({"week": str(end.date()), "date": str(day.date()), "failed": failed, "rows": rows}, OUT)
     n = [sum(r["stage"] == k for r in rows.values()) for k in range(5)]
     print(f"สัปดาห์ {end.date()} ราคาวันที่ {day.date()} ได้ {len(rows)} ตัว stage 1-4 {n[1:]} จัดไม่ได้ {n[0]} ดึงไม่สำเร็จ {failed}")
