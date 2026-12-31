@@ -227,3 +227,4 @@ button.main{background:var(--ink);color:var(--bg);border-color:transparent}
  .star{width:32px;min-height:36px}.ticks .px{display:none}.title .day{margin-inline-start:0}}
 label{white-space:nowrap}
 .scroll+p:not(.note){margin-top:20px}
+.chips.two{margin-bottom:12px}.chips a[aria-current]{background:var(--ink);color:var(--bg);border-color:transparent}

@@ -78,7 +78,7 @@ function multiLine(svg, days, series, unit) {
     const x = i => L + (W - L - 6) * i / (n - 1), y = v => T + (H - T - B) * (mx - v) / ((mx - mn) || 1);
     let g = '', lastX = -99, last = '';
     for (let v = mn; v <= mx + step / 2; v += step) g += `<line class="ax" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(nf(v, 0))}</text>`;
-    days.forEach((d, i) => { const yr = d.slice(0, 4); if (yr !== last && (i === 0 || d.slice(5, 7) === '01') && x(i) - lastX > 40) { last = yr; lastX = x(i); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? 'middle' : 'start'}">${+yr + 543}</text>`; } });
+    days.forEach((d, i) => { const yr = d.slice(0, 4); if (yr !== last && (i === 0 || d.slice(5, 7) === '01') && x(i) - lastX > 40) { last = yr; lastX = x(i) + (i ? 0 : 16); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? 'middle' : 'start'}">${+yr + 543}</text>`; } });
     g += series.map(s => `<polyline fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" points="${s.values.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}"/>`).join('');
     g += `<line class="cross" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
@@ -883,6 +883,58 @@ async function dividendPage(h) {
 }
 const SECT = {'Energy': 'พลังงาน', 'Financials': 'การเงิน', 'Real Estate': 'อสังหาริมทรัพย์', 'Materials': 'วัสดุ', 'Industrials': 'อุตสาหกรรมและขนส่ง', 'Consumer Discretionary': 'สินค้าและบริการ', 'Consumer Staples': 'อาหารและของใช้', 'Health Care': 'สุขภาพ', 'Information Technology': 'เทคโนโลยี', 'Communication Services': 'สื่อและสื่อสาร', 'Utilities': 'สาธารณูปโภค'};
 // ---------- โมเดล AI ที่ติดตามโดยไม่ใช้เงินจริง
+const aiTabs = on => `<nav class="chips two" aria-label="ชุดทดลอง">${[['ai', 'หุ้นไทย'], ['ai-us', 'กองทุนสหรัฐ']].map(([h, n]) => `<a href="#${h}"${h === on ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+const FUND = {SPY: 'หุ้นใหญ่สหรัฐ 500 ตัว (S&P 500)', QQQ: 'หุ้นใหญ่ Nasdaq 100', QLD: 'Nasdaq 100 แบบ 2 เท่าต่อวัน', TLT: 'พันธบัตรรัฐบาลสหรัฐระยะยาว', TMF: 'พันธบัตรสหรัฐระยะยาวแบบ 3 เท่าต่อวัน', GLD: 'ทองคำ', UGL: 'ทองคำแบบ 2 เท่าต่อวัน', CASH: 'เงินสดที่เหลือ', IWM: 'หุ้นเล็กสหรัฐ', VGK: 'หุ้นยุโรป', VPL: 'หุ้นญี่ปุ่น ออสเตรเลีย และแถบแปซิฟิก', VWO: 'หุ้นตลาดเกิดใหม่',
+  XLK: 'เทคโนโลยี', SMH: 'ผู้ผลิตชิป', IGV: 'ซอฟต์แวร์', XLC: 'สื่อและสื่อสาร', IYZ: 'โทรคมนาคม', XLF: 'การเงิน', KRE: 'ธนาคารท้องถิ่น', KIE: 'ประกัน', XLE: 'พลังงาน', OIH: 'บริการขุดเจาะน้ำมัน', XOP: 'สำรวจและผลิตน้ำมัน', XLV: 'สุขภาพ', IBB: 'ไบโอเทค', IHI: 'เครื่องมือแพทย์', IHF: 'โรงพยาบาลและประกันสุขภาพ', PPH: 'ยา', XLU: 'ไฟฟ้าและประปา', XLP: 'สินค้าจำเป็น', XLY: 'สินค้าฟุ่มเฟือย', XRT: 'ค้าปลีก', ITB: 'สร้างบ้าน', XLI: 'อุตสาหกรรม', ITA: 'การบินและป้องกันประเทศ', IYT: 'ขนส่ง', XLB: 'วัสดุ', GDX: 'เหมืองทอง', VNQ: 'อสังหาริมทรัพย์'};
+async function usPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const [A, B] = await Promise.all([getJSON('data/us.json'), getJSON('data/us_backtest.json')]);
+  const R = A.rounds[A.rounds.length - 1], N = A.preview, C = A.curve, end = C[C.length - 1], V = A.verdict, set = N.date === A.start;
+  const says = {wait: 'ยังเร็วเกินไปที่จะสรุป', unsure: 'ยังสรุปไม่ได้ ตรวจอีกครั้งสิ้นปี 2574', pass: 'สำเร็จตามเกณฑ์', miss: 'ไม่สำเร็จตามเกณฑ์', fail: 'ล้มเหลวก่อนกำหนด'};
+  const name = s => `<td class="name"><b>${s === 'CASH' ? 'เงินสด' : esc(s)}</b><br><span class="small muted">${esc(FUND[s] || '')}</span></td>`;
+  const table = (l, k, now) => `<div class="scroll"><table><thead><tr><th>กองทุน</th>${now ? '<th>กำไร</th>' : ''}<th>${k === 'mix' ? 'ต่อ 100,000 บาท' : 'อันดับ'}</th><th>${now ? 'ราคาที่ซื้อ' : 'ราคาล่าสุด'}</th></tr></thead><tbody>${l.map(x => `<tr>${name(x.symbol)}${now ? `<td>${dp(now[x.symbol])}</td>` : ''}<td>${k === 'mix' ? nf(x.weight * 1e5, 0) : x.rank}</td><td>${x2(now ? x.open : x.price)}</td></tr>`).join('')}</tbody></table></div>`;
+  const row = (n, i, v) => `<tr><td class="name">${n}<br><span class="small muted">${v ? says[v.result] : 'ตัวเทียบ'}</span></td><td>${dp(end[i] * end[4] / 1e5 - 1)}</td><td>${dp(end[i] / A.usd - 1)}</td><td>${nf(end[i] * end[4], 0)}</td></tr>`;
+  const sold = k => R[k].out.length ? ` เดือนนี้ขาย ${R[k].out.map(s => s === 'CASH' ? 'เงินสด' : esc(s)).join(' ')}` : '';
+  const when = R ? `ซื้อที่ราคาเปิดวันที่ ${esc(thDate(R.date))} จากราคาปิดวันที่ ${esc(thDate(R.signal))} และจะปรับอีกครั้งต้นเดือนหน้า` : set ? `คิดจากราคาปิดวันที่ ${esc(thDate(N.date))} พอร์ตสมมติจะซื้อที่ราคาเปิดวันที่ ${esc(thDate('2027-01-04'))}` : `ตัวอย่างจากราคาปิดวันที่ ${esc(thDate(N.date))} รายการจริงจะคิดจากราคาปิดวันที่ ${esc(thDate(A.start))} แล้วซื้อที่ราคาเปิดวันที่ ${esc(thDate('2027-01-04'))}`;
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › ทดลอง AI</p>
+    ${aiTabs('ai-us')}<h1>กองทุนสหรัฐ แบบไม่ใช้เงินจริง</h1>
+    <p>สูตรหนึ่งให้ AI เลือกกองทุน อีกสูตรผสมหุ้น พันธบัตร และทองตามสัดส่วนที่คำนวณไว้ หน้านี้จดผลว่าถ้าซื้อตามจริงจะชนะการซื้อ S&amp;P 500 แล้วถือเฉย ๆ ไหม</p>
+    <div class="sec"><h2>ทั้งสองสูตรไม่ผ่านการทดสอบ อย่าซื้อตาม</h2>
+      <p>ผลย้อนหลังของ AI แพ้ S&amp;P 500 จึงใส่ไว้ให้ดูเท่านั้น ส่วนสูตรผสมชนะเพียงเล็กน้อย ซึ่งยังแยกจากโชคไม่ได้ และแพ้ในช่วงปี 2565 ถึง 2569</p>
+      <p>สูตรผสมใช้กองทุนที่ขยับแรงเป็น 2 ถึง 3 เท่าของปกติในแต่ละวัน กองแบบนี้ลงหนักได้ในเวลาสั้น ๆ</p></div>
+    ${R ? `<div class="sec"><h2>ผลตั้งแต่เริ่ม ${esc(thDate(A.rounds[0].date))}</h2>
+      <div class="scroll"><table><thead><tr><th>วิธี</th><th>กำไร (บาท)</th><th>กำไร (ดอลลาร์)</th><th>เงินรวม</th></tr></thead><tbody>${row('S&amp;P 500 ถือเฉย ๆ', 3)}${row('สูตรผสม', 2, V.mix)}${row('AI เลือกกองทุน', 1, V.ai)}</tbody></table></div>
+      ${C.length > 1 ? `<div class="tabs" role="group" aria-label="สกุลเงินของกราฟ" style="margin-top:20px"><button data-cur="thb">บาท</button><button data-cur="usd">ดอลลาร์</button></div><p class="legend"><span><i style="background:var(--slate)"></i>S&amp;P 500</span><span><i style="background:var(--gold)"></i>สูตรผสม</span><span><i style="background:var(--bar)"></i>AI เลือก</span></p><div id="chUs"></div>` : ''}
+      <p class="note">เงินสมมติเริ่มที่ 100,000 บาท ผลถึง ${esc(thDate(end[0]))} ผ่านมา ${V.months} เดือนเต็ม กำไรเป็นบาทรวมผลของค่าเงิน วันนั้น 1 ดอลลาร์เท่ากับ ${x2(end[4])} บาท</p></div>` : ''}
+    <div class="sec"><h2>${R ? 'สูตรผสมถืออะไรอยู่' : 'สูตรผสมจะซื้ออะไร'}</h2><p>${when}${R ? sold('mix') : ''} ราคาในตารางเป็นดอลลาร์</p>${table(R ? R.mix.picks : N.mix, 'mix', R && R.mix.now)}</div>
+    <div class="sec"><h2>${R ? 'AI ถือกองทุนไหนอยู่' : 'AI จะซื้อกองทุนไหน'}</h2><p>AI จัดอันดับกองทุน 33 กอง แล้วซื้อ 5 กอง เงินเท่ากัน ใช้วันเดียวกับสูตรผสม${R ? sold('ai') : ''}</p>${table(R ? R.ai.picks : N.ai, 'ai', R && R.ai.now)}</div>
+    <div class="sec"><h2>ผลย้อนหลัง</h2>
+      <p>ถ้าเริ่มด้วยเงิน 100 ดอลลาร์เมื่อสิ้นเดือนเมษายน 2553 แล้วทำตามสูตรถึง 30 ธันวาคม 2569 หลังหักค่าซื้อขาย</p>
+      <p class="legend"><span><i style="background:var(--slate)"></i>S&amp;P 500</span><span><i style="background:var(--gold)"></i>สูตรผสม</span><span><i style="background:var(--bar)"></i>AI เลือก</span></p><svg class="chart" id="chUsOld" role="img" aria-label="ผลย้อนหลังของเงิน 100 ดอลลาร์ ตั้งแต่เมษายน 2553 S&amp;P 500 เป็น ${nf(B.sp500.at(-1) * 100, 0)} สูตรผสมเป็น ${nf(B.mix.at(-1) * 100, 0)} AI เป็น ${nf(B.ai.at(-1) * 100, 0)}"></svg>
+      <div class="scroll" style="margin-top:20px"><table><thead><tr><th>วิธี</th><th>ต่อปี</th><th>ลงหนักที่สุด</th></tr></thead><tbody><tr><td class="name">S&amp;P 500 ถือเฉย ๆ</td><td>${dp(0.135)}</td><td>${dp(-0.34, 0)}</td></tr><tr><td class="name">สูตรผสม</td><td>${dp(0.14)}</td><td>${dp(-0.32, 0)}</td></tr><tr><td class="name">AI เลือกกองทุน</td><td>${dp(0.106)}</td><td>${dp(-0.53, 0)}</td></tr></tbody></table></div>
+      <p>ช่วงปี 2565 ถึง 2569 สูตรผสมได้ 8.0% ต่อปี ส่วน S&amp;P 500 ได้ 10.3% กองทุนที่ใช้ทดสอบเลือกจากกองที่ยังมีอยู่วันนี้ ผลจริงจึงอาจแย่กว่านี้</p></div>
+    <div class="sec"><h2>เมื่อไรถึงจะรู้ว่าใช้ได้</h2>
+      <p>จะตัดสินทีละสูตรเมื่อครบ 36 เดือนในสิ้นปี 2572 โดยคิดเป็นดอลลาร์หลังหักค่าซื้อขาย ถือว่าสำเร็จเมื่อครบสามข้อ คือกำไรรวมมากกว่า S&amp;P 500 เคยลงหนักสุดไม่เกิน 35% และไม่แย่กว่า S&amp;P 500 เกิน 5 จุด และค่าความน่าเชื่อถือ (ค่า t) ถึง 2.3</p>
+      <p>ถ้าผ่านสองข้อแรกแต่ค่า t ไม่ถึง จะติดตามต่อแล้วตัดสินครั้งสุดท้ายในสิ้นปี 2574 ถ้าสูตรไหนตามหลัง S&amp;P 500 เกิน 25 จุดของเงินต้นในวันใดก็ตาม จะถือว่าล้มเหลวทันที เกณฑ์นี้เขียนไว้ก่อนมีข้อมูลใหม่</p></div>
+    <div class="sec"><h2>กติกาที่ล็อกไว้</h2>
+      <p>สูตรล็อกเมื่อ ${esc(thDate(A.locked))} จะไม่แก้ย้อนหลัง ทุกสิ้นเดือนคำนวณจากราคาปิดวันสุดท้ายของตลาดสหรัฐ แล้วซื้อขายที่ราคาเปิดวันทำการแรกของเดือนถัดไป ระหว่างเดือนไม่ปรับอะไร</p>
+      <p>AI ถือกองเดิมต่อถ้ายังติด 10 อันดับแรก สูตรผสมถือ S&amp;P 500 ครึ่งหนึ่ง อีกครึ่งแบ่งให้ Nasdaq 100 พันธบัตร และทอง โดยกองที่แกว่งน้อยได้เงินมากกว่า</p>
+      <p>หักค่าซื้อขายข้างละ 0.2% และนำปันผลลงทุนต่อทั้งหมด ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ซึ่งเหมือนกันทั้งสามวิธี</p>
+      ${A.rounds.length > 1 ? `<details><summary>ดูผลทีละเดือน เป็นดอลลาร์</summary><div class="scroll"><table><thead><tr><th>ซื้อ</th><th>สูตรผสม</th><th>AI เลือก</th></tr></thead><tbody>${A.rounds.slice(0, -1).map((r, i) => `<tr><td>${esc(thDate(r.date))}</td>${['mix', 'ai'].map(k => `<td>${dp(r[k].end / (i ? A.rounds[i - 1][k].end : A.usd) - 1)}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div></details>` : ''}
+      <p class="note">หน้านี้เป็นการทดลอง ไม่ใช่คำแนะนำให้ซื้อหรือขาย และไม่เกี่ยวกับ<a href="#plan">แผนซื้อต้นเดือน</a></p></div></div>`;
+  const lines = (a, m, x) => [{name: 'AI เลือก', values: a, color: 'var(--bar)'}, {name: 'S&P 500', values: x, color: 'var(--slate)'}, {name: 'สูตรผสม', values: m, color: 'var(--gold)', w: 3}];
+  const draw = cur => {
+    document.querySelectorAll('[data-cur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === cur));
+    $('#chUs').innerHTML = `<svg class="chart" role="img" aria-label="มูลค่าเงินสมมติของสามวิธี เป็น${cur === 'thb' ? 'บาท' : 'ดอลลาร์'}"></svg>`;
+    const v = i => C.map(c => c[i] * (cur === 'thb' ? c[4] : 1));
+    multiLine($('#chUs svg'), C.map(c => c[0]), lines(v(1), v(2), v(3)), cur === 'thb' ? 'บาท' : 'ดอลลาร์');
+  };
+  if (R && C.length > 1) { document.querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click', () => draw(b.dataset.cur))); draw('thb'); }
+  const x100 = l => l.map(v => v * 100);
+  multiLine($('#chUsOld'), B.months.map(m => m + '-28'), lines(x100(B.ai), x100(B.mix), x100(B.sp500)), 'ดอลลาร์');
+  document.title = 'กองทุนสหรัฐ · SET100';
+}
 async function aiPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
   const A = await getJSON('data/ai.json');
@@ -892,7 +944,7 @@ async function aiPage() {
   const says = {wait: 'ยังเร็วเกินไปที่จะสรุป', unsure: 'ยังสรุปไม่ได้', pass: 'ผ่านเกณฑ์กับข้อมูลใหม่', fail: 'ไม่ผ่านเกณฑ์กับข้อมูลใหม่'}[V.result];
   app.innerHTML = `<div class="wrap">
     <p class="crumb"><a href="#">SET100</a> › ทดลอง AI</p>
-    <h1>AI เลือกหุ้น แบบไม่ใช้เงินจริง</h1>
+    ${aiTabs('ai')}<h1>AI เลือกหุ้น แบบไม่ใช้เงินจริง</h1>
     <p>โมเดลชื่อ LambdaRank ดูราคาและปริมาณซื้อขายย้อนหลัง แล้วเลือก 20 ตัวจากหุ้นไทยที่ซื้อขายมากที่สุด 100 ตัว หน้านี้จดผลว่าถ้าซื้อตามจริงจะชนะตลาดไหม</p>
     <div class="sec"><h2>โมเดลนี้ยังไม่ผ่านการทดสอบ อย่าซื้อตาม</h2>
       <p>มันถูกเลือกมาจาก 80 โมเดล การลองมากขนาดนั้นย่อมเจอตัวที่ดูดีเพราะโชคได้ ค่าความน่าเชื่อถือ (ค่า t) ได้ 1.76 ต่ำกว่าเกณฑ์ 2 ที่ตั้งไว้ก่อนเห็นผล และข้อมูลที่ใช้ทดสอบไม่มีหุ้นที่ออกจากตลาดไปแล้ว ผลจริงจึงน่าจะแย่กว่าตัวเลขย้อนหลัง</p></div>
@@ -965,7 +1017,7 @@ async function route() {
   clearObs(); hideTip(); while (pageEv.length) removeEventListener(...pageEv.pop()); menu(false); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
-    document.querySelectorAll('.side nav a,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('.side nav a,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'watch' || h.startsWith('watch=')) watchPage(h);
     else if (h === 'rsi') rsiPage();
@@ -973,6 +1025,7 @@ async function route() {
     else if (h === 'picks') await picksPage();
     else if (h === 'basket') await basketPage();
     else if (h === 'ai') await aiPage();
+    else if (h === 'ai-us') await usPage();
     else if (h === 'plan') await planPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
