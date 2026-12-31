@@ -5,12 +5,12 @@
       python scripts/stages.py --force            คิดใหม่ทันทีแม้สัปดาห์นี้คิดไปแล้ว
       python scripts/stages.py --week 2027-01-01  ระบุวันศุกร์ของสัปดาห์เอง ใช้เมื่อวันศุกร์เป็นวันหยุดและตลาดปิดสัปดาห์แล้ว
 
-กติกา ใช้ราคาปิดรายสัปดาห์ที่ไม่รวมปันผล เทียบกับค่าเฉลี่ย 30 สัปดาห์
-2 ขาขึ้น    ราคาอยู่เหนือเส้น และเส้นขึ้นเกิน 1% ใน 5 สัปดาห์
-4 ขาลง     ราคาอยู่ใต้เส้น และเส้นลงเกิน 1% ใน 5 สัปดาห์
-3 ทำยอด    เคยเป็น 2 แต่เงื่อนไขขาขึ้นไม่ครบแล้ว
-1 สร้างฐาน  เคยเป็น 4 แต่เงื่อนไขขาลงไม่ครบแล้ว
-จะเปลี่ยนต้องเข้าเงื่อนไขใหม่สองสัปดาห์ติดกัน ตัวเลข 1% และสองสัปดาห์เรากำหนดเอง
+กติกา ใช้ราคาปิดรายสัปดาห์ที่ไม่รวมปันผล ผู้ใช้เลือกวิธีนี้แทนวิธีเดิมที่ดูความชันของเส้น เมื่อ 2026-12-31
+2 ขาขึ้น    ราคาปิดสูงสุดในรอบ 39 สัปดาห์ แล้วอยู่ต่อจนราคาหลุดใต้ค่าเฉลี่ย 30 สัปดาห์เกินความผันผวนหนึ่งสัปดาห์
+4 ขาลง     ราคาปิดต่ำสุดในรอบ 39 สัปดาห์ แล้วอยู่ต่อจนราคาขึ้นเหนือค่าเฉลี่ย 30 สัปดาห์เกินความผันผวนหนึ่งสัปดาห์
+3 ทำยอด    ออกจาก 2 แล้วยังไม่ทำจุดสูงสุดหรือต่ำสุดใหม่
+1 สร้างฐาน  ออกจาก 4 แล้วยังไม่ทำจุดสูงสุดหรือต่ำสุดใหม่
+ความผันผวนคือส่วนเบี่ยงเบนมาตรฐานของการขยับรายสัปดาห์ในรอบ 26 สัปดาห์ อย่างน้อย 1%
 """
 import datetime as dt, os, sys
 import numpy as np
@@ -20,7 +20,7 @@ from dividend_basket import download
 
 OUT = os.path.join(ROOT, "public", "data", "stages.json")
 START = "2018-01-01"      # stage ขึ้นกับอดีต จึงเริ่มจากวันเดิมทุกครั้ง
-WEEKS, BACK, FLAT, LOOSE = 30, 5, 0.01, (0.005, 0.02)
+WEEKS, BACK, BREAK, OTHER = 30, 5, 39, (26, 52)      # OTHER คือรอบที่ใช้ดูว่า stage ชัดหรือก้ำกึ่ง
 IDLE_DAYS, HOLE_DAYS, MAX_FAIL = 30, 45, 0.05
 # บริษัทจริงที่ไม่มีใน data/thai_stocks.json ไม่เติมลงไฟล์นั้น เพราะพอร์ตปันผลที่ล็อกกติกาแล้วอ่านไฟล์เดียวกัน
 EXTRA = {"AOT": ["Airports of Thailand Public Company Limited", "Industrials"], "ATP30": ["ATP 30 Public Company Limited", "Industrials"],
@@ -34,21 +34,17 @@ def last_week(now):
     d = now.date() - dt.timedelta(days=(now.weekday() - 4) % 7)
     return d if d < now.date() or now.hour >= 17 else d - dt.timedelta(days=7)
 
-def label(c, flat=FLAT):
+def label(c, n=BREAK):
     """คืน (เส้นเฉลี่ย, เส้นขยับกี่เท่า, stage ของทุกสัปดาห์) 0 คือยังจัดไม่ได้"""
     ma = c.rolling(WEEKS).mean()
-    slope = ma / ma.shift(BACK) - 1
-    out, now, before = [], 0, None
-    for p, m, s in zip(c, ma, slope):
-        if np.isnan(s):
-            out.append(0)
-            continue
-        want = 2 if p > m and s > flat else 4 if p < m and s < -flat else 0
-        if before is None or want == before:
-            now = want or {2: 3, 4: 1}.get(now, now)
+    vol = np.log(c).diff().rolling(26, min_periods=20).std().clip(lower=0.01)
+    hi, lo = c.rolling(n).max(), c.rolling(n).min()
+    up, down = (c >= hi) & (hi > lo), (c <= lo) & (hi > lo)
+    out, now = [], 0
+    for u, d, above, below in zip(up, down, c > ma * (1 - vol), c < ma * (1 + vol)):
+        now = 2 if u else 4 if d else 3 if now == 2 and not above else 1 if now == 4 and not below else now
         out.append(now)
-        before = want
-    return ma, slope, out
+    return ma, ma / ma.shift(BACK) - 1, out
 
 def row(h, end, day):
     traded, h = h.index[h["Volume"] > 0], h[h["Close"] > 0]
@@ -61,7 +57,7 @@ def row(h, end, day):
     now = st[-1]
     num = lambda v, d=4: None if v is None or not np.isfinite(v) else round(float(v), d)
     r = {"stage": now, "prev": st[-2] if len(st) > 1 else 0, "weeks": next((i for i, v in enumerate(reversed(st)) if v != now), len(st)),
-         "clear": all(label(c, f)[2][-1] == now for f in LOOSE), "close": num(c.iloc[-1], 2), "ma": num(ma.iloc[-1], 2),
+         "clear": all(label(c, n)[2][-1] == now for n in OTHER), "close": num(c.iloc[-1], 2), "ma": num(ma.iloc[-1], 2),
          "dist": num(c.iloc[-1] / ma.iloc[-1] - 1), "slope": num(slope.iloc[-1]), "value": num((recent["Close"] * recent["Volume"]).median() / 1e6, 1)}
     if not len(traded) or traded[-1] < day - pd.Timedelta(days=IDLE_DAYS):
         r.update(stage=0, why="idle")
