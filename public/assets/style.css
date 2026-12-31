@@ -232,7 +232,9 @@ label{white-space:nowrap}
 .chips.two{margin-bottom:12px}.chips a[aria-current]{background:var(--ink);color:var(--bg);border-color:transparent}
 
 /* stage 1 ถึง 4 */
-:root{--s1:light-dark(#8ba3bd,#34506f);--s2:light-dark(#7ba58a,#2b5c42);--s3:light-dark(#cda95c,#75591c);--s4:light-dark(#c17f77,#7c3835)}
+:root{--s1:#5fb0fa;--s2:#43d17f;--s3:#ffcb3d;--s4:#ff7a6b}
+/* พื้นสีสว่างทั้งสองโหมด ตัวหนังสือและเส้นบนพื้นสีจึงเป็นสีดำเสมอ */
+.stg,.mixbar span{color:#171717}
 .s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}
 .stg{display:inline-block;border-radius:6px;padding:2px 8px;font-size:14px;line-height:20px;white-space:nowrap}
 .mixrow{margin-top:16px}.mixrow p{margin:0 0 4px}
@@ -243,7 +245,7 @@ table.stgmv{width:auto}
 .b1{fill:var(--s1)}.b2{fill:var(--s2)}.b3{fill:var(--s3)}.b4{fill:var(--s4)}
 svg.stgch .px,svg.stgch .avg{fill:none;stroke:var(--ink);stroke-linejoin:round}
 svg.stgch .px{stroke-width:1.8}svg.stgch .avg{stroke-width:1.2;stroke-dasharray:4 3}
-svg.stgch .k{fill:var(--ink);opacity:.75}
+svg.stgch .in{stroke:#171717}svg.stgch text.k{fill:#171717;opacity:.75}
 .legend i.ln{width:20px;height:0;border-radius:0;border-top:2px solid var(--ink);vertical-align:4px}.legend i.avg{border-top:1.5px dashed var(--ink)}
 .stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:24px}
 .stgc>p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}.stgrid .more{grid-column:1/-1;margin:0}
