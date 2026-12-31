@@ -56,7 +56,9 @@ button{cursor:pointer;transition:background-color .15s var(--ease),color .15s va
 button:hover{background:var(--panel)}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.field{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.field{display:flex;align-items:center;gap:12px;margin:0 0 16px}.field label{flex:none}.field input{min-width:0}
+.hold{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px 16px;margin-top:12px}.hold label{display:grid;gap:4px;font-size:14px}.hold input{width:100%}
+#orders{margin-top:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin:0 -4px 16px}
 .chips a{flex:none;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:14px;line-height:24px;white-space:nowrap;transition:background-color .15s var(--ease)}
 .chips a:hover{background:var(--panel)}

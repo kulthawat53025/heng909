@@ -279,7 +279,7 @@ function home() {
   };
   const favs = () => { if ($('#hfav')) $('#hfav').innerHTML = `<h2><a href="#watch">หุ้นที่ติดตาม</a></h2>${FAV.length ? tickers(FAV.slice(0, 7)) + (FAV.length > 7 ? `<p class="note"><a href="#watch">ดูทั้งหมด ${FAV.length} ตัว</a></p>` : '') : `<p>กดดาวข้างชื่อหุ้นตัวไหนก็ได้ หุ้นนั้นจะมาอยู่ตรงนี้</p><p class="small muted">หรือเริ่มจากหุ้นใหญ่สุดในตลาด</p>${tickers([...rows].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 4).map(c => c.symbol))}`}`; };
   live(); on('day', live); on('fav', favs);
-  getJSON('data/plan.json').then(P => { const k = Object.keys(P.months), m = P.months[k.find(x => P.months[x].day >= (DAY.date || '')) || k[k.length - 1]], el = $('#hplan'); if (el) el.innerHTML = `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${m.sure ? 'ซื้อวันที่ ' + esc(thDate(m.day)) : 'ซื้อวันทำการแรกของเดือน'} หุ้นปันผล ${m.picks.length} ตัว ใส่เงินเท่ากันทุกตัว</p><p class="small tags">${m.picks.map(p => `<a href="#${esc(p.symbol)}">${esc(p.symbol)}</a>`).join('')}</p><p class="note"><a href="#plan">ดูจำนวนหุ้นและราคาที่ไม่ควรเกิน</a></p>`; }).catch(() => $('#hplan')?.remove());
+  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ตามสูตรผสม S&amp;P 500 ครึ่งหนึ่ง อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
   loadNews().then(n => { const el = $('#hnews'), a = n.stories.filter(s => s.factors.some(x => x.dir) || s.stocks.length).slice(0, 5); if (el) el.innerHTML = `<h2><a href="#news">ข่าวที่กระทบหุ้น</a></h2><ul class="heads">${a.map(s => `<li><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="small muted">${esc(s.source)} ${esc(ago(s.time))}</span></li>`).join('')}</ul>`; }).catch(() => $('#hnews')?.remove());
   const sel = $('#sort');
   try { sel.value = localStorage.getItem('sort') || 'marketCap'; } catch (e) {}
@@ -735,8 +735,72 @@ async function picksPage() {
   if (t) { const run = k => { let v = 1e5; return [v, ...t.list.map(x => v *= 1 + x[k])]; }, end = t.list.map(x => x[0]); multiLine($('#chTest'), [...end, d.priceDate], [{name: 'ทั้ง SET100', values: run(3), color: 'var(--bar)'}, {name: 'ตลาด', values: run(2), color: 'var(--slate)'}, {name: 'รายชื่อที่เลือก', values: run(1), color: 'var(--gold)', w: 3}], 'บาท'); }
   document.title = 'หุ้นน่าสนใจประจำสัปดาห์ · SET100';
 }
-// ---------- แผนซื้อต้นเดือน
+// ---------- แผนซื้อต้นเดือน สูตรผสมกองทุนสหรัฐ
+const REAL = {SPY: 'VOO', CASH: 'เงินสด'}, MIXED = ['SPY', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'];
+// วันหยุดตลาดสหรัฐที่อาจตกตอนสิ้นเดือนหรือต้นเดือน
+const usShut = d => { const m = d.getMonth(), n = d.getDate(), w = d.getDay(); return !w || w === 6 || (!m && (n === 1 || (n === 2 && w === 1))) || (m === 4 && w === 1 && n > 24) || (m === 8 && w === 1 && n < 8); };
+const usNext = s => { const d = new Date(s + 'T00:00:00'); do d.setDate(d.getDate() + 1); while (usShut(d)); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+const usOpen = day => new Date(day + 'T14:30:00Z').toLocaleTimeString('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit'}) === '09:30' ? '21:30' : '20:30';
+// สัดส่วนของรอบที่ต้องซื้อ ถ้ายังไม่ถึงราคาปิดสิ้นเดือนถือเป็นตัวเลขเบื้องต้น
+function mixPlan(A) {
+  const N = A.preview, R = A.rounds[A.rounds.length - 1]; let last = N.date, day = usNext(last);
+  const sure = day.slice(0, 7) !== last.slice(0, 7);
+  if (!sure && R) return {list: R.mix.picks, signal: R.signal, day: R.date, sure: true, done: true};
+  while (day.slice(0, 7) === last.slice(0, 7)) { last = day; day = usNext(day); }
+  return {list: N.mix, signal: N.date, end: last, day, sure};
+}
+// เงินใหม่ไปหากองที่ต่ำกว่าสัดส่วนก่อน ถ้ายังมีกองที่ห่างเกิน 5 จุดจึงขายปรับทั้งพอร์ต
+function mixOrders(list, held, add) {
+  const w = Object.fromEntries(list.map(x => [x.symbol, x.weight])), had = MIXED.map(s => held[s] || 0), all = add + had.reduce((a, b) => a + b, 0);
+  const gap = MIXED.map((s, i) => (w[s] || 0) * all - had[i]), up = gap.map(g => Math.max(g, 0)), need = up.reduce((a, b) => a + b, 0), k = need ? Math.min(add, need) / need : 0;
+  const sell = all > 0 && gap.some((g, i) => Math.abs(g - up[i] * k) / all > 0.05), raw = sell ? gap : up.map(g => g * k);
+  // ปัดเป็นหลักสิบโดยให้ผลรวมเท่ากับเงินใหม่พอดี
+  const out = raw.map(v => Math.floor(v / 10 + 1e-6) * 10), sum = a => a.reduce((x, y) => x + y, 0), order = raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0]);
+  let left = Math.round(sum(raw)) - sum(out);
+  for (const [, i] of order) if (left >= 10) { out[i] += 10; left -= 10; }
+  if (left) out[raw.indexOf(Math.max(...raw))] += left;
+  return {sell, all, rows: MIXED.map((s, i) => ({symbol: s, weight: w[s] || 0, had: had[i], move: out[i]}))};
+}
 async function planPage() {
+  app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
+  const [A, T] = await Promise.all([getJSON('data/us.json'), getJSON('data/plan_test.json')]), M = mixPlan(A), t = T.rows[0];
+  const full = new Date(M.day + 'T00:00:00').toLocaleDateString('th-TH', {month: 'long', year: 'numeric'}).replace('พ.ศ. ', ''), long = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const month = d => new Date(d + '-01T00:00:00').toLocaleDateString('th-TH', {month: 'short', year: 'numeric'}), cash = M.list.find(x => x.symbol === 'CASH');
+  let held = store.get('mixHeld', {}), add = store.get('mixBudget', 30000);
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › แผนซื้อต้นเดือน</p>
+    <h1>แผนซื้อเดือน${esc(full)}</h1>
+    <p>แบ่งเงินตามสูตรผสม ครึ่งหนึ่งซื้อ S&amp;P 500 อีกครึ่งแบ่งให้พันธบัตรสหรัฐ ทอง และ Nasdaq 100 ${M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
+    <p>${M.sure ? `สัดส่วนนี้คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} และใช้ได้ทั้งเดือน` : `<b>สัดส่วนนี้ยังเป็นเบื้องต้น</b> คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} ตัวเลขจริงต้องรอราคาปิดวันที่ ${esc(thDate(M.end))}`}</p>
+    <div class="sec"><h2>ซื้ออะไร กองละเท่าไร</h2>
+      <p class="field"><label for="mixAdd">เงินใหม่เดือนนี้ (บาท)</label> <input id="mixAdd" type="number" inputmode="numeric" min="0" step="1000" value="${Number(add) || 0}"></p>
+      <details${Object.values(held).some(v => v > 0) ? ' open' : ''}><summary>มีกองเหล่านี้อยู่แล้ว ใส่มูลค่าวันนี้</summary><div class="hold">${MIXED.map(s => `<label>${esc(REAL[s] || s)} (บาท)<input type="number" inputmode="numeric" min="0" step="100" data-held="${s}" value="${Number(held[s]) || ''}"></label>`).join('')}</div><p class="note">ใส่แล้วตารางจะบอกว่าต้องซื้อหรือขายกองไหน ตัวเลขเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p></details>
+      <div id="orders"></div>
+      <p class="note">ในสูตรใช้ SPY แต่ในตารางให้ซื้อ VOO เพราะตามดัชนีเดียวกันและค่าธรรมเนียมกองถูกกว่า${cash ? ` เดือนนี้สูตรให้เก็บเงินสด ${pct(cash.weight, 1)}` : ''}</p></div>
+    <div class="sec"><h2>ทำอะไรทุกเดือน</h2><div class="cols">
+      <div><h3>ต้นเดือน</h3><p>เปิดหน้านี้หลังตลาดสหรัฐปิดวันสุดท้ายของเดือน สัดส่วนใหม่จะขึ้นในรอบอัปเดตเย็นของวันทำการถัดไป ใส่มูลค่าที่ถืออยู่กับเงินใหม่ แล้วซื้อตามตารางในคืนวันทำการแรก</p></div>
+      <div><h3>เมื่อไรต้องขาย</h3><p>เงินใหม่จะไปซื้อกองที่ต่ำกว่าสัดส่วนก่อน ถ้าทำแล้วยังมีกองไหนห่างจากสัดส่วนเกิน 5 จุด ตารางจะบอกให้ขายกองที่เกินมาซื้อกองที่ขาด ที่ผ่านมาเกิดราวปีละ ${nf(t.sellMonths, 0)} เดือน</p></div></div></div>
+    <div class="sec"><h2>ผลย้อนหลังถ้าซื้อทุกเดือน</h2>
+      <p><b>สูตรนี้ได้กำไรน้อยกว่าซื้อ S&amp;P 500 อย่างเดียว ทุกช่วงในตาราง</b> แต่ในช่วงยาวเคยลงจากจุดสูงสุดน้อยกว่า</p>
+      <div class="scroll wraps"><table><thead><tr><th>เริ่มซื้อ</th><th>สูตรผสม</th><th>S&amp;P 500</th></tr></thead><tbody>${T.rows.map(r => `<tr><td class="name">${esc(month(r.start))}</td>${[['mix', 'mixDrop'], ['spy', 'spyDrop']].map(([a, b]) => `<td><b>${dp(r[a], 0)}</b><br><span class="small muted">เคยลง ${pct(-r[b], 0)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="note">ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
+    <div class="sec"><h2>เรื่องที่ควรรู้ก่อนซื้อ</h2><div class="cols">
+      <div><h3>สูตรนี้ยังไม่พิสูจน์</h3><p>เราคิดส่วนผสมนี้หลังจากเห็นผลย้อนหลังแล้ว ตัวเลขข้างบนจึงน่าจะดูดีกว่าที่จะได้จริง และถ้าหุ้นกับพันธบัตรลงพร้อมกันแบบปี 2565 สูตรนี้จะลงหนักกว่า S&amp;P 500</p></div>
+      <div><h3>กองที่คูณ 2 และ 3 เท่า</h3><p>QLD UGL และ TMF ขยับแรงกว่าปกติทุกวัน TMF เคยลงถึง 94% จากจุดสูงสุด จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก</p></div></div>
+      <p>กำไรจากการขายกองทุนต่างประเทศต้องนำมาคิดภาษีเมื่อโอนเงินกลับเข้าไทย จึงควรเก็บประวัติซื้อขายไว้ อ่าน<a href="https://www.rd.go.th/fileadmin/user_upload/porphor/PIT_Sec41_Paragraph2_QnA.pdf" target="_blank" rel="noopener">คำตอบของกรมสรรพากร</a></p></div>
+    <p class="note">ถ้าสนใจหุ้นไทยที่จ่ายปันผล ดู<a href="#dividend-plan">รายการหุ้นปันผลของเดือนนี้</a> ซึ่งเป็นอีกวิธีหนึ่ง ตัวเลขทั้งหมดคัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div>`;
+  const draw = () => {
+    const o = mixOrders(M.list, held, add), own = o.all > add, act = v => v > 0 ? `ซื้อ ${nf(v)}` : v < 0 ? `<span class="down">ขาย ${nf(-v)}</span>` : 'ไม่ต้องทำ', sold = o.rows.reduce((a, r) => a + Math.max(-r.move, 0), 0);
+    $('#orders').innerHTML = `${own ? `<p>${sold ? `เดือนนี้มีกองที่ห่างจากสัดส่วนเกิน 5 จุด ให้ขายรวม ${nf(sold)} บาท แล้วซื้อกองที่ขาด` : 'เดือนนี้ใช้เงินใหม่อย่างเดียว ไม่ต้องขาย'}</p>` : ''}
+      <div class="scroll"><table><thead><tr><th>กองทุน</th><th>${own ? 'ต้องทำ (บาท)' : 'ซื้อ (บาท)'}</th><th>สัดส่วน</th></tr></thead><tbody>${o.rows.filter(r => r.weight || r.had).map(r => `<tr><td class="name"><b>${esc(REAL[r.symbol] || r.symbol)}</b><br><span class="small muted">${esc(FUND[r.symbol] || '')}</span></td><td><b>${own ? act(r.move) : nf(r.move)}</b></td><td>${pct(r.weight, 1)}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  $('#mixAdd').addEventListener('input', e => { add = Math.max(0, +e.target.value || 0); store.set('mixBudget', add); draw(); });
+  document.querySelectorAll('[data-held]').forEach(x => x.addEventListener('input', () => { held[x.dataset.held] = Math.max(0, +x.value || 0); store.set('mixHeld', held); draw(); }));
+  draw();
+  document.title = `แผนซื้อเดือน${full} · SET100`;
+}
+// ---------- ซื้อหุ้นปันผลทั้งชุดทุกต้นเดือน
+async function dividendPlanPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
   const [P, N, S, L] = await Promise.all([getJSON('data/plan.json'), getJSON('data/plan_notes.json').catch(() => ({})), getJSON('data/dividend_test.json').catch(() => null), getJSON('data/long_tests.json').catch(() => null)]);
   const nm = s => LIST.find(c => c.symbol === s) || {}, link = s => `<a href="#${esc(s)}">${esc(s)}</a>`, sp1 = v => isNum(v) ? `<span class="${sgn(v)}">${v > 0 ? '+' : ''}${pct(v)}</span>` : '–';
@@ -747,8 +811,9 @@ async function planPage() {
     const m = P.months[key], n = m.picks.length, fin = m.picks.filter(p => FIN.includes(p.sector)), note = N[key], open = FAIR.asOf < m.day, tight = m.picks.filter(p => p.gap < 0.1);
     const avg = m.picks.reduce((a, p) => a + p.yield, 0) / n;
     app.innerHTML = `<div class="wrap">
-    <p class="crumb"><a href="#">SET100</a> › แผนซื้อต้นเดือน</p>
-    <h1>แผนซื้อเดือน${esc(full(key))}</h1>
+    <p class="crumb"><a href="#">SET100</a> › <a href="#dividend">หุ้นปันผล</a> › ซื้อทั้งชุด</p>
+    <h1>หุ้นปันผลเดือน${esc(full(key))}</h1>
+    <p class="small muted">หน้านี้เป็นอีกวิธีหนึ่ง <a href="#plan">แผนซื้อต้นเดือน</a>ของเว็บใช้สูตรผสมกองทุนสหรัฐ</p>
     <p>ซื้อหุ้นปันผลที่ราคายังต่ำกว่าที่ควรเป็นทั้ง ${n} ตัว ใส่เงินเท่ากันทุกตัว ใน${m.sure ? esc(long(m.day)) + ' ซึ่งเป็นวันทำการแรกของเดือน' : 'วันทำการแรกของเดือน'} แล้วถือยาว รายชื่อคิดจากราคาปิด ${esc(thDate(m.asOf))}</p>
     ${keys.length > 1 ? `<p><label for="planMonth">ดูเดือน</label> <select id="planMonth">${keys.map(k => `<option value="${k}"${k === key ? ' selected' : ''}>${esc(full(k))}</option>`).join('')}</select></p>` : ''}
     ${s && l ? `<div class="figs"><div><b>${sp1(l.fit.gain)}</b><span>ถ้าทำแบบนี้ทุกเดือน${since(L.monthly.from)}</span></div><div><b>${sp1(l.tdex.gain)}</b><span>ถ้าซื้อตลาด (TDEX) แทน</span></div><div><b>${sp1(l.fit.drop)}</b><span>ช่วงที่ขาดทุนหนักที่สุดจากจุดสูงสุด</span></div></div>` : ''}
@@ -777,7 +842,7 @@ async function planPage() {
     box.addEventListener('input', () => { try { localStorage.setItem('budget', box.value); } catch (e) {} orders(); });
     orders();
     const sel = $('#planMonth'); if (sel) sel.addEventListener('change', () => draw(sel.value));
-    document.title = `แผนซื้อเดือน${full(key)} · SET100`;
+    document.title = `หุ้นปันผลเดือน${full(key)} · SET100`;
   };
   draw(first);
 }
@@ -807,7 +872,7 @@ async function dividendPage(h) {
       <div class="pair"><div class="key"><span class="small">ราคา ณ ${esc(thDate(FAIR.asOf))}</span><b>${x2(D.price)} บาท</b></div><div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(D.fair)} บาท</b><span class="small">ช่วง ${x2(D.lo)} ถึง ${x2(D.hi)}</span></div></div>
       <p>ได้ ${nf(D.score, 0)} คะแนนจาก 100 สูงที่สุดใน ${D.count} ตัวที่ผ่านเกณฑ์ เงิน 100,000 บาทจะได้ปันผลราว ${nf(1e5 * D.yield, 0)} บาทต่อปี หรือ ${nf(9e4 * D.yield, 0)} บาทหลังหักภาษี 10% ถ้าบริษัทจ่ายเท่ากับ 12 เดือนที่ผ่านมา</p>
       <p><a href="#${esc(D.symbol)}">เปิดหน้าบริษัท</a></p>
-      <p>ถ้าจะซื้อเดือนนี้ ดู<a href="#plan">แผนซื้อต้นเดือน</a> ซึ่งซื้อทุกตัวที่ผ่านเกณฑ์แทนที่จะซื้อตัวเดียว</p>
+      <p>ถ้าจะซื้อเดือนนี้ ดู<a href="#dividend-plan">รายการซื้อทั้งชุด</a> ซึ่งซื้อทุกตัวที่ผ่านเกณฑ์แทนที่จะซื้อตัวเดียว</p>
       <p>ถ้าไม่อยากพึ่งหุ้นตัวเดียว ดู<a href="#basket">พอร์ตหุ้นปันผล 20 ตัว</a> ซึ่งทดสอบย้อนไปถึงปี 2551</p>
     </div><div><h3>คะแนนแต่ละข้อ</h3>
       <div class="rows">${Object.entries(PART).map(([k, [t, m]]) => `<div class="row"><span>${t}</span><div class="track"><div class="fill" style="width:${(100 * D.part[k] / m).toFixed(0)}%"></div></div><span class="v">${nf(D.part[k], 0)} จาก ${m}</span></div>`).join('')}</div>
@@ -900,8 +965,8 @@ async function usPage() {
     <p class="crumb"><a href="#">SET100</a> › ทดลอง AI</p>
     ${aiTabs('ai-us')}<h1>กองทุนสหรัฐ แบบไม่ใช้เงินจริง</h1>
     <p>สูตรหนึ่งให้ AI เลือกกองทุน อีกสูตรผสมหุ้น พันธบัตร และทองตามสัดส่วนที่คำนวณไว้ หน้านี้จดผลว่าถ้าซื้อตามจริงจะชนะการซื้อ S&amp;P 500 แล้วถือเฉย ๆ ไหม</p>
-    <div class="sec"><h2>ทั้งสองสูตรไม่ผ่านการทดสอบ อย่าซื้อตาม</h2>
-      <p>ผลย้อนหลังของ AI แพ้ S&amp;P 500 จึงใส่ไว้ให้ดูเท่านั้น ส่วนสูตรผสมชนะเพียงเล็กน้อย ซึ่งยังแยกจากโชคไม่ได้ และแพ้ในช่วงปี 2565 ถึง 2569</p>
+    <div class="sec"><h2>ทั้งสองสูตรยังไม่ผ่านการทดสอบ</h2>
+      <p>ผลย้อนหลังของ AI แพ้ S&amp;P 500 จึงใส่ไว้ให้ดูเท่านั้น ส่วนสูตรผสมชนะเพียงเล็กน้อย ซึ่งยังแยกจากโชคไม่ได้ และแพ้ในช่วงปี 2565 ถึง 2569 <a href="#plan">แผนซื้อต้นเดือน</a>ใช้สูตรผสมนี้ จึงควรรู้ว่ามันอาจไม่ชนะ S&amp;P 500</p>
       <p>สูตรผสมใช้กองทุนที่ขยับแรงเป็น 2 ถึง 3 เท่าของปกติในแต่ละวัน กองแบบนี้ลงหนักได้ในเวลาสั้น ๆ</p></div>
     ${R ? `<div class="sec"><h2>ผลตั้งแต่เริ่ม ${esc(thDate(A.rounds[0].date))}</h2>
       <div class="scroll"><table><thead><tr><th>วิธี</th><th>กำไร (บาท)</th><th>กำไร (ดอลลาร์)</th><th>เงินรวม</th></tr></thead><tbody>${row('S&amp;P 500 ถือเฉย ๆ', 3)}${row('สูตรผสม', 2, V.mix)}${row('AI เลือกกองทุน', 1, V.ai)}</tbody></table></div>
@@ -922,7 +987,7 @@ async function usPage() {
       <p>AI ถือกองเดิมต่อถ้ายังติด 10 อันดับแรก สูตรผสมถือ S&amp;P 500 ครึ่งหนึ่ง อีกครึ่งแบ่งให้ Nasdaq 100 พันธบัตร และทอง โดยกองที่แกว่งน้อยได้เงินมากกว่า</p>
       <p>หักค่าซื้อขายข้างละ 0.2% และนำปันผลลงทุนต่อทั้งหมด ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ซึ่งเหมือนกันทั้งสามวิธี</p>
       ${A.rounds.length > 1 ? `<details><summary>ดูผลทีละเดือน เป็นดอลลาร์</summary><div class="scroll"><table><thead><tr><th>ซื้อ</th><th>สูตรผสม</th><th>AI เลือก</th></tr></thead><tbody>${A.rounds.slice(0, -1).map((r, i) => `<tr><td>${esc(thDate(r.date))}</td>${['mix', 'ai'].map(k => `<td>${dp(r[k].end / (i ? A.rounds[i - 1][k].end : A.usd) - 1)}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div></details>` : ''}
-      <p class="note">หน้านี้เป็นการทดลอง ไม่ใช่คำแนะนำให้ซื้อหรือขาย และไม่เกี่ยวกับ<a href="#plan">แผนซื้อต้นเดือน</a></p></div></div>`;
+      <p class="note">หน้านี้เป็นการทดลอง ไม่ใช่คำแนะนำให้ซื้อหรือขาย เงินในหน้านี้เป็นเงินสมมติ ส่วนจำนวนที่ต้องซื้อจริงดูที่<a href="#plan">แผนซื้อต้นเดือน</a></p></div></div>`;
   const lines = (a, m, x) => [{name: 'AI เลือก', values: a, color: 'var(--bar)'}, {name: 'S&P 500', values: x, color: 'var(--slate)'}, {name: 'สูตรผสม', values: m, color: 'var(--gold)', w: 3}];
   const draw = cur => {
     document.querySelectorAll('[data-cur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === cur));
@@ -1027,6 +1092,7 @@ async function route() {
     else if (h === 'ai') await aiPage();
     else if (h === 'ai-us') await usPage();
     else if (h === 'plan') await planPage();
+    else if (h === 'dividend-plan') await dividendPlanPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
     else if (h.startsWith('sector-')) await sector(h);
