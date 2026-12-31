@@ -68,6 +68,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:tra
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .hero>div,.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 .hero h3:first-child{margin-top:0}
+.hero>div:has(.d30){display:flex;flex-direction:column}.d30{flex:1;display:flex;flex-direction:column;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}.d30 h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px}.d30 .move{font-weight:400}.d30 .box{position:relative;flex:1;min-height:260px;max-height:480px}.d30 .box svg{position:absolute;inset:0;width:100%}.d30[hidden]{display:none}
 .key{margin:16px 0}
 .key b{display:block;font-size:clamp(30px,3vw,40px);line-height:1.25}
 .key .small{color:var(--soft)}

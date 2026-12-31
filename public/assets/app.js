@@ -106,9 +106,9 @@ function rsiStrip(svg, items, on) {
   const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
 }
 // แท่งเทียนรายสัปดาห์ แท่งโปร่งคือปิดสูงกว่าเปิด แท่งทึบคือปิดต่ำกว่าเปิด แถวล่างคือปริมาณซื้อขาย
-function candleChart(svg, bars) {
+function candleChart(svg, bars, box) {   // box มีเมื่อเป็นกราฟรายวันที่สูงเท่าที่ว่างของกล่อง
   const draw = () => {
-    const W = svg.clientWidth || 600, H = W < 600 ? 300 : 380, L = 52, B = 26, T = 10, VH = 48, P = H - B - VH - 12;
+    const W = svg.clientWidth || 600, H = box ? box.clientHeight : W < 600 ? 300 : 380, L = 52, B = 26, T = 10, VH = box ? 36 : 48, P = H - B - VH - 12;
     const mx = Math.max(...bars.map(b => b[3])), mn = Math.min(...bars.map(b => b[4])), vm = Math.max(...bars.map(b => b[5]), 1);
     const step = (W - L) / bars.length, w = Math.max(1, Math.min(14, step * 0.68)), x = i => L + step * (i + 0.5), y = v => T + (P - T) * (mx - v) / ((mx - mn) || 1);
     let g = '', last = '', lx = -99;
@@ -116,7 +116,7 @@ function candleChart(svg, bars) {
     const long = bars.length > 110;
     bars.forEach((b, i) => {
       const t = long ? b[0].slice(0, 4) : b[0].slice(0, 7);
-      if (t !== last) { if (last && x(i) - lx > 56 && x(i) < W - 24) { g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(long ? t : new Date(b[0] + 'T00:00:00').toLocaleDateString('th-TH', {month: 'short', year: '2-digit'}))}</text>`; lx = x(i); } last = t; }
+      if (box ? (bars.length - 1 - i) % 5 === 2 : t !== last) { if ((box || last) && x(i) - lx > 56 && x(i) < W - 24) { g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(box ? shortDate(b[0]) : long ? t : new Date(b[0] + 'T00:00:00').toLocaleDateString('th-TH', {month: 'short', year: '2-digit'}))}</text>`; lx = x(i); } last = t; }
       const [, c, o, hi, lo, v] = b, up = c >= o, col = up ? 'var(--up)' : 'var(--down)', top = y(Math.max(o, c)), h = Math.max(1, Math.abs(y(o) - y(c)));
       g += `<path d="M${x(i)} ${y(hi)}V${top}M${x(i)} ${top + h}V${y(lo)}" stroke="${col}"/><rect x="${x(i) - w / 2}" y="${top}" width="${w}" height="${h}" fill="${up && w > 3 ? 'var(--card)' : col}" stroke="${col}"/><rect x="${x(i) - w / 2}" y="${H - B - VH * v / vm}" width="${w}" height="${VH * v / vm}" fill="var(--bar)" opacity=".6"/>`;
     });
@@ -127,7 +127,7 @@ function candleChart(svg, bars) {
       showTip(`${thDate(b[0])}  เปิด ${x2(b[2])}  สูง ${x2(b[3])}  ต่ำ ${x2(b[4])}  ปิด ${x2(b[1])}`, r.left + x(i), r.top + 40); };
     svg.onpointerleave = () => { svg.querySelector('.cross')?.setAttribute('visibility', 'hidden'); hideTip(); };
   };
-  const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
+  const ro = new ResizeObserver(draw); ro.observe(box || svg); observers.push(ro);
 }
 const rowsHTML = (items, fmt, hl) => { const mx = Math.max(...items.map(i => Math.abs(i.v || 0)), 1e-9); return `<div class="rows">${items.map((i, k) => `<div class="row"><span>${i.href ? `<a href="#${esc(i.href)}">${esc(i.label)}</a>` : esc(i.label)}</span><span class="track"><span class="fill${hl === k ? ' hl' : ''}" style="width:${(Math.max(i.v || 0, 0) / mx * 100).toFixed(1)}%;display:block"></span></span><span class="v">${esc(fmt(i.v, i))}</span></div>`).join('')}</div>`; };
 
@@ -188,6 +188,25 @@ async function loadDay() {
   if (!DAY.date) { try { use(await get('data/intraday.json')); } catch (e) { await far; } } else await far;
 }
 setInterval(() => { if (!document.hidden) loadDay(); }, 6e5);
+// แท่งรายวันย้อนหลัง 30 วันทำการ ไฟล์เปลี่ยนวันละครั้ง แท่งของวันนี้ต่อท้ายจากราคาในวัน
+let DAILY = null;
+async function loadDaily(done) {
+  const get = u => fetch(u, {cache: 'no-cache', signal: AbortSignal.timeout(5000)}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const use = d => { if (d && d.dates && d.dates.length && (!DAILY || d.dates[d.dates.length - 1] > DAILY.dates[DAILY.dates.length - 1])) { DAILY = d; done(); } };
+  if (DAILY) done();
+  await Promise.all([DAILY ? 0 : get('data/daily.json').then(use), get(RAWDATA + 'daily.json').then(use)].map(p => Promise.resolve(p).catch(() => {})));
+}
+const dailyBars = s => { const a = DAILY && DAILY.rows[s] ? DAILY.dates.map((d, i) => [d, DAILY.rows[s][i]]) : [], r = DAY.rows[s]; if (r && r.day && !(DAILY && DAILY.dates.includes(DAY.date))) a.push([DAY.date, r.day]); return a.filter(x => x[1]).sort((x, y) => x[0] < y[0] ? -1 : 1).slice(-30).map(([d, [o, h, l, c, v]]) => [d, c, o, h, l, v]); };
+function daily30(s) {
+  const show = () => {
+    const el = $('#d30'), b = dailyBars(s), r = DAY.rows[s]; if (!el || el.dataset.sym !== s) return;
+    if (b.length < 2) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<h3>ราคารายวัน ${b.length} วันทำการ${r ? `<span class="move">${x2(r.close)} บาท ${dp(chg(s))}</span>` : ''}</h3><div class="box"><svg class="chart" role="img" aria-label="แท่งเทียนรายวัน ${esc(s)}"></svg></div><p class="note">หนึ่งแท่งคือหนึ่งวัน แถวล่างคือปริมาณซื้อขาย ถึงวันที่ ${shortDate(b[b.length - 1][0])}</p>`;
+    candleChart(el.querySelector('svg'), b, el.querySelector('.box'));
+  };
+  $('#d30').dataset.sym = s; on('day', show); loadDaily(show);
+}
 // แท่งเทียนใหญ่ของวัน แท่งโปร่งแท่งทึบแบบเดียวกับกราฟรายสัปดาห์
 function dayChart(svg, r) {
   const draw = () => {
@@ -405,7 +424,7 @@ async function company(sym) {
   app.innerHTML = `<div class="wrap">
   <p class="crumb"><a href="#">SET100</a> › <a href="#${slug(sec)}">${esc(c.sector_th)}</a> › ${esc(sym)}</p>
   <div class="hero"><div>
-    <div class="title"><h1>${esc(sym)}</h1>${starHTML(sym)}${dayHTML(sym, 132, 44)}</div><p class="full">${esc(c.name_th || c.name_en || '')}</p>
+    <div class="title"><h1>${esc(sym)}</h1>${starHTML(sym)}</div><p class="full">${esc(c.name_th || c.name_en || '')}</p>
     <p class="muted">${esc(c.name_en || '')} · ${esc(c.sector)}</p>
     <div class="pair"><div class="key"><span class="small">ราคาปิดล่าสุด</span><b>${x2(q.price)} บาท</b></div>${fairKey(sym)}</div>
     ${rangeHTML(q)}
@@ -419,6 +438,7 @@ async function company(sym) {
   </div><div>
     <h3>รายได้มาจากไหน</h3>
     ${seg ? segTable(seg) : `<p class="muted">ยังหาตัวเลขรายได้แยกธุรกิจที่เชื่อถือได้ไม่เจอ${r && r.gaps ? ' ' + esc(r.gaps) : ''}</p>`}
+    <div class="d30" id="d30"></div>
   </div></div>
   <div class="chips jump"><a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-fair">ราคาที่ควรเป็น</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
 
@@ -483,6 +503,7 @@ async function company(sym) {
   document.title = sym + ' ' + (c.name_th || '') + ' · SET100';
   app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.go)?.scrollIntoView({behavior: 'smooth'}); }));
   if (divYears.length) barChart($('#chDiv'), divYears, [{name: 'ปันผล', values: divYears.map(y => dby[y]), color: 'var(--bar)'}], 1);
+  daily30(sym);
   if (bars.length > 1) {
     let ro = null; const show = n => { if (ro) observers.splice(observers.indexOf(ro), 1)[0].disconnect(); candleChart($('#chPx'), bars.slice(-n)); ro = observers[observers.length - 1]; app.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === n)); };
     app.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => show(+b.dataset.w))); show(app.querySelector('[data-w="52"]') ? 52 : 26);
