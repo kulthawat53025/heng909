@@ -1,0 +1,47 @@
+name: Intraday prices
+
+# แท่งเทียนในวัน สำหรับกราฟเล็กข้างชื่อหุ้น ดึงทุกชั่วโมงช่วงตลาดเปิด และอีกครั้งหลังปิด
+# 10:25 ถึง 16:25 และ 17:05 น. เวลาไทย ราคาจาก Yahoo ช้ากว่าตลาดราว 15 นาที GitHub อาจเริ่มช้ากว่าเวลาที่ตั้ง
+on:
+  schedule:
+    - cron: "25 3-9 * * 1-5"
+    - cron: "5 10 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Fetch prices
+        run: python scripts/intraday.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "set100-bot"
+          git config user.email "set100-bot@users.noreply.github.com"
+          git add public/data/intraday.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            # คำนำหน้านี้บอก Cloudflare Pages ไม่ต้อง build เว็บอ่านไฟล์นี้จาก GitHub โดยตรง
+            git commit -m "[CF-Pages-Skip] intraday: $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+            exit 1
+          fi

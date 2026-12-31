@@ -40,6 +40,7 @@ data/thai_stocks.json        หุ้นไทยที่พอร์ตปั
 data/news_seen.json        ข่าวและเรื่องที่แจ้งไปแล้ว กันแจ้งซ้ำ (สร้างโดยสคริปต์)
 scripts/build_factors.py   ตรวจสองไฟล์ข้างบนแล้วสร้าง public/data/factors.json
 scripts/fetch_financials.py  ดึงข้อมูลจาก Yahoo Finance
+scripts/intraday.py       แท่งเทียนในวันของวันทำการล่าสุด สำหรับกราฟเล็กข้างชื่อหุ้น
 scripts/factor_history.py  ดึงกราฟราคาปัจจัย แล้วเทียบกับราคาหุ้นย้อนหลัง
 scripts/watch_news.py      ดึงข่าว จับคู่กับหุ้น และส่งอีเมล
 scripts/weekly_picks.py    ตรวจงบ ให้คะแนน และเลือกหุ้นประจำสัปดาห์
@@ -89,6 +90,14 @@ python scripts/weekly_picks.py              # หุ้นประจำสั�
 python scripts/watch_news.py --dry-run      # ลองเฝ้าข่าว พิมพ์อีเมลออกหน้าจอ ไม่ส่งและไม่เขียนไฟล์
 cd public && python -m http.server 8000     # เปิด http://localhost:8000
 ```
+
+## กราฟราคาในวัน และหุ้นที่ติดตาม
+
+`intraday.py` สร้างแท่งเทียนแท่งละ 15 นาทีของทั้ง SET100 และดัชนี SET ลง `public/data/intraday.json` workflow `Intraday prices` รันทุกชั่วโมงช่วงตลาดเปิด แล้ว commit โดยไม่ build เว็บใหม่ หน้าเว็บอ่านไฟล์นี้จาก GitHub โดยตรง ถ้าอ่านไม่ได้จะใช้ไฟล์ที่ติดมากับเว็บ ราคาช้ากว่าตลาดราว 15 นาที บวกเวลาที่รอรอบถัดไป
+
+กราฟและปุ่มดาวใส่ให้เองทุกตารางโดยฟังก์ชัน `dress` ใน `app.js` ตารางใหม่ที่มีลิงก์ชื่อหุ้นในคอลัมน์แรกจะได้ทันที
+
+หุ้นที่ติดตามเก็บใน localStorage ของเบราว์เซอร์ ไม่มีการส่งออกไปไหน ย้ายไปเครื่องอื่นด้วยลิงก์ `#watch=PTT,AOT`
 
 ## จัดอันดับ RSI
 

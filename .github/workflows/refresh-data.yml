@@ -35,6 +35,10 @@ jobs:
       - name: Fetch data
         run: python scripts/fetch_financials.py
 
+      - name: Intraday prices
+        continue-on-error: true   # กราฟเล็กข้างชื่อหุ้น ดึงไม่ได้ก็ใช้ไฟล์ล่าสุดที่มี
+        run: python scripts/intraday.py
+
       - name: Factor charts
         continue-on-error: true   # แหล่งราคาปัจจัยล่ม ราคาหุ้นยังต้องอัปเดตได้
         run: python scripts/factor_history.py
