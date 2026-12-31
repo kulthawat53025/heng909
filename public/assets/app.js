@@ -409,7 +409,7 @@ function stageChart(svg, h, week, H) {
 }
 const stgAria = (s, r) => `กราฟราคา 4 ปีของ ${esc(s)} พร้อมแถบสี stage ตอนนี้ stage ${r.stage} ${STG[r.stage][0]}`;
 async function stagePage() {
-  const [d, hist] = await Promise.all([getJSON('data/stages.json'), getJSON('data/stage_chart.json').catch(() => null)]);
+  const [d, hist, T] = await Promise.all([getJSON('data/stages.json'), getJSON('data/stage_chart.json').catch(() => null), getTypes()]);
   const all = Object.entries(d.rows).map(([s, r]) => { const c = LIST.find(c => c.symbol === s); return {s, ...r, set100: !!c, title: c ? c.name_th || c.name_en : r.name, sec: c ? c.sector_th : SECT[r.sector] || ''}; });
   const main = all.filter(r => r.set100), n = stgCount(all), done = n.reduce((a, b) => a + b, 0), top = n.indexOf(Math.max(...n)) + 1;
   const moved = main.filter(r => r.stage && r.prev && r.prev !== r.stage);
@@ -433,6 +433,7 @@ async function stagePage() {
       <div class="tabs" id="stgV" role="group" aria-label="รูปแบบ"${hist ? '' : ' hidden'}><button data-v="1" aria-pressed="true">กราฟ</button><button data-v="" aria-pressed="false">ตาราง</button></div>
       <div class="tabs" id="stgSet" role="group" aria-label="กลุ่มหุ้น"><button data-v="1" aria-pressed="true">SET100</button><button data-v="" aria-pressed="false">หุ้นไทยทั้งหมด</button></div>
       <div class="tabs" id="stgK" role="group" aria-label="เลือก stage"><button data-v="" aria-pressed="true">ทุก stage</button>${[1, 2, 3, 4].map(k => `<button data-v="${k}" aria-pressed="false">${k} ${STG[k][0]}</button>`).join('')}</div>
+      ${T ? `<div class="tabs" id="stgT" role="group" aria-label="เลือกประเภท"><button data-v="" aria-pressed="true">ทุกประเภท</button>${T.groups.map(g => `<button data-v="${g.id}" aria-pressed="false">${esc(g.name)}</button>`).join('')}</div>` : ''}
       <p class="field"><label for="stgQ" class="small muted">ค้นหา</label><input id="stgQ" type="search" placeholder="ชื่อหุ้นหรือชื่อบริษัท" autocomplete="off"></p>
       <p class="small muted" id="stgN" aria-live="polite"></p>
       <div id="stgLg">${stgLegend}</div>
@@ -440,12 +441,12 @@ async function stagePage() {
       <p class="note">คำว่าก้ำกึ่งแปลว่าถ้าใช้รอบ 26 หรือ 52 สัปดาห์แทน 39 สัปดาห์ stage จะเปลี่ยน ส่วนคำว่าชัดเจนคือราคาห่างจากเส้นเกินกว่าที่หุ้นตัวนั้นขยับตามปกติในหนึ่งสัปดาห์ ผลย้อนหลังยังไม่หักค่าซื้อขายและไม่รวมหุ้นที่ออกจากตลาดไปแล้ว ราคาในตารางเป็นราคาปิดของสัปดาห์นั้น จึงอาจไม่ตรงกับราคาล่าสุดในหน้าอื่น</p>
     </div></div>`;
   hoverTips($('#stgBars'));
-  const pick = {stgSet: '1', stgK: '', stgV: hist ? '1' : ''}, STEP = {1: 20, '': 100}, base = observers.length; let show = STEP[pick.stgV];
+  const pick = {stgSet: '1', stgK: '', stgT: '', stgV: hist ? '1' : ''}, STEP = {1: 20, '': 100}, base = observers.length; let show = STEP[pick.stgV];
   const draw = () => {
     observers.splice(base).forEach(o => o.disconnect());
     const q = $('#stgQ').value.trim().toUpperCase(), G = pick.stgV;
     $('#stgSet').hidden = !!G; $('#stgLg').hidden = !G; $('#stgBox').className = G ? 'stgrid' : '';
-    const a = all.filter(r => (!(G || pick.stgSet) || r.set100) && (!pick.stgK || r.stage === +pick.stgK) && (!q || r.s.includes(q) || (r.title + ' ' + r.name).toUpperCase().includes(q)))
+    const a = all.filter(r => (!(G || pick.stgSet) || r.set100) && (!pick.stgK || r.stage === +pick.stgK) && (!pick.stgT || (T.rows[r.s] || [])[0] === pick.stgT) && (!q || r.s.includes(q) || (r.title + ' ' + r.name).toUpperCase().includes(q)))
       .sort((x, y) => (x.stage || 9) - (y.stage || 9) || x.s.localeCompare(y.s));
     $('#stgN').textContent = a.length ? `พบ ${nf(a.length)} ตัว` : 'ไม่พบหุ้นที่ตรงกับที่เลือก';
     if (G) {
@@ -455,12 +456,52 @@ async function stagePage() {
     } else $('#stgBox').innerHTML = a.length ? `<div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">Stage</th><th class="l">ความชัด</th><th>อยู่มาแล้ว</th><th>ราคาปิด</th><th>ค่าเฉลี่ย 30 สัปดาห์</th><th>ราคาห่างจากเส้น</th><th>ซื้อขายต่อวัน (ลบ.)</th></tr></thead><tbody>${a.slice(0, show).map(r => `<tr><td class="name">${r.set100 ? `<a href="#${esc(r.s)}">${esc(r.s)}</a>` : `<b>${esc(r.s)}</b>`}<br><span class="small muted">${esc(r.title)}</span></td><td class="l">${stgHTML(r.stage)}</td><td class="l">${r.stage ? (r.clear ? 'ชัด' : '<span class="muted">ก้ำกึ่ง</span>') : `<span class="small muted">${STGWHY[r.why] || ''}</span>`}</td><td>${r.stage ? nf(r.weeks) + ' สัปดาห์' : '–'}</td><td>${r.stage ? x2(r.close) : "–"}</td><td>${r.stage ? x2(r.ma) : "–"}</td><td>${r.stage ? dp(r.dist) : "–"}</td><td>${nf(r.value, 1)}</td></tr>`).join('')}</tbody></table></div>${a.length > show ? `<p><button type="button" id="stgMore">ดูเพิ่มอีก ${Math.min(100, a.length - show)} ตัว</button></p>` : ''}` : '';
     if ($('#stgMore')) $('#stgMore').onclick = () => { show += STEP[pick.stgV]; draw(); };
   };
-  for (const id of ['stgSet', 'stgK', 'stgV']) $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick[id] = b.dataset.v; show = STEP[pick.stgV]; $('#' + id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  for (const id of ['stgSet', 'stgK', 'stgV', ...(T ? ['stgT'] : [])]) $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick[id] = b.dataset.v; show = STEP[pick.stgV]; $('#' + id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
   $('#stgQ').addEventListener('input', () => { show = STEP[pick.stgV]; draw(); });
   draw();
   document.title = 'Stage ของหุ้นไทย · SET100';
 }
 const stageLine = (s, d) => { const r = d && d.rows[s]; return !r ? '' : `<p class="stgline"><a href="#stages">Stage</a> ${r.stage ? `${stgHTML(r.stage)} <span class="small muted">มาแล้ว ${nf(r.weeks)} สัปดาห์${r.clear ? '' : ' และยังก้ำกึ่ง'}</span>` : `<span class="small muted">จัดไม่ได้ เพราะ${STGWHY[r.why] || 'ข้อมูลไม่พอ'}</span>`}</p>`; };
+
+// ---------- ประเภทหุ้น จัดด้วยมือใน stock_types.json แถวคือ [ประเภท, กำไรขึ้นกับอะไร, กำไรเหวี่ยง, beta]
+const getTypes = () => getJSON('data/stock_types.json').catch(() => null);
+const typeLine = (s, T) => { const x = T && T.rows[s], g = x && T.groups.find(g => g.id === x[0]); return g ? `<p class="stgline"><a href="#types-${g.id}">ประเภท</a> ${esc(g.name)} <span class="small muted">กำไรขึ้นกับ${esc(x[1])}</span></p>` : ''; };
+async function typesPage(h) {
+  const [T, stg] = await Promise.all([getJSON('data/stock_types.json'), getJSON('data/stages.json').catch(() => null)]);
+  const id = h.slice(6), G = T.groups.find(g => g.id === id), all = LIST.filter(c => T.rows[c.symbol]).map(c => { const [k, why, swing, beta] = T.rows[c.symbol]; return {...c, ...(SUM[c.symbol] || {}), k, why, swing, beta, stage: stg && stg.rows[c.symbol] ? stg.rows[c.symbol].stage : 0}; });
+  if (id && !G) return notFound();
+  const gname = G && (G.id === 'def' ? 'หุ้นที่ไม่ใช่วัฏจักร' : G.id === 'fin' ? 'หุ้นกลุ่มการเงิน' : 'หุ้น' + G.name);
+  const of = k => all.filter(r => r.k === k), none = LIST.filter(c => !T.rows[c.symbol]).map(c => c.symbol), sw = (a, v) => a.filter(r => r.swing === v).length;
+  const tabs = `<nav class="tabs" aria-label="ประเภทหุ้น"><a class="tab" href="#types"${id ? '' : ' aria-current="page"'}>ภาพรวม</a>${T.groups.map(g => `<a class="tab" href="#types-${g.id}"${g.id === id ? ' aria-current="page"' : ''}>${esc(g.name)} ${of(g.id).length}</a>`).join('')}</nav>`;
+  const a = G ? of(id).sort((x, y) => (y.marketCap || 0) - (x.marketCap || 0)) : [];
+  app.innerHTML = `<div class="wrap"><p class="crumb"><a href="#">SET100</a> › ${G ? `<a href="#types">ประเภทของหุ้น</a> › ${esc(G.name)}` : 'ประเภทของหุ้น'}</p>${tabs}${G ? `
+    <div class="hero"><div>
+      <h1>${esc(gname)}<span class="full">${a.length} ตัวใน SET100</span></h1>
+      <p>${esc(G.what)}</p>
+      <div class="figs"><div><b>${G.covid > 0 ? '+' : ''}${pct(G.covid, 0)}</b><span>กำไรปี 2563 เทียบปี 2562 (ค่ากลาง)</span></div><div><b>${x2(median(a.map(r => r.beta)))}</b><span>แรงเทียบตลาด (ค่ากลาง)</span></div><div><b>${x2(median(a.map(r => r.pe)))}</b><span>P/E (ค่ากลาง)</span></div></div>
+    </div><div>
+      <h3>ดูหุ้นกลุ่มนี้อย่างไร</h3><p>${esc(G.how)}</p>
+      <div id="tyBar">${stg ? stgBar('Stage ตอนนี้', a) : ''}</div>
+    </div></div>
+    <div class="sec"><h2>รายชื่อหุ้น</h2><div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">กำไรขึ้นกับอะไร</th><th class="l">กำไรเหวี่ยง</th><th>แรงเทียบตลาด</th><th>P/E</th><th class="l">Stage</th></tr></thead><tbody>${a.map(r => `<tr><td class="name"><a href="#${esc(r.symbol)}">${esc(r.symbol)}</a><br><span class="small muted">${esc(r.sector_th)}</span></td><td class="l why">${esc(r.why)}</td><td class="l">${r.swing ? esc(r.swing) : '<span class="muted">ข้อมูลสั้น</span>'}</td><td>${x2(r.beta)}</td><td>${x2(r.pe)}</td><td class="l">${stgHTML(r.stage)}</td></tr>`).join('')}</tbody></table></div>
+    ` : `
+    <div class="hero"><div>
+      <h1>ประเภทของหุ้น<span class="full">แบ่งตามสิ่งที่ทำให้กำไรขึ้นลง</span></h1>
+      <p>หุ้นวัฏจักร (cyclical) คือหุ้นที่กำไรขึ้นลงเป็นรอบตามเศรษฐกิจหรือราคาสินค้า ส่วนหุ้นที่ไม่ใช่วัฏจักร (non-cyclical) ขายของที่คนต้องใช้อยู่ดี กำไรจึงควรนิ่งกว่า</p>
+      <p>เราแยกหุ้นวัฏจักรออกเป็นสามกลุ่ม คือ ตามราคาสินค้า ตามเศรษฐกิจ และการเงิน เพราะแต่ละกลุ่มขึ้นลงคนละจังหวะและต้องดูตัวเลขคนละอย่าง</p>
+    </div><div>
+      <h3>แบ่งแล้วต่างกันจริงไหม</h3>
+      <p>ปี 2563 ที่มีโควิดเป็นบททดสอบที่ชัด กำไรค่ากลางของกลุ่มวัฏจักรสินค้าลดลง ${pct(-T.groups[0].covid, 0)} วัฏจักรเศรษฐกิจลดลง ${pct(-T.groups[1].covid, 0)} การเงินลดลง ${pct(-T.groups[2].covid, 0)} แต่กลุ่มไม่ใช่วัฏจักรลดลงแค่ ${pct(-T.groups[3].covid, 0)}</p>
+      <p>แต่ประเภทบอกได้แค่ธุรกิจ ไม่ได้บอกว่าหุ้นปลอดภัย หุ้นที่ไม่ใช่วัฏจักร ${sw(of('def'), 'มาก')} จาก ${of('def').length} ตัวมีกำไรเหวี่ยงมาก เช่น ${of('def').filter(r => r.swing === 'มาก').slice(0, 4).map(r => esc(r.symbol)).join(' ')}</p>
+    </div></div>
+    <div class="sec"><h2>เทียบทั้งสี่ประเภท</h2><div class="scroll"><table><thead><tr><th>ประเภท</th><th>จำนวนหุ้น</th><th>กำไรปี 2563</th><th>แรงเทียบตลาด</th><th>กำไรเหวี่ยงน้อย</th><th>ปานกลาง</th><th>มาก</th><th>P/E</th><th>ปันผล</th></tr></thead><tbody>${T.groups.map(g => { const b = of(g.id); return `<tr><td class="name"><a href="#types-${g.id}">${esc(g.name)}</a></td><td>${b.length}</td><td>${dp(g.covid, 0)}</td><td>${x2(median(b.map(r => r.beta)))}</td><td>${sw(b, 'น้อย')}</td><td>${sw(b, 'ปานกลาง')}</td><td>${sw(b, 'มาก')}</td><td>${x2(median(b.map(r => r.pe)))}</td><td>${pct(median(b.map(r => r.dividendYield)))}</td></tr>`; }).join('')}</tbody></table></div>
+      <p class="note">กำไรปี 2563 แรงเทียบตลาด P/E และปันผลเป็นค่ากลางของกลุ่ม</p></div>
+    <div class="sec"><h2>แต่ละประเภทมีตัวไหนบ้าง</h2><div class="cols">${T.groups.map(g => `<div><h3><a href="#types-${g.id}">${esc(g.name)}</a></h3><p class="small">${esc(g.what)}</p><p class="syms">${of(g.id).sort((x, y) => (y.marketCap || 0) - (x.marketCap || 0)).map(r => `<a href="#${esc(r.symbol)}">${esc(r.symbol)}</a>`).join(' ')}</p></div>`).join('')}</div>`}
+      ${none.length ? `<p class="note">ยังไม่ได้จัดประเภท ${none.map(esc).join(' ')}</p>` : ''}
+      <p class="note">เราจัดประเภทเองจากธุรกิจหลัก บริษัทที่มีหลายธุรกิจอาจอยู่ได้มากกว่าหนึ่งประเภท กำไรเหวี่ยงเทียบกับเส้นแนวโน้มของตัวเองจากกำไรรายปีตั้งแต่ปี 2553 แล้วแบ่ง SET100 เป็นสามส่วนเท่ากัน แรงเทียบตลาด 1 คือขยับเท่ากองทุนดัชนี SET50 คิดจากราคารายสัปดาห์ตั้งแต่ปี 2565 ถึง ${esc(thDate(T.asof))}</p></div></div>`;
+  if ($('#tyBar')) hoverTips($('#tyBar'));
+  document.title = (G ? gname : 'ประเภทของหุ้น') + ' · SET100';
+}
 
 // ---------- company
 const fairKey = s => { const f = FAIR.rows[s]; return f && isNum(f.v) ? `<div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(f.v)} บาท</b><span class="small">${f.gap > 0 ? 'สูงกว่า' : 'ต่ำกว่า'}ราคาปิดล่าสุด ${pct(Math.abs(f.gap), 0)}</span></div>` : ''; };
@@ -509,7 +550,7 @@ async function company(sym) {
   const c = LIST.find(x => x.symbol === sym);
   if (!c) return notFound();
   app.innerHTML = `<div class="wrap"><p class="loading">กำลังโหลด ${esc(sym)}</p></div>`;
-  const [fin, r, fac, stg, hist] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null), getJSON('data/stage_chart.json').catch(() => null)]);
+  const [fin, r, fac, stg, hist, typ] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null), getJSON('data/stage_chart.json').catch(() => null), getTypes()]);
   const sh = hist && stg && stg.rows[sym] && hist.rows[sym];
   const q = fin ? fin.quote : {};
   const A = fin ? fin.annual : {income: {}, balance: {}, cashflow: {}};
@@ -529,7 +570,7 @@ async function company(sym) {
     <div class="title"><h1>${esc(sym)}</h1>${starHTML(sym)}</div><p class="full">${esc(c.name_th || c.name_en || '')}</p>
     <p class="muted">${esc(c.name_en || '')} · ${esc(c.sector)}</p>
     <div class="pair"><div class="key"><span class="small">ราคาปิดล่าสุด</span><b>${x2(q.price)} บาท</b></div>${fairKey(sym)}</div>
-    ${stageLine(sym, stg)}
+    ${typeLine(sym, typ)}${stageLine(sym, stg)}
     ${rangeHTML(q)}
     <div class="figs">
       <div><b>${mil(q.marketCap)}</b><span>มูลค่าตลาด (ล้านบาท)</span></div>
@@ -1217,11 +1258,12 @@ async function route() {
   clearObs(); hideTip(); while (pageEv.length) removeEventListener(...pageEv.pop()); menu(false); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
-    document.querySelectorAll('.side nav a,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('.side nav a,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('types') ? '#types' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'watch' || h.startsWith('watch=')) watchPage(h);
     else if (h === 'rsi') rsiPage();
     else if (h === 'stages') await stagePage();
+    else if (h === 'types' || h.startsWith('types-')) await typesPage(h);
     else if (h === 'news') await newsPage();
     else if (h === 'picks') await picksPage();
     else if (h === 'basket') await basketPage();

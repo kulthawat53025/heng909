@@ -8,7 +8,7 @@
 
 ```
 public/
-  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #stages, #factors, #news, #picks, #dividend, #plan, #dividend-plan เป็นเส้นทาง)
+  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #stages, #types, #factors, #news, #picks, #dividend, #plan, #dividend-plan เป็นเส้นทาง)
   assets/app.js, style.css
   data/set100.json         รายชื่อ 100 บริษัทและหมวด
   data/summary.json        ตารางสรุปหน้าแรก (สร้างโดยสคริปต์)
@@ -32,6 +32,7 @@ public/
   data/scan.json           ผลสแกนทุกปัจจัยกับหุ้นทุกตัว (สร้างโดยสคริปต์)
   data/stages.json         stage 1 ถึง 4 ของหุ้นไทยทุกตัว (สร้างโดยสคริปต์ อัปเดตทุกสัปดาห์)
   data/stage_chart.json    ราคาปิด ค่าเฉลี่ย และ stage รายสัปดาห์ 4 ปีของหุ้น SET100 สำหรับกราฟแถบสี (สร้างพร้อม stages.json)
+  data/stock_types.json    ประเภทของหุ้น SET100 วัฏจักรหรือไม่ใช่วัฏจักร (จัดด้วยมือ เพิ่มเมื่อรายชื่อ SET100 เปลี่ยน)
   data/news.json           ข่าวล่าสุดที่จับคู่แล้ว (สร้างโดยสคริปต์ อัปเดตทุกชั่วโมง)
 data/set100.json           รายชื่อต้นฉบับที่สคริปต์อ่าน
 data/factors.json          รายการปัจจัยกลาง (แก้ด้วยมือ)
