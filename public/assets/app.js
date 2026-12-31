@@ -279,7 +279,7 @@ function home() {
   };
   const favs = () => { if ($('#hfav')) $('#hfav').innerHTML = `<h2><a href="#watch">หุ้นที่ติดตาม</a></h2>${FAV.length ? tickers(FAV.slice(0, 7)) + (FAV.length > 7 ? `<p class="note"><a href="#watch">ดูทั้งหมด ${FAV.length} ตัว</a></p>` : '') : `<p>กดดาวข้างชื่อหุ้นตัวไหนก็ได้ หุ้นนั้นจะมาอยู่ตรงนี้</p><p class="small muted">หรือเริ่มจากหุ้นใหญ่สุดในตลาด</p>${tickers([...rows].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 4).map(c => c.symbol))}`}`; };
   live(); on('day', live); on('fav', favs);
-  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ครึ่งหนึ่งเป็น S&amp;P 500 กับหุ้นโรงไฟฟ้าสหรัฐ อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
+  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ครึ่งหนึ่งเป็น S&amp;P 500${inView(M.day) ? ' กับหุ้น GEV และ BE' : ''} อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
   loadNews().then(n => { const el = $('#hnews'), a = n.stories.filter(s => s.factors.some(x => x.dir) || s.stocks.length).slice(0, 5); if (el) el.innerHTML = `<h2><a href="#news">ข่าวที่กระทบหุ้น</a></h2><ul class="heads">${a.map(s => `<li><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="small muted">${esc(s.source)} ${esc(ago(s.time))}</span></li>`).join('')}</ul>`; }).catch(() => $('#hnews')?.remove());
   const sel = $('#sort');
   try { sel.value = localStorage.getItem('sort') || 'marketCap'; } catch (e) {}
@@ -736,9 +736,10 @@ async function picksPage() {
   document.title = 'หุ้นน่าสนใจประจำสัปดาห์ · SET100';
 }
 // ---------- แผนซื้อต้นเดือน สูตรผสมกองทุนสหรัฐ
-const REAL = {SPY: 'VOO', CASH: 'เงินสด'}, MIXED = ['SPY', 'XLU', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'];
-// หุ้นโรงไฟฟ้าสหรัฐเป็นมุมมองของแผนนี้ ไม่ได้มาจากสูตร หักจากส่วน S&P 500 ส่วนหน้าทดลอง #ai-us ยังใช้สูตรเดิม
-const ENERGY = {XLU: 'หุ้นโรงไฟฟ้าสหรัฐ'}, EXTRA = {XLU: 0.1}, withExtra = list => { const more = Object.entries(EXTRA), cut = more.reduce((a, [, w]) => a + w, 0); return list.flatMap(x => x.symbol === 'SPY' ? [{...x, weight: x.weight - cut}, ...more.map(([symbol, weight]) => ({symbol, weight}))] : [x]); };
+const REAL = {SPY: 'VOO', CASH: 'เงินสด'}, MIXED = ['SPY', 'GEV', 'BE', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'];
+// หุ้นรายตัวเป็นมุมมองเฉพาะปี 2570 ไม่ได้มาจากสูตร หักจากส่วน S&P 500 พ้นเดือนใน until แล้วหยุดซื้อเองจนกว่าจะทบทวน ส่วนหน้าทดลอง #ai-us ยังใช้สูตรเดิม
+const VIEW = {until: '2027-12', w: {GEV: 2 / 30, BE: 1 / 30}, name: {GEV: 'ผู้ผลิตกังหันและอุปกรณ์ไฟฟ้า', BE: 'ผู้ผลิตเซลล์เชื้อเพลิง'}}, inView = day => day.slice(0, 7) <= VIEW.until;
+const withView = (list, day) => { if (!inView(day)) return list; const more = Object.entries(VIEW.w), cut = more.reduce((a, [, w]) => a + w, 0); return list.flatMap(x => x.symbol === 'SPY' ? [{...x, weight: x.weight - cut}, ...more.map(([symbol, weight]) => ({symbol, weight}))] : [x]); };
 // วันหยุดตลาดสหรัฐที่อาจตกตอนสิ้นเดือนหรือต้นเดือน
 const usShut = d => { const m = d.getMonth(), n = d.getDate(), w = d.getDay(); return !w || w === 6 || (!m && (n === 1 || (n === 2 && w === 1))) || (m === 4 && w === 1 && n > 24) || (m === 8 && w === 1 && n < 8); };
 const usNext = s => { const d = new Date(s + 'T00:00:00'); do d.setDate(d.getDate() + 1); while (usShut(d)); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
@@ -747,55 +748,58 @@ const usOpen = day => new Date(day + 'T14:30:00Z').toLocaleTimeString('en-GB', {
 function mixPlan(A) {
   const N = A.preview, R = A.rounds[A.rounds.length - 1]; let last = N.date, day = usNext(last);
   const sure = day.slice(0, 7) !== last.slice(0, 7);
-  if (!sure && R) return {list: withExtra(R.mix.picks), signal: R.signal, day: R.date, sure: true, done: true};
+  if (!sure && R) return {list: withView(R.mix.picks, R.date), signal: R.signal, day: R.date, sure: true, done: true};
   while (day.slice(0, 7) === last.slice(0, 7)) { last = day; day = usNext(day); }
-  return {list: withExtra(N.mix), signal: N.date, end: last, day, sure};
+  return {list: withView(N.mix, day), signal: N.date, end: last, day, sure};
 }
-// เงินใหม่ไปหากองที่ต่ำกว่าสัดส่วนก่อน ถ้ายังมีกองที่ห่างเกิน 5 จุดจึงขายปรับทั้งพอร์ต
+// กองทุน: เงินใหม่ไปหากองที่ต่ำกว่าสัดส่วนก่อน ถ้ายังมีกองที่ห่างเกิน 5 จุดจึงขายปรับ
+// หุ้นรายตัว: ซื้อเท่าเดิมทุกเดือน ไม่เติมเพิ่มเมื่อราคาลง ขายส่วนเกินเมื่อโตเกินสัดส่วน 5 จุด พ้นปีแล้วไม่ซื้อไม่ขายจนกว่าจะทบทวน
 function mixOrders(list, held, add) {
-  const w = Object.fromEntries(list.map(x => [x.symbol, x.weight])), had = MIXED.map(s => held[s] || 0), all = add + had.reduce((a, b) => a + b, 0);
-  const gap = MIXED.map((s, i) => (w[s] || 0) * all - had[i]), up = gap.map(g => Math.max(g, 0)), need = up.reduce((a, b) => a + b, 0), k = need ? Math.min(add, need) / need : 0;
-  const sell = all > 0 && gap.some((g, i) => Math.abs(g - up[i] * k) / all > 0.05), raw = sell ? gap : up.map(g => g * k);
+  const sum = a => a.reduce((x, y) => x + y, 0), one = MIXED.map(s => s in VIEW.w), w = Object.fromEntries(list.map(x => [x.symbol, x.weight])), t = MIXED.map(s => w[s] || 0), had = MIXED.map(s => held[s] || 0), all = add + sum(had);
+  const own = MIXED.map((s, i) => !one[i] || !t[i] ? 0 : had[i] + t[i] * add > (t[i] + 0.05) * all ? t[i] * all - had[i] : t[i] * add), cash = add - sum(own), rest = cash + sum(had.filter((_, i) => !one[i])), part = 1 - sum(t.filter((_, i) => one[i]));
+  const gap = MIXED.map((s, i) => one[i] ? 0 : t[i] / part * rest - had[i]), up = gap.map(g => Math.max(g, 0)), need = sum(up), k = need ? Math.min(cash, need) / need : 0;
+  const sell = all > 0 && gap.some((g, i) => Math.abs(g - up[i] * k) / all > 0.05), raw = (sell ? gap : up.map(g => g * k)).map((v, i) => v + own[i]);
   // ปัดเป็นหลักสิบโดยให้ผลรวมเท่ากับเงินใหม่พอดี
-  const out = raw.map(v => Math.floor(v / 10 + 1e-6) * 10), sum = a => a.reduce((x, y) => x + y, 0), order = raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0]);
+  const out = raw.map(v => Math.floor(v / 10 + 1e-6) * 10), order = raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0]);
   let left = Math.round(sum(raw)) - sum(out);
   for (const [, i] of order) if (left >= 10) { out[i] += 10; left -= 10; }
   if (left) out[raw.indexOf(Math.max(...raw))] += left;
-  return {sell, all, rows: MIXED.map((s, i) => ({symbol: s, weight: w[s] || 0, had: had[i], move: out[i]}))};
+  return {all, rows: MIXED.map((s, i) => ({symbol: s, weight: w[s] || 0, had: had[i], move: out[i]}))};
 }
 async function planPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
-  const [A, T] = await Promise.all([getJSON('data/us.json'), getJSON('data/plan_test.json')]), M = mixPlan(A), t = T.rows[0];
+  const [A, T] = await Promise.all([getJSON('data/us.json'), getJSON('data/plan_test.json')]), M = mixPlan(A), t = T.rows[0], view = inView(M.day);
   const full = new Date(M.day + 'T00:00:00').toLocaleDateString('th-TH', {month: 'long', year: 'numeric'}).replace('พ.ศ. ', ''), long = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
   const month = d => new Date(d + '-01T00:00:00').toLocaleDateString('th-TH', {month: 'short', year: 'numeric'}), cash = M.list.find(x => x.symbol === 'CASH');
   let held = store.get('mixHeld', {}), add = store.get('mixBudget', 30000);
   app.innerHTML = `<div class="wrap">
     <p class="crumb"><a href="#">SET100</a> › แผนซื้อต้นเดือน</p>
     <h1>แผนซื้อเดือน${esc(full)}</h1>
-    <p>แบ่งเงินตามสูตรผสม ครึ่งแรกซื้อ S&amp;P 500 40% กับหุ้นโรงไฟฟ้าสหรัฐ 10% อีกครึ่งแบ่งให้พันธบัตรสหรัฐ ทอง และ Nasdaq 100 ${M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
+    <p>แบ่งเงินตามสูตรผสม ${view ? 'ครึ่งแรกซื้อ S&amp;P 500 40% กับหุ้น GEV และ BE รวมกัน 10%' : 'ครึ่งหนึ่งซื้อ S&amp;P 500'} อีกครึ่งแบ่งให้พันธบัตรสหรัฐ ทอง และ Nasdaq 100 ${M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
     <p>${M.sure ? `สัดส่วนนี้คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} และใช้ได้ทั้งเดือน` : `<b>สัดส่วนนี้ยังเป็นเบื้องต้น</b> คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} ตัวเลขจริงต้องรอราคาปิดวันที่ ${esc(thDate(M.end))}`}</p>
-    <div class="sec"><h2>ซื้ออะไร กองละเท่าไร</h2>
+    <div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
       <p class="field"><label for="mixAdd">เงินใหม่เดือนนี้ (บาท)</label> <input id="mixAdd" type="number" inputmode="numeric" min="0" step="1000" value="${Number(add) || 0}"></p>
       <details${Object.values(held).some(v => v > 0) ? ' open' : ''}><summary>มีกองเหล่านี้อยู่แล้ว ใส่มูลค่าวันนี้</summary><div class="hold">${MIXED.map(s => `<label>${esc(REAL[s] || s)} (บาท)<input type="number" inputmode="numeric" min="0" step="100" data-held="${s}" value="${Number(held[s]) || ''}"></label>`).join('')}</div><p class="note">ใส่แล้วตารางจะบอกว่าต้องซื้อหรือขายกองไหน ตัวเลขเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p></details>
       <div id="orders"></div>
       <p class="note">ในสูตรใช้ SPY แต่ในตารางให้ซื้อ VOO เพราะตามดัชนีเดียวกันและค่าธรรมเนียมกองถูกกว่า${cash ? ` เดือนนี้สูตรให้เก็บเงินสด ${pct(cash.weight, 1)}` : ''}</p></div>
     <div class="sec"><h2>ทำอะไรทุกเดือน</h2><div class="cols">
       <div><h3>ต้นเดือน</h3><p>เปิดหน้านี้หลังตลาดสหรัฐปิดวันสุดท้ายของเดือน สัดส่วนใหม่จะขึ้นในรอบอัปเดตเย็นของวันทำการถัดไป ใส่มูลค่าที่ถืออยู่กับเงินใหม่ แล้วซื้อตามตารางในคืนวันทำการแรก</p></div>
-      <div><h3>เมื่อไรต้องขาย</h3><p>เงินใหม่จะไปซื้อกองที่ต่ำกว่าสัดส่วนก่อน ถ้าทำแล้วยังมีกองไหนห่างจากสัดส่วนเกิน 5 จุด ตารางจะบอกให้ขายกองที่เกินมาซื้อกองที่ขาด ที่ผ่านมาเกิดราวปีละ ${nf(t.planSellMonths, 0)} เดือน</p></div></div></div>
+      <div><h3>เมื่อไรต้องขายกองทุน</h3><p>เงินใหม่จะไปซื้อกองที่ต่ำกว่าสัดส่วนก่อน ถ้าทำแล้วยังมีกองไหนห่างจากสัดส่วนเกิน 5 จุด ตารางจะบอกให้ขายกองที่เกินมาซื้อกองที่ขาด ที่ผ่านมาเกิดราวปีละ ${nf(t.sellMonths, 0)} เดือน</p></div>
+      <div><h3>GEV กับ BE ใช้กติกาต่างกัน</h3><p>${view ? 'ซื้อจำนวนเท่าเดิมทุกเดือน ไม่ซื้อเพิ่มเมื่อราคาลง เพราะหุ้นตัวเดียวอาจไม่กลับมา จะขายเฉพาะส่วนเกินเมื่อตัวไหนโตเกินสัดส่วนของมัน 5 จุด' : 'หมดช่วงที่ตั้งใจถือแล้ว ตารางจึงไม่ซื้อและไม่ขายสองตัวนี้จนกว่าจะทบทวน'}</p></div></div></div>
     <div class="sec"><h2>ผลย้อนหลังถ้าซื้อทุกเดือน</h2>
-      <p><b>แผนนี้ได้กำไรน้อยกว่าซื้อ S&amp;P 500 อย่างเดียว ทุกช่วงในตาราง</b> แต่ในช่วงยาวเคยลงจากจุดสูงสุดน้อยกว่า</p>
-      <div class="scroll wraps"><table><thead><tr><th>เริ่มซื้อ</th><th>แผนนี้</th><th>S&amp;P 500</th></tr></thead><tbody>${T.rows.map(r => `<tr><td class="name">${esc(month(r.start))}</td>${[['plan', 'planDrop'], ['spy', 'spyDrop']].map(([a, b]) => `<td><b>${dp(r[a], 0)}</b><br><span class="small muted">เคยลง ${pct(-r[b], 0)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="note">ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
+      <p><b>สูตรนี้ได้กำไรน้อยกว่าซื้อ S&amp;P 500 อย่างเดียว ทุกช่วงในตาราง</b> แต่ในช่วงยาวเคยลงจากจุดสูงสุดน้อยกว่า</p>
+      <div class="scroll wraps"><table><thead><tr><th>เริ่มซื้อ</th><th>สูตรผสม</th><th>S&amp;P 500</th></tr></thead><tbody>${T.rows.map(r => `<tr><td class="name">${esc(month(r.start))}</td>${[['mix', 'mixDrop'], ['spy', 'spyDrop']].map(([a, b]) => `<td><b>${dp(r[a], 0)}</b><br><span class="small muted">เคยลง ${pct(-r[b], 0)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="note">ตารางนี้เป็นผลของสูตรล้วน ไม่มี GEV กับ BE เพราะ GEV เพิ่งเข้าตลาดปี 2567 จึงทดสอบย้อนหลังยาวไม่ได้ ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
     <div class="sec"><h2>เรื่องที่ควรรู้ก่อนซื้อ</h2><div class="cols">
       <div><h3>สูตรนี้ยังไม่พิสูจน์</h3><p>เราคิดส่วนผสมนี้หลังจากเห็นผลย้อนหลังแล้ว ตัวเลขข้างบนจึงน่าจะดูดีกว่าที่จะได้จริง และถ้าหุ้นกับพันธบัตรลงพร้อมกันแบบปี 2565 สูตรนี้อาจลงหนักกว่า S&amp;P 500</p></div>
-      <div><h3>หุ้นโรงไฟฟ้าเป็นมุมมอง</h3><p>XLU 10% ใส่เพราะคาดว่า AI จะทำให้สหรัฐใช้ไฟมากขึ้น ไม่ได้มาจากสูตร และทำให้กำไรย้อนหลังน้อยลงเล็กน้อย ถ้า XLU แพ้ S&amp;P 500 อยู่ 20% ทั้งแผนจะแย่ลงราว 2% หุ้นกลุ่มนี้มักลงเมื่อดอกเบี้ยขึ้นเหมือนพันธบัตร</p></div>
+      <div><h3>GEV กับ BE เป็นมุมมองของปี 2570</h3><p>ใส่เพราะคาดว่า AI จะทำให้สหรัฐใช้ไฟมากขึ้น ไม่ได้มาจากสูตร หุ้นตัวเดียวลงได้หนักกว่ากองทุนมาก BE เคยลง 93% ถ้าสองตัวนี้แย่สุดพร้อมกัน ทั้งแผนจะเสียราว 8% สิ้นปี 2570 ให้ทบทวนว่าจะถือต่อหรือเลิก</p></div>
       <div><h3>กองที่คูณ 2 และ 3 เท่า</h3><p>QLD UGL และ TMF ขยับแรงกว่าปกติทุกวัน TMF เคยลงถึง 94% จากจุดสูงสุด จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก</p></div></div>
       <p>กำไรจากการขายกองทุนต่างประเทศต้องนำมาคิดภาษีเมื่อโอนเงินกลับเข้าไทย จึงควรเก็บประวัติซื้อขายไว้ อ่าน<a href="https://www.rd.go.th/fileadmin/user_upload/porphor/PIT_Sec41_Paragraph2_QnA.pdf" target="_blank" rel="noopener">คำตอบของกรมสรรพากร</a></p></div>
     <p class="note">ถ้าสนใจหุ้นไทยที่จ่ายปันผล ดู<a href="#dividend-plan">รายการหุ้นปันผลของเดือนนี้</a> ซึ่งเป็นอีกวิธีหนึ่ง ตัวเลขทั้งหมดคัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div>`;
   const draw = () => {
     const o = mixOrders(M.list, held, add), own = o.all > add, act = v => v > 0 ? `ซื้อ ${nf(v)}` : v < 0 ? `<span class="down">ขาย ${nf(-v)}</span>` : 'ไม่ต้องทำ', sold = o.rows.reduce((a, r) => a + Math.max(-r.move, 0), 0);
-    $('#orders').innerHTML = `${own ? `<p>${sold ? `เดือนนี้มีกองที่ห่างจากสัดส่วนเกิน 5 จุด ให้ขายรวม ${nf(sold)} บาท แล้วซื้อกองที่ขาด` : 'เดือนนี้ใช้เงินใหม่อย่างเดียว ไม่ต้องขาย'}</p>` : ''}
-      <div class="scroll"><table><thead><tr><th>กองทุน</th><th>${own ? 'ต้องทำ (บาท)' : 'ซื้อ (บาท)'}</th><th>สัดส่วน</th></tr></thead><tbody>${o.rows.filter(r => r.weight || r.had).map(r => `<tr><td class="name"><b>${esc(REAL[r.symbol] || r.symbol)}</b><br><span class="small muted">${esc(ENERGY[r.symbol] || FUND[r.symbol] || '')}</span></td><td><b>${own ? act(r.move) : nf(r.move)}</b></td><td>${pct(r.weight, 1)}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#orders').innerHTML = `${own ? `<p>${sold ? `เดือนนี้มีรายการที่ห่างจากสัดส่วนเกิน 5 จุด ให้ขายรวม ${nf(sold)} บาท แล้วซื้อส่วนที่ขาด` : 'เดือนนี้ใช้เงินใหม่อย่างเดียว ไม่ต้องขาย'}</p>` : ''}
+      <div class="scroll"><table><thead><tr><th>รายการ</th><th>${own ? 'ต้องทำ (บาท)' : 'ซื้อ (บาท)'}</th><th>สัดส่วน</th></tr></thead><tbody>${o.rows.filter(r => r.weight || r.had).map(r => `<tr><td class="name"><b>${esc(REAL[r.symbol] || r.symbol)}</b><br><span class="small muted">${esc(VIEW.name[r.symbol] || FUND[r.symbol] || '')}</span></td><td><b>${own ? act(r.move) : nf(r.move)}</b></td><td>${pct(r.weight, 1)}</td></tr>`).join('')}</tbody></table></div>`;
   };
   $('#mixAdd').addEventListener('input', e => { add = Math.max(0, +e.target.value || 0); store.set('mixBudget', add); draw(); });
   document.querySelectorAll('[data-held]').forEach(x => x.addEventListener('input', () => { held[x.dataset.held] = Math.max(0, +x.value || 0); store.set('mixHeld', held); draw(); }));
