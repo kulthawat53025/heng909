@@ -378,6 +378,58 @@ function rsiPage() {
   document.title = 'จัดอันดับ RSI · SET100';
 }
 
+// ---------- stage
+const STG = {1: ['สร้างฐาน', 'หยุดลงแล้วแต่ยังไม่ขึ้น'], 2: ['ขาขึ้น', 'ราคาอยู่เหนือเส้นที่กำลังขึ้น'], 3: ['ทำยอด', 'แรงขึ้นเริ่มหมด'], 4: ['ขาลง', 'ราคาอยู่ใต้เส้นที่กำลังลง']};
+const stgHTML = k => STG[k] ? `<span class="stg s${k}"><b>${k}</b> ${STG[k][0]}</span>` : '<span class="muted">จัดไม่ได้</span>';
+const stgCount = a => [1, 2, 3, 4].map(k => a.filter(r => r.stage === k).length);
+const STGWHY = {short: 'ราคาย้อนหลังไม่พอ', idle: 'ไม่มีการซื้อขายเกิน 30 วัน'};
+const stgBar = (name, a) => { const n = stgCount(a), all = n.reduce((x, y) => x + y, 0) || 1; return `<div class="mixrow"><p><b>${name}</b> <span class="small muted">${nf(all)} ตัว</span></p><div class="mixbar" role="img" aria-label="${name} ${n.map((v, i) => `stage ${i + 1} ${v} ตัว`).join(' ')}">${n.map((v, i) => v ? `<span class="s${i + 1}" style="flex-grow:${v}" data-tip="stage ${i + 1} ${STG[i + 1][0]}  ${v} ตัว  ${pct(v / all, 0)}">${v / all > 0.06 ? v : ''}</span>` : '').join('')}</div></div>`; };
+async function stagePage() {
+  const d = await getJSON('data/stages.json');
+  const all = Object.entries(d.rows).map(([s, r]) => { const c = LIST.find(c => c.symbol === s); return {s, ...r, set100: !!c, title: c ? c.name_th || c.name_en : r.name, sec: c ? c.sector_th : SECT[r.sector] || ''}; });
+  const main = all.filter(r => r.set100), n = stgCount(all), done = n.reduce((a, b) => a + b, 0), top = n.indexOf(Math.max(...n)) + 1;
+  const moved = main.filter(r => r.stage && r.prev && r.prev !== r.stage);
+  app.innerHTML = `<div class="wrap">
+    <p class="crumb"><a href="#">SET100</a> › Stage ของหุ้น</p>
+    <div class="hero"><div>
+      <h1>Stage ของหุ้นไทย<span class="full">ตอนนี้หุ้นอยู่ช่วง${STG[top][0]}มากที่สุด</span></h1>
+      <p>จัดหุ้นไทย ${nf(done)} ตัวว่าอยู่ช่วงไหนของรอบ ใช้ราคาปิดวันที่ ${esc(thDate(d.date))} และคิดใหม่ทุกสัปดาห์หลังตลาดปิดวันศุกร์</p>
+      <p class="legend">${[1, 2, 3, 4].map(k => `<span><i class="s${k}"></i>${k} ${STG[k][0]}</span>`).join('')}</p>
+      <div id="stgBars">${stgBar('หุ้นไทยทั้งหมด', all)}${stgBar('เฉพาะ SET100', main)}</div>
+    </div><div>
+      <h3>อ่าน stage อย่างไร</h3>
+      <p>Stage บอกว่าราคาอยู่ช่วงไหนแล้ว ไม่ได้บอกว่าจะไปทางไหนต่อ วิธีนี้มาจาก Stan Weinstein คือเทียบราคากับค่าเฉลี่ย 30 สัปดาห์</p>
+      <p>ถ้าราคาอยู่เหนือเส้นและเส้นกำลังขึ้น คือ stage 2 ถ้าอยู่ใต้เส้นและเส้นกำลังลง คือ stage 4 ช่วงพักหลังขาขึ้นคือ stage 3 และช่วงพักหลังขาลงคือ stage 1</p>
+      <p>เราลองย้อนดูตั้งแต่ปี 2551 หุ้น stage 4 ทำได้แย่กว่าหุ้นเฉลี่ยราว 1.9% ใน 13 สัปดาห์ถัดมา ส่วน stage 2 ดีกว่าราว 1 ถึง 2% แต่ช่วงหลังปี 2561 ยังแยกจากความบังเอิญไม่ได้ จึงควรใช้เตือนให้ระวังมากกว่าใช้เป็นสัญญาณซื้อ</p>
+    </div></div>
+    <div class="sec"><h2>หุ้น SET100 ที่เปลี่ยน stage สัปดาห์นี้</h2>
+      ${moved.length ? `<div class="scroll"><table class="stgmv"><thead><tr><th>หุ้น</th><th class="l">สัปดาห์ก่อน</th><th class="l">สัปดาห์นี้</th></tr></thead><tbody>${moved.sort((a, b) => a.stage - b.stage || a.s.localeCompare(b.s)).map(r => `<tr><td class="name"><a href="#${esc(r.s)}">${esc(r.s)}</a></td><td class="l">${stgHTML(r.prev)}</td><td class="l">${stgHTML(r.stage)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">สัปดาห์นี้ไม่มีหุ้นตัวไหนเปลี่ยน</p>'}
+    </div>
+    <div class="sec"><h2>หาหุ้นตาม stage</h2>
+      <div class="tabs" id="stgSet" role="group" aria-label="กลุ่มหุ้น"><button data-v="1" aria-pressed="true">SET100</button><button data-v="" aria-pressed="false">หุ้นไทยทั้งหมด</button></div>
+      <div class="tabs" id="stgK" role="group" aria-label="เลือก stage"><button data-v="" aria-pressed="true">ทุก stage</button>${[1, 2, 3, 4].map(k => `<button data-v="${k}" aria-pressed="false">${k} ${STG[k][0]}</button>`).join('')}</div>
+      <p class="field"><label for="stgQ" class="small muted">ค้นหา</label><input id="stgQ" type="search" placeholder="ชื่อหุ้นหรือชื่อบริษัท" autocomplete="off"></p>
+      <p class="small muted" id="stgN" aria-live="polite"></p>
+      <div id="stgBox"></div>
+      <p class="note">คำว่าก้ำกึ่งแปลว่าถ้าขยับเกณฑ์นิดเดียว stage จะเปลี่ยน เกณฑ์ที่ใช้คือเส้นต้องขยับเกิน 1% ใน 5 สัปดาห์ และต้องเข้าเงื่อนไขใหม่ 2 สัปดาห์ติดกันจึงเปลี่ยน stage ตัวเลขสองตัวนี้เรากำหนดเอง ส่วนผลย้อนหลังยังไม่หักค่าซื้อขายและไม่รวมหุ้นที่ออกจากตลาดไปแล้ว ราคาในตารางเป็นราคาปิดของสัปดาห์นั้น จึงอาจไม่ตรงกับราคาล่าสุดในหน้าอื่น</p>
+    </div></div>`;
+  hoverTips($('#stgBars'));
+  const pick = {stgSet: '1', stgK: ''}; let show = 100;
+  const draw = () => {
+    const q = $('#stgQ').value.trim().toUpperCase();
+    const a = all.filter(r => (!pick.stgSet || r.set100) && (!pick.stgK || r.stage === +pick.stgK) && (!q || r.s.includes(q) || (r.title + ' ' + r.name).toUpperCase().includes(q)))
+      .sort((x, y) => (x.stage || 9) - (y.stage || 9) || x.s.localeCompare(y.s));
+    $('#stgN').textContent = a.length ? `พบ ${nf(a.length)} ตัว` : 'ไม่พบหุ้นที่ตรงกับที่เลือก';
+    $('#stgBox').innerHTML = a.length ? `<div class="scroll"><table><thead><tr><th>หุ้น</th><th class="l">Stage</th><th class="l">ความชัด</th><th>อยู่มาแล้ว</th><th>ราคาปิด</th><th>ค่าเฉลี่ย 30 สัปดาห์</th><th>ราคาห่างจากเส้น</th><th>ซื้อขายต่อวัน (ลบ.)</th></tr></thead><tbody>${a.slice(0, show).map(r => `<tr><td class="name">${r.set100 ? `<a href="#${esc(r.s)}">${esc(r.s)}</a>` : `<b>${esc(r.s)}</b>`}<br><span class="small muted">${esc(r.title)}</span></td><td class="l">${stgHTML(r.stage)}</td><td class="l">${r.stage ? (r.clear ? 'ชัด' : '<span class="muted">ก้ำกึ่ง</span>') : `<span class="small muted">${STGWHY[r.why] || ''}</span>`}</td><td>${r.stage ? nf(r.weeks) + ' สัปดาห์' : '–'}</td><td>${r.stage ? x2(r.close) : "–"}</td><td>${r.stage ? x2(r.ma) : "–"}</td><td>${r.stage ? dp(r.dist) : "–"}</td><td>${nf(r.value, 1)}</td></tr>`).join('')}</tbody></table></div>${a.length > show ? `<p><button type="button" id="stgMore">ดูเพิ่มอีก ${Math.min(100, a.length - show)} ตัว</button></p>` : ''}` : '';
+    if ($('#stgMore')) $('#stgMore').onclick = () => { show += 100; draw(); };
+  };
+  for (const id of ['stgSet', 'stgK']) $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick[id] = b.dataset.v; show = 100; $('#' + id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  $('#stgQ').addEventListener('input', () => { show = 100; draw(); });
+  draw();
+  document.title = 'Stage ของหุ้นไทย · SET100';
+}
+const stageLine = (s, d) => { const r = d && d.rows[s]; return !r ? '' : `<p class="stgline"><a href="#stages">Stage</a> ${r.stage ? `${stgHTML(r.stage)} <span class="small muted">มาแล้ว ${nf(r.weeks)} สัปดาห์${r.clear ? '' : ' และยังก้ำกึ่ง'}</span>` : `<span class="small muted">จัดไม่ได้ เพราะ${STGWHY[r.why] || 'ข้อมูลไม่พอ'}</span>`}</p>`; };
+
 // ---------- company
 const fairKey = s => { const f = FAIR.rows[s]; return f && isNum(f.v) ? `<div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(f.v)} บาท</b><span class="small">${f.gap > 0 ? 'สูงกว่า' : 'ต่ำกว่า'}ราคาปิดล่าสุด ${pct(Math.abs(f.gap), 0)}</span></div>` : ''; };
 function fairHTML(s) {
@@ -408,7 +460,7 @@ async function company(sym) {
   const c = LIST.find(x => x.symbol === sym);
   if (!c) return notFound();
   app.innerHTML = `<div class="wrap"><p class="loading">กำลังโหลด ${esc(sym)}</p></div>`;
-  const [fin, r, fac] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null)]);
+  const [fin, r, fac, stg] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null)]);
   const q = fin ? fin.quote : {};
   const A = fin ? fin.annual : {income: {}, balance: {}, cashflow: {}};
   const Q = fin ? fin.quarterly : {income: {}, balance: {}, cashflow: {}};
@@ -427,6 +479,7 @@ async function company(sym) {
     <div class="title"><h1>${esc(sym)}</h1>${starHTML(sym)}</div><p class="full">${esc(c.name_th || c.name_en || '')}</p>
     <p class="muted">${esc(c.name_en || '')} · ${esc(c.sector)}</p>
     <div class="pair"><div class="key"><span class="small">ราคาปิดล่าสุด</span><b>${x2(q.price)} บาท</b></div>${fairKey(sym)}</div>
+    ${stageLine(sym, stg)}
     ${rangeHTML(q)}
     <div class="figs">
       <div><b>${mil(q.marketCap)}</b><span>มูลค่าตลาด (ล้านบาท)</span></div>
@@ -1093,6 +1146,7 @@ async function route() {
     if (!h) home();
     else if (h === 'watch' || h.startsWith('watch=')) watchPage(h);
     else if (h === 'rsi') rsiPage();
+    else if (h === 'stages') await stagePage();
     else if (h === 'news') await newsPage();
     else if (h === 'picks') await picksPage();
     else if (h === 'basket') await basketPage();

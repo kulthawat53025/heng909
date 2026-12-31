@@ -61,6 +61,10 @@ jobs:
         continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้จดย้อนให้เอง
         run: python scripts/dividend_basket.py
 
+      - name: Stages
+        continue-on-error: true   # คิดใหม่เฉพาะรอบแรกหลังจบสัปดาห์ ดึงไม่ได้ก็ลองใหม่รอบหน้า
+        run: python scripts/stages.py
+
       - name: AI tracker
         continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้คิดย้อนให้เอง
         run: |
