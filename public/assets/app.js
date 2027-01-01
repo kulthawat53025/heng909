@@ -1270,6 +1270,7 @@ async function route() {
     else if (h === 'ai') await aiPage();
     else if (h === 'ai-us') await usPage();
     else if (h === 'plan') await planPage();
+    else if (h === 'port') await portPage({app, $, esc, nf, pct, dp, thDate, getJSON, store, multiLine, FUND, VIEW, here: () => location.hash === '#port'});
     else if (h === 'dividend-plan') await dividendPlanPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
