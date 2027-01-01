@@ -8,7 +8,7 @@ import datetime as dt, os, re
 from zoneinfo import ZoneInfo
 
 ROOT, SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "https://heng909.pages.dev/"
-BUDGET, UNTIL, VIEW = 30000, "2027-12", {"SCHD": 3, "GEV": 2, "BE": 1}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
+BUDGET, UNTIL, VIEW = 30000, "2027-12", {"SCHD": 3, "GEV": 2, "BE": 1, "MRK": 1, "AZN": 0.5, "RVMD": 0.5}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
 TH = ZoneInfo("Asia/Bangkok")
 DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"]
 MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
