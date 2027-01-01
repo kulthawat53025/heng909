@@ -363,11 +363,11 @@ function idPage() {
     app.innerHTML = `<div class="wrap"><h1>Universal ID</h1>
       ${UID ? `<p><span id="idname">${who()}</span>จำหุ้นที่ติดตามไว้ <span id="idn">${FAV.length}</span> ตัว ID นี้ใช้กับ${NS}ได้ด้วย</p>
       <p class="small muted" id="idstate" role="status">${state()}</p>
-      <div class="sec"><h2>ID ของคุณ</h2>${fresh ? '<p><b>เก็บ ID นี้ไว้ก่อนปิดหน้า</b> ถ้าหายและไม่ได้ผูกอีเมลไว้ จะเอารายการกลับมาไม่ได้</p>' : ''}
+      <div class="sec"><h2>ID ของคุณ</h2>${fresh ? '<p><b>เก็บ ID นี้ไว้ก่อนปิดหน้า</b> ถ้าหายจะเอารายการกลับมาไม่ได้</p>' : ''}
         <p><code class="uid">${open ? fmtID(UID.key) : '••••-••••-••••-••••-••••-••••-••••-••••'}</code></p>
         <p class="acts"><button id="idcopy" class="main">คัดลอก ID</button> <button id="idshow">${open ? 'ซ่อน' : 'แสดง ID'}</button></p>
         <p class="small muted" id="idmsg" role="status"></p>
-        <p>ใครมี ID นี้จะเห็นและแก้ข้อมูลของคุณได้ทั้งสองเว็บ จึงไม่ควรส่งให้คนอื่น ถ้ากลัวลืม ให้เข้า${NS}ด้วย ID นี้แล้วส่งเข้าอีเมลของคุณ ภายหลังจะขอคืนทางอีเมลได้</p></div>
+        <p>ใครมี ID นี้จะเห็นและแก้ข้อมูลของคุณได้ทั้งสองเว็บ จึงไม่ควรส่งให้คนอื่น และยังไม่มีระบบขอ ID คืนถ้าลืม ให้จดหรือเก็บไว้ในที่ที่หาเจอ</p></div>
       <div class="sec"><h2>เลิกใช้ ID บนเครื่องนี้</h2><p>รายการหุ้นจะหายจากเครื่องนี้ แต่ยังเก็บอยู่กับ ID ใส่ ID เดิมเมื่อไรก็กลับมา</p><p><button id="idout">ออกจาก ID</button></p></div>`
       : `<p>ID เดียวจำหุ้นที่คุณติดตามไว้ให้ เปิดเว็บจากมือถือหรือคอมเครื่องไหนก็เห็นรายการเดียวกัน และเป็น ID เดียวกับ${NS}</p>
       <p class="small muted" id="idmsg" role="status"></p>
