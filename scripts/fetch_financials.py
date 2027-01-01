@@ -76,6 +76,19 @@ def pick(t, key, i=0):
             return r["values"][i]
     return None
 
+def own_pe(cap, inc, yahoo):
+    """P/E จากมูลค่าตลาดหารกำไรสี่ไตรมาสล่าสุด แม่นกว่าค่าของ Yahoo หลังควบรวมหรือเพิ่มทุน (GULF, GPSC)
+    ใช้ค่าของ Yahoo เมื่อไตรมาสไม่ต่อเนื่องหรือขาดตัวเลข"""
+    per = inc["periods"][:4]
+    if not cap or len(per) < 4 or not 260 <= (pd.Timestamp(per[0]) - pd.Timestamp(per[3])).days <= 290:
+        return yahoo
+    v = [pick(inc, "Net Income Common Stockholders", i) for i in range(4)]
+    if None in v:
+        v = [pick(inc, "Net Income", i) for i in range(4)]
+    if None in v:
+        return yahoo
+    return cap / sum(v) if sum(v) > 0 else None
+
 def ratio(a, b):
     return a / b if a is not None and b not in (None, 0) else None
 
@@ -304,6 +317,8 @@ def fetch(sym, old=None):
     eq = next((r["values"][0] for r in bal["rows"] if r["key"] == "Stockholders Equity" and r["values"]), None)
     if quote.get("financialCurrency") == "USD" and eq and eq > 0 and (quote.get("pb") or 0) > 0 and quote.get("marketCap") and 0.2 < eq * quote["pb"] / quote["marketCap"] < 5:
         quote["financialCurrency"] = "THB"
+    if quote.get("financialCurrency") == "THB":
+        quote["pe"] = own_pe(quote.get("marketCap"), q["income"], quote.get("pe"))
     quote["dividend12m"] = round(last12, 4)
     quote["dividendYield"] = ratio(last12, quote["price"]) if quote["price"] else None
     return {
