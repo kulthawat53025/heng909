@@ -1404,7 +1404,7 @@ async function route(keep) {
   clearObs(); hideTip(); while (pageEv.length) removeEventListener(...pageEv.pop()); menu(false); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
-    document.querySelectorAll('.side nav a,.side a.quiet,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('types') ? '#types' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('.side nav a,.side a.quiet,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('types') ? '#types' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h.startsWith('lab=') ? '#lab' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'watch' || h.startsWith('watch=')) watchPage(h);
     else if (h === 'id') idPage();
@@ -1418,6 +1418,7 @@ async function route(keep) {
     else if (h === 'ai-us') await usPage();
     else if (h === 'plan') await planPage();
     else if (h === 'port') await portPage({app, $, esc, nf, pct, dp, thDate, getJSON, store, multiLine, FUND, VIEW, here: () => location.hash === '#port'});
+    else if (h === 'lab' || h.startsWith('lab=')) await labPage(h, {app, $, esc, nf, pct, dp, x2, thDate, getJSON, store, multiLine, barChart, LIST, SUM, FAV, SYMS, findStock, factorHref, here: () => location.hash.startsWith('#lab')});
     else if (h === 'dividend-plan') await dividendPlanPage();
     else if (h.startsWith('dividend')) to = await dividendPage(h);
     else if (h === 'factors' || h.startsWith('factor-')) to = await factorPage(h);
