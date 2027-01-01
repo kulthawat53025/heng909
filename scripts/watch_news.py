@@ -1,40 +1,34 @@
 #!/usr/bin/env python3
-"""เฝ้าข่าวและราคาปัจจัย จับคู่กับหุ้น SET100 แล้วเขียน public/data/news.json และส่งอีเมลแจ้งเตือน
+"""เฝ้าข่าวและราคาปัจจัย จับคู่กับหุ้น SET100 แล้วเขียน public/data/news.json
 
-ใช้:  python scripts/watch_news.py            ดึงข่าว จับคู่ เขียนไฟล์ และส่งอีเมลถ้าตั้งค่าไว้
-      python scripts/watch_news.py --dry-run  ทำทุกอย่างแต่พิมพ์อีเมลออกหน้าจอแทนการส่ง และไม่เขียนไฟล์
-      python scripts/watch_news.py --daily    บังคับทำสรุปประจำวันในรอบนี้
+ใช้:  python scripts/watch_news.py            ดึงข่าว จับคู่ และเขียนไฟล์
+      python scripts/watch_news.py --dry-run  ทำทุกอย่างแต่ไม่เขียนไฟล์
 
-ตัวแปรที่อ่านจาก GitHub Secrets (ไม่มีก็ยังดึงข่าวได้ แค่ไม่ส่งอีเมล):
-  SMTP_USER, SMTP_PASSWORD, ALERT_TO   บัญชีที่ใช้ส่ง รหัสผ่านสำหรับแอป และผู้รับ
-  SMTP_HOST                            ไม่ใส่จะใช้ smtp.gmail.com
-  ANTHROPIC_API_KEY                    ถ้ามี จะให้ Claude ช่วยคัดข่าวและสรุป ถ้าไม่มีจะใช้คำสำคัญอย่างเดียว
+สคริปต์นี้ไม่ส่งอีเมล เรื่องที่ควรรู้จะพักไว้ใน queue ของ data/news_seen.json แล้ว scripts/mails.py รวมส่งวันละสองฉบับ
+ถ้ามี ANTHROPIC_API_KEY จะให้ Claude ช่วยคัดข่าวและสรุป ถ้าไม่มีจะใช้คำสำคัญอย่างเดียว
 """
-import datetime as dt, email.utils, hashlib, html, json, os, re, smtplib, ssl, sys, time
+import datetime as dt, email.utils, hashlib, html, json, os, re, sys, time
 import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
-from email.message import EmailMessage
 
 import news_scope
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BKK = dt.timezone(dt.timedelta(hours=7))
-SITE = "https://heng909.pages.dev/"
 NEWS, SEEN = os.path.join(ROOT, "public", "data", "news.json"), os.path.join(ROOT, "data", "news_seen.json")
 WINDOW_H = 14          # รับข่าวย้อนหลังกี่ชั่วโมง ต้องครอบช่วงกลางคืนที่ไม่ได้รัน
 KEEP_DAYS, KEEP_MAX = 3, 250
 SEEN_DAYS = 7
-DAILY_HOUR = 8
+QUEUE_DAYS = 5         # เรื่องที่รอส่งอีเมล ต้องครอบวันหยุดยาว
 SAME = 0.5             # หัวข้อคล้ายกันเกินนี้ถือว่าเรื่องเดียวกัน
 NEAR = 45              # คำบอกทิศทางต้องอยู่ห่างจากคำของปัจจัยไม่เกินกี่ตัวอักษร
-FOOT = "ข้อความนี้จับคู่ข่าวกับหุ้นโดยอัตโนมัติ อาจผิดพลาดได้ และไม่ใช่คำแนะนำการลงทุน"
 CLAUDE_MODEL = os.environ.get("NEWS_MODEL") or "claude-opus-5-6"
 CLAUDE_MAX = 40        # ส่งให้ Claude ไม่เกินกี่ข่าวต่อรอบ
 
 UP = r"พุ่ง|(?<!เกิด)ขึ้น(?!อยู่กับ|เครื่องหมาย|ทะเบียน|แท่น|ศาล|บัญชี|กระดาน|XD)|เพิ่ม(?!เติม|ทุน)|ทะยาน|ดีดตัว|ฟื้น|บวก|โต(?!เกียว|โย)|นิวไฮ|สูงสุด|แพง|คึกคัก|ขยายตัว|\b(?:rises?|rose|rising|jump(?:s|ed)?|surg(?:es?|ed|ing)|soar(?:s|ed)?|climb(?:s|ed)?|gain(?:s|ed)?|higher|rall(?:y|ies|ied)|spik(?:es?|ed)|increas(?:es?|ed|ing)|rebound(?:s|ed)?|record high|grow(?:s|th)?)\b"
 DOWN = r"ร่วง|ดิ่ง|ลด(?!หย่อน|์)|(?<!ตก)ลง(?!ทุน|นาม|มติ|พื้นที่|ทะเบียน|โทษ|ตัว|มือ|สนาม)|ย่อตัว|หดตัว|หด|ติดลบ|ปิดลบ|แดนลบ|ต่ำสุด|ทรุด|อ่อนตัว|ชะลอ|ซบเซา|วูบ|\b(?:falls?|fell|falling|drop(?:s|ped)?|slump(?:s|ed)?|plung(?:es?|ed)|slid(?:es?)?|sinks?|sank|lower|declin(?:es?|ed|ing)|tumbl(?:es?|ed)|cuts?|eas(?:es?|ed|ing)|weak(?:ens?|ened)?|slip(?:s|ped)?|dip(?:s|ped)?|retreat(?:s|ed)?)\b"
 NEG = re.compile(r"(?:ไม่|เลิก|หยุด|จบขา|สิ้นสุดขา|not |no )$", re.I)
-SOCIAL = re.compile(r"openpr|pr ?newswire|globe ?newswire|ein presswire|business wire|facebook|youtube|tiktok|instagram|^x$|x\.com|twitter", re.I)
+SOCIAL = re.compile(r"openpr|vietnam\.vn|pr ?newswire|globe ?newswire|ein presswire|business wire|facebook|youtube|tiktok|instagram|^x$|x\.com|twitter", re.I)
 TITLE_MAX = 200
 # หัวข้อแบบถาม หรือเล่าย้อนหลัง ไม่ได้บอกว่าตอนนี้เกิดอะไรขึ้น จึงไม่ตีความทิศทาง
 VAGUE = re.compile(r"\?|หรือไม่|หรือเปล่า|ถอดบทเรียน|ย้อนรอย|ย้อนดู|ย้อนอดีต|ที่สุดแห่งปี|แห่งปี|ครบรอบ")
@@ -313,59 +307,17 @@ def price_moves(factors, now):
         time.sleep(0.5)
     return out
 
-# ---------- อีเมล
-def stock_line(good, bad, cap=12):
-    f = lambda a: ", ".join(a[:cap]) + (f" และอีก {len(a) - cap} ตัว" if len(a) > cap else "")
-    return [x for x in ("มักได้ประโยชน์: " + f(good) if good else "", "มักเสียประโยชน์: " + f(bad) if bad else "") if x]
+# ---------- เรื่องที่ควรแจ้ง
+def sides(fid, way, factors, sens, cfg):
+    return dict(zip(("good", "bad"), impact(fid, way, factors, sens, cfg["alert"]["min_strength"])))
 
 def news_event(f, way, ss, factors, sens, cfg):
     # เลือกหัวข้อที่พูดถึงปัจจัยเดียว สั้น และมีหลายแหล่งลง เป็นตัวแทนของเรื่อง
     s = max(ss, key=lambda s: (s["lang"] == "th", -len(s["factors"]), len(s["also"]), -len(s["title"])))
     n = len({x for t in ss for x in [t["source"], *(o["source"] for o in t["also"])]}) - 1
-    return {"head": "ข่าว: " + (f["up_th"] if way == "up" else f["down_th"]), "title": s["title"], "url": s["url"],
-            "note": s["source"] + (f" และอีก {n} แหล่ง" if n else ""), "summary": s.get("summary_th"), "factor": f["name_th"],
-            "lines": stock_line(*impact(f["id"], way, factors, sens, cfg["alert"]["min_strength"]))}
-
-def render(subject, blocks, extra=()):
-    """blocks: เหตุการณ์, extra: [(หัวข้อ, [บรรทัด])] คืน (หัวเรื่อง, ข้อความ, html)"""
-    e, text, body = html.escape, [], []
-    for b in blocks:
-        rows = [b["title"] + (f" ({b['note']})" if b["note"] else "")] + ([b["summary"]] if b.get("summary") else [])
-        text += [b["head"], *rows, *([b["url"]] if b["url"] else []), "ปัจจัย: " + b["factor"], *b["lines"], ""]
-        title = f'<a href="{e(b["url"], quote=True)}">{e(b["title"])}</a>' if b["url"] else e(b["title"])
-        body.append(f'<h3 style="margin:24px 0 4px">{e(b["head"])}</h3><p style="margin:0 0 4px">{title}' + (f' <span style="color:#666">({e(b["note"])})</span>' if b["note"] else "")
-                    + "".join("<br>" + e(x) for x in rows[1:]) + "<br>" + "<br>".join(e(x) for x in ["ปัจจัย: " + b["factor"], *b["lines"]]) + "</p>")
-    for head, lines in extra:
-        text += [head, *lines, ""]
-        body.append(f'<h3 style="margin:24px 0 4px">{e(head)}</h3><p style="margin:0">' + "<br>".join(e(x) for x in lines) + "</p>")
-    text += [f"ดูทั้งหมดที่ {SITE}#news", "", FOOT]
-    body.append(f'<p style="margin:24px 0 8px"><a href="{SITE}#news">ดูข่าวทั้งหมดบนเว็บ</a></p><p style="color:#666">{e(FOOT)}</p>')
-    return subject, "\n".join(text), '<div style="font-family:sans-serif;font-size:16px;line-height:1.6;max-width:640px">' + "".join(body) + "</div>"
-
-def mail_ready():
-    return bool(os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD") and os.environ.get("ALERT_TO"))
-
-def send(mail, dry):
-    subject, text, page = mail
-    if dry:
-        print(f"\n===== {subject} =====\n{text}\n")
-        return True
-    if not mail_ready():
-        print("ยังไม่ได้ตั้งค่าอีเมลใน GitHub Secrets ข้ามการส่ง")
-        return False
-    m = EmailMessage()
-    m["Subject"], m["From"], m["To"] = subject, os.environ["SMTP_USER"], os.environ["ALERT_TO"]
-    m.set_content(text)
-    m.add_alternative(page, subtype="html")
-    try:
-        with smtplib.SMTP_SSL(os.environ.get("SMTP_HOST") or "smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=30) as s:
-            s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"].replace(" ", ""))
-            s.send_message(m)
-        print("ส่งอีเมลแล้ว")
-        return True
-    except (smtplib.SMTPException, OSError) as e:      # ไม่พิมพ์รายละเอียด เพราะ log ของ repo สาธารณะเปิดให้ทุกคนอ่าน
-        print(f"ส่งอีเมลไม่สำเร็จ ({type(e).__name__} {getattr(e, 'smtp_code', '')}) จะลองใหม่รอบหน้า")
-        return False
+    return {"head": f["up_th"] if way == "up" else f["down_th"], "title": s["title"], "url": s["url"],
+            "note": s["source"] + (f" และอีก {n} แหล่ง" if n else ""), "summary": s.get("summary_th"),
+            **sides(f["id"], way, factors, sens, cfg)}
 
 # ---------- เลือกเรื่องที่ควรแจ้ง
 def pick_events(stories, state, factors, sens, cfg, now, moves=()):
@@ -394,61 +346,17 @@ def pick_events(stories, state, factors, sens, cfg, now, moves=()):
         if real is not None and (abs(real) < byid[fid]["alert_pct"] / 4 or (real > 0) != (way == "up")):
             continue                                        # ราคาจริงวันนี้ไม่ได้ขยับตามข่าว
         ev = news_event(byid[fid], way, ss, factors, sens, cfg)
-        if ev["lines"]:
+        if ev["good"] or ev["bad"]:
             out.append((n, k, ev))
-    return [(k, ev) for _, k, ev in sorted(out, key=lambda t: -t[0])]
-
-def move_events(moves, state, factors, sens, cfg):
-    byid, out = {f["id"]: f for f in factors}, []
-    for m in moves:
-        way = "up" if m["pct"] > 0 else "down"
-        k = f"price:{m['id']}:{way}:{m['date']}"
-        if m["alert"] and k not in state["alerts"]:
-            f = byid[m["id"]]
-            out.append((k, {"head": (f["up_th"] if way == "up" else f["down_th"]) + f" {abs(m['pct']):.1f}% ในวันเดียว",
-                            "title": f"{f['name_th']} อยู่ที่ {m['price']:,.2f}", "url": f"https://finance.yahoo.com/quote/{urllib.parse.quote(f['ticker'])}",
-                            "note": f"{f['ticker_note_th']} {m['date']}", "factor": f["name_th"],
-                            "lines": stock_line(*impact(m["id"], way, factors, sens, cfg["alert"]["min_strength"])) or ["ยังไม่มีหุ้นที่จับคู่ไว้อย่างมั่นใจ"]}))
-    return out
-
-def combine(moves, news):
-    """ราคาขยับแรงและมีข่าวเรื่องเดียวกัน ให้รวมเป็นเรื่องเดียว โดยใช้พาดหัวข่าวและตัวเลขราคา"""
-    out, used = [], set()
-    for k, ev in moves:
-        way = ":".join(k.split(":")[1:3])
-        twin = next((e for n, e in news if n == way), None)
-        if twin:
-            used.add(way)
-            ev = {**twin, "head": ev["head"], "summary": ev["title"], "also_key": way}
-        out.append((k, ev))
-    return out + [(k, e) for k, e in news if k not in used]
-
-def daily_mail(stories, moves, factors, sens, cfg, now):
-    byid = {f["id"]: f for f in factors}
-    day = {"alerts": {}}
-    wide = {**cfg, "alert": {**cfg["alert"], "cooldown_hours": 24}}
-    blocks = [ev for _, ev in pick_events(stories, day, factors, sens, wide, now, moves)][: cfg["alert"]["max_events"]]
-    price = [f"{byid[m['id']]['name_th']} {m['price']:,.2f} ({m['pct']:+.1f}%)" for m in moves]
-    rows = read(os.path.join(ROOT, "public", "data", "summary.json"), {"rows": []})["rows"]
-    low = sorted((r for r in rows if r.get("rsi") is not None), key=lambda r: r["rsi"])[:10]
-    extra = [("ราคาปัจจัยเทียบวันก่อน", price)] if price else []
-    if low:
-        extra.append((f"RSI ต่ำสุด 10 ตัว (ราคาปิด {max(r['rsiDate'] for r in low)})",
-                      [f"{r['symbol']} RSI {r['rsi']:.1f} ราคา {r['rsiClose']:,.2f}" for r in low] + ["RSI ต่ำหมายถึงราคาลงมาแรง ไม่ได้แปลว่าหุ้นถูกหรือจะเด้งกลับ"]))
-    picks = read(os.path.join(ROOT, "public", "data", "picks.json"), {})
-    local = now.astimezone(BKK).date()
-    if picks.get("picks") and local.weekday() == 0 and picks["week"] == str(local):      # วันจันทร์ ส่งรายชื่อของสัปดาห์
-        extra.append(("หุ้นน่าสนใจประจำสัปดาห์", [f"{p['symbol']} ราคา {p['entry']:,.2f} " + " และ".join(p["why"][:2]) for p in picks["picks"]] + [f"คัดด้วยกฎอัตโนมัติ ดูเหตุผลและความเสี่ยงที่ {SITE}#picks"]))
-    if not blocks:
-        extra.insert(0, ("ข่าวใน 24 ชั่วโมง", ["ยังไม่มีเรื่องที่หลายแหล่งรายงานตรงกันและบอกทิศทางชัด"]))
-    return render(f"สรุปเช้า SET100 {now.astimezone(BKK):%d/%m/%Y}", blocks, extra)
+    return sorted(out, key=lambda t: -t[0])
 
 def main(argv):
     dry, now = "--dry-run" in argv, dt.datetime.now(dt.timezone.utc)
     factors, sens, cfg = (read(os.path.join(ROOT, "data", n + ".json")) for n in ("factors", "sensitivity", "news_config"))
     for f in factors:
         f["_rx"] = compile_words(f)
-    state = {"seen": {}, "alerts": {}, "daily": "", **read(SEEN, {"seen": {}})}
+    state = {"seen": {}, "alerts": {}, "queue": [], **read(SEEN, {"seen": {}})}
+    state.pop("daily", None)
     old = read(NEWS, {"stories": [], "moves": []})
     stories = [s for s in old["stories"] if now - when(s) <= dt.timedelta(days=KEEP_DAYS)]
     for s in stories:                       # เรื่องที่เก็บไว้ก่อนมีตัวคัดช่วงเวลา
@@ -476,20 +384,17 @@ def main(argv):
         state["seen"][k] = f"{now:%Y-%m-%d}"
 
     moves = price_moves(factors, now) or old.get("moves", [])
-    events = combine(move_events(moves, state, factors, sens, cfg), pick_events(stories, state, factors, sens, cfg, now, moves))
-    events = events[: cfg["alert"]["max_events"]]
-    if events:
-        heads = " · ".join(ev["head"] for _, ev in events[:3]) + (f" และอีก {len(events) - 3} เรื่อง" if len(events) > 3 else "")
-        if send(render(heads, [ev for _, ev in events]), dry):
-            state["alerts"].update({k: now.isoformat(timespec="minutes") for n, ev in events for k in (n, ev.get("also_key")) if k})
-    local = now.astimezone(BKK)
-    if "--daily" in argv or (local.hour >= DAILY_HOUR and state["daily"] != str(local.date())):
-        if send(daily_mail(stories, moves, factors, sens, cfg, now), dry):
-            state["daily"] = str(local.date())
+    events = pick_events(stories, state, factors, sens, cfg, now, moves)
+    for n, k, ev in events:
+        state["alerts"][k] = now.isoformat(timespec="minutes")
+        state["queue"].append({"at": state["alerts"][k], "key": k, "n": n, **ev})
+    print("เรื่องที่พักไว้รอส่งอีเมล", [k for _, k, _ in events])
 
     cut = f"{now - dt.timedelta(days=SEEN_DAYS):%Y-%m-%d}"
     state["seen"] = {k: v for k, v in state["seen"].items() if v >= cut}
     state["alerts"] = {k: v for k, v in state["alerts"].items() if v[:10] >= cut}
+    old_q = (now - dt.timedelta(days=QUEUE_DAYS)).isoformat(timespec="minutes")
+    state["queue"] = [q for q in state["queue"] if q["at"] >= old_q]
     stories.sort(key=lambda s: s["time"], reverse=True)
     if not dry:
         if bad < total:
