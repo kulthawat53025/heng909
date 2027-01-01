@@ -13,7 +13,7 @@ from watch_news import mail_ready, send
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA, STATE, SITE = os.path.join(ROOT, "public", "data", "us.json"), os.path.join(ROOT, "data", "buy_mail.json"), "https://heng909.pages.dev/"
-BUDGET, UNTIL, VIEW = 30000, "2027-12", {"SCHD": 3, "GEV": 2, "BE": 1}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
+BUDGET, UNTIL, VIEW = 30000, "2027-12", {"SCHD": 3, "GEV": 2, "BE": 1, "MRK": 1, "AZN": 0.5, "RVMD": 0.5}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
 TH = ZoneInfo("Asia/Bangkok")
 
 def render(subject, parts):
@@ -53,7 +53,7 @@ def same_rule():
     with open(os.path.join(ROOT, "public", "assets", "app.js"), encoding="utf-8") as f:
         js = f.read()
     m = re.search(r"const VIEW = \{until: '([\d-]+)', w: \{([^}]*)\}", js)
-    w = {k: int(v) for k, v in re.findall(r"(\w+): (\d+) / 30", m[2])} if m else None
+    w = {k: float(v) for k, v in re.findall(r"(\w+): ([\d.]+) / 30", m[2])} if m else None
     return bool(m) and m[1] == UNTIL and w == VIEW and m[2].count(":") == len(VIEW) and f"store.get('mixBudget', {BUDGET})" in js
 
 def orders(mix, day):
