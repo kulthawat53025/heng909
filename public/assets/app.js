@@ -21,8 +21,15 @@ let LIST = [], SUM = {}, META = {}, FAIR = {rows: {}};
 // ส่วนต่างระหว่างราคาที่ควรเป็นกับราคาวันนี้ บวกแปลว่าวันนี้ถูกกว่า
 const gapHTML = g => isNum(g) ? `<span class="${sgn(g)}">${g > 0 ? '+' : ''}${pct(g, 0)}</span>` : '';
 const fairCell = s => { const f = FAIR.rows[s]; return f && isNum(f.v) ? `${x2(f.v)}<br><span class="small">${gapHTML(f.gap)}${f.swing ? ' <span class="muted">กำไรผันผวน</span>' : ''}</span>` : '<span class="muted">คำนวณไม่ได้</span>'; };
-const cache = {};
-const getJSON = async u => { if (cache[u]) return cache[u]; const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return cache[u] = await r.json(); };
+// ผลที่มาช้าหลังผู้ใช้เปลี่ยนหน้าไปแล้วจะไม่ถูกส่งต่อ หน้าเก่าจึงเขียนทับหน้าใหม่ไม่ได้
+let NAV = 0, cache = {};
+const here = p => { const n = NAV; return new Promise((ok, no) => p.then(v => { if (n === NAV) ok(v); }, e => { if (n === NAV) no(e); })); };
+const load = async u => { const c = cache; if (c[u]) return c[u]; const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return c[u] = await r.json(); };
+const getJSON = u => here(load(u));
+// วันที่ในไทยตอนนี้ ไม่ขึ้นกับเขตเวลาของเครื่อง
+const today = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+const fullMonth = d => new Date(d.slice(0, 7) + '-01T00:00:00').toLocaleDateString('th-TH', {month: 'long', year: 'numeric'}).replace('พ.ศ. ', '');
+const RUN = '<a href="https://github.com/kulthawat53025/heng909/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">หน้างานอัปเดต</a>';
 
 // ---------- charts
 const tip = document.body.appendChild(Object.assign(document.createElement('div'), {className: 'tip', hidden: true}));
@@ -279,7 +286,7 @@ function home() {
   };
   const favs = () => { if ($('#hfav')) $('#hfav').innerHTML = `<h2><a href="#watch">หุ้นที่ติดตาม</a></h2>${FAV.length ? tickers(FAV.slice(0, 7)) + (FAV.length > 7 ? `<p class="note"><a href="#watch">ดูทั้งหมด ${FAV.length} ตัว</a></p>` : '') : `<p>กดดาวข้างชื่อหุ้นตัวไหนก็ได้ หุ้นนั้นจะมาอยู่ตรงนี้</p><p class="small muted">หรือเริ่มจากหุ้นใหญ่สุดในตลาด</p>${tickers([...rows].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 4).map(c => c.symbol))}`}`; };
   live(); on('day', live); on('fav', favs);
-  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ครึ่งหนึ่งเป็น S&amp;P 500${inView(M.day) ? ' กับหุ้น GEV และ BE' : ''} อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
+  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = M.stale ? `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p><b class="down">ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))}</b> อย่าเพิ่งซื้อตามตัวเลขเดิม</p>` : `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ครึ่งหนึ่งเป็น S&amp;P 500${inView(M.day) ? ' กับหุ้น GEV และ BE' : ''} อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
   loadNews().then(n => { const el = $('#hnews'), a = n.stories.filter(s => s.factors.some(x => x.dir) || s.stocks.length).slice(0, 5); if (el) el.innerHTML = `<h2><a href="#news">ข่าวที่กระทบหุ้น</a></h2><ul class="heads">${a.map(s => `<li><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="small muted">${esc(s.source)} ${esc(ago(s.time))}</span></li>`).join('')}</ul>`; }).catch(() => $('#hnews')?.remove());
   const sel = $('#sort');
   try { sel.value = localStorage.getItem('sort') || 'marketCap'; } catch (e) {}
@@ -807,13 +814,14 @@ async function factorPage(h) {
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t.replace('Z', ':00Z'))) / 6e4)); return m < 60 ? m + ' นาทีก่อน' : m < 1440 ? Math.floor(m / 60) + ' ชั่วโมงก่อน' : Math.floor(m / 1440) + ' วันก่อน'; };
 const safeURL = u => /^https?:\/\//.test(u) ? u : '#news';
 // ข่าวอัปเดตทุกชั่วโมงบน GitHub โดยไม่ build เว็บใหม่ จึงอ่านจากที่นั่นก่อน ถ้าไม่ได้ใช้ไฟล์ที่ติดมากับเว็บ
-async function loadNews() {
+async function fetchNews() {
   const get = u => fetch(u, {cache: 'no-cache', signal: AbortSignal.timeout(6000)}).then(r => { if (!r.ok) throw new Error('ข่าว ' + r.status); return r.json(); });
   const [a, b] = await Promise.allSettled([get(RAWDATA + 'news.json'), get('data/news.json')]);
   const ok = [a, b].filter(x => x.status === 'fulfilled').map(x => x.value).sort((x, y) => x.updatedAt < y.updatedAt ? 1 : -1);
   if (!ok.length) throw new Error('ยังไม่มีไฟล์ข่าว');
   return ok[0];
 }
+const loadNews = () => here(fetchNews());
 async function newsPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข่าว</p></div>';
   const [n, d] = await Promise.all([loadNews(), getJSON('data/factors.json')]);
@@ -915,6 +923,11 @@ const usNext = s => { const d = new Date(s + 'T00:00:00'); do d.setDate(d.getDat
 const usOpen = day => new Date(day + 'T14:30:00Z').toLocaleTimeString('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit'}) === '09:30' ? '21:30' : '20:30';
 // สัดส่วนของรอบที่ต้องซื้อ ถ้ายังไม่ถึงราคาปิดสิ้นเดือนถือเป็นตัวเลขเบื้องต้น
 function mixPlan(A) {
+  const M = mixRound(A), now = today();
+  // เก่าเมื่อขึ้นเดือนใหม่แล้ว หรือถึงวันซื้อแล้วแต่ยังเป็นตัวเลขเบื้องต้น ห้ามให้ซื้อตามตัวเลขนี้
+  return {...M, stale: now.slice(0, 7) > M.day.slice(0, 7) || (!M.sure && now >= M.day)};
+}
+function mixRound(A) {
   const N = A.preview, R = A.rounds[A.rounds.length - 1]; let last = N.date, day = usNext(last);
   const sure = day.slice(0, 7) !== last.slice(0, 7);
   if (!sure && R) return {list: withView(R.mix.picks, R.date), signal: R.signal, day: R.date, sure: true, done: true};
@@ -943,14 +956,15 @@ async function planPage() {
   let held = store.get('mixHeld', {}), add = store.get('mixBudget', 30000);
   app.innerHTML = `<div class="wrap">
     <p class="crumb"><a href="#">SET100</a> › แผนซื้อต้นเดือน</p>
-    <h1>แผนซื้อเดือน${esc(full)}</h1>
-    <p>แบ่งเงินตามสูตรผสม ${view ? 'ครึ่งแรกซื้อ S&amp;P 500 40% กับหุ้น GEV และ BE รวมกัน 10%' : 'ครึ่งหนึ่งซื้อ S&amp;P 500'} อีกครึ่งแบ่งให้พันธบัตรสหรัฐ ทอง และ Nasdaq 100 ${M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
-    <p>${M.sure ? `สัดส่วนนี้คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} และใช้ได้ทั้งเดือน` : `<b>สัดส่วนนี้ยังเป็นเบื้องต้น</b> คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} ตัวเลขจริงต้องรอราคาปิดวันที่ ${esc(thDate(M.end))}`}</p>
-    <div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
+    <h1>แผนซื้อเดือน${esc(M.stale ? fullMonth(today()) : full)}</h1>
+    ${M.stale ? `<div class="warn" role="alert"><p><b>ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))} อย่าเพิ่งซื้อ</b></p><p>ตัวเลขล่าสุดที่เว็บมีคิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} จึงซ่อนยอดซื้อไว้ก่อน สัดส่วนใหม่มักขึ้นหลัง 19:00 น. ของวันทำการแรกของเดือน ถ้าเลยเวลานั้นแล้วยังเห็นข้อความนี้ ให้กด Run workflow ที่${RUN} แล้วรอราว 20 นาที ถ้ายังไม่ขึ้นให้เลื่อนไปซื้อวันถัดไป</p></div>` : ''}
+    <p>แบ่งเงินตามสูตรผสม ${view ? 'ครึ่งแรกซื้อ S&amp;P 500 40% กับหุ้น GEV และ BE รวมกัน 10%' : 'ครึ่งหนึ่งซื้อ S&amp;P 500'} อีกครึ่งแบ่งให้พันธบัตรสหรัฐ ทอง และ Nasdaq 100 ${M.stale ? '' : M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
+    ${M.stale ? '' : `<p>${M.sure ? `สัดส่วนนี้คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} และใช้ได้ทั้งเดือน` : `<b>สัดส่วนนี้ยังเป็นเบื้องต้น</b> คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} ตัวเลขจริงต้องรอราคาปิดวันที่ ${esc(thDate(M.end))}`}</p>`}
+    ${M.stale ? '' : `<div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
       <p class="field"><label for="mixAdd">เงินใหม่เดือนนี้ (บาท)</label> <input id="mixAdd" type="number" inputmode="numeric" min="0" step="1000" value="${Number(add) || 0}"></p>
       <details${Object.values(held).some(v => v > 0) ? ' open' : ''}><summary>มีกองเหล่านี้อยู่แล้ว ใส่มูลค่าวันนี้</summary><div class="hold">${MIXED.map(s => `<label>${esc(REAL[s] || s)} (บาท)<input type="number" inputmode="numeric" min="0" step="100" data-held="${s}" value="${Number(held[s]) || ''}"></label>`).join('')}</div><p class="note">ใส่แล้วตารางจะบอกว่าต้องซื้อหรือขายกองไหน ตัวเลขเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p></details>
       <div id="orders"></div>
-      <p class="note">ในสูตรใช้ SPY แต่ในตารางให้ซื้อ VOO เพราะตามดัชนีเดียวกันและค่าธรรมเนียมกองถูกกว่า${cash ? ` เดือนนี้สูตรให้เก็บเงินสด ${pct(cash.weight, 1)}` : ''}</p></div>
+      <p class="note">ในสูตรใช้ SPY แต่ในตารางให้ซื้อ VOO เพราะตามดัชนีเดียวกันและค่าธรรมเนียมกองถูกกว่า${cash ? ` เดือนนี้สูตรให้เก็บเงินสด ${pct(cash.weight, 1)}` : ''}</p></div>`}
     <div class="sec"><h2>ทำอะไรทุกเดือน</h2><div class="cols">
       <div><h3>ต้นเดือน</h3><p>เปิดหน้านี้หลังตลาดสหรัฐปิดวันสุดท้ายของเดือน สัดส่วนใหม่จะขึ้นในรอบอัปเดตเย็นของวันทำการถัดไป ใส่มูลค่าที่ถืออยู่กับเงินใหม่ แล้วซื้อตามตารางในคืนวันทำการแรก</p></div>
       <div><h3>เมื่อไรต้องขายกองทุน</h3><p>เงินใหม่จะไปซื้อกองที่ต่ำกว่าสัดส่วนก่อน ถ้าทำแล้วยังมีกองไหนห่างจากสัดส่วนเกิน 5 จุด ตารางจะบอกให้ขายกองที่เกินมาซื้อกองที่ขาด ที่ผ่านมาเกิดราวปีละ ${nf(t.sellMonths, 0)} เดือน</p></div>
@@ -965,6 +979,8 @@ async function planPage() {
       <div><h3>กองที่คูณ 2 และ 3 เท่า</h3><p>QLD UGL และ TMF ขยับแรงกว่าปกติทุกวัน TMF เคยลงถึง 94% จากจุดสูงสุด จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก</p></div></div>
       <p>กำไรจากการขายกองทุนต่างประเทศต้องนำมาคิดภาษีเมื่อโอนเงินกลับเข้าไทย จึงควรเก็บประวัติซื้อขายไว้ อ่าน<a href="https://www.rd.go.th/fileadmin/user_upload/porphor/PIT_Sec41_Paragraph2_QnA.pdf" target="_blank" rel="noopener">คำตอบของกรมสรรพากร</a></p></div>
     <p class="note">ถ้าสนใจหุ้นไทยที่จ่ายปันผล ดู<a href="#dividend-plan">รายการหุ้นปันผลของเดือนนี้</a> ซึ่งเป็นอีกวิธีหนึ่ง ตัวเลขทั้งหมดคัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div>`;
+  document.title = `แผนซื้อเดือน${M.stale ? fullMonth(today()) : full} · SET100`;
+  if (M.stale) return;
   const draw = () => {
     const o = mixOrders(M.list, held, add), own = o.all > add, act = v => v > 0 ? `ซื้อ ${nf(v)}` : v < 0 ? `<span class="down">ขาย ${nf(-v)}</span>` : 'ไม่ต้องทำ', sold = o.rows.reduce((a, r) => a + Math.max(-r.move, 0), 0);
     $('#orders').innerHTML = `${own ? `<p>${sold ? `เดือนนี้มีรายการที่ห่างจากสัดส่วนเกิน 5 จุด ให้ขายรวม ${nf(sold)} บาท แล้วซื้อส่วนที่ขาด` : 'เดือนนี้ใช้เงินใหม่อย่างเดียว ไม่ต้องขาย'}</p>` : ''}
@@ -973,7 +989,6 @@ async function planPage() {
   $('#mixAdd').addEventListener('input', e => { add = Math.max(0, +e.target.value || 0); store.set('mixBudget', add); draw(); });
   document.querySelectorAll('[data-held]').forEach(x => x.addEventListener('input', () => { held[x.dataset.held] = Math.max(0, +x.value || 0); store.set('mixHeld', held); draw(); }));
   draw();
-  document.title = `แผนซื้อเดือน${full} · SET100`;
 }
 // ---------- ซื้อหุ้นปันผลทั้งชุดทุกต้นเดือน
 async function dividendPlanPage() {
@@ -984,19 +999,20 @@ async function dividendPlanPage() {
   const FIN = ['Banking', 'Finance & Securities', 'Insurance'], late = d => (new Date(FAIR.asOf) - new Date(d)) / 864e5 > 10, first = keys.find(k => !late(P.months[k].day)) || keys[keys.length - 1];
   const s = S && S.plans, l = L && L.monthly.plans, ROW = [['fit', 'ซื้อทุกตัวที่ผ่านเกณฑ์เท่ากัน (แผนนี้)'], ['five', 'ไม่เกินห้าตัวต่างหมวด'], ['month', 'ตัวคะแนนสูงสุดตัวเดียว'], ['tdex', 'ตลาด (TDEX)']];
   const draw = key => {
-    const m = P.months[key], n = m.picks.length, fin = m.picks.filter(p => FIN.includes(p.sector)), note = N[key], open = FAIR.asOf < m.day, tight = m.picks.filter(p => p.gap < 0.1);
+    const m = P.months[key], old = key === keys[keys.length - 1] && key < today().slice(0, 7), n = m.picks.length, fin = m.picks.filter(p => FIN.includes(p.sector)), note = N[key], open = FAIR.asOf < m.day, tight = m.picks.filter(p => p.gap < 0.1);
     const avg = m.picks.reduce((a, p) => a + p.yield, 0) / n;
     app.innerHTML = `<div class="wrap">
     <p class="crumb"><a href="#">SET100</a> › <a href="#dividend">หุ้นปันผล</a> › ซื้อทั้งชุด</p>
     <h1>หุ้นปันผลเดือน${esc(full(key))}</h1>
     <p class="small muted">หน้านี้เป็นอีกวิธีหนึ่ง <a href="#plan">แผนซื้อต้นเดือน</a>ของเว็บใช้สูตรผสมกองทุนสหรัฐ</p>
+    ${old ? `<div class="warn" role="alert"><p><b>ยังไม่มีรายชื่อของเดือน${esc(fullMonth(today()))} อย่าเพิ่งซื้อ</b></p><p>ข้างล่างคือรายชื่อของเดือน${esc(full(key))} จึงซ่อนจำนวนหุ้นไว้ก่อน ถ้าพ้นเย็นวันนี้แล้วยังเห็นข้อความนี้ ให้กด Run workflow ที่${RUN}</p></div>` : ''}
     <p>ซื้อหุ้นปันผลที่ราคายังต่ำกว่าที่ควรเป็นทั้ง ${n} ตัว ใส่เงินเท่ากันทุกตัว ใน${m.sure ? esc(long(m.day)) + ' ซึ่งเป็นวันทำการแรกของเดือน' : 'วันทำการแรกของเดือน'} แล้วถือยาว รายชื่อคิดจากราคาปิด ${esc(thDate(m.asOf))}</p>
     ${keys.length > 1 ? `<p><label for="planMonth">ดูเดือน</label> <select id="planMonth">${keys.map(k => `<option value="${k}"${k === key ? ' selected' : ''}>${esc(full(k))}</option>`).join('')}</select></p>` : ''}
     ${s && l ? `<div class="figs"><div><b>${sp1(l.fit.gain)}</b><span>ถ้าทำแบบนี้ทุกเดือน${since(L.monthly.from)}</span></div><div><b>${sp1(l.tdex.gain)}</b><span>ถ้าซื้อตลาด (TDEX) แทน</span></div><div><b>${sp1(l.fit.drop)}</b><span>ช่วงที่ขาดทุนหนักที่สุดจากจุดสูงสุด</span></div></div>` : ''}
-    <div class="sec"><h2>ซื้ออะไร ตัวละเท่าไร</h2>
+    ${old ? `<div class="sec"><h2>รายชื่อของเดือน${esc(full(key))}</h2><p>${m.picks.map(p => link(p.symbol)).join(' ')}</p></div>` : `<div class="sec"><h2>ซื้ออะไร ตัวละเท่าไร</h2>
       <p class="field"><label for="budget">เงินที่จะซื้อเดือนนี้ (บาท)</label> <input id="budget" type="number" inputmode="numeric" min="0" step="1000" value="${localBudget()}"></p>
       <div id="orders"></div>
-      <p class="note">จำนวนหุ้นคิดจากราคาปิดล่าสุดและปัดลง ราคาวันซื้อจริงจะต่างไป หุ้นที่ไม่ครบ 100 หุ้นต้องซื้อในกระดานหุ้นเศษ ซึ่งมีคนซื้อขายน้อยและอาจได้ไม่ครบในวันเดียว บางโบรกเกอร์คิดค่าธรรมเนียมขั้นต่ำต่อวัน ควรถามก่อน เพราะการทดสอบคิดค่าซื้อไว้ 0.25%</p></div>
+      <p class="note">จำนวนหุ้นคิดจากราคาปิดล่าสุดและปัดลง ราคาวันซื้อจริงจะต่างไป หุ้นที่ไม่ครบ 100 หุ้นต้องซื้อในกระดานหุ้นเศษ ซึ่งมีคนซื้อขายน้อยและอาจได้ไม่ครบในวันเดียว บางโบรกเกอร์คิดค่าธรรมเนียมขั้นต่ำต่อวัน ควรถามก่อน เพราะการทดสอบคิดค่าซื้อไว้ 0.25%</p></div>`}
     <div class="sec"><h2>กติกาตอนซื้อ</h2><div class="cols">
       <div><h3>ตั้งราคาอย่างไร</h3><p>ตั้งซื้อใกล้ราคาตลาด แต่ไม่เกินราคาที่ควรเป็นในตาราง ถ้าราคาเปิดสูงกว่านั้นให้ข้ามตัวนั้น แล้วเอาเงินไปเฉลี่ยให้ตัวที่เหลือ${tight.length ? ` ตัวที่ใกล้เพดานที่สุดคือ ${tight.map(p => link(p.symbol)).join(' ')}` : ''}</p></div>
       <div><h3>หลังซื้อแล้วทำอะไร</h3><p>ถือต่อ เอาปันผลที่ได้ไปรวมกับเงินซื้อเดือนถัดไป ต้นเดือนหน้าดูรายชื่อใหม่ในหน้านี้ ตัวที่หลุดจากรายชื่อไม่ต้องขาย แค่ไม่ซื้อเพิ่ม เพราะนี่คือวิธีที่เราทดสอบ</p></div></div></div>
@@ -1015,8 +1031,7 @@ async function dividendPlanPage() {
       $('#orders').innerHTML = `<p>ตัวละ ${nf(each, 0)} บาท ใช้จริงราว ${nf(used, 0)} บาท ปันผลเฉลี่ยของทั้งชุด ${pct(avg)} ต่อปีถ้าบริษัทจ่ายเท่ากับ 12 เดือนที่ผ่านมา${q.some(x => !x) ? ' <b class="down">เงินน้อยเกินไปสำหรับบางตัว</b>' : ''}</p>
       <div class="scroll"><table><thead><tr><th>หุ้น</th><th>ราคาล่าสุด</th><th>ซื้อไม่เกิน</th><th>จำนวนหุ้น</th><th>ใช้เงิน</th><th>ปันผล 12 เดือน</th></tr></thead><tbody>${m.picks.map((p, i) => `<tr><td class="name">${link(p.symbol)}<br><span class="small muted">${esc(nm(p.symbol).sector_th || '')}${p.swing ? ' กำไรผันผวน' : ''}</span></td><td>${x2(p.price)}</td><td><b>${x2(p.fair)}</b><br><span class="small">${gapHTML(p.gap)}</span></td><td><b>${nf(q[i], 0)}</b></td><td>${nf(q[i] * p.price, 0)}</td><td>${pct(p.yield)}</td></tr>`).join('')}</tbody></table></div>`;
     };
-    box.addEventListener('input', () => { try { localStorage.setItem('budget', box.value); } catch (e) {} orders(); });
-    orders();
+    if (box) { box.addEventListener('input', () => { try { localStorage.setItem('budget', box.value); } catch (e) {} orders(); }); orders(); }
     const sel = $('#planMonth'); if (sel) sel.addEventListener('change', () => draw(sel.value));
     document.title = `หุ้นปันผลเดือน${full(key)} · SET100`;
   };
@@ -1254,7 +1269,8 @@ function notFound() { app.innerHTML = `<div class="wrap"><h1>ไม่พบห�
 
 // ---------- router
 const pageEv = [], on = (k, f) => { addEventListener(k, f); pageEv.push([k, f]); };
-async function route() {
+async function route(keep) {
+  NAV++; keep = keep === true; const y = scrollY; oldNote();
   clearObs(); hideTip(); while (pageEv.length) removeEventListener(...pageEv.pop()); menu(false); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
@@ -1276,8 +1292,8 @@ async function route() {
     else if (h.startsWith('sector-')) await sector(h);
     else await company(h.toUpperCase());
   } catch (e) { app.innerHTML = `<div class="wrap"><h1>โหลดข้อมูลไม่สำเร็จ</h1><p class="muted">${esc(e.message)}</p></div>`; }
-  window.scrollTo(0, 0);
-  if (to) document.getElementById(to)?.scrollIntoView();
+  window.scrollTo(0, keep ? y : 0);
+  if (to && !keep) document.getElementById(to)?.scrollIntoView();
 }
 const findStock = x => { const v = x.trim().toUpperCase(); return v ? LIST.find(c => c.symbol === v) || LIST.find(c => c.symbol.startsWith(v)) || LIST.find(c => (c.name_th || '').includes(x.trim()) || (c.name_en || '').toUpperCase().includes(v)) : null; };
 // เมนูเลื่อนออกบนจอเล็ก และสลับโทนสี
@@ -1292,21 +1308,43 @@ const dark = () => (document.documentElement.dataset.theme || (matchMedia('(pref
 const themeText = () => { $('#theme span').textContent = dark() ? 'ใช้โทนสว่าง' : 'ใช้โทนมืด'; };
 $('#theme').addEventListener('click', () => { const v = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = v; try { localStorage.setItem('theme', v); } catch (e) {} themeText(); });
 themeText();
+// เตือนทุกหน้าเมื่อข้อมูลหุ้นไม่ได้อัปเดตเกินสี่วัน ปกติห่างกันมากสุดสามวันช่วงสุดสัปดาห์
+function oldNote() { const d = Math.floor((Date.now() - new Date(META.updatedAt)) / 864e5), el = $('#old'); el.hidden = !(d >= 4); if (d >= 4) el.innerHTML = `<div class="wrap"><div class="warn" role="alert"><p><b>ข้อมูลหุ้นไม่ได้อัปเดตมา ${d} วัน</b> ราคาและตัวเลขในเว็บอาจไม่ตรงกับตอนนี้ ดูสาเหตุได้ที่${RUN}</p></div></div>`; }
+function setCore(list, sum, fair) {
+  if (list) { LIST = list; SYMS = new Set(list.map(c => c.symbol)); }
+  if (fair) FAIR = fair;
+  META = sum.meta || {}; SUM = {}; (sum.rows || []).forEach(r => SUM[r.symbol] = r);
+  $('#upd').textContent = META.updatedAt ? 'ข้อมูลตัวเลขอัปเดตล่าสุด ' + META.updatedAt.replace('T', ' ').replace('Z', ' UTC') + ' · ดึงสำเร็จ ' + META.ok + ' บริษัท' : '';
+}
+// แท็บที่เปิดค้างไว้ ดูทุก 10 นาทีว่ามีข้อมูลรอบใหม่หรือขึ้นวันใหม่หรือยัง ถ้ามีจะโหลดหน้าที่เปิดอยู่ใหม่ในตำแหน่งเดิม
+let checked = Date.now(), shown = '', typed = 0;
+app.addEventListener('input', () => { typed = Date.now(); });
+async function refresh() {
+  if (document.hidden || Date.now() - checked < 6e5 || Date.now() - typed < 6e4) return;
+  checked = Date.now();
+  try {
+    const get = u => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const sum = await get('data/summary.json'), key = sum.meta.updatedAt + today();
+    if (key === shown) return;
+    const [list, fair] = await Promise.all(['data/set100.json', 'data/fair.json'].map(u => get(u).catch(() => null)));
+    cache = {}; shown = key; setCore(list, sum, fair); route(true);
+  } catch (e) { checked -= 54e4; }   // เน็ตอาจยังไม่กลับมา ลองใหม่ในหนึ่งนาที
+}
 async function boot() {
   try {
     const [list, sum, fair] = await Promise.all([getJSON('data/set100.json'), getJSON('data/summary.json').catch(() => ({rows: [], meta: {}})), getJSON('data/fair.json').catch(() => null), loadDay()]);
-    LIST = list; SYMS = new Set(list.map(c => c.symbol)); if (fair) FAIR = fair; META = sum.meta || {};
-    (sum.rows || []).forEach(r => SUM[r.symbol] = r);
+    setCore(list, sum, fair); shown = META.updatedAt + today();
   } catch (e) { app.innerHTML = `<div class="wrap"><h1>โหลดรายชื่อหุ้นไม่สำเร็จ</h1><p class="muted">${esc(e.message)}</p></div>`; return; }
   $('#symlist').innerHTML = LIST.map(c => `<option value="${esc(c.symbol)}">${esc(c.name_th || c.name_en || '')}</option>`).join('');
-  $('#upd').textContent = META.updatedAt ? 'ข้อมูลตัวเลขอัปเดตล่าสุด ' + META.updatedAt.replace('T', ' ').replace('Z', ' UTC') + ' · ดึงสำเร็จ ' + META.ok + ' บริษัท' : '';
   FAV = FAV.filter(s => SYMS.has(s)); sideFav();
   const q = $('#q');
   const go = () => { const hit = findStock(q.value); if (hit) { location.hash = hit.symbol; q.value = ''; q.blur(); menu(false); } };
   q.addEventListener('change', go); q.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   document.addEventListener('pointerover', e => { const m = e.target.closest?.('.day'); if (m) { const b = m.getBoundingClientRect(); showTip(m.dataset.tip, b.left + b.width / 2, b.top); } });
   document.addEventListener('pointerout', e => { if (e.target.closest?.('.day')) hideTip(); });
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => route());
+  setInterval(refresh, 6e4);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - checked >= 6e5) loadDay(); refresh(); });
   route();
 }
 boot();

@@ -61,6 +61,7 @@ scripts/then.py            ข้อมูลเท่าที่รู้ใ�
 scripts/archive.py         เก็บสำเนาถาวรของข้อมูลใหม่ทุกวัน
 scripts/cross_scan.py      สแกนทุกปัจจัยกับหุ้นทุกตัวข้ามหมวด
 scripts/news_study.py      ทดสอบข่าวย้อนหลัง 1 ปีกับราคาหุ้นจริง
+scripts/push_data.sh       commit และ push ข้อมูลของทุก workflow ถ้างานอื่น push แทรกจะวางไฟล์ของงานนี้ทับของล่าสุด
 .github/workflows/refresh-data.yml  รันสคริปต์ทุกวันทำการ 18:41 น. แล้ว commit ถ้ามีข้อมูลใหม่
 .github/workflows/watch-news.yml    เฝ้าข่าวทุกชั่วโมง 07:17 ถึง 22:17 น.
 ```

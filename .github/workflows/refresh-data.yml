@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # รอบที่รอคิวต้องเริ่มจากข้อมูลล่าสุด ไม่ใช่ตอนที่ถูกสั่ง
 
       - uses: actions/setup-python@v5
         with:
@@ -77,14 +79,4 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git config user.name "set100-bot"
-          git config user.email "set100-bot@users.noreply.github.com"
-          git add public/data data/archive data/index_history.json
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "data: refresh $(date -u +%Y-%m-%d)"
-            # งานข่าวอาจ push แทรกระหว่างนี้ ดึงของใหม่มาต่อก่อนแล้วลองซ้ำ
-            for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
-            exit 1
-          fi
+          bash scripts/push_data.sh "data: refresh $(date -u +%Y-%m-%d)" public/data data/archive data/index_history.json
