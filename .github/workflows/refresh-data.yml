@@ -75,6 +75,10 @@ jobs:
         continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้คิดย้อนให้เอง
         run: python scripts/us_tracker.py
 
+      - name: Fund prices
+        continue-on-error: true   # ราคาสำหรับหน้าพอร์ตจริง ดึงไม่ครบก็ใช้ไฟล์เดิม
+        run: python scripts/fund_prices.py
+
       - name: Commit if changed
         run: |
           git config user.name "set100-bot"

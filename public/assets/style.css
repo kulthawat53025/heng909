@@ -256,3 +256,5 @@ th.qs,td.qs{border-inline-start:1px solid var(--mute)}
 a.tab{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none}
 a.tab:hover{background:var(--panel)}a.tab[aria-current=page]{background:var(--ink);color:var(--bg);border-color:transparent}
 td.why{white-space:normal;min-width:180px}.syms{display:flex;flex-wrap:wrap;gap:4px 12px}
+.pform td.name{min-width:0}.pform input{width:100%;min-width:0}.pform th:nth-child(n+2){width:42%}
+@media(max-width:600px){.pform th,.pform td,.scroll.wraps.slim th,.scroll.wraps.slim td{padding-inline:4px}.pform th:first-child,.pform td:first-child,.slim td:first-child,.slim th:first-child{padding-left:0}.slim button{padding:0 8px}}

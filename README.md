@@ -8,8 +8,10 @@
 
 ```
 public/
-  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #stages, #types, #factors, #news, #picks, #dividend, #plan, #dividend-plan เป็นเส้นทาง)
+  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #stages, #types, #factors, #news, #picks, #dividend, #plan, #port, #dividend-plan เป็นเส้นทาง)
   assets/app.js, style.css
+  assets/port.js           หน้าพอร์ตจริง (#port)
+  data/fund_prices.json    ราคากองทุนในแผนซื้อ สำหรับหน้าพอร์ตจริง (สร้างโดยสคริปต์ อัปเดตอัตโนมัติ)
   data/set100.json         รายชื่อ 100 บริษัทและหมวด
   data/summary.json        ตารางสรุปหน้าแรก (สร้างโดยสคริปต์)
   data/fin/<SYMBOL>.json   ราคา งบการเงิน ปันผล RSI (สร้างโดยสคริปต์ อัปเดตอัตโนมัติ)
@@ -107,6 +109,14 @@ cd public && python -m http.server 8000     # เปิด http://localhost:8000
 กราฟและปุ่มดาวใส่ให้เองทุกตารางโดยฟังก์ชัน `dress` ใน `app.js` ตารางใหม่ที่มีลิงก์ชื่อหุ้นในคอลัมน์แรกจะได้ทันที
 
 หุ้นที่ติดตามเก็บใน localStorage ของเบราว์เซอร์ ไม่มีการส่งออกไปไหน ย้ายไปเครื่องอื่นด้วยลิงก์ `#watch=PTT,AOT`
+
+## พอร์ตจริง และอีเมลวันซื้อ
+
+หน้า `#port` ให้จดการซื้อขายจริงแล้วเทียบกับการเอาเงินเท่ากันไปซื้อ VOO รายการเก็บใน localStorage ชื่อ `trades` ไม่ส่งไปไหน สำรองและย้ายเครื่องด้วยไฟล์ CSV ราคามาจาก `scripts/fund_prices.py` ซึ่งรันในงานประจำวัน
+
+`scripts/buy_mail.py` รันต่อท้ายงานเฝ้าข่าว ส่งอีเมลเดือนละครั้งหลัง 17:00 น. ของวันทำการแรกของตลาดสหรัฐ จดว่าส่งแล้วใน `data/buy_mail.json` ถ้าแก้ `VIEW` หรือเงินตั้งต้นใน `app.js` ต้องแก้ค่าด้านบนของสคริปต์นี้ให้ตรงกัน ไม่เช่นนั้นจะส่งคำเตือนแทนยอดซื้อ
+
+ทดสอบด้วย `node tests/port.test.js` และ `python tests/test_buy_mail.py`
 
 ## จัดอันดับ RSI
 
