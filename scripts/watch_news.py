@@ -359,9 +359,10 @@ def main(argv):
     state.pop("daily", None)
     old = read(NEWS, {"stories": [], "moves": []})
     stories = [s for s in old["stories"] if now - when(s) <= dt.timedelta(days=KEEP_DAYS)]
-    for s in stories:                       # เรื่องที่เก็บไว้ก่อนมีตัวคัดช่วงเวลา
-        if "scope" not in s:
-            s["scope"] = news_scope.classify(s, factors, when(s))
+    for s in stories:                       # คัดเรื่องที่เก็บไว้ซ้ำ เพื่อให้กฎที่แก้ใหม่มีผลทันที เรื่องที่เคยแยกออกแล้วคงไว้
+        scope = news_scope.classify(s, factors, when(s))
+        if s.get("scope", "day") == "day" or scope == "noise":
+            s["scope"] = scope
     stories = [s for s in stories if s["scope"] != "noise"]
 
     raw, bad, total = fetch_all(factors, cfg, now)

@@ -43,7 +43,10 @@ DEED = re.compile(r"\b(?:impos(?:es?|ed|ing)|signs?|signed|announc(?:es?|ed|emen
 AHEAD_OF_YEAR = re.compile(r"\b(?:forecast|outlook)s?\b.{0,12}20\d\d|20\d\d.{0,12}\b(?:forecast|outlook)", I)      # หัวเรื่องเป็นบทคาดการณ์ทั้งปี
 TO_MOVE = re.compile(r"\bto (?:rise|fall|drop|climb|retreat|ease|decline|rebound|slip|hit|reach|average)\b", I)
 # บอกว่ายังไม่โจมตี ไม่ใช่ความตึงเครียดที่เพิ่มขึ้น
-CALM = re.compile(r"nothing imminent|\b(?:no|not)\b.{0,25}(?:imminent|strikes?\b)|rules? out .{0,20}strikes?|(?:ยังไม่มี|ไม่มี|ยังไม่)(?:แผน|ตัดสินใจ)", I)
+CALM = re.compile(r"nothing imminent|\b(?:no|not)\b.{0,25}(?:imminent|strikes?\b)|(?:rul(?:es?|ed|ing)|call(?:s|ed)?) (?:out|off)\b.{0,30}(?:strikes?|attacks?|war\b)"
+                  r"|\b(?:strikes?|attacks?|war)\b.{0,15}\bunlikely|unlikely to .{0,20}(?:order|strike|attack|resume|launch)|\b(?:halts?|pauses?|suspends?|postpones?|cancels?) .{0,20}(?:strikes?|attacks?)"
+                  r"|\bden(?:y|ies|ied) .{0,30}(?:strikes?|attacks?)|(?:won't|will not|not going to|no plans? to) (?:\w+ )?(?:strike|attack|resume)|(?:ยังไม่มี|ไม่มี|ยังไม่)(?:แผน|ตัดสินใจ)"
+                  r"|(?:ไม่น่า(?:จะ)?|ไม่คิดจะ|ยังไม่|จะไม่|ไม่ได้|ไม่)(?:สั่ง|เปิดฉาก)?โจมตี|(?:ปฏิเสธ|ระงับ|ยกเลิก|เลื่อน|ชะลอ|ยุติ)(?:ข่าว|แผน|การ)*โจมตี", I)
 # เอ่ยถึงสงครามเฉย ๆ ไม่พอ ต้องมีเหตุการณ์ และบทอธิบายหรือผลสำรวจไม่นับ
 CLASH = re.compile(r"\b(?:attack|strike|struck|hit|missile|drone|blockade|escalat|tension|threat|resum|ready for (?:return to )?war|war risk)|โจมตี|ยิง|ปะทะ|ปิดช่องแคบ|ตึงเครียด|ขีปนาวุธ|ถล่ม|พร้อมรบ|(?:ทำ|เปิด|ประกาศ)สงคราม", I)
 EXPLAIN = re.compile(r"\bpolls?\b|differences between|things .{0,30}need to know|what .{0,20}residents need to know|explain(?:er|ed)|^(?:why|how|what) |ผลสำรวจ|โพล|คืออะไร|วิธีใช้", I)
