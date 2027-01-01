@@ -58,7 +58,7 @@ def same_rule():
     with open(os.path.join(ROOT, "public", "assets", "app.js"), encoding="utf-8") as f:
         js = f.read()
     m = re.search(r"const VIEW = \{until: '([\d-]+)', w: \{([^}]*)\}", js)
-    w = {k: int(v) for k, v in re.findall(r"(\w+): (\d+) / 30", m[2])} if m else None
+    w = {k: float(v) for k, v in re.findall(r"(\w+): ([\d.]+) / 30", m[2])} if m else None
     return bool(m) and m[1] == UNTIL and w == VIEW and m[2].count(":") == len(VIEW) and f"store.get('mixBudget', {BUDGET})" in js
 
 def orders(mix, day):

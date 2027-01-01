@@ -16,7 +16,7 @@ for y, want in {2027: "01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 11-25 12-
     assert " ".join(f"{d:%m-%d}" for d in days if d.weekday() < 5 and B.shut(d)) == want, y
 assert str(B.next_day(D("2027-01-05"))) == "2027-02-01" and str(B.next_day(D("2027-01-31"))) == "2027-02-01" and str(B.next_day(D("2027-12-31"))) == "2028-01-03"
 k, st, head, rows, paras = B.plan(D("2027-01-04"), new, {})
-assert k == "2027-01-04" and st == "sent" and "30,000" in head and ("VOO", "9,000 บาท", "30.0%") in rows and ("SCHD", "3,000 บาท", "10.0%") in rows and "21:30" in paras[0] and "22:30" in paras[0]
+assert k == "2027-01-04" and st == "sent" and "30,000" in head and ("VOO", f"{15000 - 1000 * sum(B.VIEW.values()):,.0f} บาท") in [r[:2] for r in rows] and all((x, f"{v * 1000:,.0f} บาท") in [r[:2] for r in rows] for x, v in B.VIEW.items()) and "21:30" in paras[0] and "22:30" in paras[0]
 assert B.plan(D("2027-01-04"), new, {k: "sent"}) is None and B.plan(D("2027-01-20"), new, {}) is None and B.plan(D("2027-01-02"), new, {}) is None
 k, st, head, rows, paras = B.plan(D("2027-01-04"), old, {})
 assert st == "warned" and "อย่าเพิ่ง" in head and not rows

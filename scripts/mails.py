@@ -27,7 +27,7 @@ INDEX = {"th": [("^GSPC", "S&P 500"), ("^IXIC", "Nasdaq")], "us": [("ES=F", "S&P
 ALWAYS = ["brent", "gold", "usdthb"]
 # ปัจจัยที่ใส่ในฉบับตลาดสหรัฐ และของในแผนที่ผูกกับเรื่องนั้นโดยตรง
 US_LINK = {"fed_rate": "TLT TMF", "gold": "GLD UGL", "ai_chip": "QQQ QLD", "us_power": "GEV BE", "brent": "", "copper": "", "us_tariff": "", "geopolitics": ""}
-HOLD = ["VOO", "SCHD", "QQQ", "TLT", "GLD", "GEV", "BE"]
+HOLD = ["VOO", "SCHD", "QQQ", "TLT", "GLD", "GEV", "BE", "MRK", "AZN", "RVMD"]        # ตัวที่ยังไม่มีใน fund_prices.json จะข้ามไป
 
 date = dt.date.fromisoformat
 
