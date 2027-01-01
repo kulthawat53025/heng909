@@ -43,7 +43,10 @@ body{padding-inline-start:240px}
 .side nav a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .side nav a[aria-current=page] .ic{color:var(--gold)}
 #sidefav a{justify-content:space-between;min-height:32px;font-size:14px}
-.quiet{display:flex;align-items:center;gap:10px;margin-top:auto;border-color:transparent;background:none;color:var(--soft);font-size:14px;text-align:start}
+.quiet{display:flex;align-items:center;gap:10px;border-color:transparent;background:none;color:var(--soft);font-size:14px;text-align:start}
+#sidefav{margin-bottom:auto}.side a.quiet{flex:none;min-height:40px;margin-top:16px;padding:0 13px;border-radius:8px;text-decoration:none;transition:background-color .15s var(--ease),color .15s var(--ease)}.side a.quiet:hover{background:var(--panel)}.side a.quiet[aria-current=page]{color:var(--ink)}.side a.quiet[aria-current=page] .ic{color:var(--gold)}
+.uid{display:inline-block;max-width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px}#idform input{flex:1}
 .mtop,.tabbar,.shade{display:none}
 .icon{display:grid;place-items:center;width:40px;padding:0}
 

@@ -169,14 +169,49 @@ function dress(root) {
   });
 }
 let SYMS = new Set();
+// Universal ID ใช้ร่วมกับ Neurosob มี ID แล้วรายการนี้จะเก็บบนเซิร์ฟเวอร์ด้วย FMAP จำว่าแต่ละหุ้นกดติดตามหรือเลิกครั้งล่าสุดเมื่อไร สองเครื่องจึงรวมกันได้โดยไม่ทับกัน
+const okMap = m => m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+let UID = store.get('uid', null), FMAP = okMap(store.get('favMap', {})), SYNC = {state: ''}, syncT = 0, syncJob = null;
+if (!UID || !/^[0-9a-f]{32}$/.test(UID.key)) UID = null;
+const fmtID = k => k.match(/.{4}/g).join('-');
+function markFav(list) {   // บันทึกเฉพาะตัวที่เปลี่ยน เรียงเวลาตามลำดับที่เพิ่ม
+  const on = new Set(list); let t = Date.now(), n = 0;
+  list.forEach(s => { if (!FMAP[s] || !FMAP[s][0]) { FMAP[s] = [1, Math.max(t + n, FMAP[s] ? FMAP[s][1] + 1 : 0)]; n++; } });
+  Object.keys(FMAP).forEach(s => { if (FMAP[s][0] && !on.has(s) && SYMS.has(s)) { FMAP[s] = [0, Math.max(t, FMAP[s][1] + 1)]; n++; } });
+  if (n) store.set('favMap', FMAP);
+  return n;
+}
+const mapList = () => Object.keys(FMAP).filter(s => FMAP[s][0]).sort((a, b) => FMAP[a][1] - FMAP[b][1]);
+const takeMap = f => { for (const [s, v] of Object.entries(okMap(f))) if (!FMAP[s] || v[1] >= FMAP[s][1]) FMAP[s] = v; store.set('favMap', FMAP); };
+const syncSay = (state, err) => { SYNC = {state, err, at: state === 'ok' ? new Date() : SYNC.at}; dispatchEvent(new Event('uid')); };
+async function askID(key, make) {
+  const r = await fetch('api/fav', {method: 'POST', headers: {'content-type': 'application/json', 'x-key': key}, body: JSON.stringify({f: FMAP, make}), keepalive: true}), j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.f) throw new Error(j.error || 'store');
+  return j;
+}
+function syncFav() {   // ทำทีละรอบ ถ้ามีการกดระหว่างรอ จะส่งอีกรอบ
+  clearTimeout(syncT); syncT = 0;
+  if (!UID) return Promise.resolve(false);
+  if (syncJob) return syncJob.then(syncFav);
+  const id = UID; syncSay('busy');
+  syncJob = askID(id.key, true).then(j => {
+    if (!UID || UID.key !== id.key) return false;
+    UID.name = j.name; store.set('uid', UID); takeMap(j.f); showFav(mapList()); syncSay('ok'); return true;
+  }).catch(() => { syncSay('fail'); return false; }).finally(() => { syncJob = null; });
+  return syncJob;
+}
+const syncSoon = () => { if (UID) { clearTimeout(syncT); syncT = setTimeout(syncFav, 700); } };
+document.addEventListener('visibilitychange', () => { if (!UID) return; if (document.hidden) { if (syncT) syncFav(); } else if (SYNC.state !== 'ok' || Date.now() - SYNC.at > 60e3) syncFav(); });
+addEventListener('online', () => { if (UID) syncFav(); });
 new MutationObserver(() => dress(app)).observe(app, {childList: true, subtree: true});
-function setFav(list) {
+function setFav(list) { showFav(list); if (markFav(FAV)) syncSoon(); }
+function showFav(list) {
   FAV = [...new Set(list)].filter(s => SYMS.has(s)); store.set('fav', FAV);
   document.querySelectorAll('[data-star]').forEach(b => { const on = FAV.includes(b.dataset.star); b.setAttribute('aria-pressed', on); b.title = on ? 'เลิกติดตาม' : 'ติดตาม'; });
   sideFav(); dispatchEvent(new Event('fav'));
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-star]'); if (!b) return; e.preventDefault(); const s = b.dataset.star; setFav(FAV.includes(s) ? FAV.filter(x => x !== s) : [...FAV, s]); });
-addEventListener('storage', e => { if (e.key === 'fav') { FAV = store.get('fav', []); setFav(FAV); } });
+addEventListener('storage', e => { if (e.key === 'uid') { UID = store.get('uid', null); dispatchEvent(new Event('uid')); } else if (e.key === 'favMap') FMAP = okMap(store.get('favMap', {})); else if (e.key === 'fav') { const l = store.get('fav', []); showFav(Array.isArray(l) ? l : []); } });
 const sideFav = () => { $('#sidefav').innerHTML = FAV.length ? `<p>ติดตาม</p>${FAV.slice(0, 8).map(s => `<a href="#${esc(s)}"><span>${esc(s)}</span>${dp(chg(s))}</a>`).join('')}${FAV.length > 8 ? `<a href="#watch"><span class="muted">อีก ${FAV.length - 8} ตัว</span></a>` : ''}` : ''; };
 // ราคาในวันอัปเดตบน GitHub ทุกชั่วโมงโดยไม่ build เว็บใหม่ เลือกไฟล์ที่ใหม่กว่าระหว่างที่นั่นกับที่ติดมากับเว็บ
 async function loadDay() {
@@ -300,7 +335,7 @@ function watchPage(h) {
       ${a.length ? `<div class="figs"><div><b class="up">${up}</b><span>ขึ้น</span></div><div><b class="down">${dn}</b><span>ลง</span></div><div><b>${dp(median(a.map(c => c.day)))}</b><span>ค่ากลางวันนี้</span></div><div><b>${dp(chg('SET'))}</b><span>ดัชนี SET วันนี้</span></div></div>
         <p class="field"><label for="wsort" class="small muted">เรียงตาม</label><select id="wsort"><option value="ord">ลำดับที่เพิ่ม</option><option value="day">ราคาขึ้นวันนี้</option><option value="gap">ถูกกว่าราคาที่ควรเป็น</option><option value="dividendYield">อัตราปันผล</option><option value="marketCap">มูลค่าตลาด</option></select></p>
         ${companyTable(a, by)}` : '<p>พิมพ์ชื่อหุ้นด้านบน หรือกดดาวข้างชื่อหุ้นในหน้าไหนก็ได้</p>'}</div>
-      ${a.length ? `<div class="sec"><h2>เปิดบนเครื่องอื่น</h2><p>รายชื่อนี้เก็บอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าอยากใช้บนมือถือหรือคอมอีกเครื่อง ให้คัดลอกลิงก์ไปเปิดที่นั่น แล้วกดเพิ่ม คนที่ได้ลิงก์จะเห็นรายชื่อหุ้นนี้ด้วย</p><p><button id="wcopy">คัดลอกลิงก์</button></p></div>` : ''}</div>`;
+      ${a.length ? `<div class="sec"><h2>เปิดบนเครื่องอื่นหรือส่งต่อ</h2><p>${UID ? 'รายชื่อนี้เก็บไว้กับ <a href="#id">Universal ID</a> ของคุณ ใส่ ID เดียวกันที่เครื่องไหนก็จะเห็นรายการเดียวกัน' : 'รายชื่อนี้เก็บอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าอยากให้จำข้ามเครื่อง ให้ใช้ <a href="#id">Universal ID</a>'}</p><p>ถ้าอยากส่งรายชื่อให้คนอื่น คัดลอกลิงก์นี้ได้ ในลิงก์มีแค่ชื่อหุ้น ไม่มี ID ของคุณ</p><p><button id="wcopy">คัดลอกลิงก์</button></p></div>` : ''}</div>`;
     if ($('#wsort')) { $('#wsort').value = by; $('#wsort').addEventListener('change', draw); }
     $('#wadd')?.addEventListener('click', () => { const l = [...FAV, ...more]; more.length = 0; history.replaceState(null, '', '#watch'); setFav(l); });
     $('#wform').addEventListener('submit', e => { e.preventDefault(); const c = findStock($('#wq').value); if (!c) { $('#wmsg').textContent = 'ไม่พบหุ้นนี้ใน SET100'; return; } if (FAV.includes(c.symbol)) { $('#wmsg').textContent = `${c.symbol} อยู่ในรายการแล้ว`; return; } setFav([...FAV, c.symbol]); $('#wq').focus(); });
@@ -308,6 +343,49 @@ function watchPage(h) {
   };
   draw(); on('fav', draw); on('day', draw);
   document.title = 'หุ้นที่ติดตาม · SET100';
+}
+
+// ---------- Universal ID
+function idPage() {
+  let open = false, fresh = false;
+  const NS = '<a href="https://neurosob.pages.dev" target="_blank" rel="noopener">Neurosob</a>';
+  const state = () => SYNC.state === 'busy' ? 'กำลังบันทึก' : SYNC.state === 'fail' ? 'บันทึกขึ้นเซิร์ฟเวอร์ไม่สำเร็จ รายการยังอยู่ในเครื่องนี้และจะลองใหม่เอง' : SYNC.state === 'ok' ? `บันทึกล่าสุด ${SYNC.at.toLocaleTimeString('th-TH', {hour: '2-digit', minute: '2-digit'})} น.` : 'ยังไม่ได้บันทึกรอบนี้';
+  const who = () => UID.name ? `ใช้อยู่ในชื่อ <b>${esc(UID.name)}</b> ` : '';
+  const say = t => { $('#idmsg').textContent = t; };
+  const enter = async (key, make, btn) => {
+    btn.disabled = true; say('กำลังเชื่อมต่อ');
+    try {
+      const j = await askID(key, make);
+      UID = {key, name: j.name}; store.set('uid', UID); takeMap(j.f); showFav(mapList()); fresh = open = make; syncSay('ok');
+    } catch (e) { btn.disabled = false; say(e.message === 'unknown' ? 'ไม่พบ ID นี้ ลองตรวจว่าคัดลอกมาครบทุกตัว' : 'เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง'); }
+  };
+  const draw = () => {
+    app.innerHTML = `<div class="wrap"><h1>Universal ID</h1>
+      ${UID ? `<p><span id="idname">${who()}</span>จำหุ้นที่ติดตามไว้ <span id="idn">${FAV.length}</span> ตัว ID นี้ใช้กับ${NS}ได้ด้วย</p>
+      <p class="small muted" id="idstate" role="status">${state()}</p>
+      <div class="sec"><h2>ID ของคุณ</h2>${fresh ? '<p><b>เก็บ ID นี้ไว้ก่อนปิดหน้า</b> ถ้าหายและไม่ได้ผูกอีเมลไว้ จะเอารายการกลับมาไม่ได้</p>' : ''}
+        <p><code class="uid">${open ? fmtID(UID.key) : '••••-••••-••••-••••-••••-••••-••••-••••'}</code></p>
+        <p class="acts"><button id="idcopy" class="main">คัดลอก ID</button> <button id="idshow">${open ? 'ซ่อน' : 'แสดง ID'}</button></p>
+        <p class="small muted" id="idmsg" role="status"></p>
+        <p>ใครมี ID นี้จะเห็นและแก้ข้อมูลของคุณได้ทั้งสองเว็บ จึงไม่ควรส่งให้คนอื่น ถ้ากลัวลืม ให้เข้า${NS}ด้วย ID นี้แล้วส่งเข้าอีเมลของคุณ ภายหลังจะขอคืนทางอีเมลได้</p></div>
+      <div class="sec"><h2>เลิกใช้ ID บนเครื่องนี้</h2><p>รายการหุ้นจะหายจากเครื่องนี้ แต่ยังเก็บอยู่กับ ID ใส่ ID เดิมเมื่อไรก็กลับมา</p><p><button id="idout">ออกจาก ID</button></p></div>`
+      : `<p>ID เดียวจำหุ้นที่คุณติดตามไว้ให้ เปิดเว็บจากมือถือหรือคอมเครื่องไหนก็เห็นรายการเดียวกัน และเป็น ID เดียวกับ${NS}</p>
+      <p class="small muted" id="idmsg" role="status"></p>
+      <div class="sec"><div class="cols"><div><h2>มี ID แล้ว</h2><p>ใน Neurosob กดลิงก์ใต้กระดานคะแนนเพื่อดู ID แล้วคัดลอกมาวางที่นี่</p><form class="field" id="idform"><input id="idin" aria-label="Universal ID" placeholder="1a2b-3c4d-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">ใช้ ID นี้</button></form></div>
+      <div><h2>ยังไม่มี ID</h2><p>สร้างใหม่ได้เลย ไม่ต้องใช้ชื่อหรืออีเมล</p><p><button id="idnew">สร้าง ID ใหม่</button></p></div></div>
+      ${FAV.length ? `<p class="note">หุ้น ${FAV.length} ตัวที่ติดตามอยู่ในเครื่องนี้จะถูกรวมเข้ากับ ID ที่เลือก</p>` : ''}</div>`}
+      <p class="note">ID เก็บเฉพาะรายชื่อหุ้นที่ติดตาม ส่วนจำนวนเงินที่กรอกในหน้าแผนซื้อยังอยู่ในเครื่องของคุณเท่านั้น</p></div>`;
+    $('#idform')?.addEventListener('submit', e => { e.preventDefault(); const k = $('#idin').value.toLowerCase().replace(/[\s\u2010-\u2015-]/g, ''); if (!/^[0-9a-f]{32}$/.test(k)) { say('ID ต้องมี 32 ตัว ใช้เลข 0 ถึง 9 และตัวอักษร a ถึง f'); return; } enter(k, false, e.target.querySelector('button')); });
+    $('#idnew')?.addEventListener('click', e => enter([...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''), true, e.target));
+    $('#idshow')?.addEventListener('click', () => { open = !open; draw(); $('#idshow').focus(); });
+    $('#idcopy')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(fmtID(UID.key)); say('คัดลอกแล้ว'); } catch (e) { open = true; draw(); say('คัดลอกเองจากช่องด้านบนได้เลย'); } });
+    $('#idout')?.addEventListener('click', async e => { e.target.disabled = true; if (!await syncFav()) { e.target.disabled = false; say('ยังออกไม่ได้ เพราะบันทึกรายการล่าสุดไม่สำเร็จ ลองใหม่เมื่อเน็ตกลับมา'); return; } UID = null; FMAP = {}; store.set('uid', null); store.set('favMap', FMAP); SYNC = {state: ''}; open = fresh = false; showFav([]); draw(); });
+  };
+  // ระหว่างบันทึกอัปเดตแค่บรรทัดสถานะ จะได้ไม่รบกวนตอนกำลังพิมพ์หรือกดปุ่ม
+  let had = UID && UID.key; draw();
+  on('uid', () => { const k = UID && UID.key; if (k !== had) { had = k; draw(); } else if ($('#idstate')) { $('#idstate').textContent = state(); $('#idname').innerHTML = who(); } });
+  on('fav', () => { if ($('#idn')) $('#idn').textContent = FAV.length; });
+  document.title = 'Universal ID · SET100';
 }
 
 
@@ -1258,9 +1336,10 @@ async function route() {
   clearObs(); hideTip(); while (pageEv.length) removeEventListener(...pageEv.pop()); menu(false); let to;
   const h = decodeURIComponent(location.hash.slice(1));
   try {
-    document.querySelectorAll('.side nav a,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('types') ? '#types' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('.side nav a,.side a.quiet,.tabbar a').forEach(a => a.getAttribute('href') === (h.startsWith('factor') ? '#factors' : h.startsWith('types') ? '#types' : h.startsWith('dividend') ? '#dividend' : h.startsWith('watch') ? '#watch' : h === 'ai-us' ? '#ai' : '#' + h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!h) home();
     else if (h === 'watch' || h.startsWith('watch=')) watchPage(h);
+    else if (h === 'id') idPage();
     else if (h === 'rsi') rsiPage();
     else if (h === 'stages') await stagePage();
     else if (h === 'types' || h.startsWith('types-')) await typesPage(h);
@@ -1300,7 +1379,7 @@ async function boot() {
   } catch (e) { app.innerHTML = `<div class="wrap"><h1>โหลดรายชื่อหุ้นไม่สำเร็จ</h1><p class="muted">${esc(e.message)}</p></div>`; return; }
   $('#symlist').innerHTML = LIST.map(c => `<option value="${esc(c.symbol)}">${esc(c.name_th || c.name_en || '')}</option>`).join('');
   $('#upd').textContent = META.updatedAt ? 'ข้อมูลตัวเลขอัปเดตล่าสุด ' + META.updatedAt.replace('T', ' ').replace('Z', ' UTC') + ' · ดึงสำเร็จ ' + META.ok + ' บริษัท' : '';
-  FAV = FAV.filter(s => SYMS.has(s)); sideFav();
+  markFav([...new Set([...mapList(), ...FAV])]); showFav(mapList()); if (UID) syncFav();
   const q = $('#q');
   const go = () => { const hit = findStock(q.value); if (hit) { location.hash = hit.symbol; q.value = ''; q.blur(); menu(false); } };
   q.addEventListener('change', go); q.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
