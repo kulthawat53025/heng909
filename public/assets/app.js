@@ -635,7 +635,7 @@ async function company(sym) {
   const c = LIST.find(x => x.symbol === sym);
   if (!c) return notFound();
   app.innerHTML = `<div class="wrap"><p class="loading">กำลังโหลด ${esc(sym)}</p></div>`;
-  const [fin, r, fac, stg, hist, typ] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null), getJSON('data/stage_chart.json').catch(() => null), getTypes()]);
+  const [fin, r, fac, stg, hist, typ, story] = await Promise.all([getJSON(`data/fin/${sym}.json`).catch(() => null), getJSON(`data/research/${sym}.json`).catch(() => null), getJSON('data/factors.json').catch(() => null), getJSON('data/stages.json').catch(() => null), getJSON('data/stage_chart.json').catch(() => null), getTypes(), getJSON(`data/story/${sym}.json`).catch(() => null)]);
   const sh = hist && stg && stg.rows[sym] && hist.rows[sym];
   const q = fin ? fin.quote : {};
   const A = fin ? fin.annual : {income: {}, balance: {}, cashflow: {}};
@@ -669,7 +669,9 @@ async function company(sym) {
     ${seg ? segTable(seg) : `<p class="muted">ยังหาตัวเลขรายได้แยกธุรกิจที่เชื่อถือได้ไม่เจอ${r && r.gaps ? ' ' + esc(r.gaps) : ''}</p>`}
     <div class="d30" id="d30"></div>
   </div></div>
-  <div class="chips jump">${sh ? `<a href="#${esc(sym)}" data-go="s-stg">Stage</a>` : ''}<a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-fair">ราคาที่ควรเป็น</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
+  <div class="chips jump"><a href="#${esc(sym)}" data-go="s-an">บทวิเคราะห์</a>${story ? `<a href="#${esc(sym)}" data-go="s-num">ตัวเลขบอกอะไร</a><a href="#${esc(sym)}" data-go="s-six">เทียบกับหุ้นอื่น</a>` : ''}${sh ? `<a href="#${esc(sym)}" data-go="s-stg">Stage</a>` : ''}<a href="#${esc(sym)}" data-go="s-rev">รายได้</a><a href="#${esc(sym)}" data-go="s-fac">ปัจจัยที่ต้องจับตา</a><a href="#${esc(sym)}" data-go="s-fair">ราคาที่ควรเป็น</a><a href="#${esc(sym)}" data-go="s-div">ปันผล</a><a href="#${esc(sym)}" data-go="s-perf">ผลประกอบการ</a><a href="#${esc(sym)}" data-go="s-fs">งบการเงิน</a><a href="#${esc(sym)}" data-go="s-px">ราคา</a><a href="#${esc(sym)}" data-go="s-src">แหล่งที่มา</a></div>
+
+  ${story ? storyHTML(story, r, {esc, nf, pct, x2, isNum, thDate, sgn}) : `<div class="sec" id="s-an"><h2>อ่านธุรกิจนี้อย่างไร</h2>${r ? `<p>${esc(r.analysis_th || '')}</p>${r.recent_th ? `<h3>ความเคลื่อนไหวปี 2569</h3><p>${esc(r.recent_th)}</p>` : ''}` : '<p class="muted">ยังไม่มีบทวิเคราะห์</p>'}</div>`}
 
   ${sh ? `<div class="sec" id="s-stg"><h2>Stage ย้อนหลัง 4 ปี</h2>${stgLegend}
     <svg class="chart stgch" id="chStg" role="img" aria-label="${stgAria(sym, stg.rows[sym])}"></svg>
@@ -722,16 +724,12 @@ async function company(sym) {
     ${c.since ? `<p class="note">หุ้นนี้เป็นบริษัทใหม่จากการควบรวม เริ่มซื้อขายวันที่ ${esc(thDate(c.since))} กราฟจึงเริ่มที่สัปดาห์นั้น แท่งที่ห่างกันหลายสัปดาห์คือช่วงที่ Yahoo Finance ไม่มีราคา</p>` : ''}
     <p class="note">หนึ่งแท่งคือหนึ่งสัปดาห์ แท่งล่าสุดอาจยังไม่จบสัปดาห์ ราคาเป็นบาทและยังไม่ปรับเงินปันผล ตารางแสดง 12 สัปดาห์ล่าสุด</p>` : '<p class="muted">ไม่มีข้อมูลราคาย้อนหลัง</p>'}</div>
 
-  <div class="sec" id="s-an"><h2>อ่านธุรกิจนี้อย่างไร</h2>
-    ${r ? `<p>${esc(r.analysis_th || '')}</p>${r.recent_th ? `<h3>ความเคลื่อนไหวปี 2569</h3><p>${esc(r.recent_th)}</p>` : ''}` : '<p class="muted">ยังไม่มีบทวิเคราะห์</p>'}
-  </div>
-
   <div class="sec" id="s-src"><h2>แหล่งที่มา</h2>
     ${r ? `<p class="small">${esc(CONF[r.confidence] || '')}${r.gaps ? ' ' + esc(r.gaps) : ''}</p><ul class="src">${(r.sources || []).map(s => `<li><a href="${esc(/^https?:\/\//.test(s.url || '') ? s.url : '#')}" rel="noopener" target="_blank">${esc(s.title)}</a> <span class="muted">${esc(s.date || '')}</span></li>`).join('')}</ul>` : ''}
     <p class="small muted">ตัวเลขงบการเงิน ราคา และปันผลจาก Yahoo Finance อัปเดตล่าสุด ${esc(fin ? fin.updatedAt.replace('T', ' ').replace('Z', ' UTC') : '–')}</p>
   </div></div>`;
   document.title = sym + ' ' + (c.name_th || '') + ' · SET100';
-  app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.go)?.scrollIntoView({behavior: 'smooth'}); }));
+  app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const to = document.getElementById(a.dataset.go) || document.getElementById('s-an'); if (to.tagName === 'DETAILS') to.open = true; to.scrollIntoView({behavior: 'smooth'}); }));
   if (divYears.length) barChart($('#chDiv'), divYears, [{name: 'ปันผล', values: divYears.map(y => dby[y]), color: 'var(--bar)'}], 1);
   daily30(sym);
   if (sh) stageChart($('#chStg'), sh, hist.week, innerWidth < 600 ? 240 : 300);
@@ -774,7 +772,7 @@ async function company(sym) {
 }
 // ---------- ปัจจัย
 const STR = {high: ['ผลแรง', 3], medium: ['ผลปานกลาง', 2], low: ['ผลน้อย', 1]};
-const FIELD = {revenue_drivers_th: ['โครงสร้างรายได้', 's-rev'], analysis_th: ['อ่านธุรกิจนี้อย่างไร', 's-an'], recent_th: ['ความเคลื่อนไหวปี 2569', 's-an'], business_th: ['ลักษณะธุรกิจ', 's-rev']};
+const FIELD = {revenue_drivers_th: ['โครงสร้างรายได้', 's-rev'], analysis_th: ['สรุปจากเอกสารบริษัท', 's-doc'], recent_th: ['ความเคลื่อนไหวปี 2569', 's-rec'], business_th: ['ลักษณะธุรกิจ', 's-rev']};
 const byStrength = (a, b) => STR[b.strength][1] - STR[a.strength][1];
 // ทิศทางในไฟล์บอกผลเมื่อปัจจัยขึ้น เมื่อปัจจัยลงให้กลับด้าน
 const gains = (p, up) => (p.direction === 'positive') === up;

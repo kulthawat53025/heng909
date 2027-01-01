@@ -59,6 +59,10 @@ jobs:
         continue-on-error: true
         run: python scripts/fair_value.py
 
+      - name: Stock stories
+        continue-on-error: true
+        run: python scripts/story.py
+
       - name: Dividend basket
         continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้จดย้อนให้เอง
         run: python scripts/dividend_basket.py
