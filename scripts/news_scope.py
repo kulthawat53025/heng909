@@ -44,6 +44,9 @@ AHEAD_OF_YEAR = re.compile(r"\b(?:forecast|outlook)s?\b.{0,12}20\d\d|20\d\d.{0,1
 TO_MOVE = re.compile(r"\bto (?:rise|fall|drop|climb|retreat|ease|decline|rebound|slip|hit|reach|average)\b", I)
 # บอกว่ายังไม่โจมตี ไม่ใช่ความตึงเครียดที่เพิ่มขึ้น
 CALM = re.compile(r"nothing imminent|\b(?:no|not)\b.{0,25}(?:imminent|strikes?\b)|rules? out .{0,20}strikes?|(?:ยังไม่มี|ไม่มี|ยังไม่)(?:แผน|ตัดสินใจ)", I)
+# เอ่ยถึงสงครามเฉย ๆ ไม่พอ ต้องมีเหตุการณ์ และบทอธิบายหรือผลสำรวจไม่นับ
+CLASH = re.compile(r"\b(?:attack|strike|struck|hit|missile|drone|blockade|escalat|tension|threat|resum|ready for (?:return to )?war|war risk)|โจมตี|ยิง|ปะทะ|ปิดช่องแคบ|ตึงเครียด|ขีปนาวุธ|ถล่ม|พร้อมรบ|(?:ทำ|เปิด|ประกาศ)สงคราม", I)
+EXPLAIN = re.compile(r"\bpolls?\b|differences between|things .{0,30}need to know|what .{0,20}residents need to know|explain(?:er|ed)|^(?:why|how|what) |ผลสำรวจ|โพล|คืออะไร|วิธีใช้", I)
 MOVE = re.compile(r"\b(?:ris(?:es?|ing)|rose|jump(?:s|ed)?|surg(?:es?|ed|ing)|soar(?:s|ed|ing)?|climb(?:s|ed)?|gain(?:s|ed)?|rall(?:y|ies|ied)|spik(?:es?|ed)|rebound(?:s|ed)?|lifts?|advances?|(?:up|down) (?:nearly|over|more|about|around|by|\d)|higher"
                   r"|falls?|fell|falling|drop(?:s|ped)?|slump(?:s|ed)?|plung(?:es?|ed)|slid(?:es?)?|sinks?|sank|declin(?:es?|ed)|tumbl(?:es?|ed)|eas(?:es?|ed|ing)|slip(?:s|ped)?|dip(?:s|ped)?|retreat(?:s|ed)?|lower)\b", I)
 CLAUSE = re.compile(r"\s*[,;:|]\s+|\s[–—-]\s|\.\s+|\s(?:as|while|but|amid|ahead of|despite)\s|\s(?=after\s)|\s(?=on (?:a )?(?:fresh )?(?:reports?|fears?)\b)", I)
@@ -151,7 +154,7 @@ def classify(item, factors, now):
         way = x["dir"] if s == "day" else None
         if fid == "tourists" and not TOURIST_COUNT.search(title) or pct and EQUITY.search(title):
             way = None
-        if fid == "geopolitics" and way == "up" and CALM.search(title):
+        if fid == "geopolitics" and way == "up" and (CALM.search(title) or not CLASH.search(title)) or EXPLAIN.search(title):
             way = None
         keep.append({"id": fid, "dir": way})
         seen.append(s)

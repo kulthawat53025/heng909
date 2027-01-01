@@ -32,6 +32,9 @@ assert run("GDP ไทย ไตรมาส 3 ขยายตัว 2.1%") == (
 assert run("ปตท.สผ. กำไรไตรมาส 3 โต 12%", stocks=["PTTEP"])[0] == "day"
 # ยังไม่โจมตี ไม่ใช่ตึงเครียดขึ้น
 assert run("ทรัมป์แสดงความไม่พอใจอิหร่าน แต่ยังไม่มีแผนโจมตีเร็ว ๆ นี้")[1]["geopolitics"] is None
+for t in ("Israelis fear internal violence more than war with Iran: Poll", "Middle East war: 6 things UAE residents need to know this evening, January 1, 2027"):
+    assert not any(run(t)[1].values()), t
+check("day", "geopolitics", "up", ["Trump Weighs New Military Strikes Against Iran Amid Rising Strait of Hormuz Tensions", "อิหร่านลั่นไม่ต้องขู่ พร้อมรบ! ขณะทรัมป์เล็งโจมตีรอบใหม่"])
 # แจ้งเตือนต้องมีราคาจริงขยับไปทางเดียวกัน
 cfg, sens = (json.load(open(os.path.join(ROOT, "data", n), encoding="utf-8")) for n in ("news_config.json", "sensitivity.json"))
 st = [{"title": "Oil jumps", "url": "https://x", "source": s, "lang": "en", "time": "2027-01-01T09:00Z", "factors": [{"id": "brent", "dir": "up"}], "stocks": [], "also": []} for s in "abc"]
