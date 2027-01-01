@@ -1,0 +1,23 @@
+/* บทวิเคราะห์รายหุ้น */
+.story h2{font-size:clamp(20px,2vw,24px);line-height:1.5;max-width:36em}
+.story .lead{font-size:18px;line-height:1.75;color:var(--soft);max-width:62ch;margin-bottom:32px}
+.story h4{font-size:16px;font-weight:500;line-height:1.5;margin:0 0 4px}
+.story .cols h3,.story .cols+h3{font-size:14px;color:var(--mute);font-weight:400;margin:0 0 12px}
+.story .cols p:last-child{margin-bottom:0}
+.stif{margin:32px 0;padding:24px 0;border-block:1px solid var(--line)}
+.stwatch{display:grid;gap:16px;margin:0}.stwatch div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 48px}
+.stwatch dt{font-weight:500}.stwatch dd{margin:0;max-width:68ch}
+.stfact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 48px;padding:24px 0;border-top:1px solid var(--line)}
+.story h2+.stfact{border-top:0;padding-top:8px}
+.stfact h3{margin:0 0 4px}.stfact p{margin-bottom:6px}
+.stk{display:block;font-size:clamp(24px,2.2vw,30px);line-height:1.3}
+.stbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;align-items:end;max-width:560px;margin-top:20px}
+.stbars div{display:grid;gap:4px;font-size:14px;line-height:1.4}.stbars i{display:block;background:var(--bar);border-radius:4px 4px 0 0}
+.stbars i.now{background:var(--yel)}.stbars i.neg{background:var(--down)}
+.stbars span{color:var(--mute);min-height:2.8em}.stbars b{white-space:nowrap}
+.stsix{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 48px;margin:0}
+.strank dt{font-weight:500}.strank dd{margin:0}.strank dd>.small{display:block}
+.strank .rail{position:relative;height:4px;border-radius:2px;background:var(--panel);margin:12px 6px;box-shadow:inset 0 0 0 1px var(--line)}
+.strank .pin{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--yel);border:2px solid #171717}
+.story tr.me{background:var(--panel)}
+@media(max-width:720px){.stwatch div,.stfact{grid-template-columns:minmax(0,1fr)}.story .cols{grid-template-columns:minmax(0,1fr)}.stbars{gap:6px}.stbars div{font-size:12px}}

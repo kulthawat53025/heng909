@@ -21,4 +21,6 @@ R=P.calc([b('2027-01-04','QQQ',10,50),b('2027-01-08','QQQ',10,70)],F);console.lo
 // วันหยุด: จดวันเสาร์
 R=P.calc([b('2027-01-05','QQQ',1,60)],{...F,days:['2027-01-04','2027-01-06','2027-01-07','2027-01-08'],asOf:'2027-01-08'});A(isFinite(R.gain));
 const L=[b('2027-01-04','QQQ',1.2345678,50.5,33.9)];A.deepEqual(P.fromCSV('\ufeff'+P.toCSV(L)),L);A.equal(P.fromCSV('x,y\n1'),null);A.equal(P.fromCSV(P.toCSV(L)+'2027-01-04,HACK,buy,1,1,1'),null);
+// กองใหม่ที่ยังไม่มีในไฟล์ราคา ใช้ราคาที่ซื้อ กำไรเป็นศูนย์
+{const G=mk();delete G.rows.SCHD;R=P.calc([b('2027-01-04','SCHD',10,30),b('2027-01-05','QQQ',1,60)],G);near(R.held,10*30*30+60*30,'no price held');near(R.gain,0,'no price gain');A(R.late&&isFinite(R.gainVoo));A(!P.bad([b('2027-01-04','SCHD',1,30)],G));A(P.bad([b('2027-01-04','SCHD',1,30,30,'sell')],G));near(P.calc([],G).held,0,'no price empty')}
 R=P.calc([],F);near(R.held,0,'empty');console.log('ok');

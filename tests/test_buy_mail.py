@@ -11,12 +11,12 @@ for a, b in {"2027-01-20": "2027-01-04", "2027-02-10": "2027-02-01", "2027-05-10
     assert str(B.first_day(dt.date.fromisoformat(a))) == b, (a, B.first_day(dt.date.fromisoformat(a)))
 assert str(B.last_day(dt.date(2027, 1, 4))) == "2026-12-31" and str(B.last_day(dt.date(2027, 6, 1))) == "2027-05-28" and B.shut(dt.date(2027, 3, 26)) and B.shut(dt.date(2029, 3, 30))
 assert B.compose(at("2027-01-04T16:59"), new, {}) is None and B.compose(at("2027-01-05T18:00"), new, {}) is None
-k, st, m = B.compose(at("2027-01-04T17:17"), new, {}); assert st == "sent" and "30,000" in m[0] and "VOO  12,000 บาท" in m[1] and "GEV  2,000" in m[1] and "21:30" in m[1]
+k, st, m = B.compose(at("2027-01-04T17:17"), new, {}); assert st == "sent" and "30,000" in m[0] and "VOO  9,000 บาท" in m[1] and "SCHD  3,000" in m[1] and "GEV  2,000" in m[1] and "21:30" in m[1]
 assert B.compose(at("2027-01-04T18:17"), new, {k: "sent"}) is None
 assert B.compose(at("2027-01-04T18:17"), old, {}) is None                                   # ข้อมูลเก่า ยังไม่ส่งยอด
-k, st, m = B.compose(at("2027-01-04T21:17"), old, {}); assert st == "warned" and "อย่าเพิ่ง" in m[0] and "12,000" not in m[1]
+k, st, m = B.compose(at("2027-01-04T21:17"), old, {}); assert st == "warned" and "อย่าเพิ่ง" in m[0] and "9,000" not in m[1]
 assert B.compose(at("2027-01-04T22:17"), old, {k: "warned"}) is None and B.compose(at("2027-01-04T22:17"), new, {k: "warned"})[1] == "sent"
 assert "20:30" in B.compose(at("2027-06-01T18:00"), {"preview": {"date": "2027-05-28", "mix": mix}}, {})[2][1]
-w, o = B.orders(mix, "2028-01-03"); assert "GEV" not in o and o["SPY"] == 15000 and sum(o.values()) == 30000
+w, o = B.orders(mix, "2028-01-03"); assert "GEV" not in o and "SCHD" not in o and o["SPY"] == 15000 and sum(o.values()) == 30000
 w, o = B.orders(mix, "2027-01-04"); assert sum(o.values()) == 30000
 print("ok")

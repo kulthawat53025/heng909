@@ -59,6 +59,10 @@ jobs:
         continue-on-error: true
         run: python scripts/fair_value.py
 
+      - name: Stock stories
+        continue-on-error: true
+        run: python scripts/story.py
+
       - name: Dividend basket
         continue-on-error: true   # ดึงราคาไม่ครบวันนี้ พรุ่งนี้จดย้อนให้เอง
         run: python scripts/dividend_basket.py
@@ -80,6 +84,10 @@ jobs:
       - name: Fund prices
         continue-on-error: true   # ราคาสำหรับหน้าพอร์ตจริง ดึงไม่ครบก็ใช้ไฟล์เดิม
         run: python scripts/fund_prices.py
+
+      - name: Portfolio lab
+        continue-on-error: true   # ข้อมูลของหน้าลองจัดพอร์ต ดึงไม่ได้ก็ใช้ไฟล์เดิม
+        run: python scripts/lab_data.py
 
       - name: Commit if changed
         run: |

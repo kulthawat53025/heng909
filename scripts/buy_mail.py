@@ -13,7 +13,7 @@ from watch_news import mail_ready, send
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA, STATE, SITE = os.path.join(ROOT, "public", "data", "us.json"), os.path.join(ROOT, "data", "buy_mail.json"), "https://heng909.pages.dev/"
-BUDGET, UNTIL, VIEW = 30000, "2027-12", {"GEV": 2, "BE": 1}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
+BUDGET, UNTIL, VIEW = 30000, "2027-12", {"SCHD": 3, "GEV": 2, "BE": 1}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
 TH = ZoneInfo("Asia/Bangkok")
 
 def render(subject, parts):

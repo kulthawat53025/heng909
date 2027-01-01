@@ -1,13 +1,16 @@
 // หน้าพอร์ตจริง รายการซื้อขายเก็บในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งออกไปไหน
 // รายการหนึ่งคือ {d: วันที่ตลาดสหรัฐ, s: ชื่อ, side: 'buy' หรือ 'sell', n: หน่วย, p: ราคาดอลลาร์ต่อหน่วย, fx: บาทต่อดอลลาร์}
 const PORT = (() => {
-  const NAMES = ['VOO', 'GEV', 'BE', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'], TAX = 0.85, EPS = 1e-7;
+  const NAMES = ['VOO', 'SCHD', 'GEV', 'BE', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'], TAX = 0.85, EPS = 1e-7;
   const ok = t => t && NAMES.includes(t.s) && (t.side === 'buy' || t.side === 'sell') && /^\d{4}-\d\d-\d\d$/.test(t.d) && !isNaN(new Date(t.d + 'T00:00:00')) && [t.n, t.p, t.fx].every(v => typeof v === 'number' && isFinite(v) && v > 0);
   const order = a => a.map((t, i) => [t, i]).sort((x, y) => x[0].d < y[0].d ? -1 : x[0].d > y[0].d ? 1 : (x[0].side === y[0].side ? x[1] - y[1] : x[0].side === 'buy' ? -1 : 1)).map(x => x[0]);
   const split = (F, s, a, b) => Object.entries(F.rows[s].s).reduce((k, [d, r]) => d > a && d <= b ? k * r : k, 1);   // แตกพาร์หลังวัน a ถึงวัน b
   const close = (F, s, i) => F.rows[s].c[i] * split(F, s, F.days[i], F.asOf);   // ราคาในไฟล์ปรับการแตกพาร์ย้อนหลังแล้ว คืนเป็นราคาที่เห็นในวันนั้นจริง
+  // กองที่เพิ่งเพิ่มเข้าแผนอาจยังไม่มีในไฟล์ราคาจนกว่าจะถึงรอบอัปเดต ใช้ราคาที่ซื้อล่าสุดไปก่อน
+  const whole = (F, list) => NAMES.every(s => F.rows[s] && !F.rows[s].none) ? F : {...F, rows: Object.fromEntries(NAMES.map(s => { const R = F.rows[s]; if (R && !R.none) return [s, R]; const t = order(list).filter(x => x.s === s).pop(); return [s, {none: true, c: F.days.map(() => t ? t.p : 0), d: {}, s: {}}]; }))};
   // ขายเกินจำนวนที่ถือในวันนั้นหรือไม่ คืนรายการแรกที่ผิด
   function bad(list, F) {
+    F = whole(F, list);
     const q = {}, last = {};
     for (const t of order(list)) {
       if (!ok(t)) return t;
@@ -19,6 +22,7 @@ const PORT = (() => {
   }
   // เทียบกับการเอาเงินบาทจำนวนเดียวกันไปซื้อขาย VOO ที่ราคาปิดวันเดียวกัน ปันผลของทั้งสองฝั่งหักภาษีสหรัฐ 15% แล้วนับเป็นเงินสด
   function calc(list, F) {
+    F = whole(F, list);
     const T = order(list), pos = {}, sales = [], end = F.asOf, lastDay = T.length ? T[T.length - 1].d : end;
     const days = F.days.filter(d => T.length && d >= T[0].d), late = T.some(t => t.d > end);
     if (late) days.push(lastDay);                                     // รายการที่ราคาปิดยังไม่มา ใช้ราคาที่ซื้อไปก่อน
@@ -55,7 +59,7 @@ const PORT = (() => {
     const rows = NAMES.filter(s => pos[s] && pos[s].n > EPS).map(s => { const P = pos[s], v = P.n * (P.at > end ? P.p * P.fx : F.rows[s].c[i] * F.fx[i]); return {s, n: P.n, value: v, cost: P.cost, gain: v - P.cost, div: P.div}; });
     const held = rows.reduce((a, r) => a + r.value, 0);
     rows.forEach(r => { r.weight = held ? r.value / held : 0; });
-    return {rows, held, cash, paid, put, gain: now[1] - paid, gainVoo: now[2] - paid, drop: ia / top - 1, dd, ddB, usd: held / F.fx[i], sales, curve, late, asOf: end};
+    return {rows, held, cash, paid, put, gain: now[1] - paid, gainVoo: now[2] - paid, drop: ia / top - 1, dd, ddB, usd: held / F.fx[i], sales, curve, late: late || rows.some(r => F.rows[r.s].none), asOf: end};
   }
   const HEAD = 'date,symbol,side,units,price_usd,thb_per_usd';
   const toCSV = list => HEAD + '\n' + order(list).map(t => [t.d, t.s, t.side, t.n, t.p, t.fx].join(',')).join('\n') + '\n';
@@ -65,14 +69,14 @@ const PORT = (() => {
     const a = L.filter(x => x.trim()).map(x => { const [d, s, side, n, p, fx] = x.split(',').map(v => v.trim()); return {d, s, side, n: +n, p: +p, fx: +fx}; });
     return a.every(ok) ? a : null;
   }
-  return {NAMES, ok, bad, calc, toCSV, fromCSV, order, close};
+  return {NAMES, whole, ok, bad, calc, toCSV, fromCSV, order, close};
 })();
 
 // H คือเครื่องมือจาก app.js
 async function portPage(H) {
   const {app, $, esc, nf, pct, dp, thDate, getJSON, store, multiLine, FUND, VIEW, here} = H;
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
-  const F = await getJSON('data/fund_prices.json');
+  const F = PORT.whole(await getJSON('data/fund_prices.json'), []);
   if (!here()) return;
   const what = s => VIEW.name[s] || FUND[s === 'VOO' ? 'SPY' : s] || '', read = () => { const a = store.get('trades', []); return Array.isArray(a) ? a.filter(PORT.ok) : []; };
   const LIMIT = 0.35, ESTATE = 60000, today = () => new Date(Date.now() - 12 * 3600e3).toISOString().slice(0, 10), baht = v => `<span class="${v > 0.5 ? 'up' : v < -0.5 ? 'down' : ''}">${v > 0.5 ? '+' : ''}${nf(v)}</span>`;
@@ -87,7 +91,7 @@ async function portPage(H) {
       <p>จดสิ่งที่ซื้อจริงตามแผนต้นเดือน แล้วดูว่าได้กำไรมากหรือน้อยกว่าเอาเงินเท่ากันไปซื้อ S&amp;P 500 อย่างเดียว</p>
       ${n ? `<div class="figs"><div><b>${nf(R.held)}</b><span>มูลค่าตอนนี้ (บาท)</span></div><div><b>${baht(R.gain)}</b><span>กำไรรวมปันผล ${R.put ? dp(R.gain / R.put) : ''}</span></div><div><b>${baht(R.gainVoo)}</b><span>ถ้าซื้อ VOO อย่างเดียว ${R.put ? dp(R.gainVoo / R.put) : ''}</span></div><div><b>${pct(-R.drop)}</b><span>ต่ำกว่าจุดสูงสุดตอนนี้</span></div></div>
       <p>${Math.abs(diff) < 1 ? 'ตอนนี้เท่ากับซื้อ VOO อย่างเดียว' : `ตอนนี้${diff > 0 ? 'มากกว่า' : 'น้อยกว่า'}ซื้อ VOO อย่างเดียว ${nf(Math.abs(diff))} บาท`} พอร์ตเคยลงจากจุดสูงสุดหนักที่สุด ${pct(-R.dd)} ส่วน VOO ${pct(-R.ddB)} ${R.dd <= -LIMIT ? '<b class="down">เกิน 35% ที่ตั้งใจรับไว้แล้ว</b>' : 'ยังไม่เกิน 35% ที่ตั้งใจรับไว้'}</p>
-      <p class="note">ราคาปิดวันที่ ${esc(thDate(F.asOf))} ค่าเงิน ${nf(F.fx[F.fx.length - 1], 2)} บาทต่อดอลลาร์${R.late ? ' รายการที่ซื้อหลังวันนั้นใช้ราคาที่ซื้อไปก่อนจนกว่าราคาปิดจะมา' : ''}</p>
+      <p class="note">ราคาปิดวันที่ ${esc(thDate(F.asOf))} ค่าเงิน ${nf(F.fx[F.fx.length - 1], 2)} บาทต่อดอลลาร์${R.late ? ' รายการที่ยังไม่มีราคาปิดใช้ราคาที่ซื้อไปก่อน' : ''}</p>
       ${R.curve.length > 1 ? '<div class="sec"><h2>มูลค่าตั้งแต่เริ่มซื้อ</h2><p class="legend"><span><i style="background:var(--gold)"></i>พอร์ตจริง</span><span><i style="background:var(--slate)"></i>ถ้าซื้อ VOO อย่างเดียว</span><span><i style="background:var(--bar)"></i>เงินที่ใส่</span></p><svg class="chart" id="pc" role="img" aria-label="มูลค่าพอร์ตจริงเทียบกับการซื้อ VOO"></svg></div>' : ''}
       <div class="sec"><h2>ถืออะไรอยู่</h2><div class="scroll wraps slim"><table><thead><tr><th>รายการ</th><th>มูลค่า (บาท)</th><th>กำไร</th><th>สัดส่วน</th></tr></thead><tbody>${R.rows.map(r => `<tr><td class="name"><b>${esc(r.s)}</b><br><span class="small muted">${esc(what(r.s))}</span></td><td>${nf(r.value)}<br><span class="small muted">${nf(r.n, 4)} หน่วย</span></td><td>${baht(r.gain)}<br><span class="small">${dp(r.gain / r.cost)}</span></td><td>${pct(r.weight)}</td></tr>`).join('')}</tbody></table></div>
         <p class="note">กำไรในตารางยังไม่รวมปันผล ซึ่งได้มาแล้วประมาณ ${nf(R.cash)} บาทหลังหักภาษีสหรัฐ 15%</p>
@@ -107,7 +111,7 @@ async function portPage(H) {
       <p class="note">การเทียบกับ VOO ใช้เงินบาทเท่ากันในวันเดียวกัน ซื้อที่ราคาปิดของวันนั้น ปันผลทั้งสองฝั่งหักภาษีสหรัฐ 15% แล้วนับเป็นเงินสด ไม่ได้นำไปซื้อเพิ่ม ถ้านำปันผลไปซื้อเพิ่มจริง ระบบจะนับเป็นเงินใหม่</p></div>`;
     msg = '';
     if (n && R.curve.length > 1) multiLine($('#pc'), R.curve.map(x => x[0]), [{name: 'เงินที่ใส่', values: R.curve.map(x => x[3]), color: 'var(--bar)'}, {name: 'ถ้าซื้อ VOO', values: R.curve.map(x => x[2]), color: 'var(--slate)'}, {name: 'พอร์ตจริง', values: R.curve.map(x => x[1]), color: 'var(--gold)', w: 3}], 'บาท');
-    const fill = () => { const i = near($('#pd').value); if (i < 0) return; if (!$('#px').dataset.own) $('#px').value = F.fx[i].toFixed(2); app.querySelectorAll('[data-p]').forEach(x => { if (!x.dataset.own) x.value = PORT.close(F, x.dataset.p, i).toFixed(2); }); };
+    const fill = () => { const i = near($('#pd').value); if (i < 0) return; if (!$('#px').dataset.own) $('#px').value = F.fx[i].toFixed(2); app.querySelectorAll('[data-p]').forEach(x => { if (!x.dataset.own) x.value = F.rows[x.dataset.p].none ? '' : PORT.close(F, x.dataset.p, i).toFixed(2); }); };
     app.querySelectorAll('[data-p],#px').forEach(x => x.addEventListener('input', () => { x.dataset.own = 1; }));
     $('#pd').addEventListener('change', fill); fill();
     $('#pf').addEventListener('submit', e => {
