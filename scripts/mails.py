@@ -26,7 +26,7 @@ FOOT = "สร้างอัตโนมัติจากกฎที่ตั
 INDEX = {"th": [("^GSPC", "S&P 500"), ("^IXIC", "Nasdaq")], "us": [("ES=F", "S&P 500 ล่วงหน้า"), ("NQ=F", "Nasdaq 100 ล่วงหน้า")]}
 ALWAYS = ["brent", "gold", "usdthb"]
 # ปัจจัยที่ใส่ในฉบับตลาดสหรัฐ และของในแผนที่ผูกกับเรื่องนั้นโดยตรง
-US_LINK = {"fed_rate": "", "gold": "GLD UGL", "ai_chip": "QQQ QLD", "us_power": "GEV BE", "brent": "", "copper": "", "us_tariff": "", "geopolitics": ""}
+US_LINK = {"fed_rate": "", "gold": "GLD", "ai_chip": "QQQ QLD", "us_power": "GEV BE", "brent": "VIST", "copper": "", "us_tariff": "", "geopolitics": ""}
 HOLD = ["VOO", "SCHD", "QQQ", "GLD", *buy_mail.VIEW]        # ตัวที่ยังไม่มีใน fund_prices.json จะข้ามไป
 
 date = dt.date.fromisoformat

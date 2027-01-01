@@ -17,10 +17,10 @@ for y, want in {2027: "01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 11-25 12-
 assert str(B.next_day(D("2027-01-05"))) == "2027-02-01" and str(B.next_day(D("2027-01-31"))) == "2027-02-01" and str(B.next_day(D("2027-12-31"))) == "2028-01-03"
 k, st, head, rows, paras = B.plan(D("2027-01-04"), new, {})
 assert k == "2027-01-04" and st == "sent" and "30,000" in head and "21:30" in paras[0] and "22:30" in paras[0]
-assert [r[:2] for r in rows][:2] == [("VOO", "11,600 บาท"), ("SCHD", "5,000 บาท")] and ("GEV", "2,000 บาท") in [r[:2] for r in rows] and not {"TLT", "TMF"} & {r[0] for r in rows}
+assert [r[:2] for r in rows][:2] == [("VOO", "11,900 บาท"), ("SCHD", "5,100 บาท")] and ("GEV", "2,000 บาท") in [r[:2] for r in rows] and not {"TLT", "TMF", "UGL"} & {r[0] for r in rows}
 # ข้อมูลจริงสิ้นปี 2026 ต้องได้ยอดเดียวกับหน้าเว็บ
 real = [("SPY", .5), ("TLT", .157615), ("TMF", .101947), ("GLD", .068712), ("UGL", .066665), ("QQQ", .053325), ("QLD", .051736)]
-assert B.orders([{"symbol": s, "weight": v} for s, v in real], "2027-01-04")[1] == {"SPY": 11500, "SCHD": 4900, "GLD": 1600, "UGL": 1500, "QQQ": 1800, "QLD": 1700, "GEV": 2000, "BE": 1000, "MRK": 1000, "AZN": 500, "RVMD": 500, "RTX": 1000, "MP": 700, "USAR": 300}
+assert B.orders([{"symbol": s, "weight": v} for s, v in real], "2027-01-04")[1] == {"SPY": 11900, "SCHD": 5100, "GLD": 1500, "QQQ": 1800, "QLD": 1700, "GEV": 2000, "BE": 1000, "VIST": 1000, "MRK": 1000, "AZN": 500, "RVMD": 500, "RTX": 1000, "MP": 700, "USAR": 300}
 assert B.plan(D("2027-01-04"), new, {k: "sent"}) is None and B.plan(D("2027-01-20"), new, {}) is None and B.plan(D("2027-01-02"), new, {}) is None
 k, st, head, rows, paras = B.plan(D("2027-01-04"), old, {})
 assert st == "warned" and "อย่าเพิ่ง" in head and not rows
@@ -29,6 +29,6 @@ later = {"preview": {"date": "2027-01-04", "mix": mix}, "rounds": [{"signal": "2
 assert B.plan(D("2027-01-05"), later, {k: "warned"})[:2] == ("2027-01-04", "sent")
 assert B.plan(D("2027-01-05"), {**later, "rounds": []}, {k: "warned"})[1] == "warned"
 assert "20:30" in B.plan(D("2027-06-01"), {"preview": {"date": "2027-05-28", "mix": mix}}, {})[4][0]
-w, o = B.orders(mix, "2028-01-03"); assert "GEV" not in o and "SCHD" not in o and "MRK" not in o and o["SPY"] == 21600 and o["GLD"] == 2000 and "TLT" not in o and sum(o.values()) == 30000
+w, o = B.orders(mix, "2028-01-03"); assert "GEV" not in o and "SCHD" not in o and "MRK" not in o and o["SPY"] == 23700 and o["GLD"] == 1500 and "UGL" not in o and "TLT" not in o and sum(o.values()) == 30000
 w, o = B.orders(mix, "2027-01-04"); assert sum(o.values()) == 30000 and "TMF" not in o and "TLT" not in o and all(v % 100 == 0 for v in o.values())
 print("ok")
