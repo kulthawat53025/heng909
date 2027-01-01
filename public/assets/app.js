@@ -969,12 +969,12 @@ async function newsPage() {
     <p>รวมข่าวไทยและอังกฤษจากหลายแหล่ง แล้วจับคู่กับปัจจัยและหุ้นใน SET100 ให้อัตโนมัติ อัปเดตล่าสุด ${esc(ago(n.updatedAt))}</p>
     ${n.moves.length ? `<div class="sec"><h2>ราคาปัจจัยเทียบวันก่อน</h2><div class="moves">${n.moves.filter(m => F[m.id]).map(m => `<a href="${factorHref(F[m.id], m.pct >= 0)}"><span>${esc(F[m.id].name_th)}</span><b>${x2(m.price)}</b><span class="${sgn(m.pct)}">${m.pct > 0 ? '+' : ''}${nf(m.pct, 1)}%</span>${m.alert ? '<span class="unsure">ขยับแรงผิดปกติ</span>' : ''}</a>`).join('')}</div></div>` : ''}
     <div class="sec"><h2>ข่าว</h2>
-      <p class="field"><label for="nf" class="small muted">แสดง</label><select id="nf"><option value="dir">ข่าวที่บอกทิศทางชัด</option><option value="">ข่าวทั้งหมด</option><option value="co">ข่าวที่พูดถึงบริษัทโดยตรง</option>${used.map(f => `<option value="${esc(f.id)}">${esc(f.name_th)}</option>`).join('')}</select></p>
+      <p class="field"><label for="nf" class="small muted">แสดง</label><select id="nf"><option value="dir">ข่าวที่บอกทิศทางชัด</option><option value="">ข่าวของวันทั้งหมด</option><option value="co">ข่าวที่พูดถึงบริษัทโดยตรง</option>${used.map(f => `<option value="${esc(f.id)}">${esc(f.name_th)}</option>`).join('')}<option value="wide">ภาพรวมย้อนหลังและคาดการณ์</option></select></p>
       <div id="nbox"></div>
-      <p class="note">ระบบอ่านจากพาดหัวข่าวเท่านั้น จึงอาจตีความผิดได้ รายชื่อหุ้นนับเฉพาะคู่ที่มั่นใจ และตัดคู่ที่ราคาจริงเคยขยับสวนทางออก หุ้นที่ราคาจริงเคยขยับตามอยู่หน้าสุด นี่เป็นการจับคู่อัตโนมัติ ไม่ใช่คำแนะนำการลงทุน</p>
+      <p class="note">หน้านี้แสดงเฉพาะเรื่องที่เกิดในวันนั้น ข่าวที่สรุปทั้งปี ไตรมาส หรือคาดการณ์ข้างหน้าแยกไว้ในตัวเลือกสุดท้ายและไม่ใช้บอกทิศทาง ระบบอ่านจากพาดหัวเป็นหลัก และอ่านต้นเรื่องเมื่อสำนักข่าวส่งมาให้ จึงอาจตีความผิดได้ รายชื่อหุ้นนับเฉพาะคู่ที่มั่นใจ และตัดคู่ที่ราคาจริงเคยขยับสวนทางออก หุ้นที่ราคาจริงเคยขยับตามอยู่หน้าสุด นี่เป็นการจับคู่อัตโนมัติ ไม่ใช่คำแนะนำการลงทุน</p>
     </div></div>`;
   let max = 30; const sel = $('#nf');
-  const draw = () => { const v = sel.value, a = n.stories.filter(s => !v || (v === 'dir' ? known(s).some(x => x.dir) : v === 'co' ? s.stocks.length : s.factors.some(x => x.id === v)));
+  const draw = () => { const v = sel.value, wide = s => s.scope === 'past' || s.scope === 'outlook', a = n.stories.filter(s => wide(s) === (v === 'wide')).filter(s => !v || v === 'wide' || (v === 'dir' ? known(s).some(x => x.dir) : v === 'co' ? s.stocks.length : s.factors.some(x => x.id === v)));
     $('#nbox').innerHTML = a.length ? `<ul class="watch news">${a.slice(0, max).map(story).join('')}</ul>${a.length > max ? `<button id="more">ดูเพิ่มอีก ${Math.min(30, a.length - max)} ข่าว</button>` : ''}` : '<p class="muted">ยังไม่มีข่าวในกลุ่มนี้</p>';
     $('#more')?.addEventListener('click', () => { max += 30; draw(); }); };
   sel.addEventListener('change', () => { max = 30; draw(); }); draw();
