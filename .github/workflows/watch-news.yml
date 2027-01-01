@@ -1,11 +1,17 @@
 name: Watch news
 
-# ดึงข่าวทุกชั่วโมง 07:17 ถึง 22:17 น. เวลาไทย จับคู่กับปัจจัยและหุ้น แล้วส่งอีเมลแจ้งเตือน
-# รอบแรกหลัง 08:00 น. ของวันจะส่งสรุปเช้าด้วย GitHub อาจเริ่มช้ากว่าเวลาที่ตั้งได้หลายนาที
+# ดึงข่าวทุกชั่วโมง 07:17 ถึง 22:17 น. เวลาไทย จับคู่กับปัจจัยและหุ้น
+# อีเมลส่งวันละไม่เกินสองฉบับ ในรอบแรกที่เหลือไม่เกินสองชั่วโมงก่อนตลาดไทยและตลาดสหรัฐเปิด GitHub อาจเริ่มช้ากว่าเวลาที่ตั้งได้หลายนาที
 on:
   schedule:
     - cron: "17 0-15 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "ส่งอีเมลตัวอย่างทันที"
+        type: choice
+        options: ["ไม่ส่ง", "th", "us"]
+        default: "ไม่ส่ง"
 
 permissions:
   contents: write
@@ -42,11 +48,19 @@ jobs:
       - name: Watch news
         run: python scripts/watch_news.py
 
-      - name: Buy day email
-        continue-on-error: true   # ส่งเดือนละครั้งในวันซื้อ พลาดรอบนี้ชั่วโมงหน้าลองใหม่
-        run: python scripts/buy_mail.py
+      - name: Emails
+        if: ${{ !cancelled() }}   # ดึงข่าวไม่ได้ก็ยังต้องส่งยอดซื้อในวันซื้อ
+        continue-on-error: true   # พลาดรอบนี้ ชั่วโมงหน้าลองใหม่ถ้าตลาดยังไม่เปิด
+        run: python scripts/mails.py
+
+      - name: Sample email
+        if: ${{ inputs.sample == 'th' || inputs.sample == 'us' }}
+        env:
+          SAMPLE: ${{ inputs.sample }}
+        run: python scripts/mails.py --test "$SAMPLE"
 
       - name: Commit if changed
+        if: ${{ !cancelled() }}   # ต้องจดว่าส่งอีเมลแล้วเสมอ ไม่งั้นจะส่งซ้ำ
         # คำนำหน้า [CF-Pages-Skip] บอก Cloudflare Pages ไม่ต้อง build เพราะแผนฟรีได้ 500 ครั้งต่อเดือน เว็บอ่านไฟล์นี้จาก GitHub โดยตรง
         run: |
-          bash scripts/push_data.sh "[CF-Pages-Skip] news: $(date -u +%Y-%m-%dT%H:%MZ)" public/data/news.json data/news_seen.json data/buy_mail.json
+          bash scripts/push_data.sh "[CF-Pages-Skip] news: $(date -u +%Y-%m-%dT%H:%MZ)" public/data/news.json data/news_seen.json data/buy_mail.json data/mails.json

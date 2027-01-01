@@ -29,8 +29,7 @@
  "alert": {
   "min_sources": 3,
   "min_strength": "medium",
-  "cooldown_hours": 12,
-  "max_events": 8
+  "cooldown_hours": 12
  },
  "need_hun_prefix": ["AMATA", "AP", "AURA", "BA", "BCH", "BEM", "BH", "BTS", "CHG", "CK", "CRC", "DELTA", "EA", "GLOBAL", "GST", "GULF", "HANA", "ICHI", "JMT", "KCE", "LH", "M", "MEGA", "MINT", "OR", "PRM", "PSL", "RCL", "SCC", "SIRI", "STA", "THAI", "TOP", "TRUE", "TU"],
  "aliases": {
