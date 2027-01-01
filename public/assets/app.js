@@ -301,7 +301,7 @@ function marketMap(svg, groups, tall) {   // tall คือความสูง
     }
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
   };
-  hoverTips(svg); svg.addEventListener('redraw', draw);
+  hoverTips(svg);
   const ro = new ResizeObserver(draw); ro.observe(svg); observers.push(ro);
 }
 
@@ -311,101 +311,65 @@ function sectorGroups() {
   LIST.forEach(c => { (g[c.sector] ||= {name: c.sector, th: c.sector_th, items: []}).items.push({...c, ...(SUM[c.symbol] || {})}); });
   return Object.values(g).map(s => ({...s, mcap: s.items.reduce((a, c) => a + (c.marketCap || 0), 0)})).sort((a, b) => b.mcap - a.mcap);
 }
-// หกคอลัมน์แรกคือตัวเลขที่ใช้ตัดสินใจ คอลัมน์ x เป็นส่วนประกอบ ซ่อนไว้จนกว่าจะกดดู
-const COLS = [
-  ['ราคา (บาท)', c => x2(c.price)], ['ราคาที่ควรเป็น', c => fairCell(c.symbol)], ['ปันผล 12 เดือน', c => pct(c.dividendYield)], ['กำไรโต', c => dp(c.profitGrowth)], ['ROE', c => pct(c.roe)], ['P/E', c => x2(c.pe)],
-  ['P/BV', c => x2(c.pb), 1], ['มูลค่าตลาด (ลบ.)', c => mil(c.marketCap), 1], ['รายได้ปีล่าสุด (ลบ.)', c => mil(c.revenue) + cur(c), 1], ['รายได้โต', c => dp(c.revenueGrowth), 1], ['กำไรสุทธิ (ลบ.)', c => mil(c.netIncome) + cur(c), 1], ['อัตรากำไรสุทธิ', c => pct(c.netMargin), 1]];
-const cur = c => c.fcur && c.fcur !== 'THB' ? ` <span class="small muted">${esc(c.fcur)}</span>` : '';
-const colsText = () => store.get('cols', false) ? 'ดูเฉพาะตัวเลขหลัก' : 'ดูทุกคอลัมน์';
-document.addEventListener('click', e => { if (!e.target.closest?.('[data-cols]')) return; const v = !store.get('cols', false); store.set('cols', v); document.querySelectorAll('.ctab').forEach(t => t.classList.toggle('all', v)); document.querySelectorAll('[data-cols]').forEach(b => { b.textContent = colsText(); }); });
-function companyTable(items, sortKey, max = 1e9) {
-  const it = [...items].sort((a, b) => (b[sortKey] ?? -1e18) - (a[sortKey] ?? -1e18)).slice(0, max), x = c => c[2] ? ' class="x"' : '';
-  return `<div class="scroll"><table class="ctab${store.get('cols', false) ? ' all' : ''}"><thead><tr><th>หุ้น</th>${COLS.map(c => `<th${x(c)}>${c[0]}</th>`).join('')}</tr></thead><tbody>${it.map(c => `<tr><td class="name"><a href="#${esc(c.symbol)}">${esc(c.symbol)}</a><br><span class="small muted">${esc(c.name_th || c.name_en || '')}</span></td>${COLS.map(k => `<td${x(k)}>${k[1](c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="more"><button type="button" data-cols>${colsText()}</button></p>`;
+function companyTable(items, sortKey) {
+  const it = [...items].sort((a, b) => (b[sortKey] ?? -1e18) - (a[sortKey] ?? -1e18));
+  return `<div class="scroll"><table><thead><tr><th>หุ้น</th><th>ราคาปิด</th><th>ราคาที่ควรเป็น</th><th>มูลค่าตลาด (ลบ.)</th><th>P/E</th><th>P/BV</th><th>ปันผล 12 เดือน</th><th>รายได้ปีล่าสุด (ลบ.)</th><th>รายได้โต</th><th>กำไรสุทธิ (ลบ.)</th><th>กำไรโต</th><th>อัตรากำไรสุทธิ</th><th>ROE</th></tr></thead><tbody>${it.map(c => `<tr><td class="name"><a href="#${esc(c.symbol)}">${esc(c.symbol)}</a><br><span class="small muted">${esc(c.name_th || c.name_en || '')}</span></td><td>${x2(c.price)}</td><td>${fairCell(c.symbol)}</td><td>${mil(c.marketCap)}</td><td>${x2(c.pe)}</td><td>${x2(c.pb)}</td><td>${pct(c.dividendYield)}</td><td>${mil(c.revenue)}${c.fcur && c.fcur !== 'THB' ? ' <span class="small muted">' + esc(c.fcur) + '</span>' : ''}</td><td class="${sgn(c.revenueGrowth)}">${pct(c.revenueGrowth)}</td><td>${mil(c.netIncome)}${c.fcur && c.fcur !== 'THB' ? ' <span class="small muted">' + esc(c.fcur) + '</span>' : ''}</td><td class="${sgn(c.profitGrowth)}">${pct(c.profitGrowth)}</td><td>${pct(c.netMargin)}</td><td>${pct(c.roe)}</td></tr>`).join('')}</tbody></table></div>`;
 }
-// เรียงตามสิ่งที่ต้องใช้ตัดสินใจ: รอบซื้อถัดไป เงินและหุ้นของเรา หุ้นที่น่าดู แล้วค่อยเป็นภาพตลาด
 function home() {
-  const groups = sectorGroups(), rows = groups.flatMap(g => g.items), D = FAIR.dividend;
-  rows.forEach(c => { c.gap = (FAIR.rows[c.symbol] || {}).gap; c.day = chg(c.symbol); });
+  const groups = sectorGroups();
+  const rows = LIST.map(c => ({...c, ...(SUM[c.symbol] || {})}));
+  groups.forEach(g => g.items.forEach(c => { c.gap = (FAIR.rows[c.symbol] || {}).gap; c.day = chg(c.symbol); }));
+  const total = rows.reduce((a, c) => a + (c.marketCap || 0), 0);
+  const payers = rows.filter(c => (c.dividendYield || 0) > 0).length;
+  const topYield = [...rows].filter(c => isNum(c.dividendYield)).sort((a, b) => b.dividendYield - a.dividendYield).slice(0, 10);
   app.innerHTML = `<div class="wrap">
   <h1>ภาพรวมวันนี้<span class="full" id="hwhen"></span></h1>
   <div class="grid">
-    <section class="sec board g12 next" id="hplan"><p class="loading">กำลังโหลดแผนซื้อ</p></section>
-    <section class="sec g4" id="hport"></section>
-    <section class="sec g8" id="hfav"></section>
-    ${D ? `<section class="sec g7"><h2><a href="#dividend">หุ้นปันผลที่ผ่านเกณฑ์</a></h2><p class="small muted">ราคาต่ำกว่าที่ควรเป็น จ่ายปันผลครบห้าปี และงบไม่มีสัญญาณร้ายแรง</p>
-      <div class="scroll"><table class="mini"><thead><tr><th>หุ้น</th><th>ราคา <i>(บาท)</i></th><th>ราคาที่ควรเป็น</th><th>ปันผล <i>12 เดือน</i></th></tr></thead><tbody>${D.next.slice(0, 5).map(z => `<tr><td><a href="#${esc(z.symbol)}">${esc(z.symbol)}</a></td><td>${x2(z.price)}</td><td>${fairCell(z.symbol)}</td><td>${pct(z.yield)}</td></tr>`).join('')}</tbody></table></div>
-      <p class="note"><a href="#dividend">ดูวิธีคัดและผลทดสอบ</a></p></section>` : ''}
-    <section class="sec ${D ? 'g5' : 'g12'}" id="hnews"><h2>ข่าวที่กระทบหุ้น</h2><p class="loading">กำลังโหลด</p></section>
-    <section class="sec g12" id="hmkt" hidden><div class="split"><h2>ตลาดวันนี้</h2><p class="idx" id="hidx"></p></div>
-      <svg class="chart map" id="hmap" role="img"></svg>
-      <div class="split under"><p class="note">ช่องใหญ่คือบริษัทใหญ่ สีบอกว่าราคาขึ้นหรือลงจากวันก่อนแค่ไหน กดที่ช่องเพื่อเปิดหน้าหุ้น</p><p class="scale" aria-hidden="true"><span>−3%</span><i></i><span>+3%</span></p></div>
-      <details id="hmore"><summary>ดัชนีระหว่างวัน หุ้นที่ขึ้นลงมากที่สุด และรายหมวด</summary><div class="grid">
-        <div class="g12" id="hset"></div><div class="g6" id="hup"></div><div class="g6" id="hdn"></div><div class="g12" id="hsec"></div></div></details></section>
+    <section class="sec board g12" id="hset"></section>
+    <section class="sec g12" id="hmap"></section>
+    <section class="sec g4" id="hfav"></section>
+    <section class="sec g4" id="hup"></section>
+    <section class="sec g4" id="hdn"></section>
+    <section class="sec g5" id="hplan"><h2>แผนซื้อต้นเดือน</h2><p class="loading">กำลังโหลด</p></section>
+    <section class="sec g7"><h2>ทั้ง 100 บริษัท</h2>
+      <div class="key"><span class="small">มูลค่าตลาดรวม</span><b>${esc(nf(total / 1e12, 2))} ล้านล้านบาท</b></div>
+      <div class="figs"><div><b>${x2(median(rows.map(r => r.pe)))}</b><span>P/E มัธยฐาน</span></div><div><b>${pct(median(rows.map(r => r.dividendYield)))}</b><span>ปันผลมัธยฐาน</span></div><div><b>${payers}</b><span>บริษัทที่จ่ายปันผลใน 12 เดือน</span></div></div></section>
+    <section class="sec g7" id="hnews"><h2>ข่าวที่กระทบหุ้น</h2><p class="loading">กำลังโหลด</p></section>
+    <section class="sec g5" id="hsec"></section>
+    <section class="sec g12"><h2>ปันผลสูงสุด 10 อันดับ</h2><p class="small muted">เงินปันผลที่จ่ายใน 12 เดือน หารด้วยราคาล่าสุด</p>
+      ${rowsHTML(topYield.map(c => ({label: c.symbol + ' · ' + c.sector_th, v: c.dividendYield, href: c.symbol})), v => pct(v), 0)}
+      <p class="note">ปันผลสูงอาจมาจากปันผลพิเศษครั้งเดียว หรือราคาหุ้นที่ลดลงมาก เปิดหน้าบริษัทเพื่อดูประวัติการจ่ายก่อนสรุป</p></section>
   </div>
-  <div class="sec" id="all"><h2>หาหุ้นใน SET100</h2>
-    <div class="pick"><label><span>หมวด</span><select id="hcat"><option value="">ทุกหมวด ${rows.length} ตัว</option>${groups.map(g => `<option value="${slug(g.name)}">${esc(g.th)} ${g.items.length}</option>`).join('')}</select></label>
-    <label><span>เรียงตาม</span><select id="sort"><option value="marketCap">บริษัทใหญ่ก่อน</option><option value="gap">ถูกกว่าราคาที่ควรเป็น</option><option value="dividendYield">อัตราปันผล</option><option value="profitGrowth">กำไรโต</option><option value="roe">ROE</option><option value="netMargin">อัตรากำไรสุทธิ</option><option value="revenueGrowth">รายได้โต</option><option value="day">ราคาขึ้นวันนี้</option></select></label></div>
-    <div id="secs"></div>
-    <p class="note">ราคาที่ควรเป็นคำนวณจากมูลค่าทางบัญชีและกำไร ตัวเลขสีเขียวแปลว่าวันนี้ถูกกว่าที่สูตรบอก เป็นค่าประมาณ ไม่ใช่ราคาเป้าหมาย <a href="#dividend-how">ดูวิธีคิดและผลทดสอบ</a> ค่ากลางของทั้ง ${rows.length} บริษัทคือ P/E ${x2(median(rows.map(c => c.pe)))} เท่า และปันผล ${pct(median(rows.map(c => c.dividendYield)))}</p>
+  <div class="sec"><h2>รายชื่อตามหมวด</h2>
+    <div class="chips">${groups.map(g => `<a href="#${slug(g.name)}">${esc(g.th)} ${g.items.length}</a>`).join('')}</div>
+    <p class="field"><label for="sort" class="small muted">เรียงตาม</label><select id="sort"><option value="marketCap">มูลค่าตลาด</option><option value="day">ราคาขึ้นวันนี้</option><option value="gap">ถูกกว่าราคาที่ควรเป็น</option><option value="dividendYield">อัตราปันผล</option><option value="roe">ROE</option><option value="netMargin">อัตรากำไรสุทธิ</option><option value="revenueGrowth">รายได้โต</option><option value="profitGrowth">กำไรโต</option></select></p>
+    <p class="small muted">ราคาที่ควรเป็นคำนวณจากมูลค่าทางบัญชีและกำไร ตัวเลขสีเขียวแปลว่าวันนี้ถูกกว่าที่สูตรบอก เป็นค่าประมาณ ไม่ใช่ราคาเป้าหมาย <a href="#dividend-how">ดูวิธีคิดและผลทดสอบ</a></p><div id="secs"></div>
   </div></div>`;
   const live = () => {
     if (!$('#hset')) return;
     const c = LIST.map(x => [x.symbol, chg(x.symbol)]).filter(x => isNum(x[1])).sort((a, b) => b[1] - a[1]), I = DAY.rows.SET, up = c.filter(x => x[1] > 0).length, dn = c.filter(x => x[1] < 0).length;
-    $('#hwhen').textContent = DAY.date ? `ราคาวันที่ ${dayWhen()}` : 'ยังไม่มีราคาในวัน';
+    $('#hwhen').textContent = DAY.date ? `ราคาวันที่ ${dayWhen()} อัปเดตทุกชั่วโมงช่วงตลาดเปิด` : 'ยังไม่มีราคาในวัน';
+    $('#hset').innerHTML = I ? `<div class="lead"><div class="key"><span class="small">ดัชนี SET</span><b>${nf(I.close, 2)}</b><span class="move"><span class="pill">${dp(chg('SET'), 2)}</span> ${I.close >= I.prev ? '+' : ''}${nf(I.close - I.prev, 2)} จุด</span></div>
+      <div class="ud"><div class="udbar" aria-hidden="true"><i class="u" style="flex-grow:${up}"></i><i style="flex-grow:${c.length - up - dn}"></i><i class="d" style="flex-grow:${dn}"></i></div><p><span><b class="up">${up}</b> ขึ้น</span><span><b>${c.length - up - dn}</b> เท่าเดิม</span><span><b class="down">${dn}</b> ลง</span></p><p class="note">จำนวนหุ้นขึ้นลงนับเฉพาะ SET100</p></div></div>
+      <div><svg class="chart" id="chSet" role="img" aria-label="ดัชนี SET ระหว่างวัน"></svg><p class="note">แท่งละ 15 นาที เขียวคือปิดสูงกว่าเปิด แดงคือปิดต่ำกว่าเปิด เส้นประคือระดับปิดวันก่อน</p></div>` : '<h2>ดัชนี SET</h2><p class="muted">ยังไม่มีราคาในวันของรอบล่าสุด</p>';
+    if (I) dayChart($('#chSet'), I);
+    $('#hmap').hidden = !c.length;
+    if (c.length) { $('#hmap').innerHTML = `<div class="split"><h2>แผนที่ตลาดวันนี้</h2><p class="scale" aria-hidden="true"><span>−3%</span><i></i><span>+3%</span></p></div><svg class="chart map" role="img" aria-label="แผนที่หุ้น SET100 หุ้นขึ้น ${up} ตัว ลง ${dn} ตัว รายละเอียดทุกตัวอยู่ในตารางด้านล่าง"></svg><p class="note">ช่องใหญ่คือบริษัทใหญ่ สีบอกว่าราคาขึ้นหรือลงจากวันก่อนแค่ไหน กดที่ช่องเพื่อเปิดหน้าหุ้น</p>`; marketMap($('#hmap svg'), groups); }
+    $('#hup').innerHTML = `<h2>ขึ้นมากที่สุด</h2>${tickers(c.filter(x => x[1] > 0).slice(0, 5).map(x => x[0]))}`;
+    $('#hdn').innerHTML = `<h2>ลงมากที่สุด</h2>${tickers(c.filter(x => x[1] < 0).slice(-5).reverse().map(x => x[0]))}`;
+    $('#hsec').innerHTML = `<h2>หมวดไหนขึ้นหรือลง</h2><p class="small muted">ค่ากลางของหุ้นในหมวดเทียบวันก่อน ตัวเลขท้ายคือมูลค่าตลาด (ล้านล้านบาท)</p><ul class="secs">${groups.map(g => { const m = median(g.items.map(x => chg(x.symbol))); return [m ?? -9, `<li><a href="#${slug(g.name)}">${esc(g.th)}</a>${dp(m)}<span class="muted">${nf(g.mcap / 1e12, 2)}</span></li>`]; }).sort((a, b) => b[0] - a[0]).map(x => x[1]).join('')}</ul>`;
     favs();
-    if (!($('#hmkt').hidden = !c.length)) {
-      $('#hidx').innerHTML = `${I ? `<span>ดัชนี SET <b>${nf(I.close, 2)}</b> ${dp(chg('SET'), 2)}</span>` : ''}<span><b class="up">${up}</b> ขึ้น</span><span><b>${c.length - up - dn}</b> เท่าเดิม</span><span><b class="down">${dn}</b> ลง</span>`;
-      $('#hmap').setAttribute('aria-label', `แผนที่หุ้น SET100 ขึ้น ${up} ตัว ลง ${dn} ตัว รายละเอียดทุกตัวอยู่ในตารางด้านล่าง`);
-      $('#hset').innerHTML = I ? `<h3>ดัชนี SET ระหว่างวัน</h3><svg class="chart" id="chSet" role="img" aria-label="ดัชนี SET ระหว่างวัน"></svg><p class="note">แท่งละ 15 นาที เขียวคือปิดสูงกว่าเปิด แดงคือปิดต่ำกว่าเปิด เส้นประคือระดับปิดวันก่อน</p>` : '';
-      $('#hup').innerHTML = `<h3>ขึ้นมากที่สุด</h3>${tickers(c.filter(x => x[1] > 0).slice(0, 5).map(x => x[0]))}`;
-      $('#hdn').innerHTML = `<h3>ลงมากที่สุด</h3>${tickers(c.filter(x => x[1] < 0).slice(-5).reverse().map(x => x[0]))}`;
-      $('#hsec').innerHTML = `<h3>หมวดไหนขึ้นหรือลง</h3><p class="small muted">ค่ากลางของหุ้นในหมวดเทียบวันก่อน ตัวเลขท้ายคือมูลค่าตลาด (ล้านล้านบาท)</p><ul class="secs two">${groups.map(g => { const m = median(g.items.map(x => chg(x.symbol))); return [m ?? -9, `<li><a href="#${slug(g.name)}">${esc(g.th)}</a>${dp(m)}<span class="muted">${nf(g.mcap / 1e12, 2)}</span></li>`]; }).sort((a, b) => b[0] - a[0]).map(x => x[1]).join('')}</ul>`;
-      if (!live.map) { live.map = 1; marketMap($('#hmap'), groups); } else $('#hmap').dispatchEvent(new Event('redraw'));
-      if (I) dayChart($('#chSet'), I);
-    }
   };
-  const favs = () => {
-    const el = $('#hfav'); if (!el) return;
-    const own = FAV.length > 0, a = own ? FAV.slice(0, 6) : [...rows].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 4).map(c => c.symbol);
-    el.innerHTML = `<h2><a href="#watch">หุ้นที่ติดตาม</a></h2>${own ? '' : '<p>กดดาวข้างชื่อหุ้นตัวไหนก็ได้ หุ้นนั้นจะมาอยู่ตรงนี้ ระหว่างนี้แสดงหุ้นใหญ่สุดให้ดูก่อน</p>'}<div class="scroll"><table class="mini"><thead><tr><th>หุ้น</th><th>ราคา <i>(บาท)</i></th><th>ราคาที่ควรเป็น</th><th>ปันผล <i>12 เดือน</i></th></tr></thead><tbody>${a.map(s => { const c = SUM[s] || {}; return `<tr><td><a href="#${esc(s)}">${esc(s)}</a></td><td>${x2((DAY.rows[s] || {}).close ?? c.price)}</td><td>${fairCell(s)}</td><td>${pct(c.dividendYield)}</td></tr>`; }).join('')}</tbody></table></div>${FAV.length > 6 ? `<p class="note"><a href="#watch">ดูทั้งหมด ${FAV.length} ตัว</a></p>` : ''}`;
-  };
+  const favs = () => { if ($('#hfav')) $('#hfav').innerHTML = `<h2><a href="#watch">หุ้นที่ติดตาม</a></h2>${FAV.length ? tickers(FAV.slice(0, 7)) + (FAV.length > 7 ? `<p class="note"><a href="#watch">ดูทั้งหมด ${FAV.length} ตัว</a></p>` : '') : `<p>กดดาวข้างชื่อหุ้นตัวไหนก็ได้ หุ้นนั้นจะมาอยู่ตรงนี้</p><p class="small muted">หรือเริ่มจากหุ้นใหญ่สุดในตลาด</p>${tickers([...rows].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 4).map(c => c.symbol))}`}`; };
   live(); on('day', live); on('fav', favs);
-  getJSON('data/us.json').then(A => { const el = $('#hplan'); if (el) el.innerHTML = nextBuy(mixPlan(A)); }).catch(() => $('#hplan')?.remove());
-  portCard();
-  loadNews().then(n => { const el = $('#hnews'), a = n.stories.filter(s => s.factors.some(x => x.dir) || s.stocks.length).slice(0, 4); if (el) el.innerHTML = `<h2><a href="#news">ข่าวที่กระทบหุ้น</a></h2><ul class="heads">${a.map(s => `<li><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="small muted">${esc(s.source)} ${esc(ago(s.time))}</span></li>`).join('')}</ul>`; }).catch(() => $('#hnews')?.remove());
-  const sel = $('#sort'), cat = $('#hcat'); let all = false;
+  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = M.stale ? `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p><b class="down">ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))}</b> อย่าเพิ่งซื้อตามตัวเลขเดิม</p>` : `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ครึ่งหนึ่งเป็น S&amp;P 500${inView(M.day) ? ' กับหุ้น GEV และ BE' : ''} อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
+  loadNews().then(n => { const el = $('#hnews'), a = n.stories.filter(s => s.factors.some(x => x.dir) || s.stocks.length).slice(0, 5); if (el) el.innerHTML = `<h2><a href="#news">ข่าวที่กระทบหุ้น</a></h2><ul class="heads">${a.map(s => `<li><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="small muted">${esc(s.source)} ${esc(ago(s.time))}</span></li>`).join('')}</ul>`; }).catch(() => $('#hnews')?.remove());
+  const sel = $('#sort');
   try { sel.value = localStorage.getItem('sort') || 'marketCap'; } catch (e) {}
-  const draw = () => {
-    const g = groups.find(x => slug(x.name) === cat.value), a = g ? g.items : rows, n = all ? a.length : 12;
-    $('#secs').innerHTML = companyTable(a, sel.value, n);
-    $('#secs .more').insertAdjacentHTML('afterbegin', `${a.length > n ? `<button type="button" class="main" id="hall">ดูครบ ${a.length} ตัว</button> ` : ''}${g ? `<a class="tab" href="#${cat.value}">เปิดหน้าหมวด</a> ` : ''}`);
-    $('#hall')?.addEventListener('click', () => { all = true; draw(); });
-  };
+  const draw = () => { $('#secs').innerHTML = groups.map(g => `<h3 id="h-${slug(g.name)}"><a href="#${slug(g.name)}">${esc(g.th)}</a> <span class="muted small">${esc(g.name)} · ${g.items.length} บริษัท · ${nf(g.mcap / 1e9, 0)} พันล้านบาท</span></h3>${companyTable(g.items, sel.value)}`).join(''); };
   sel.addEventListener('change', () => { try { localStorage.setItem('sort', sel.value); } catch (e) {} draw(); });
-  cat.addEventListener('change', () => { all = false; draw(); });
   draw();
   document.title = 'SET100 ภาพรวมวันนี้';
-}
-// รอบซื้อถัดไปบนหน้าแรก ใช้เงินและมูลค่าที่ถือซึ่งกรอกไว้ในหน้าแผนซื้อ ยอดจึงตรงกันเสมอ
-function nextBuy(M) {
-  const link = t => `<p class="acts"><a class="btn" href="#plan">${t}</a></p>`;
-  if (M.stale) return `<div><span class="small muted">ซื้อครั้งต่อไป</span><p class="day1">ยังซื้อไม่ได้</p><p>ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))} อย่าเพิ่งซื้อตามตัวเลขเดิม</p>${link('ดูว่าต้องรออะไร')}</div>`;
-  const held = store.get('mixHeld', {}), add = Number(store.get('mixBudget', 30000)) || 0, o = mixOrders(M.list, held, add).rows.filter(x => x.move).sort((a, b) => b.move - a.move), top = Math.max(...o.map(x => Math.abs(x.move)), 1), left = Math.round((new Date(M.day) - new Date(today())) / 864e5);
-  return `<div><span class="small muted">${M.done ? 'รอบซื้อของเดือนนี้' : 'ซื้อครั้งต่อไป'}</span>
-      <p class="day1">${esc(new Date(M.day + 'T00:00:00').toLocaleDateString('th-TH', {weekday: 'short', day: 'numeric', month: 'short'}))}</p>
-      <p>${M.done ? 'ซื้อได้แล้ว' : left > 1 ? `อีก ${left} วัน` : left === 1 ? 'พรุ่งนี้' : 'วันนี้'} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. ใช้เงินใหม่ ${nf(add)} บาท</p>
-      <p class="${M.sure ? 'muted' : 'wait'}">${M.sure ? `สัดส่วนนี้ใช้ได้ทั้งเดือน คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))}` : `ยอดยังเป็นเบื้องต้น รอราคาปิดวันที่ ${esc(thDate(M.end))} ก่อนซื้อ`}</p>
-      ${link('ดูรายการซื้อ')}</div>
-    <div><ul class="buys">${o.map(x => `<li><b>${esc(REAL[x.symbol] || x.symbol)}</b><span class="bar"><i class="${x.move < 0 ? 'sell' : ''}" style="width:${(Math.abs(x.move) / top * 100).toFixed(1)}%"></i></span><span class="amt">${x.move < 0 ? 'ขาย ' : ''}${nf(Math.abs(x.move))}</span></li>`).join('')}</ul><p class="note">ยอดเป็นบาท${o.some(x => x.move < 0) ? ' แถบแดงคือขาย' : ''} แก้เงินต่อเดือนได้ในหน้าแผนซื้อ</p></div>`;
-}
-async function portCard() {
-  const el = $('#hport'), t = store.get('trades', []), T = Array.isArray(t) ? t.filter(PORT.ok) : [], h = '<h2><a href="#port">พอร์ตของฉัน</a></h2>';
-  if (!T.length) { el.innerHTML = `${h}<p>ยังไม่มีรายการ หลังซื้อครั้งแรกให้จดไว้ หน้านี้จะบอกมูลค่า กำไร และผลเทียบกับซื้อ S&amp;P 500 อย่างเดียว</p><p><a class="tab" href="#port">จดการซื้อ</a></p>`; return; }
-  el.innerHTML = h + '<p class="loading">กำลังโหลด</p>';
-  try {
-    const R = PORT.calc(T, await getJSON('data/fund_prices.json')), d = R.gain - R.gainVoo;
-    el.innerHTML = `${h}<div class="key"><span class="small">มูลค่าตอนนี้</span><b>${nf(R.held + R.cash)} <small>บาท</small></b><span class="move"><span class="pill">${R.put ? dp(R.gain / R.put) : ''}</span> กำไร ${nf(R.gain)} บาท</span></div><p>${Math.abs(d) < 1 ? 'เท่ากับซื้อ VOO อย่างเดียว' : `${d > 0 ? 'มากกว่า' : 'น้อยกว่า'}ซื้อ VOO อย่างเดียว ${nf(Math.abs(d))} บาท`}</p><p class="note">ราคาปิดวันที่ ${esc(thDate(R.asOf))}</p>`;
-  } catch (e) { el.innerHTML = h + '<p>โหลดราคากองทุนไม่สำเร็จ <a href="#port">เปิดหน้าพอร์ต</a></p>'; }
 }
 
 // ---------- หุ้นที่ติดตาม
@@ -494,7 +458,8 @@ async function sector(sl) {
     <div class="sec"><h2>ตัวเลขสำคัญ</h2>${companyTable(items, 'marketCap')}</div>
     <div class="sec"><h2>แต่ละบริษัททำอะไร</h2><div class="cards">${items.map(c => `<a class="card" href="#${esc(c.symbol)}"><b>${esc(c.symbol)}</b> <span class="small muted">${esc(c.name_th || '')}</span><p class="small">${esc((c.r && c.r.business_th || '').slice(0, 220))}${c.r && (c.r.business_th || '').length > 220 ? '…' : ''}</p></a>`).join('')}</div></div>
   </div>`;
-  if ($('#secMap')) { marketMap($('#secMap'), [g], 280); on('day', () => $('#secMap')?.dispatchEvent(new Event('redraw'))); }
+  const map = () => { if ($('#secMap')) marketMap($('#secMap'), [g], 280); };
+  map(); on('day', map);
   document.title = g.th + ' · SET100';
 }
 
@@ -668,32 +633,6 @@ async function typesPage(h) {
 }
 
 // ---------- company
-// สี่คำถามก่อนซื้อ บอกตัวเลขจริงพร้อมตัวเทียบ ไม่ตัดสินแทนว่าควรซื้อหรือไม่
-function asks(sym, c, q, ratios, [n0, n1], Q, FC, UNIT) {
-  const f = FAIR.rows[sym] || {}, R = ratios[0] || {}, yr = R.period ? +yearOf(R.period) + 543 : '', peers = LIST.filter(x => x.sector === c.sector && x.symbol !== sym).map(x => SUM[x.symbol] || {}), mid = (k, fmt, t) => { const m = median(peers.map(x => x[k])); return peers.length > 1 && isNum(m) ? ` ค่ากลางหุ้นอื่นในหมวด ${fmt(m)}${t || ''}` : ''; };
-  const per = Q.income.periods || [], i = per.findIndex((p, j) => isNum(Q.ni(Q.income, j))), y = i < 0 ? -1 : qAgo(per, per[i], 365), money = ['Banking', 'Finance & Securities', 'Insurance'].includes(c.sector);
-  const card = (h, big, ...p) => `<div class="ask"><h3>${h}</h3><b class="big">${big}</b>${p.filter(Boolean).map(x => `<p>${x}</p>`).join('')}</div>`, near = Math.abs(f.gap) <= 0.1;
-  return card('ราคาถูกหรือแพง', isNum(f.v) ? near ? 'ใกล้ที่ควรเป็น' : f.gap > 0 ? '<span class="up">ต่ำกว่าที่ควรเป็น</span>' : '<span class="down">สูงกว่าที่ควรเป็น</span>' : 'คำนวณไม่ได้', isNum(f.v) ? `สูตรให้ ${x2(f.v)} บาท ${f.gap > 0 ? 'สูงกว่า' : 'ต่ำกว่า'}ราคาตอนนี้ ${pct(Math.abs(f.gap), 0)}${f.swing ? ' แต่กำไรผันผวน จึงเชื่อได้น้อย' : ''}` : 'กำไรที่ใช้ติดลบหรือมีน้อยเกินไป', isNum(q.pe) ? `P/E ${x2(q.pe)} เท่า${mid('pe', x2)}` : 'ไม่มี P/E')
-    + card('กำไรโตไหม', growHTML(n0, n1), isNum(n0) ? `${n0 < 0 ? 'ขาดทุน' : 'กำไร'}ปี ${yr} เท่ากับ ${mil(Math.abs(n0))} ${UNIT} เทียบปีก่อนหน้า` : '', i >= 0 && y >= 0 ? `ไตรมาสล่าสุด ${qOf(per[i])} ${growHTML(Q.ni(Q.income, i), Q.ni(Q.income, y))} เทียบไตรมาสเดียวกันของปีก่อน` : '')
-    + card('ได้ปันผลเท่าไร', q.dividendYield > 0 ? pct(q.dividendYield) : 'ไม่จ่ายใน 12 เดือน', q.dividend12m > 0 ? `${x2(q.dividend12m)} บาทต่อหุ้นใน 12 เดือน${mid('dividendYield', pct)}` : '', FC === 'THB' && R.payout > 0 ? `ปี ${yr} จ่าย ${pct(R.payout, 0)} ของกำไร${R.payout > 1 ? ' <b class="down">มากกว่าที่หาได้</b>' : ''}` : '')
-    + (money ? card('ทำกำไรจากทุนได้แค่ไหน', pct(R.roe), `กำไรต่อทุน (ROE) ปี ${yr}${mid('roe', pct)}`, 'ธุรกิจการเงินมีหนี้เป็นปกติ จึงดูค่านี้แทนหนี้')
-      : card('หนี้มากไหม', isNum(R.debtToEquity) ? `${x2(R.debtToEquity)} เท่าของทุน` : 'ไม่มีข้อมูล', `นับหนี้ที่มีดอกเบี้ย สิ้นปี ${yr}`, isNum(R.freeCashFlow) ? `เงินสดที่เหลือหลังลงทุน ${R.freeCashFlow < 0 ? '<b class="down">ติดลบ</b> ' : ''}${mil(Math.abs(R.freeCashFlow))} ${UNIT}` : ''));
-}
-// เรียงส่วนของหน้าหุ้นตามความจำเป็น ส่วนที่เป็นรายละเอียดพับไว้ท้ายหน้า
-const MAIN = ['s-an', 's-num', 's-perf', 's-div', 's-fair', 's-fac', 's-six'], EXTRA = {'s-rev': 'รายได้มาจากธุรกิจและประเทศไหนบ้าง', 's-fs': 'งบทุกบรรทัด รายปีและรายไตรมาส', 's-px': 'ราคาย้อนหลังถึง 10 ปี', 's-stg': 'ช่วงขึ้นและลงที่ผ่านมา ไม่ได้บอกอนาคต', 's-src': 'เอกสารและข่าวที่ใช้'};
-function arrange() {
-  const wrap = app.querySelector('.wrap'), bar = app.querySelector('.jump');
-  MAIN.forEach(id => { const el = document.getElementById(id); if (el) wrap.append(el); });
-  wrap.insertAdjacentHTML('beforeend', '<h2 class="lab">ข้อมูลประกอบ <span>กดเปิดเมื่ออยากดูละเอียด</span></h2>');
-  for (const [id, hint] of Object.entries(EXTRA)) {
-    const el = document.getElementById(id); if (!el) continue;
-    const d = document.createElement('details'), t = document.createElement('summary'), h = el.querySelector('h2');
-    t.append(h); t.insertAdjacentHTML('beforeend', `<span>${hint}</span>`); d.className = 'sec fold'; d.append(t, ...el.childNodes); el.remove(); d.id = id; wrap.append(d);
-    d.addEventListener('toggle', () => d.querySelectorAll('.scroll').forEach(b => { if (id === 's-fs') b.scrollLeft = b.scrollWidth; }));
-  }
-  [...MAIN, ...Object.keys(EXTRA)].forEach(id => { const a = bar.querySelector(`[data-go="${id}"]`); if (a) bar.append(a); });
-  app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById(a.dataset.go)?.closest('.fold'); if (d && !d.open) { d.open = true; d.scrollIntoView(); } }));
-}
 const fairKey = s => { const f = FAIR.rows[s]; return f && isNum(f.v) ? `<div class="key"><span class="small">ราคาที่ควรเป็น</span><b>${x2(f.v)} บาท</b><span class="small">${f.gap > 0 ? 'สูงกว่า' : 'ต่ำกว่า'}ราคาปิดล่าสุด ${pct(Math.abs(f.gap), 0)}</span></div>` : ''; };
 function fairHTML(s) {
   const f = FAIR.rows[s], r = FAIR.rate; if (!f || !r) return '';
@@ -759,11 +698,17 @@ async function company(sym) {
   <div class="board co"><div>
     <div class="title"><h1>${esc(sym)}</h1>${starHTML(sym)}</div><p class="full">${esc(c.name_th || c.name_en || '')}</p>
     <p class="small muted">${esc(c.name_en || '')} · ${esc(c.sector)}</p>
-    <div class="pair"><div class="key"><span class="small">ราคาปิดล่าสุด</span><b>${x2(q.price)} <small>บาท</small></b>${DAY.rows[sym] && DAY.rows[sym].close === q.price ? `<span class="move"><span class="pill">${dp(chg(sym))}</span> เทียบวันก่อน</span>` : ''}</div>${fairKey(sym)}</div>
+    <div class="key"><span class="small">ราคาปิดล่าสุด</span><b>${x2(q.price)} <small>บาท</small></b>${DAY.rows[sym] && DAY.rows[sym].close === q.price ? `<span class="move"><span class="pill">${dp(chg(sym))}</span> เทียบวันก่อน</span>` : ''}</div>
     ${rangeHTML(q)}
     ${typeLine(sym, typ)}${stageLine(sym, stg)}
   </div><div class="d30" id="d30"></div></div>
-  <h2 class="lab">สี่เรื่องที่ควรรู้ก่อนซื้อ</h2><div class="asks">${asks(sym, c, q, ratios, [0, 1].map(i => ni(A.income, i)), {income: Q.income, ni}, FC, UNIT)}</div>
+  <div class="strip">
+    ${fairKey(sym)}
+    <div class="key"><span class="small">มูลค่าตลาด</span><b>${mil(q.marketCap)}</b><span class="small">ล้านบาท</span></div>
+    <div class="key"><span class="small">P/E</span><b>${x2(q.pe)}</b><span class="small">ราคาเทียบกำไร</span></div>
+    <div class="key"><span class="small">P/BV</span><b>${x2(q.pb)}</b><span class="small">ราคาเทียบมูลค่าบัญชี</span></div>
+    <div class="key"><span class="small">ปันผล 12 เดือน</span><b>${pct(q.dividendYield)}</b><span class="small">${x2(q.dividend12m)} บาทต่อหุ้น</span></div>
+  </div>
   <div class="hero duo">${r ? `<div><h3>ทำธุรกิจอะไร</h3><p class="biz">${esc(r.business_th)}</p></div>` : ''}<div>
     <h3>รายได้มาจากไหน</h3>
     ${seg ? segTable(seg) : `<p class="muted">ยังหาตัวเลขรายได้แยกธุรกิจที่เชื่อถือได้ไม่เจอ${r && r.gaps ? ' ' + esc(r.gaps) : ''}</p>`}
@@ -838,7 +783,6 @@ async function company(sym) {
     let ro = null; const show = n => { if (ro) observers.splice(observers.indexOf(ro), 1)[0].disconnect(); candleChart($('#chPx'), bars.slice(-n)); ro = observers[observers.length - 1]; app.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === n)); };
     app.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => show(+b.dataset.w))); show(app.querySelector('[data-w="52"]') ? 52 : 26);
   }
-  arrange();
   // เมนูลัดบอกส่วนที่กำลังอ่าน
   const jump = [...app.querySelectorAll('.jump [data-go]')], io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -1483,7 +1427,6 @@ async function route(keep) {
 }
 const findStock = x => { const v = x.trim().toUpperCase(); return v ? LIST.find(c => c.symbol === v) || LIST.find(c => c.symbol.startsWith(v)) || LIST.find(c => (c.name_th || '').includes(x.trim()) || (c.name_en || '').toUpperCase().includes(v)) : null; };
 // เมนูเลื่อนออกบนจอเล็ก และสลับโทนสี
-const tools = $('#tools'); tools.open = store.get('tools', false); tools.addEventListener('toggle', () => store.set('tools', tools.open));
 const small = matchMedia('(max-width:960px)');
 function menu(open) { document.body.classList.toggle('menu', open); $('#mmenu').setAttribute('aria-expanded', open); $('#side').inert = small.matches && !open; }
 small.addEventListener('change', () => menu(false));
