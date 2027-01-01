@@ -8,9 +8,11 @@
 
 ```
 public/
-  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #stages, #types, #factors, #news, #picks, #dividend, #plan, #port, #dividend-plan เป็นเส้นทาง)
+  index.html               หน้าเว็บ (หน้าเดียว ใช้ #PTT, #sector-banking, #rsi, #stages, #types, #factors, #news, #picks, #dividend, #plan, #port, #lab, #dividend-plan เป็นเส้นทาง)
   assets/app.js, style.css
   assets/port.js           หน้าพอร์ตจริง (#port)
+  assets/lab.js            หน้าลองจัดพอร์ต (#lab)
+  data/lab.json            ราคารายสัปดาห์และปันผลของ TDEX กับวัน XD สามปีล่าสุดของทุกหุ้น (สร้างโดยสคริปต์ อัปเดตอัตโนมัติ)
   data/fund_prices.json    ราคากองทุนในแผนซื้อ สำหรับหน้าพอร์ตจริง (สร้างโดยสคริปต์ อัปเดตอัตโนมัติ)
   data/set100.json         รายชื่อ 100 บริษัทและหมวด
   data/summary.json        ตารางสรุปหน้าแรก (สร้างโดยสคริปต์)
@@ -60,6 +62,7 @@ scripts/stages.py          จัด stage 1 ถึง 4 ให้หุ้น�
 scripts/ai_tracker.py      ติดตามโมเดล AI ที่ล็อกไว้โดยไม่ใช้เงินจริง โมเดลอยู่ใน scripts/ai
 scripts/us_tracker.py      ติดตามสองสูตรกองทุนสหรัฐเทียบกับ S&P 500 โดยไม่ใช้เงินจริง สูตรอยู่ใน scripts/ai_us
 scripts/then.py            ข้อมูลเท่าที่รู้ในวันนั้น การทดสอบย้อนหลังทุกแบบอ่านผ่านไฟล์นี้
+scripts/lab_data.py        ข้อมูลรวมของหน้าลองจัดพอร์ต
 scripts/archive.py         เก็บสำเนาถาวรของข้อมูลใหม่ทุกวัน
 scripts/cross_scan.py      สแกนทุกปัจจัยกับหุ้นทุกตัวข้ามหมวด
 scripts/news_study.py      ทดสอบข่าวย้อนหลัง 1 ปีกับราคาหุ้นจริง
@@ -118,6 +121,12 @@ cd public && python -m http.server 8000     # เปิด http://localhost:8000
 `scripts/buy_mail.py` รันต่อท้ายงานเฝ้าข่าว ส่งอีเมลเดือนละครั้งหลัง 17:00 น. ของวันทำการแรกของตลาดสหรัฐ จดว่าส่งแล้วใน `data/buy_mail.json` ถ้าแก้ `VIEW` หรือเงินตั้งต้นใน `app.js` ต้องแก้ค่าด้านบนของสคริปต์นี้ให้ตรงกัน ไม่เช่นนั้นจะส่งคำเตือนแทนยอดซื้อ
 
 ทดสอบด้วย `node tests/port.test.js` และ `python tests/test_buy_mail.py`
+
+## ลองจัดพอร์ต
+
+หน้า `#lab` ให้เลือกหุ้นได้สูงสุด 12 ตัวพร้อมจำนวนเงินต่อเดือน แล้วคิดในเบราว์เซอร์ว่าถ้าซื้อทุกเดือนย้อนหลัง 1 ถึง 10 ปีจะเป็นอย่างไรเทียบกับ TDEX ปันผลเข้าเดือนไหน และปัจจัยไหนทำให้เจ็บพร้อมกัน พอร์ตเก็บใน localStorage ชื่อ `lab` ส่งต่อด้วยลิงก์ `#lab=PTT.1000,AOT.500`
+
+หุ้นที่ควบรวมแล้วแลกหุ้นไม่ใช่ 1 ต่อ 1 ต้องใส่สัปดาห์เริ่มซื้อขายใหม่ใน `START` ของ `scripts/lab_data.py` ไม่เช่นนั้นผลย้อนหลังจะมีกำไรที่ไม่มีจริง ทดสอบด้วย `node tests/lab.test.js`
 
 ## จัดอันดับ RSI
 

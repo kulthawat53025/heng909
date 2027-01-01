@@ -81,6 +81,10 @@ jobs:
         continue-on-error: true   # ราคาสำหรับหน้าพอร์ตจริง ดึงไม่ครบก็ใช้ไฟล์เดิม
         run: python scripts/fund_prices.py
 
+      - name: Portfolio lab
+        continue-on-error: true   # ข้อมูลของหน้าลองจัดพอร์ต ดึงไม่ได้ก็ใช้ไฟล์เดิม
+        run: python scripts/lab_data.py
+
       - name: Commit if changed
         run: |
           bash scripts/push_data.sh "data: refresh $(date -u +%Y-%m-%d)" public/data data/archive data/index_history.json

@@ -260,3 +260,14 @@ td.why{white-space:normal;min-width:180px}.syms{display:flex;flex-wrap:wrap;gap:
 #old{padding-bottom:0}#old .warn{margin:0}
 .pform td.name{min-width:0}.pform input{width:100%;min-width:0}.pform th:nth-child(n+2){width:42%}
 @media(max-width:600px){.pform th,.pform td,.scroll.wraps.slim th,.scroll.wraps.slim td{padding-inline:4px}.pform th:first-child,.pform td:first-child,.slim td:first-child,.slim th:first-child{padding-left:0}.slim button{padding:0 8px}}
+
+/* ลองจัดพอร์ต */
+.labin,.labfill{list-style:none;margin:0 0 16px;padding:0}
+.labin li{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5em auto;gap:8px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.labin a{text-decoration:none;line-height:1.4}.labin a b,.labin a span{display:block}.labin a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.labin a:hover b{text-decoration:underline}
+.labin label{display:flex;align-items:center;gap:8px}.labin input{width:8em;text-align:right}.labin .w{text-align:right}
+.labfill li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.labfill li>span{width:3em;color:var(--soft)}.labfill button{font-size:14px;min-height:36px}
+.labfac h3{display:flex;justify-content:space-between;gap:12px}.labfac h3 span{font-weight:400;font-size:15px;white-space:nowrap}
+.labfac .track{display:block;height:6px;margin:4px 0 8px;border-radius:3px;background:var(--panel)}.labfac .track i{display:block;height:100%;border-radius:3px;background:var(--down)}
+#lmore{margin-top:24px}#linc .hold label{white-space:normal;align-content:end}
+@media(max-width:600px){.labin li{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px}.labin a{grid-column:1/-1}.labin label{justify-self:start}.labin input{width:7em}}
