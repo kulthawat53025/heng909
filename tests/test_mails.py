@@ -13,7 +13,7 @@ M.STATE, M.BUY = tmp + "/data/mails.json", tmp + "/data/buy_mail.json"
 M.quotes = lambda w: [("S&P 500", 7265.61, -0.9, dt.date(2026, 12, 31))]
 sent, down = [], False
 M.send = lambda mail: False if down else sent.append(mail) or True
-mix = [{"symbol": "SPY", "weight": .5}, {"symbol": "TLT", "weight": .5}]
+mix = [{"symbol": "SPY", "weight": .5}, {"symbol": "TLT", "weight": .2}, {"symbol": "GLD", "weight": .3}]
 fresh = {"preview": {"date": "2026-12-31", "mix": mix}}; stale = {"preview": {"date": "2026-12-30", "mix": mix}}
 late = {"preview": {"date": "2027-01-04", "mix": mix}, "rounds": [{"signal": "2026-12-31", "mix": {"picks": mix}}]}
 news = lambda at, key, n=5: {"at": at, "key": key, "n": n, "head": key, "title": "พาดหัว <b> " + key, "url": "https://example.com/?a=1&b=2", "note": "แหล่ง", "summary": None, "good": ["PTT"], "bad": ["AAV"]}
@@ -54,9 +54,9 @@ json.dump({"th": {"day": "2027-01-01", "at": "2027-01-01T08:20+07:00"}}, open(M.
 run("2027-01-04T08:20"); t, h = sent[0][1:]
 assert "tourists:up" in t and "น้ำมันขึ้น 7.0%" in sent[0][0] and "พาดหัว <b> brent:up" in t and "gold:up" not in t and "&lt;b&gt;" in h and "a=1&amp;b=2" in h
 run("2027-01-05T08:20"); assert "tourists:up" not in sent[1][1] and "7.0%" not in sent[1][0]
-q = [news("2027-01-06T09:00+00:00", k) for k in ("tourists:up", "fed_rate:down")]
+q = [news("2027-01-06T09:00+00:00", k) for k in ("tourists:up", "fed_rate:down", "ai_chip:up")]
 reset(moves=[mv("brent", 7, True, "2027-01-06")], queue=q); run("2027-01-06T20:20")
-assert "tourists" not in sent[0][1] and "TLT, TMF" in sent[0][1] and "มักได้ประโยชน์" not in sent[0][1]
+assert "tourists" not in sent[0][1] and "fed_rate:down" in sent[0][1] and "QQQ, QLD" in sent[0][1] and "มักได้ประโยชน์" not in sent[0][1]
 # ตัวอย่างไม่จดว่าส่งแล้ว
 reset(); M.main(["--now", "2027-01-06T12:00", "--test", "th"]); assert len(sent) == 1 and not os.path.exists(M.STATE)
 shutil.rmtree(tmp); print("ok")
