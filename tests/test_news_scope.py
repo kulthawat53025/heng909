@@ -32,6 +32,10 @@ assert run("GDP ไทย ไตรมาส 3 ขยายตัว 2.1%") == (
 assert run("ปตท.สผ. กำไรไตรมาส 3 โต 12%", stocks=["PTTEP"])[0] == "day"
 # ยังไม่โจมตี ไม่ใช่ตึงเครียดขึ้น
 assert run("ทรัมป์แสดงความไม่พอใจอิหร่าน แต่ยังไม่มีแผนโจมตีเร็ว ๆ นี้")[1]["geopolitics"] is None
+for t in ("IRAN STRIKES UNLIKELY: Trump Says He is Highly Unlikely to Order Iran Strikes if Talks Progress", "Trump rules out imminent Iran strikes as Tehran warns of war", "Trump Says Iran is ‘Misbehaving’ as US Denies New Year Strikes",
+          "Trump calls off planned attack on Iran", "ทรัมป์ชี้ไม่น่าจะโจมตีอิหร่านในเร็ว ๆ นี้", "สหรัฐฯ ปฏิเสธข่าวโจมตีอิหร่าน", "สหรัฐฯ ระงับแผนโจมตีอิหร่าน"):
+    assert run(t)[1].get("geopolitics") != "up", t
+check("day", "geopolitics", "up", ["Iran attacks two tankers in Strait of Hormuz", "อิหร่านโจมตีเรือน้ำมันในช่องแคบฮอร์มุซ"])
 for t in ("Israelis fear internal violence more than war with Iran: Poll", "Middle East war: 6 things UAE residents need to know this evening, January 1, 2027"):
     assert not any(run(t)[1].values()), t
 check("day", "geopolitics", "up", ["Trump Weighs New Military Strikes Against Iran Amid Rising Strait of Hormuz Tensions", "อิหร่านลั่นไม่ต้องขู่ พร้อมรบ! ขณะทรัมป์เล็งโจมตีรอบใหม่"])
