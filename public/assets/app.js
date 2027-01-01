@@ -1077,6 +1077,33 @@ function mixOrders(list, held, add) {
   if (left) out[raw.indexOf(Math.max(...raw))] += left;
   return {all, rows: MIXED.map((s, i) => ({symbol: s, weight: w[s] || 0, had: had[i], move: out[i]}))};
 }
+// กลุ่มในกราฟวงแหวนของหน้าแผน ชื่อที่ไม่อยู่ในกลุ่มไหนไปรวมที่อื่น ๆ
+const RING = [['c1', 'หุ้นใหญ่และปันผลสหรัฐ', ['SPY', 'SCHD']], ['c2', 'หุ้นไฟฟ้า', ['GEV', 'BE']], ['c3', 'หุ้นยา', ['MRK', 'AZN', 'RVMD']], ['c4', 'ป้องกันประเทศและแร่หายาก', ['RTX', 'MP', 'USAR']], ['c5', 'ทองคำ', ['GLD', 'UGL']], ['c6', 'Nasdaq 100', ['QQQ', 'QLD']]];
+// ขนาดชิ้นคือสัดส่วนเป้าหมายตัวเดียวกับในตาราง ยอดบาทมาจากตารางและแสดงเฉพาะตอนที่ยังไม่มีของเดิม
+function planRing(el, items, total) {
+  const known = RING.flatMap(g => g[2]), sum = a => a.reduce((t, x) => t + x.weight, 0), whole = sum(items), name = s => REAL[s] || s;
+  const groups = [...RING, ['c0', 'อื่น ๆ', items.map(x => x.symbol).filter(s => !known.includes(s))]].map(([c, label, syms]) => ({c, label, list: syms.map(s => items.find(x => x.symbol === s)).filter(Boolean)})).filter(g => g.list.length);
+  const baht = a => total ? `${nf(a.reduce((t, x) => t + x.move, 0))} บาท` : '', at = (r, a) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
+  let a = 0;
+  const arcs = groups.flatMap((g, gi) => g.list.map(x => { const b = a, w = x.weight / whole; a += Math.min(w, 0.9999) * 2 * Math.PI; const big = a - b > Math.PI ? 1 : 0, [tx, ty] = at(117, (a + b) / 2).split(' '); return `<g class="${g.c}" data-s="${esc(x.symbol)}" data-g="${gi}"><path d="M${at(145, b)}A145 145 0 ${big} 1 ${at(145, a)}L${at(89, a)}A89 89 0 ${big} 0 ${at(89, b)}Z"/>${w >= 0.045 ? `<text x="${tx}" y="${ty}">${esc(name(x.symbol))}</text>` : ''}</g>`; })).join('');
+  el.innerHTML = `<div class="ringbox"><div class="ring"><svg viewBox="-150 -150 300 300" aria-hidden="true">${arcs}</svg><p></p></div><p class="note" aria-live="polite"></p></div>
+    <ul class="ringkey">${groups.map((g, gi) => `<li class="${g.c}"><button data-g="${gi}" aria-pressed="false"><i></i><b>${esc(g.label)}</b><span>${baht(g.list)}</span><b>${pct(sum(g.list), 1)}</b></button><div>${g.list.map(x => `<button data-s="${esc(x.symbol)}" aria-pressed="false"><b>${esc(name(x.symbol))}</b> ${total ? nf(x.move) : pct(x.weight, 1)}</button>`).join('')}</div></li>`).join('')}</ul>`;
+  const mid = el.querySelector('.ring p'), say = el.querySelector('.note'), all = [...el.querySelectorAll('[data-s],[data-g]')]; let pin = null;
+  const key = n => n && (n.dataset.s ? 's' + n.dataset.s : 'g' + n.dataset.g);
+  const show = k => {
+    const g = k && (k[0] === 'g' ? groups[+k.slice(1)] : groups.find(g => g.list.some(x => x.symbol === k.slice(1)))), list = !k ? items : k[0] === 'g' ? g.list : g.list.filter(x => x.symbol === k.slice(1));
+    mid.innerHTML = k ? `<span>${esc(k[0] === 'g' ? g.label : name(k.slice(1)))}</span><b>${pct(sum(list), 1)}</b><span>${baht(list)}</span>` : total ? `<span>เงินใหม่เดือนนี้</span><b>${nf(total)}</b><span>บาท</span>` : `<span>สัดส่วนเป้าหมาย</span><b>${items.length}</b><span>รายการ</span>`;
+    say.textContent = !k ? 'แตะหรือชี้ที่ชิ้นในวงหรือชื่อ เพื่อดูว่าคืออะไร' : k[0] === 'g' ? `มี ${list.map(x => name(x.symbol)).join(' ')}` : VIEW.name[k.slice(1)] || FUND[k.slice(1)] || '';
+    el.classList.toggle('on', !!k);
+    for (const n of all) { n.classList.toggle('hit', !!k && (n.dataset.s ? list.some(x => x.symbol === n.dataset.s) : k === key(n))); if (n.tagName === 'BUTTON') n.setAttribute('aria-pressed', String(!!pin && key(n) === pin)); }
+  };
+  for (const n of all) {
+    n.addEventListener('click', () => { pin = pin === key(n) ? null : key(n); show(pin); });
+    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(key(n)); });
+    n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(pin); });
+  }
+  show(null);
+}
 async function planPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
   const [A, T] = await Promise.all([getJSON('data/us.json'), getJSON('data/plan_test.json')]), M = mixPlan(A), t = T.rows[0], view = inView(M.day);
@@ -1089,7 +1116,8 @@ async function planPage() {
     ${M.stale ? `<div class="warn" role="alert"><p><b>ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))} อย่าเพิ่งซื้อ</b></p><p>ตัวเลขล่าสุดที่เว็บมีคิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} จึงซ่อนยอดซื้อไว้ก่อน สัดส่วนใหม่มักขึ้นหลัง 19:00 น. ของวันทำการแรกของเดือน ถ้าเลยเวลานั้นแล้วยังเห็นข้อความนี้ ให้กด Run workflow ที่${RUN} แล้วรอราว 20 นาที ถ้ายังไม่ขึ้นให้เลื่อนไปซื้อวันถัดไป</p></div>` : ''}
     <p>${view ? 'หุ้นรายตัวได้เงินก่อนราว 23% คือหุ้นไฟฟ้า GEV กับ BE หุ้นยา MRK AZN RVMD หุ้นป้องกันประเทศ RTX และหุ้นแร่หายาก MP กับ USAR เงินที่เหลือแบ่งตามสูตรผสมที่ตัดพันธบัตรออก ราวเจ็ดในสิบเป็น VOO 7 ส่วนกับ SCHD 3 ส่วน' : 'แบ่งเงินตามสูตรผสมที่ตัดพันธบัตรออก ราวเจ็ดในสิบซื้อ S&amp;P 500'} ที่เหลือแบ่งให้ทองและ Nasdaq 100 ${M.stale ? '' : M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
     ${M.stale ? '' : `<p>${M.sure ? `สัดส่วนนี้คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} และใช้ได้ทั้งเดือน` : `<b>สัดส่วนนี้ยังเป็นเบื้องต้น</b> คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} ตัวเลขจริงต้องรอราคาปิดวันที่ ${esc(thDate(M.end))}`}</p>`}
-    ${M.stale ? '' : `<div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
+    ${M.stale ? '' : `<div class="sec board ringsec"><h2>เงินแบ่งไปไหนบ้าง</h2><div id="ring"></div></div>
+    <div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
       <p class="field"><label for="mixAdd">เงินใหม่เดือนนี้ (บาท)</label> <input id="mixAdd" type="number" inputmode="numeric" min="0" step="1000" value="${Number(add) || 0}"></p>
       <details${Object.values(held).some(v => v > 0) ? ' open' : ''}><summary>มีกองเหล่านี้อยู่แล้ว ใส่มูลค่าวันนี้</summary><div class="hold">${MIXED.map(s => `<label>${esc(REAL[s] || s)} (บาท)<input type="number" inputmode="numeric" min="0" step="100" data-held="${s}" value="${Number(held[s]) || ''}"></label>`).join('')}</div><p class="note">ใส่แล้วตารางจะบอกว่าต้องซื้อหรือขายกองไหน ตัวเลขเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p></details>
       <div id="orders"></div>
@@ -1117,6 +1145,7 @@ async function planPage() {
   if (M.stale) return;
   const draw = () => {
     const o = mixOrders(M.list, held, add), own = o.all > add, act = v => v > 0 ? `ซื้อ ${nf(v)}` : v < 0 ? `<span class="down">ขาย ${nf(-v)}</span>` : 'ไม่ต้องทำ', sold = o.rows.reduce((a, r) => a + Math.max(-r.move, 0), 0);
+    planRing($('#ring'), [...o.rows.filter(r => r.weight > 0), ...(cash && cash.weight > 0 ? [{...cash, move: 0}] : [])], own || cash ? 0 : add);
     $('#orders').innerHTML = `${own ? `<p>${sold ? `เดือนนี้มีรายการที่ห่างจากสัดส่วนเกิน 5 จุด ให้ขายรวม ${nf(sold)} บาท แล้วซื้อส่วนที่ขาด` : 'เดือนนี้ใช้เงินใหม่อย่างเดียว ไม่ต้องขาย'}</p>` : ''}
       <div class="scroll"><table><thead><tr><th>รายการ</th><th>${own ? 'ต้องทำ (บาท)' : 'ซื้อ (บาท)'}</th><th>สัดส่วน</th></tr></thead><tbody>${o.rows.filter(r => r.weight || r.had).map(r => `<tr><td class="name"><b>${esc(REAL[r.symbol] || r.symbol)}</b><br><span class="small muted">${esc(VIEW.name[r.symbol] || FUND[r.symbol] || '')}</span></td><td><b>${own ? act(r.move) : nf(r.move)}</b></td><td>${pct(r.weight, 1)}</td></tr>`).join('')}</tbody></table></div>`;
   };
