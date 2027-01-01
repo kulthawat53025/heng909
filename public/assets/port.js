@@ -1,7 +1,7 @@
 // หน้าพอร์ตจริง รายการซื้อขายเก็บในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งออกไปไหน
 // รายการหนึ่งคือ {d: วันที่ตลาดสหรัฐ, s: ชื่อ, side: 'buy' หรือ 'sell', n: หน่วย, p: ราคาดอลลาร์ต่อหน่วย, fx: บาทต่อดอลลาร์}
 const PORT = (() => {
-  const NAMES = ['VOO', 'SCHD', 'GEV', 'BE', 'MRK', 'AZN', 'RVMD', 'RTX', 'MP', 'USAR', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'], TAX = 0.85, EPS = 1e-7;
+  const NAMES = ['VOO', 'SCHD', 'GEV', 'BE', 'VIST', 'MRK', 'AZN', 'RVMD', 'RTX', 'MP', 'USAR', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'], TAX = 0.85, EPS = 1e-7;
   const ok = t => t && NAMES.includes(t.s) && (t.side === 'buy' || t.side === 'sell') && /^\d{4}-\d\d-\d\d$/.test(t.d) && !isNaN(new Date(t.d + 'T00:00:00')) && [t.n, t.p, t.fx].every(v => typeof v === 'number' && isFinite(v) && v > 0);
   const order = a => a.map((t, i) => [t, i]).sort((x, y) => x[0].d < y[0].d ? -1 : x[0].d > y[0].d ? 1 : (x[0].side === y[0].side ? x[1] - y[1] : x[0].side === 'buy' ? -1 : 1)).map(x => x[0]);
   const split = (F, s, a, b) => Object.entries(F.rows[s].s).reduce((k, [d, r]) => d > a && d <= b ? k * r : k, 1);   // แตกพาร์หลังวัน a ถึงวัน b
