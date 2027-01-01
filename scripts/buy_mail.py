@@ -7,13 +7,14 @@
 สัดส่วนมาจาก public/data/us.json ซึ่งต้องคิดจากราคาปิดวันสุดท้ายของเดือนก่อนแล้วเท่านั้น ถ้าถึง 21:00 น. ยังไม่มา จะส่งเตือนว่าอย่าเพิ่งซื้อ
 ไม่รู้ว่าผู้ใช้ถืออะไรอยู่ เพราะข้อมูลนั้นอยู่ในเบราว์เซอร์ ยอดซื้อจึงเป็นยอดของเงินใหม่ตามสัดส่วนล้วน
 """
-import datetime as dt, html, json, os, re, sys
+import datetime as dt, html, json, math, os, re, sys
 from zoneinfo import ZoneInfo
 from watch_news import mail_ready, send
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA, STATE, SITE = os.path.join(ROOT, "public", "data", "us.json"), os.path.join(ROOT, "data", "buy_mail.json"), "https://heng909.pages.dev/"
 BUDGET, UNTIL, VIEW = 30000, "2027-12", {"GEV": 2, "BE": 1, "MRK": 1, "AZN": 0.5, "RVMD": 0.5}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
+ORDER = ["SPY", "SCHD", *VIEW, "TLT", "GLD", "UGL", "QQQ", "QLD"]        # ลำดับเดียวกับ MIXED ใน app.js ใช้ตอนเศษเท่ากัน
 SCHD = 0.3        # ส่วนของ S&P 500 ที่แบ่งไป SCHD ต้องตรงกับ VIEW.schd
 TH = ZoneInfo("Asia/Bangkok")
 
@@ -58,18 +59,20 @@ def same_rule():
     return bool(m) and m[1] == UNTIL and w == VIEW and m[2].count(":") == len(VIEW) and "schd: 3 / 10," in js and f"store.get('mixBudget', {BUDGET})" in js
 
 def orders(mix, day):
-    """ยอดซื้อของเงินใหม่ ปัดเป็นหลักสิบโดยผลรวมเท่าเดิม"""
+    """ยอดซื้อของเงินใหม่ ปัดเป็นหลักร้อยโดยผลรวมเท่าเดิม ต้องได้ผลเดียวกับ mixOrders ใน app.js"""
     w = {x["symbol"]: float(x["weight"]) for x in mix}
+    if "TLT" in w:        # ไม่ซื้อ TMF ย้ายเงินส่วนนั้นไป TLT
+        w["TLT"] += w.pop("TMF", 0)
     if day[:7] <= UNTIL and "SPY" in w:
         keep = 1 - sum(VIEW.values()) / 30        # ลดทุกกองด้วย % เท่ากันเพื่อให้มีที่สำหรับหุ้นรายตัว
         w = {s: v * keep for s, v in w.items()}
         w["SPY"], w["SCHD"] = w["SPY"] * (1 - SCHD), w["SPY"] * SCHD
         w.update({s: v / 30 for s, v in VIEW.items()})
     raw = {s: v * BUDGET for s, v in w.items()}
-    out = {s: int(v / 10 + 1e-6) * 10 for s, v in raw.items()}
-    for s in sorted(raw, key=lambda s: out[s] - raw[s]):
-        if round(sum(raw.values())) - sum(out.values()) >= 10:
-            out[s] += 10
+    out = {s: int(v / 100 + 1e-6) * 100 for s, v in raw.items()}
+    for s in sorted(raw, key=lambda s: (-math.floor(raw[s] - out[s] + .5), ORDER.index(s) if s in ORDER else 99)):
+        if round(sum(raw.values())) - sum(out.values()) >= 100:
+            out[s] += 100
     return w, out
 
 def compose(now, us, done):

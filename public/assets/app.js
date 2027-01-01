@@ -1042,7 +1042,9 @@ async function picksPage() {
 const REAL = {SPY: 'VOO', CASH: 'เงินสด'}, MIXED = ['SPY', 'SCHD', 'GEV', 'BE', 'MRK', 'AZN', 'RVMD', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'];
 // ส่วนที่เลือกเองเฉพาะปี 2570 ไม่ได้มาจากสูตร: แบ่งส่วน S&P 500 เป็น SCHD 3 ส่วน VOO 7 ส่วน แล้วใส่หุ้นรายตัวตาม w โดยลดทุกกองด้วย % เท่ากัน พ้นเดือนใน until แล้วหยุดซื้อเองจนกว่าจะทบทวน ส่วนหน้าทดลอง #ai-us ยังใช้สูตรเดิม
 const VIEW = {until: '2027-12', w: {GEV: 2 / 30, BE: 1 / 30, MRK: 1 / 30, AZN: 0.5 / 30, RVMD: 0.5 / 30}, schd: 3 / 10, name: {SCHD: 'หุ้นปันผลสหรัฐราว 100 ตัว', GEV: 'ผู้ผลิตกังหันและอุปกรณ์ไฟฟ้า', BE: 'ผู้ผลิตเซลล์เชื้อเพลิง', MRK: 'Merck บริษัทยา มีวัคซีนรักษามะเร็งที่รอ FDA ตัดสิน', AZN: 'AstraZeneca บริษัทยาอังกฤษ มียามะเร็งหลายตัว', RVMD: 'Revolution Medicines ผู้ผลิตยามะเร็งตับอ่อน'}}, inView = day => day.slice(0, 7) <= VIEW.until;
-const withView = (list, day) => { if (!inView(day)) return list; const one = Object.entries(VIEW.w), keep = 1 - one.reduce((a, [, w]) => a + w, 0); return list.flatMap(x => x.symbol === 'SPY' ? [{...x, weight: x.weight * (1 - VIEW.schd) * keep}, {symbol: 'SCHD', weight: x.weight * VIEW.schd * keep}, ...one.map(([symbol, weight]) => ({symbol, weight}))] : [{...x, weight: x.weight * keep}]); };
+// ไม่ซื้อ TMF ย้ายเงินส่วนนั้นไป TLT ทุกเดือน รวมถึงหลังปี 2570
+const noTMF = list => { const t = list.find(x => x.symbol === 'TMF'), b = list.find(x => x.symbol === 'TLT'); return t && b ? list.filter(x => x !== t).map(x => x === b ? {...x, weight: x.weight + t.weight} : x) : list; };
+const withView = (all, day) => { const list = noTMF(all); if (!inView(day)) return list; const one = Object.entries(VIEW.w), keep = 1 - one.reduce((a, [, w]) => a + w, 0); return list.flatMap(x => x.symbol === 'SPY' ? [{...x, weight: x.weight * (1 - VIEW.schd) * keep}, {symbol: 'SCHD', weight: x.weight * VIEW.schd * keep}, ...one.map(([symbol, weight]) => ({symbol, weight}))] : [{...x, weight: x.weight * keep}]); };
 // วันหยุดตลาดสหรัฐที่อาจตกตอนสิ้นเดือนหรือต้นเดือน
 const usShut = d => { const m = d.getMonth(), n = d.getDate(), w = d.getDay(); return !w || w === 6 || (!m && (n === 1 || (n === 2 && w === 1))) || (m === 4 && w === 1 && n > 24) || (m === 8 && w === 1 && n < 8); };
 const usNext = s => { const d = new Date(s + 'T00:00:00'); do d.setDate(d.getDate() + 1); while (usShut(d)); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
@@ -1068,10 +1070,10 @@ function mixOrders(list, held, add) {
   const own = MIXED.map((s, i) => !one[i] || !t[i] ? 0 : had[i] + t[i] * add > (t[i] + 0.05) * all ? t[i] * all - had[i] : t[i] * add), cash = add - sum(own), rest = cash + sum(had.filter((_, i) => !one[i])), part = 1 - sum(t.filter((_, i) => one[i]));
   const gap = MIXED.map((s, i) => one[i] ? 0 : t[i] / part * rest - had[i]), up = gap.map(g => Math.max(g, 0)), need = sum(up), k = need ? Math.min(cash, need) / need : 0;
   const sell = all > 0 && gap.some((g, i) => Math.abs(g - up[i] * k) / all > 0.05), raw = (sell ? gap : up.map(g => g * k)).map((v, i) => v + own[i]);
-  // ปัดเป็นหลักสิบโดยให้ผลรวมเท่ากับเงินใหม่พอดี
-  const out = raw.map(v => Math.floor(v / 10 + 1e-6) * 10), order = raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0]);
+  // ปัดเป็นหลักร้อยโดยให้ผลรวมเท่ากับเงินใหม่พอดี
+  const out = raw.map(v => Math.floor(v / 100 + 1e-6) * 100), order = raw.map((v, i) => [Math.round(v - out[i]), i]).sort((x, y) => y[0] - x[0]);
   let left = Math.round(sum(raw)) - sum(out);
-  for (const [, i] of order) if (left >= 10) { out[i] += 10; left -= 10; }
+  for (const [, i] of order) if (left >= 100) { out[i] += 100; left -= 100; }
   if (left) out[raw.indexOf(Math.max(...raw))] += left;
   return {all, rows: MIXED.map((s, i) => ({symbol: s, weight: w[s] || 0, had: had[i], move: out[i]}))};
 }
@@ -1099,13 +1101,13 @@ async function planPage() {
     <div class="sec"><h2>ผลย้อนหลังถ้าซื้อทุกเดือน</h2>
       <p><b>สูตรนี้ได้กำไรน้อยกว่าซื้อ S&amp;P 500 อย่างเดียว ทุกช่วงในตาราง</b> แต่ในช่วงยาวเคยลงจากจุดสูงสุดน้อยกว่า</p>
       <div class="scroll wraps"><table><thead><tr><th>เริ่มซื้อ</th><th>สูตรผสม</th><th>S&amp;P 500</th></tr></thead><tbody>${T.rows.map(r => `<tr><td class="name">${esc(month(r.start))}</td>${[['mix', 'mixDrop'], ['spy', 'spyDrop']].map(([a, b]) => `<td><b>${dp(r[a], 0)}</b><br><span class="small muted">เคยลง ${pct(-r[b], 0)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="note">ตารางนี้เป็นผลของสูตรล้วน ไม่มี SCHD และหุ้นรายตัว โดย GEV เพิ่งเข้าตลาดปี 2567 จึงทดสอบย้อนหลังยาวไม่ได้ ส่วน SCHD ดูผลแยกไว้ข้างล่าง ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
+      <p class="note">ตารางนี้เป็นผลของสูตรล้วนที่ยังมี TMF ไม่มี SCHD และหุ้นรายตัว โดย GEV เพิ่งเข้าตลาดปี 2567 จึงทดสอบย้อนหลังยาวไม่ได้ ส่วน SCHD ดูผลแยกไว้ข้างล่าง ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
     <div class="sec"><h2>เรื่องที่ควรรู้ก่อนซื้อ</h2><div class="cols">
       <div><h3>สูตรนี้ยังไม่พิสูจน์</h3><p>เราคิดส่วนผสมนี้หลังจากเห็นผลย้อนหลังแล้ว ตัวเลขข้างบนจึงน่าจะดูดีกว่าที่จะได้จริง และถ้าหุ้นกับพันธบัตรลงพร้อมกันแบบปี 2565 สูตรนี้อาจลงหนักกว่า S&amp;P 500</p></div>
       <div><h3>GEV กับ BE เป็นมุมมองของปี 2570</h3><p>ใส่เพราะคาดว่า AI จะทำให้สหรัฐใช้ไฟมากขึ้น ไม่ได้มาจากสูตร หุ้นตัวเดียวลงได้หนักกว่ากองทุนมาก BE เคยลง 93% ถ้าสองตัวนี้แย่สุดพร้อมกัน ทั้งแผนจะเสียราว 8% สิ้นปี 2570 ให้ทบทวนว่าจะถือต่อหรือเลิก</p></div>
       <div><h3>หุ้นยาเป็นการลุ้นผลทดลอง</h3><p>MRK รอ FDA ตัดสินวัคซีนรักษามะเร็งผิวหนังในเดือนมิถุนายน 2570 AZN มีผลทดลองขั้นสุดท้ายหลายรายการ ส่วน RVMD รอผลมะเร็งปอด ไม่มีใครรู้ผลล่วงหน้า และผลที่ดีก็ไม่ได้แปลว่าหุ้นจะขึ้น RVMD ยังขาดทุนและเคยลงวันเดียว 34% สิ้นปี 2570 ให้ทบทวนว่าจะถือต่อหรือเลิก</p></div>
       <div><h3>SCHD ใส่เพื่อกระจาย ไม่ใช่เพิ่มกำไร</h3><p>${view ? 'แบ่ง 3 ใน 10 ของส่วน S&amp;P 500 มาซื้อหุ้นปันผลที่มีหุ้นเทคน้อยกว่า ' : 'หมดช่วงที่ตั้งใจซื้อแล้ว ตารางจึงไม่ซื้อและไม่ขายจนกว่าจะทบทวน '}ทดสอบแบ่งหนึ่งในสี่ตั้งแต่ปี 2554 เงินปลายทางแทบไม่ต่าง ส่วนช่วงลงหนักสุดเบาลงราว 1.5 จุด โดยช่วยในปี 2565 เป็นหลัก ตอนโควิดแทบไม่ช่วย</p></div>
-      <div><h3>กองที่คูณ 2 และ 3 เท่า</h3><p>QLD UGL และ TMF ขยับแรงกว่าปกติทุกวัน TMF เคยลงถึง 94% จากจุดสูงสุด จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก</p></div></div>
+      <div><h3>กองที่คูณ 2 และ 3 เท่า</h3><p>QLD และ UGL ขยับแรงกว่าปกติทุกวัน จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก สูตรเดิมมี TMF ที่คูณ 3 ด้วย แต่แผนนี้ย้ายเงินส่วนนั้นไป TLT เพราะ TMF เคยลง 94% และทดสอบแล้วไม่ได้ช่วยให้ทั้งแผนดีขึ้นชัดเจน</p></div></div>
       <p>กำไรจากการขายกองทุนต่างประเทศต้องนำมาคิดภาษีเมื่อโอนเงินกลับเข้าไทย จึงควรเก็บประวัติซื้อขายไว้ อ่าน<a href="https://www.rd.go.th/fileadmin/user_upload/porphor/PIT_Sec41_Paragraph2_QnA.pdf" target="_blank" rel="noopener">คำตอบของกรมสรรพากร</a></p></div>
     <p class="note">ถ้าสนใจหุ้นไทยที่จ่ายปันผล ดู<a href="#dividend-plan">รายการหุ้นปันผลของเดือนนี้</a> ซึ่งเป็นอีกวิธีหนึ่ง ตัวเลขทั้งหมดคัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div>`;
   document.title = `แผนซื้อเดือน${M.stale ? fullMonth(today()) : full} · SET100`;
