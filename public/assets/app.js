@@ -362,7 +362,7 @@ function home() {
   };
   const favs = () => { if ($('#hfav')) $('#hfav').innerHTML = `<h2><a href="#watch">หุ้นที่ติดตาม</a></h2>${FAV.length ? tickers(FAV.slice(0, 7)) + (FAV.length > 7 ? `<p class="note"><a href="#watch">ดูทั้งหมด ${FAV.length} ตัว</a></p>` : '') : `<p>กดดาวข้างชื่อหุ้นตัวไหนก็ได้ หุ้นนั้นจะมาอยู่ตรงนี้</p><p class="small muted">หรือเริ่มจากหุ้นใหญ่สุดในตลาด</p>${tickers([...rows].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 4).map(c => c.symbol))}`}`; };
   live(); on('day', live); on('fav', favs);
-  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = M.stale ? `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p><b class="down">ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))}</b> อย่าเพิ่งซื้อตามตัวเลขเดิม</p>` : `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ครึ่งหนึ่งเป็น S&amp;P 500${inView(M.day) ? ' กองหุ้นปันผล SCHD และหุ้น GEV กับ BE' : ''} อีกครึ่งเป็นพันธบัตร ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
+  getJSON('data/us.json').then(A => { const M = mixPlan(A), el = $('#hplan'); if (el) el.innerHTML = M.stale ? `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p><b class="down">ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))}</b> อย่าเพิ่งซื้อตามตัวเลขเดิม</p>` : `<h2><a href="#plan">แผนซื้อต้นเดือน</a></h2><p>${M.done ? 'เดือนนี้ซื้อตั้งแต่' : 'ซื้อ'}วันที่ ${esc(thDate(M.day))} ${inView(M.day) ? 'มี S&amp;P 500 กองหุ้นปันผล หุ้นไฟฟ้า หุ้นยา หุ้นแร่หายาก' : 'มี S&amp;P 500'} ทอง และ Nasdaq 100</p><p class="small tags">${M.list.map(x => `<a href="#plan">${esc(REAL[x.symbol] || x.symbol)} ${pct(x.weight, 0)}</a>`).join('')}</p><p class="note">${M.sure ? '' : 'สัดส่วนยังเป็นเบื้องต้น '}<a href="#plan">ดูว่าต้องซื้อกองละกี่บาท</a></p>`; }).catch(() => $('#hplan')?.remove());
   loadNews().then(n => { const el = $('#hnews'), a = n.stories.filter(s => s.factors.some(x => x.dir) || s.stocks.length).slice(0, 5); if (el) el.innerHTML = `<h2><a href="#news">ข่าวที่กระทบหุ้น</a></h2><ul class="heads">${a.map(s => `<li><a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="small muted">${esc(s.source)} ${esc(ago(s.time))}</span></li>`).join('')}</ul>`; }).catch(() => $('#hnews')?.remove());
   const sel = $('#sort');
   try { sel.value = localStorage.getItem('sort') || 'marketCap'; } catch (e) {}
@@ -1039,10 +1039,12 @@ async function picksPage() {
   document.title = 'หุ้นน่าสนใจประจำสัปดาห์ · SET100';
 }
 // ---------- แผนซื้อต้นเดือน สูตรผสมกองทุนสหรัฐ
-const REAL = {SPY: 'VOO', CASH: 'เงินสด'}, MIXED = ['SPY', 'SCHD', 'GEV', 'BE', 'TLT', 'TMF', 'GLD', 'UGL', 'QQQ', 'QLD'];
-// SCHD และหุ้นรายตัวเป็นส่วนที่เลือกเองเฉพาะปี 2570 ไม่ได้มาจากสูตร หักจากส่วน S&P 500 พ้นเดือนใน until แล้วหยุดซื้อเองจนกว่าจะทบทวน ส่วนหน้าทดลอง #ai-us ยังใช้สูตรเดิม
-const VIEW = {until: '2027-12', w: {SCHD: 3 / 30, GEV: 2 / 30, BE: 1 / 30}, fund: ['SCHD'], name: {SCHD: 'หุ้นปันผลสหรัฐราว 100 ตัว', GEV: 'ผู้ผลิตกังหันและอุปกรณ์ไฟฟ้า', BE: 'ผู้ผลิตเซลล์เชื้อเพลิง'}}, inView = day => day.slice(0, 7) <= VIEW.until;
-const withView = (list, day) => { if (!inView(day)) return list; const more = Object.entries(VIEW.w), cut = more.reduce((a, [, w]) => a + w, 0); return list.flatMap(x => x.symbol === 'SPY' ? [{...x, weight: x.weight - cut}, ...more.map(([symbol, weight]) => ({symbol, weight}))] : [x]); };
+const REAL = {SPY: 'VOO', CASH: 'เงินสด'}, MIXED = ['SPY', 'SCHD', 'GEV', 'BE', 'MRK', 'AZN', 'RVMD', 'RTX', 'MP', 'USAR', 'GLD', 'UGL', 'QQQ', 'QLD'];
+// ส่วนที่เลือกเองเฉพาะปี 2570 ไม่ได้มาจากสูตร: แบ่งส่วน S&P 500 เป็น SCHD 3 ส่วน VOO 7 ส่วน แล้วใส่หุ้นรายตัวตาม w โดยลดทุกกองด้วย % เท่ากัน พ้นเดือนใน until แล้วหยุดซื้อเองจนกว่าจะทบทวน ส่วนหน้าทดลอง #ai-us ยังใช้สูตรเดิม
+const VIEW = {until: '2027-12', w: {GEV: 2 / 30, BE: 1 / 30, MRK: 1 / 30, AZN: 0.5 / 30, RVMD: 0.5 / 30, RTX: 1 / 30, MP: 0.7 / 30, USAR: 0.3 / 30}, schd: 3 / 10, name: {SCHD: 'หุ้นปันผลสหรัฐราว 100 ตัว', GEV: 'ผู้ผลิตกังหันและอุปกรณ์ไฟฟ้า', BE: 'ผู้ผลิตเซลล์เชื้อเพลิง', MRK: 'Merck บริษัทยา มีวัคซีนรักษามะเร็งที่รอ FDA ตัดสิน', AZN: 'AstraZeneca บริษัทยาอังกฤษ มียามะเร็งหลายตัว', RVMD: 'Revolution Medicines ผู้ผลิตยามะเร็งตับอ่อน', RTX: 'ผู้ผลิตขีปนาวุธและเครื่องยนต์เครื่องบิน', MP: 'MP Materials เหมืองแร่หายากและแม่เหล็กในสหรัฐ', USAR: 'USA Rare Earth แร่หายากและแม่เหล็ก ยังเพิ่งเริ่มมีรายได้'}}, inView = day => day.slice(0, 7) <= VIEW.until;
+// ไม่ซื้อพันธบัตร (TLT TMF) แบ่งเงินส่วนนั้นให้กองหุ้นตามสัดส่วนเดิม ทองได้เท่าที่สูตรให้ ไม่เพิ่ม ทำทุกเดือนรวมถึงหลังปี 2570
+const noBonds = all => { const bond = x => x.symbol === 'TLT' || x.symbol === 'TMF', gold = x => x.symbol === 'GLD' || x.symbol === 'UGL', sum = a => a.reduce((t, x) => t + x.weight, 0), list = all.filter(x => !bond(x)), stock = sum(list.filter(x => !gold(x))), up = (stock + sum(all.filter(bond))) / stock; return list.map(x => gold(x) ? x : {...x, weight: x.weight * up}); };
+const withView = (all, day) => { const list = noBonds(all); if (!inView(day)) return list; const one = Object.entries(VIEW.w), keep = 1 - one.reduce((a, [, w]) => a + w, 0); return list.flatMap(x => x.symbol === 'SPY' ? [{...x, weight: x.weight * (1 - VIEW.schd) * keep}, {symbol: 'SCHD', weight: x.weight * VIEW.schd * keep}, ...one.map(([symbol, weight]) => ({symbol, weight}))] : [{...x, weight: x.weight * keep}]); };
 // วันหยุดตลาดสหรัฐที่อาจตกตอนสิ้นเดือนหรือต้นเดือน
 const usShut = d => { const m = d.getMonth(), n = d.getDate(), w = d.getDay(); return !w || w === 6 || (!m && (n === 1 || (n === 2 && w === 1))) || (m === 4 && w === 1 && n > 24) || (m === 8 && w === 1 && n < 8); };
 const usNext = s => { const d = new Date(s + 'T00:00:00'); do d.setDate(d.getDate() + 1); while (usShut(d)); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
@@ -1064,16 +1066,43 @@ function mixRound(A) {
 // SCHD เป็นกองทุน ใช้กติกากองทุนในช่วงของ VIEW พ้นช่วงแล้วไม่ซื้อไม่ขายเหมือนหุ้นรายตัว
 // หุ้นรายตัว: ซื้อเท่าเดิมทุกเดือน ไม่เติมเพิ่มเมื่อราคาลง ขายส่วนเกินเมื่อโตเกินสัดส่วน 5 จุด พ้นปีแล้วไม่ซื้อไม่ขายจนกว่าจะทบทวน
 function mixOrders(list, held, add) {
-  const sum = a => a.reduce((x, y) => x + y, 0), w = Object.fromEntries(list.map(x => [x.symbol, x.weight])), one = MIXED.map(s => s in VIEW.w && !(w[s] && VIEW.fund.includes(s))), t = MIXED.map(s => w[s] || 0), had = MIXED.map(s => held[s] || 0), all = add + sum(had);
+  const sum = a => a.reduce((x, y) => x + y, 0), w = Object.fromEntries(list.map(x => [x.symbol, x.weight])), one = MIXED.map(s => s in VIEW.w || (s === 'SCHD' && !w[s])), t = MIXED.map(s => w[s] || 0), had = MIXED.map(s => held[s] || 0), all = add + sum(had);
   const own = MIXED.map((s, i) => !one[i] || !t[i] ? 0 : had[i] + t[i] * add > (t[i] + 0.05) * all ? t[i] * all - had[i] : t[i] * add), cash = add - sum(own), rest = cash + sum(had.filter((_, i) => !one[i])), part = 1 - sum(t.filter((_, i) => one[i]));
   const gap = MIXED.map((s, i) => one[i] ? 0 : t[i] / part * rest - had[i]), up = gap.map(g => Math.max(g, 0)), need = sum(up), k = need ? Math.min(cash, need) / need : 0;
   const sell = all > 0 && gap.some((g, i) => Math.abs(g - up[i] * k) / all > 0.05), raw = (sell ? gap : up.map(g => g * k)).map((v, i) => v + own[i]);
-  // ปัดเป็นหลักสิบโดยให้ผลรวมเท่ากับเงินใหม่พอดี
-  const out = raw.map(v => Math.floor(v / 10 + 1e-6) * 10), order = raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0]);
+  // ปัดเป็นหลักร้อยโดยให้ผลรวมเท่ากับเงินใหม่พอดี
+  const out = raw.map(v => Math.floor(v / 100 + 1e-6) * 100), order = raw.map((v, i) => [Math.round(v - out[i]), i]).sort((x, y) => y[0] - x[0]);
   let left = Math.round(sum(raw)) - sum(out);
-  for (const [, i] of order) if (left >= 10) { out[i] += 10; left -= 10; }
+  for (const [, i] of order) if (left >= 100) { out[i] += 100; left -= 100; }
   if (left) out[raw.indexOf(Math.max(...raw))] += left;
   return {all, rows: MIXED.map((s, i) => ({symbol: s, weight: w[s] || 0, had: had[i], move: out[i]}))};
+}
+// กลุ่มในกราฟวงแหวนของหน้าแผน ชื่อที่ไม่อยู่ในกลุ่มไหนไปรวมที่อื่น ๆ
+const RING = [['c1', 'หุ้นใหญ่และปันผลสหรัฐ', ['SPY', 'SCHD']], ['c2', 'หุ้นไฟฟ้า', ['GEV', 'BE']], ['c3', 'หุ้นยา', ['MRK', 'AZN', 'RVMD']], ['c4', 'ป้องกันประเทศและแร่หายาก', ['RTX', 'MP', 'USAR']], ['c5', 'ทองคำ', ['GLD', 'UGL']], ['c6', 'Nasdaq 100', ['QQQ', 'QLD']]];
+// ขนาดชิ้นคือสัดส่วนเป้าหมายตัวเดียวกับในตาราง ยอดบาทมาจากตารางและแสดงเฉพาะตอนที่ยังไม่มีของเดิม
+function planRing(el, items, total) {
+  const known = RING.flatMap(g => g[2]), sum = a => a.reduce((t, x) => t + x.weight, 0), whole = sum(items), name = s => REAL[s] || s;
+  const groups = [...RING, ['c0', 'อื่น ๆ', items.map(x => x.symbol).filter(s => !known.includes(s))]].map(([c, label, syms]) => ({c, label, list: syms.map(s => items.find(x => x.symbol === s)).filter(Boolean)})).filter(g => g.list.length);
+  const baht = a => total ? `${nf(a.reduce((t, x) => t + x.move, 0))} บาท` : '', at = (r, a) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
+  let a = 0;
+  const arcs = groups.flatMap((g, gi) => g.list.map(x => { const b = a, w = x.weight / whole; a += Math.min(w, 0.9999) * 2 * Math.PI; const big = a - b > Math.PI ? 1 : 0, [tx, ty] = at(117, (a + b) / 2).split(' '); return `<g class="${g.c}" data-s="${esc(x.symbol)}" data-g="${gi}"><path d="M${at(145, b)}A145 145 0 ${big} 1 ${at(145, a)}L${at(89, a)}A89 89 0 ${big} 0 ${at(89, b)}Z"/>${w >= 0.045 ? `<text x="${tx}" y="${ty}">${esc(name(x.symbol))}</text>` : ''}</g>`; })).join('');
+  el.innerHTML = `<div class="ringbox"><div class="ring"><svg viewBox="-150 -150 300 300" aria-hidden="true">${arcs}</svg><p></p></div><p class="note" aria-live="polite"></p></div>
+    <ul class="ringkey">${groups.map((g, gi) => `<li class="${g.c}"><button data-g="${gi}" aria-pressed="false"><i></i><b>${esc(g.label)}</b><span>${baht(g.list)}</span><b>${pct(sum(g.list), 1)}</b></button><div>${g.list.map(x => `<button data-s="${esc(x.symbol)}" aria-pressed="false"><b>${esc(name(x.symbol))}</b> ${total ? nf(x.move) : pct(x.weight, 1)}</button>`).join('')}</div></li>`).join('')}</ul>`;
+  const mid = el.querySelector('.ring p'), say = el.querySelector('.note'), all = [...el.querySelectorAll('[data-s],[data-g]')]; let pin = null;
+  const key = n => n && (n.dataset.s ? 's' + n.dataset.s : 'g' + n.dataset.g);
+  const show = k => {
+    const g = k && (k[0] === 'g' ? groups[+k.slice(1)] : groups.find(g => g.list.some(x => x.symbol === k.slice(1)))), list = !k ? items : k[0] === 'g' ? g.list : g.list.filter(x => x.symbol === k.slice(1));
+    mid.innerHTML = k ? `<span>${esc(k[0] === 'g' ? g.label : name(k.slice(1)))}</span><b>${pct(sum(list), 1)}</b><span>${baht(list)}</span>` : total ? `<span>เงินใหม่เดือนนี้</span><b>${nf(total)}</b><span>บาท</span>` : `<span>สัดส่วนเป้าหมาย</span><b>${items.length}</b><span>รายการ</span>`;
+    say.textContent = !k ? 'แตะหรือชี้ที่ชิ้นในวงหรือชื่อ เพื่อดูว่าคืออะไร' : k[0] === 'g' ? `มี ${list.map(x => name(x.symbol)).join(' ')}` : VIEW.name[k.slice(1)] || FUND[k.slice(1)] || '';
+    el.classList.toggle('on', !!k);
+    for (const n of all) { n.classList.toggle('hit', !!k && (n.dataset.s ? list.some(x => x.symbol === n.dataset.s) : k === key(n))); if (n.tagName === 'BUTTON') n.setAttribute('aria-pressed', String(!!pin && key(n) === pin)); }
+  };
+  for (const n of all) {
+    n.addEventListener('click', () => { pin = pin === key(n) ? null : key(n); show(pin); });
+    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(key(n)); });
+    n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(pin); });
+  }
+  show(null);
 }
 async function planPage() {
   app.innerHTML = '<div class="wrap"><p class="loading">กำลังโหลดข้อมูล</p></div>';
@@ -1085,9 +1114,10 @@ async function planPage() {
     <p class="crumb"><a href="#">SET100</a> › แผนซื้อต้นเดือน</p>
     <h1>แผนซื้อเดือน${esc(M.stale ? fullMonth(today()) : full)}</h1>
     ${M.stale ? `<div class="warn" role="alert"><p><b>ยังไม่มีสัดส่วนของเดือน${esc(fullMonth(today()))} อย่าเพิ่งซื้อ</b></p><p>ตัวเลขล่าสุดที่เว็บมีคิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} จึงซ่อนยอดซื้อไว้ก่อน สัดส่วนใหม่มักขึ้นหลัง 19:00 น. ของวันทำการแรกของเดือน ถ้าเลยเวลานั้นแล้วยังเห็นข้อความนี้ ให้กด Run workflow ที่${RUN} แล้วรอราว 20 นาที ถ้ายังไม่ขึ้นให้เลื่อนไปซื้อวันถัดไป</p></div>` : ''}
-    <p>แบ่งเงินตามสูตรผสม ${view ? 'ครึ่งแรกซื้อ S&amp;P 500 30% กองหุ้นปันผล SCHD 10% และหุ้น GEV กับ BE รวมกัน 10%' : 'ครึ่งหนึ่งซื้อ S&amp;P 500'} อีกครึ่งแบ่งให้พันธบัตรสหรัฐ ทอง และ Nasdaq 100 ${M.stale ? '' : M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
+    <p>${view ? 'หุ้นรายตัวได้เงินก่อนราว 23% คือหุ้นไฟฟ้า GEV กับ BE หุ้นยา MRK AZN RVMD หุ้นป้องกันประเทศ RTX และหุ้นแร่หายาก MP กับ USAR เงินที่เหลือแบ่งตามสูตรผสมที่ตัดพันธบัตรออก ราวเจ็ดในสิบเป็น VOO 7 ส่วนกับ SCHD 3 ส่วน' : 'แบ่งเงินตามสูตรผสมที่ตัดพันธบัตรออก ราวเจ็ดในสิบซื้อ S&amp;P 500'} ที่เหลือแบ่งให้ทองและ Nasdaq 100 ${M.stale ? '' : M.done ? `รอบนี้ซื้อได้ตั้งแต่${esc(long(M.day))}` : `ซื้อใน${esc(long(M.day))} ตลาดสหรัฐเปิด ${usOpen(M.day)} น. เวลาไทย`}</p>
     ${M.stale ? '' : `<p>${M.sure ? `สัดส่วนนี้คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} และใช้ได้ทั้งเดือน` : `<b>สัดส่วนนี้ยังเป็นเบื้องต้น</b> คิดจากราคาปิดวันที่ ${esc(thDate(M.signal))} ตัวเลขจริงต้องรอราคาปิดวันที่ ${esc(thDate(M.end))}`}</p>`}
-    ${M.stale ? '' : `<div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
+    ${M.stale ? '' : `<div class="sec board ringsec"><h2>เงินแบ่งไปไหนบ้าง</h2><div id="ring"></div></div>
+    <div class="sec"><h2>ซื้ออะไร เท่าไร</h2>
       <p class="field"><label for="mixAdd">เงินใหม่เดือนนี้ (บาท)</label> <input id="mixAdd" type="number" inputmode="numeric" min="0" step="1000" value="${Number(add) || 0}"></p>
       <details${Object.values(held).some(v => v > 0) ? ' open' : ''}><summary>มีกองเหล่านี้อยู่แล้ว ใส่มูลค่าวันนี้</summary><div class="hold">${MIXED.map(s => `<label>${esc(REAL[s] || s)} (บาท)<input type="number" inputmode="numeric" min="0" step="100" data-held="${s}" value="${Number(held[s]) || ''}"></label>`).join('')}</div><p class="note">ใส่แล้วตารางจะบอกว่าต้องซื้อหรือขายกองไหน ตัวเลขเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p></details>
       <div id="orders"></div>
@@ -1095,22 +1125,27 @@ async function planPage() {
     <div class="sec"><h2>ทำอะไรทุกเดือน</h2><div class="cols">
       <div><h3>ต้นเดือน</h3><p>เปิดหน้านี้หลังตลาดสหรัฐปิดวันสุดท้ายของเดือน สัดส่วนใหม่จะขึ้นในรอบอัปเดตเย็นของวันทำการถัดไป ใส่มูลค่าที่ถืออยู่กับเงินใหม่ แล้วซื้อตามตารางในคืนวันทำการแรก</p></div>
       <div><h3>เมื่อไรต้องขายกองทุน</h3><p>เงินใหม่จะไปซื้อกองที่ต่ำกว่าสัดส่วนก่อน ถ้าทำแล้วยังมีกองไหนห่างจากสัดส่วนเกิน 5 จุด ตารางจะบอกให้ขายกองที่เกินมาซื้อกองที่ขาด ที่ผ่านมาเกิดราวปีละ ${nf(t.sellMonths, 0)} เดือน</p></div>
-      <div><h3>GEV กับ BE ใช้กติกาต่างกัน</h3><p>${view ? 'ซื้อจำนวนเท่าเดิมทุกเดือน ไม่ซื้อเพิ่มเมื่อราคาลง เพราะหุ้นตัวเดียวอาจไม่กลับมา จะขายเฉพาะส่วนเกินเมื่อตัวไหนโตเกินสัดส่วนของมัน 5 จุด' : 'หมดช่วงที่ตั้งใจถือแล้ว ตารางจึงไม่ซื้อและไม่ขายสองตัวนี้จนกว่าจะทบทวน'}</p></div></div></div>
+      <div><h3>หุ้นรายตัวใช้กติกาต่างกัน</h3><p>${view ? 'GEV BE MRK AZN RVMD RTX MP และ USAR ซื้อจำนวนเท่าเดิมทุกเดือน ไม่ซื้อเพิ่มเมื่อราคาลง เพราะหุ้นตัวเดียวอาจไม่กลับมา จะขายเฉพาะส่วนเกินเมื่อตัวไหนโตเกินสัดส่วนของมัน 5 จุด' : 'หมดช่วงที่ตั้งใจถือแล้ว ตารางจึงไม่ซื้อและไม่ขายหุ้นรายตัวจนกว่าจะทบทวน'}</p></div></div></div>
     <div class="sec"><h2>ผลย้อนหลังถ้าซื้อทุกเดือน</h2>
-      <p><b>สูตรนี้ได้กำไรน้อยกว่าซื้อ S&amp;P 500 อย่างเดียว ทุกช่วงในตาราง</b> แต่ในช่วงยาวเคยลงจากจุดสูงสุดน้อยกว่า</p>
+      <p><b>สูตรนี้ได้กำไรน้อยกว่าซื้อ S&amp;P 500 อย่างเดียว ทุกช่วงในตาราง</b> แต่ในช่วงยาวเคยลงจากจุดสูงสุดน้อยกว่า ข้อดีนี้มาจากพันธบัตรส่วนหนึ่ง ซึ่งแผนนี้ตัดออกแล้ว</p>
       <div class="scroll wraps"><table><thead><tr><th>เริ่มซื้อ</th><th>สูตรผสม</th><th>S&amp;P 500</th></tr></thead><tbody>${T.rows.map(r => `<tr><td class="name">${esc(month(r.start))}</td>${[['mix', 'mixDrop'], ['spy', 'spyDrop']].map(([a, b]) => `<td><b>${dp(r[a], 0)}</b><br><span class="small muted">เคยลง ${pct(-r[b], 0)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="note">ตารางนี้เป็นผลของสูตรล้วน ไม่มี SCHD GEV และ BE โดย GEV เพิ่งเข้าตลาดปี 2567 จึงทดสอบย้อนหลังยาวไม่ได้ ส่วน SCHD ดูผลแยกไว้ข้างล่าง ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
+      <p class="note">ตารางนี้เป็นผลของสูตรเดิมที่ยังมีพันธบัตร ไม่ใช่แผนที่ซื้อจริง และยังไม่มี SCHD และหุ้นรายตัว โดย GEV เพิ่งเข้าตลาดปี 2567 จึงทดสอบย้อนหลังยาวไม่ได้ ส่วน SCHD ดูผลแยกไว้ข้างล่าง ใส่เงินเท่ากันทุกต้นเดือนถึง ${esc(thDate(T.asOf))} กำไรเทียบกับเงินที่ใส่ทั้งหมด คิดเป็นบาท รวมปันผล หักค่าซื้อขายข้างละ 0.2% ยังไม่หักค่าแลกเงินและภาษีปันผลของสหรัฐ ผลจริงของรอบต่อไปดูได้ที่<a href="#ai-us">หน้าติดตามสูตรผสม</a></p></div>
     <div class="sec"><h2>เรื่องที่ควรรู้ก่อนซื้อ</h2><div class="cols">
-      <div><h3>สูตรนี้ยังไม่พิสูจน์</h3><p>เราคิดส่วนผสมนี้หลังจากเห็นผลย้อนหลังแล้ว ตัวเลขข้างบนจึงน่าจะดูดีกว่าที่จะได้จริง และถ้าหุ้นกับพันธบัตรลงพร้อมกันแบบปี 2565 สูตรนี้อาจลงหนักกว่า S&amp;P 500</p></div>
+      <div><h3>สูตรนี้ยังไม่พิสูจน์</h3><p>เราคิดส่วนผสมนี้หลังจากเห็นผลย้อนหลังแล้ว ตัวเลขข้างบนจึงน่าจะดูดีกว่าที่จะได้จริง และในวิกฤตหุ้น แผนนี้อาจลงหนักกว่าตัวเลขในตาราง</p></div>
+      <div><h3>แผนนี้ไม่มีพันธบัตร</h3><p>สูตรเดิมมี TLT กับ TMF แต่แผนนี้ตัดออกแล้วแบ่งเงินส่วนนั้นให้ VOO SCHD QQQ และ QLD ส่วนทองได้เท่าเดิม ทดสอบซื้อทุกเดือนตั้งแต่ปี 2546 ได้กำไรปีละ 12.9% เทียบกับ 11.8% ตอนที่ยังมีพันธบัตร แต่ความต่างนี้ยังไม่ชัดทางสถิติ ข้อเสียคือวิกฤตแบบปี 2551 กองทุนในแผนอาจลงราว 47% แทนที่จะลง 30% ถ้ารวมหุ้นรายตัวที่แย่สุดพร้อมกัน ทั้งแผนอาจลงราว 52%</p></div>
       <div><h3>GEV กับ BE เป็นมุมมองของปี 2570</h3><p>ใส่เพราะคาดว่า AI จะทำให้สหรัฐใช้ไฟมากขึ้น ไม่ได้มาจากสูตร หุ้นตัวเดียวลงได้หนักกว่ากองทุนมาก BE เคยลง 93% ถ้าสองตัวนี้แย่สุดพร้อมกัน ทั้งแผนจะเสียราว 8% สิ้นปี 2570 ให้ทบทวนว่าจะถือต่อหรือเลิก</p></div>
-      <div><h3>SCHD ใส่เพื่อกระจาย ไม่ใช่เพิ่มกำไร</h3><p>${view ? 'แบ่ง 10% จากส่วน S&amp;P 500 มาซื้อหุ้นปันผลที่มีหุ้นเทคน้อยกว่า ' : 'หมดช่วงที่ตั้งใจซื้อแล้ว ตารางจึงไม่ซื้อและไม่ขายจนกว่าจะทบทวน '}ทดสอบตั้งแต่ปี 2554 เงินปลายทางแทบไม่ต่าง ส่วนช่วงลงหนักสุดเบาลงราว 1.5 จุด โดยช่วยในปี 2565 เป็นหลัก ตอนโควิดแทบไม่ช่วย</p></div>
-      <div><h3>กองที่คูณ 2 และ 3 เท่า</h3><p>QLD UGL และ TMF ขยับแรงกว่าปกติทุกวัน TMF เคยลงถึง 94% จากจุดสูงสุด จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก</p></div></div>
+      <div><h3>หุ้นยาเป็นการลุ้นผลทดลอง</h3><p>MRK รอ FDA ตัดสินวัคซีนรักษามะเร็งผิวหนังในเดือนมิถุนายน 2570 AZN มีผลทดลองขั้นสุดท้ายหลายรายการ ส่วน RVMD รอผลมะเร็งปอด ไม่มีใครรู้ผลล่วงหน้า และผลที่ดีก็ไม่ได้แปลว่าหุ้นจะขึ้น RVMD ยังขาดทุนและเคยลงวันเดียว 34% สิ้นปี 2570 ให้ทบทวนว่าจะถือต่อหรือเลิก</p></div>
+      <div><h3>MP กับ USAR เป็นการลุ้นเรื่องเดียวกัน</h3><p>ทั้งคู่ได้ประโยชน์เมื่อสหรัฐลดการพึ่งแร่หายากจากจีน ราคาจึงมักขึ้นลงพร้อมกัน MP มีรัฐบาลสหรัฐรับประกันราคาขั้นต่ำ แต่ไตรมาสล่าสุดยังขาดทุน USAR เพิ่งเริ่มมีรายได้ เพิ่มทุนในเดือนธันวาคม 2569 และเงินช่วยจากรัฐยังไม่แน่นอน จึงใส่น้อยที่สุด MP เคยลง 82% ส่วน USAR เคยลง 88% สิ้นปี 2570 ให้ทบทวนว่าจะถือต่อหรือเลิก</p></div>
+      <div><h3>RTX ไม่ใช่หุ้นแร่หายาก</h3><p>RTX เป็นบริษัทป้องกันประเทศและเครื่องยนต์เครื่องบิน มีกำไรและมีงานรอส่งมอบ 340,000 ล้านดอลลาร์ จึงได้น้ำหนักมากที่สุดในกลุ่มนี้ ราคาหุ้นรับข่าวดีไปมากแล้ว และรายได้ส่วนหนึ่งขึ้นกับงบกลาโหมที่สภาต้องอนุมัติ</p></div>
+      <div><h3>SCHD ใส่เพื่อกระจาย ไม่ใช่เพิ่มกำไร</h3><p>${view ? 'แบ่ง 3 ใน 10 ของส่วน S&amp;P 500 มาซื้อหุ้นปันผลที่มีหุ้นเทคน้อยกว่า ' : 'หมดช่วงที่ตั้งใจซื้อแล้ว ตารางจึงไม่ซื้อและไม่ขายจนกว่าจะทบทวน '}ทดสอบแบ่งหนึ่งในสี่ตั้งแต่ปี 2554 เงินปลายทางแทบไม่ต่าง ส่วนช่วงลงหนักสุดเบาลงราว 1.5 จุด โดยช่วยในปี 2565 เป็นหลัก ตอนโควิดแทบไม่ช่วย</p></div>
+      <div><h3>กองที่คูณ 2 เท่า</h3><p>QLD และ UGL ขยับแรงกว่าปกติทุกวัน จึงควรถือตามสัดส่วนในตารางเท่านั้น ไม่ควรซื้อเพิ่มเพราะเห็นว่าราคาถูก</p></div></div>
       <p>กำไรจากการขายกองทุนต่างประเทศต้องนำมาคิดภาษีเมื่อโอนเงินกลับเข้าไทย จึงควรเก็บประวัติซื้อขายไว้ อ่าน<a href="https://www.rd.go.th/fileadmin/user_upload/porphor/PIT_Sec41_Paragraph2_QnA.pdf" target="_blank" rel="noopener">คำตอบของกรมสรรพากร</a></p></div>
     <p class="note">ถ้าสนใจหุ้นไทยที่จ่ายปันผล ดู<a href="#dividend-plan">รายการหุ้นปันผลของเดือนนี้</a> ซึ่งเป็นอีกวิธีหนึ่ง ตัวเลขทั้งหมดคัดด้วยกฎ ไม่รู้จักฐานะการเงินหรือเป้าหมายของคุณ จึงไม่ใช่คำแนะนำการลงทุนเฉพาะบุคคล</p></div>`;
   document.title = `แผนซื้อเดือน${M.stale ? fullMonth(today()) : full} · SET100`;
   if (M.stale) return;
   const draw = () => {
     const o = mixOrders(M.list, held, add), own = o.all > add, act = v => v > 0 ? `ซื้อ ${nf(v)}` : v < 0 ? `<span class="down">ขาย ${nf(-v)}</span>` : 'ไม่ต้องทำ', sold = o.rows.reduce((a, r) => a + Math.max(-r.move, 0), 0);
+    planRing($('#ring'), [...o.rows.filter(r => r.weight > 0), ...(cash && cash.weight > 0 ? [{...cash, move: 0}] : [])], own || cash ? 0 : add);
     $('#orders').innerHTML = `${own ? `<p>${sold ? `เดือนนี้มีรายการที่ห่างจากสัดส่วนเกิน 5 จุด ให้ขายรวม ${nf(sold)} บาท แล้วซื้อส่วนที่ขาด` : 'เดือนนี้ใช้เงินใหม่อย่างเดียว ไม่ต้องขาย'}</p>` : ''}
       <div class="scroll"><table><thead><tr><th>รายการ</th><th>${own ? 'ต้องทำ (บาท)' : 'ซื้อ (บาท)'}</th><th>สัดส่วน</th></tr></thead><tbody>${o.rows.filter(r => r.weight || r.had).map(r => `<tr><td class="name"><b>${esc(REAL[r.symbol] || r.symbol)}</b><br><span class="small muted">${esc(VIEW.name[r.symbol] || FUND[r.symbol] || '')}</span></td><td><b>${own ? act(r.move) : nf(r.move)}</b></td><td>${pct(r.weight, 1)}</td></tr>`).join('')}</tbody></table></div>`;
   };

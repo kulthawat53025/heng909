@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT, START = os.path.join(ROOT, "public", "data", "fund_prices.json"), "2026-12-01"
-NAMES, FX = ["VOO", "SCHD", "GEV", "BE", "TLT", "TMF", "GLD", "UGL", "QQQ", "QLD"], "THB=X"
+NAMES, FX = ["VOO", "SCHD", "GEV", "BE", "MRK", "AZN", "RVMD", "RTX", "MP", "USAR", "TLT", "TMF", "GLD", "UGL", "QQQ", "QLD"], "THB=X"
 
 def fetch(s):
     import yfinance as yf
