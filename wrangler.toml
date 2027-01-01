@@ -2,3 +2,5 @@
 name = "heng909"
 pages_build_output_dir = "public"
 compatibility_date = "2026-01-01"
+# ให้ functions/api/fav.js เรียก neurosob.pages.dev ผ่านอินเทอร์เน็ตปกติ แม้อยู่ในบัญชี Cloudflare เดียวกัน
+compatibility_flags = ["global_fetch_strictly_public"]

@@ -42,7 +42,11 @@ jobs:
       - name: Watch news
         run: python scripts/watch_news.py
 
+      - name: Buy day email
+        continue-on-error: true   # ส่งเดือนละครั้งในวันซื้อ พลาดรอบนี้ชั่วโมงหน้าลองใหม่
+        run: python scripts/buy_mail.py
+
       - name: Commit if changed
         # คำนำหน้า [CF-Pages-Skip] บอก Cloudflare Pages ไม่ต้อง build เพราะแผนฟรีได้ 500 ครั้งต่อเดือน เว็บอ่านไฟล์นี้จาก GitHub โดยตรง
         run: |
-          bash scripts/push_data.sh "[CF-Pages-Skip] news: $(date -u +%Y-%m-%dT%H:%MZ)" public/data/news.json data/news_seen.json
+          bash scripts/push_data.sh "[CF-Pages-Skip] news: $(date -u +%Y-%m-%dT%H:%MZ)" public/data/news.json data/news_seen.json data/buy_mail.json
