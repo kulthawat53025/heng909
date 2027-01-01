@@ -21,13 +21,13 @@ at = lambda *p: os.path.join(ROOT, *p)
 STATE, BUY = at("data", "mails.json"), at("data", "buy_mail.json")
 BEFORE = dt.timedelta(hours=2)
 LAST_TRY = dt.timedelta(hours=1)        # งานรันทุกชั่วโมง เหลือน้อยกว่านี้แปลว่าเป็นรอบสุดท้ายก่อนเปิด
-MAX_NEWS, MAX_STOCKS = {"th": 4, "us": 3}, 5
+MAX_NEWS, MAX_STOCKS, MAX_HOLD = {"th": 4, "us": 3}, 5, 4
 FOOT = "สร้างอัตโนมัติจากกฎที่ตั้งไว้ อาจจับคู่ข่าวผิดได้ และไม่ใช่คำแนะนำการลงทุน"
 INDEX = {"th": [("^GSPC", "S&P 500"), ("^IXIC", "Nasdaq")], "us": [("ES=F", "S&P 500 ล่วงหน้า"), ("NQ=F", "Nasdaq 100 ล่วงหน้า")]}
 ALWAYS = ["brent", "gold", "usdthb"]
 # ปัจจัยที่ใส่ในฉบับตลาดสหรัฐ และของในแผนที่ผูกกับเรื่องนั้นโดยตรง
 US_LINK = {"fed_rate": "", "gold": "GLD UGL", "ai_chip": "QQQ QLD", "us_power": "GEV BE", "brent": "", "copper": "", "us_tariff": "", "geopolitics": ""}
-HOLD = ["VOO", "SCHD", "QQQ", "GLD", "GEV", "BE", "MRK", "AZN", "RVMD"]        # ตัวที่ยังไม่มีใน fund_prices.json จะข้ามไป
+HOLD = ["VOO", "SCHD", "QQQ", "GLD", *buy_mail.VIEW]        # ตัวที่ยังไม่มีใน fund_prices.json จะข้ามไป
 
 date = dt.date.fromisoformat
 
@@ -106,8 +106,9 @@ def compose(which, now, d):
     if which == "us":
         P = d["funds"]
         if len(P.get("days", [])) > 1 and (day - date(P["asOf"])).days <= 5:
-            got = [(s, P["rows"][s]["c"]) for s in HOLD if s in P["rows"]]
-            parts.append((f"ของในแผน ปิดวัน{day_th(date(P['asOf']))}", [row(s, c[-1], (c[-1] / c[-2] - 1) * 100) for s, c in got], [], []))
+            got = [(s, c[-1], (c[-1] / c[-2] - 1) * 100) for s in HOLD if s in P["rows"] for c in [P["rows"][s]["c"]]]
+            top = sorted(got[1:], key=lambda x: -abs(x[2]))[:MAX_HOLD]
+            parts.append((f"VOO และของในแผนที่ขยับแรงสุด {len(top)} ตัว", [row(*x) for x in got[:1] + top], [f"ราคาปิดวัน{day_th(date(P['asOf']))}"], []))
         for e in evs:
             e["link"] = US_LINK[e["id"]]
     parts.append(("เรื่องที่อาจกระทบหุ้นไทย" if which == "th" else "เรื่องที่ควรรู้", [], [] if evs else ["ไม่มีเรื่องใหม่ที่หลายแหล่งรายงานตรงกัน"], evs))
