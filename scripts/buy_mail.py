@@ -13,7 +13,7 @@ from watch_news import mail_ready, send
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA, STATE, SITE = os.path.join(ROOT, "public", "data", "us.json"), os.path.join(ROOT, "data", "buy_mail.json"), "https://heng909.pages.dev/"
-BUDGET, UNTIL, VIEW = 30000, "2027-12", {"GEV": 2, "BE": 1, "MRK": 1, "AZN": 0.5, "RVMD": 0.5}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
+BUDGET, UNTIL, VIEW = 30000, "2027-12", {"GEV": 2, "BE": 1, "MRK": 1, "AZN": 0.5, "RVMD": 0.5, "RTX": 1, "MP": 0.7, "USAR": 0.3}        # ต้องตรงกับ VIEW และเงินตั้งต้นใน public/assets/app.js หน่วยเป็นส่วนใน 30
 ORDER = ["SPY", "SCHD", *VIEW, "GLD", "UGL", "QQQ", "QLD"]        # ลำดับเดียวกับ MIXED ใน app.js ใช้ตอนเศษเท่ากัน
 SCHD = 0.3        # ส่วนของ S&P 500 ที่แบ่งไป SCHD ต้องตรงกับ VIEW.schd
 TH = ZoneInfo("Asia/Bangkok")
@@ -56,13 +56,14 @@ def same_rule():
         js = f.read()
     m = re.search(r"const VIEW = \{until: '([\d-]+)', w: \{([^}]*)\}", js)
     w = {k: float(v) for k, v in re.findall(r"(\w+): ([\d.]+) / 30", m[2])} if m else None
-    return bool(m) and m[1] == UNTIL and w == VIEW and m[2].count(":") == len(VIEW) and "schd: 3 / 10," in js and "list = noBonds(all)" in js and f"store.get('mixBudget', {BUDGET})" in js
+    return bool(m) and m[1] == UNTIL and w == VIEW and m[2].count(":") == len(VIEW) and "schd: 3 / 10," in js and "list = noBonds(all)" in js and "gold(x) ? x :" in js and f"store.get('mixBudget', {BUDGET})" in js
 
 def orders(mix, day):
     """ยอดซื้อของเงินใหม่ ปัดเป็นหลักร้อยโดยผลรวมเท่าเดิม ต้องได้ผลเดียวกับ mixOrders ใน app.js"""
     w = {x["symbol"]: float(x["weight"]) for x in mix}
-    cut = w.pop("TLT", 0) + w.pop("TMF", 0)        # ไม่ซื้อพันธบัตร กระจายเงินส่วนนั้นให้กองที่เหลือตามสัดส่วนเดิม
-    w = {s: v / (1 - cut) for s, v in w.items()}
+    cut = w.pop("TLT", 0) + w.pop("TMF", 0)        # ไม่ซื้อพันธบัตร แบ่งเงินส่วนนั้นให้กองหุ้นตามสัดส่วนเดิม ทองไม่เพิ่ม
+    stock = sum(v for s, v in w.items() if s not in ("GLD", "UGL"))
+    w = {s: v if s in ("GLD", "UGL") else v * (stock + cut) / stock for s, v in w.items()}
     if day[:7] <= UNTIL and "SPY" in w:
         keep = 1 - sum(VIEW.values()) / 30        # ลดทุกกองด้วย % เท่ากันเพื่อให้มีที่สำหรับหุ้นรายตัว
         w = {s: v * keep for s, v in w.items()}
