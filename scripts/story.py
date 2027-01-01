@@ -7,7 +7,7 @@ import json
 import os
 import statistics as st
 
-from fetch_financials import pick, read_json, write_json
+from fetch_financials import own_pe, pick, read_json, write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public", "data")
@@ -98,7 +98,7 @@ def drawdown(bars):
 def metrics(c, f, year_r):
     A, Q, q = f["annual"], f["quarterly"], f["quote"]
     inc, bal, cf = A["income"], A["balance"], A["cashflow"]
-    m = {"sector": c["sector"], "fin": c["sector"] in FINANCE, "cur": q.get("financialCurrency") or "THB", "pe": q.get("pe"), "pb": q.get("pb"), "dy": q.get("dividendYield") or 0, "price": q["price"]}
+    m = {"sector": c["sector"], "fin": c["sector"] in FINANCE, "cur": q.get("financialCurrency") or "THB", "pe": own_pe(q.get("marketCap"), Q["income"], q.get("pe")) if (q.get("financialCurrency") or "THB") == "THB" and Q["income"].get("periods") else q.get("pe"), "pb": q.get("pb"), "dy": q.get("dividendYield") or 0, "price": q["price"]}
     N = [(x, first(inc, NI, i), first(inc, REV, i)) for i, x in enumerate(inc["periods"])]
     m["years"] = [x for x in N if x[1] is not None][::-1]
     m["ttm"], m["ttmRev"] = four(Q["income"], NI), four(Q["income"], REV)
