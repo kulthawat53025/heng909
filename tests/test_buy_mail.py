@@ -16,7 +16,7 @@ for y, want in {2027: "01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 11-25 12-
     assert " ".join(f"{d:%m-%d}" for d in days if d.weekday() < 5 and B.shut(d)) == want, y
 assert str(B.next_day(D("2027-01-05"))) == "2027-02-01" and str(B.next_day(D("2027-01-31"))) == "2027-02-01" and str(B.next_day(D("2027-12-31"))) == "2028-01-03"
 k, st, head, rows, paras = B.plan(D("2027-01-04"), new, {})
-assert k == "2027-01-04" and st == "sent" and "30,000" in head and "21:30" in paras[0] and "22:30" in paras[0]
+assert k == "2027-01-04" and st == "sent" and "30,000" in head and "21:30" in paras[0] and "22:30" in paras[0] and "VOO เป็นรายการแรก" in paras[1] and rows[0][0] == "VOO"
 assert [r[:2] for r in rows][:2] == [("VOO", "11,900 บาท"), ("SCHD", "5,100 บาท")] and ("GEV", "2,000 บาท") in [r[:2] for r in rows] and not {"TLT", "TMF", "UGL"} & {r[0] for r in rows}
 # ข้อมูลจริงสิ้นปี 2026 ต้องได้ยอดเดียวกับหน้าเว็บ
 real = [("SPY", .5), ("TLT", .157615), ("TMF", .101947), ("GLD", .068712), ("UGL", .066665), ("QQQ", .053325), ("QLD", .051736)]
